@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="50mm"
+   height="12.5mm"
+   viewBox="0 0 50 12.5"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer1">
+    <rect
+       style="fill:#3238f1;fill-opacity:1;stroke:#f500ff;stroke-width:0;stroke-dasharray:0, 2.14052"
+       id="rect1"
+       width="50"
+       height="12.5"
+       x="0"
+       y="0"
+       rx="5.1584735"
+       ry="2.5792367" />
+  </g>
+  <g
+     id="layer2">
+    <rect
+       style="fill:#ffffff;stroke:#f500ff;stroke-width:0;stroke-dasharray:0, 2.20613"
+       id="rect4"
+       width="20"
+       height="1.7500001"
+       x="-35"
+       y="-7.125"
+       rx="0.60913712"
+       ry="0.47190487"
+       transform="scale(-1)" />
+    <rect
+       style="fill:#ffffff;stroke:#f500ff;stroke-width:0;stroke-dasharray:0, 2.20613"
+       id="rect5"
+       width="10"
+       height="3.5"
+       x="1.25"
+       y="-26.745028"
+       rx="0.30456856"
+       ry="0.94380975"
+       transform="rotate(90)" />
+  </g>
+</svg>
