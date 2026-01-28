@@ -1,0 +1,42 @@
+.headerarea {
+    width: 100vw;
+    height: 15vh;
+    margin-bottom: 0px;
+    background-color: #529962;
+    display: inline-flex;
+}
+.headerarea-baseheader {
+    width: 100vw;
+    height: 7.5vh;
+    margin-bottom: 0px;
+    background-color: #529962;
+    display: inline-flex;
+}
+.headeritem {
+    font-size: 3.2vmax;
+    font-family: Georgia, serif;
+    color: #fcfafa;
+    display: inline-flex;
+    align-items: center;
+    width: 50vw;
+}
+.logolink {
+    display: inline-flex;
+    align-items: center;
+    height: 15vh;
+}
+.logolink-baseheader {
+    display: inline-flex;
+    align-items: center;
+    height: 7.5vh;
+}
+.logodiv {
+    margin: 0vh 0vw 0vh 30%;
+}
+.headerlogo {
+    max-height: 70%;
+    cursor: pointer;
+}
+.titletext {
+    margin: 0vh 0vw 0vh 5vw;
+}
