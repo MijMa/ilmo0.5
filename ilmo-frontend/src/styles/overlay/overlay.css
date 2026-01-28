@@ -1,0 +1,83 @@
+
+.event-overlay-background {
+    display: inline-block;
+    box-sizing: border-box;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #00000018;
+    position: fixed;
+    font-size: large;
+    z-index: 2;
+}
+.event-overlay-container-outer {
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center; /* Centers vertically */
+    
+    padding: 2vh 0vw 2vh 0vw;
+    position: absolute;
+    box-sizing: border-box;
+    width: 57vw;
+    height: fit-content;
+    font-size: large;
+    top: 10%;
+    left: 50%;
+    transform: translate(-50%, -0%);
+    background-color: rgb(64, 75, 73);
+    border-radius: 40px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    z-index: 2;
+}
+.event-overlay-container-middle {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 55vw;
+    height: fit-content;
+    background-color: transparent;
+}
+@media (max-width: 600px) {
+    .event-overlay-container-outer {
+        width: 100vw;
+        height: 100vh;
+    }
+    .event-overlay-container-middle {
+        width: 95vw;
+        height: 90vh;
+    }
+}
+
+.tabs-container {
+    display: flex;
+}
+.tab-button {
+    all: initial;
+    display: inline-flex; /* Matches flex container behavior, ei anna tilaa */
+    margin-left: 5%;
+    width: 11vw;
+    cursor: pointer;
+}
+.tab-button-text {
+    position: absolute;
+    margin-left: 3vw;
+    margin-top: 1vh;
+}
+.overlay-tabsvg {
+    width: 100%;
+    height: 100%;
+    margin-bottom: -1px;
+}
+@media (max-width: 600px) {
+    .tab-button {
+        margin-left: 5%;
+        width: 42vw;
+    }
+    .tab-button-text {
+        position: absolute;
+        margin-left: 8vw;
+        margin-top: 0.5vh;
+    }
+}
