@@ -1,0 +1,44 @@
+.orderingbounds-background {
+    height: 100%;
+    width: 100%;
+    position: fixed;
+    top: 0%;
+    left: 0%;
+}
+
+.orderingbound {
+    position: absolute;
+    /* background-color: rgba(0, 122, 197, 0.5); */
+    /* z-index: 0; */
+    pointer-events: none;
+}
+
+.lilorderingbound1 {    
+    background-color: rgba(255, 0, 0, 0.75);
+    pointer-events: none;
+    position: absolute;
+    top: 0%;
+}
+.aboveline {
+    box-shadow: inset 0 2px 0 0 cyan, 0 -2px 0 0 cyan;
+}
+
+.lilorderingbound2 {
+    background-color: rgba(10, 158, 47, 0.75);
+    pointer-events: none;
+    position: absolute;
+    top: 20%;
+}
+.hilight {
+    background-color: rgba(180, 180, 180, 0.5);
+}
+
+.lilorderingbound3 {
+    background-color: rgba(5, 160, 199, 0.75);
+    pointer-events: none;
+    position: absolute;
+    top: 80%;
+}
+.belowline {
+    box-shadow: inset 0 -2px 0 0 cyan, 0 2px 0 0 cyan;
+}
