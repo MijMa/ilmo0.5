@@ -6,58 +6,66 @@ services:
     env_file:
       - .env.postgres
     volumes:
-      - postgres_data:/var/lib/postgresql/data
       - ./riski-ilmo-backend/scripts/create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql
     expose:
       - "5432"
     networks:
       - miion-asteriski-net
-    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $POSTGRES_USER"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: no
 
   supertokens:
     image: registry.supertokens.io/supertokens/supertokens-postgresql:latest
     env_file:
       - .env.supertokens
     depends_on:
-      - miionpostgres
+      miionpostgres:
+        condition: service_healthy
     expose:
       - "3567"
     environment:
       POSTGRESQL_CONNECTION_URI: "postgresql://postgres:1234@supertokens:5432/supertokens"
     networks:
       - miion-asteriski-net
-    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3567/hello"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: no
 
   riski_ilmo_backend:
-    image: riski-ilmo-backend
     build: 
       context: ./riski-ilmo-backend
-      dockerfile: .Dockerfile
-    volumes:
-      - ./riski-ilmo-backend:/app
-      - /app/node_modules
+      dockerfile: Dockerfile
     env_file:
       - .env.docker
     depends_on:
-      - miionpostgres
-      - supertokens
+      miionpostgres:
+        condition: service_healthy 
+      supertokens:
+        condition: service_healthy
     expose:
       - "3000"
+    restart: no
 
   riski_ilmo_frontend:
-    image: riski-ilmo-frontend
-    volumes:
-      - ./riski-ilmo-frontend:/app
-      - /app/node_modules
+    build:
+      context: ./ilmo-frontend
+      dockerfile: Dockerfile
     env_file:
       - .env
     depends_on:
-      - riski_ilmo_backend
+      riski_ilmo_backend:
     networks:
       - miion-asteriski-net
     ports:
       - "5173:5173"
-    restart: unless-stopped
+    restart: no
 
 volumes:
   postgres_data:
