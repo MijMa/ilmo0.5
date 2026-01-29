@@ -1,5 +1,5 @@
 {
-  "name": "ilmo1.0",
+  "name": "ilmo-frontend",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -7,7 +7,7 @@
   "author": "mijma <mio.maxx@hotmail.com>",
   "license": "MIT",
   "main": "index.js",
-  "repository": "https://github.com/MijMa/ilmo1.0.git",
+  "repository": "https://github.com/MijMa/ilmo-frontend.git",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
