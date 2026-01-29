@@ -73,7 +73,7 @@ await fastify.listen({ port: 3000 , host: "0.0.0.0"}, (err, address) => {
       return;
     }
     const result = await EmailPassword.signUp("public", email, password);
-    console.log("Admin user creation answer:", result);
+    console.log("Admin user creation says:", result);
   }
   ensureAdminUser();
 });
