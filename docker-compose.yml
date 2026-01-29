@@ -1,16 +1,10 @@
 
 
-version: '3'
-
 services:
   miionpostgres:
     image: 'postgres:latest'
     env_file:
-      - ./env
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
+      - .env.postgres
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./riski-ilmo-backend/scripts/create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql
@@ -23,9 +17,9 @@ services:
   supertokens:
     image: registry.supertokens.io/supertokens/supertokens-postgresql:latest
     env_file:
-      - ./env.supertokens
+      - .env.supertokens
     depends_on:
-      - db
+      - miionpostgres
     expose:
       - "3567"
     environment:
@@ -43,9 +37,9 @@ services:
       - ./riski-ilmo-backend:/app
       - /app/node_modules
     env_file:
-      - ./riski-ilmo-backend/.env.docker
+      - .env.docker
     depends_on:
-      - db
+      - miionpostgres
       - supertokens
     expose:
       - "3000"
@@ -56,7 +50,7 @@ services:
       - ./riski-ilmo-frontend:/app
       - /app/node_modules
     env_file:
-      - ./.env
+      - .env
     depends_on:
       - riski_ilmo_backend
     networks:
