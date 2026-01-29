@@ -5,14 +5,13 @@ version: '3'
 services:
   miionpostgres:
     image: 'postgres:latest'
-    env_file:
-      - ./env.postgres
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
-      - ./scripts/create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql
+      - postgres_data:/var/lib/postgresql/data
+      - ./riski-ilmo-backend/scripts/create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql
     expose:
       - "5432"
     networks:
@@ -35,14 +34,37 @@ services:
 
   riski_ilmo_backend:
     image: riski-ilmo-backend
+    build: 
+      context: ./riski-ilmo-backend
+      dockerfile: .Dockerfile
+    volumes:
+      - ./riski-ilmo-backend:/app
+      - /app/node_modules
     env_file:
-      - ./env.docker
+      - ./riski-ilmo-backend/.env.docker
     depends_on:
       - db
       - supertokens
-    dockerfile: .dockerfile
     expose:
       - "3000"
+
+  riski_ilmo_frontend:
+    image: riski-ilmo-frontend
+    volumes:
+      - ./riski-ilmo-frontend:/app
+      - /app/node_modules
+    env_file:
+      - ./.env
+    depends_on:
+      - riski_ilmo_backend
+    networks:
+      - miion-asteriski-net
+    ports:
+      - "5173:5173"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
 
 networks:
   miion-asteriski-net:
