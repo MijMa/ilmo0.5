@@ -1,5 +1,3 @@
-
-
 #NOTES
 
 #One can bind source code as the volume if developing on the container:
@@ -8,8 +6,6 @@
   #-p 5173:5173 \
   #-v $(pwd):/app \
   #frontend
-
-
 
 FROM node:18-alpine
 
