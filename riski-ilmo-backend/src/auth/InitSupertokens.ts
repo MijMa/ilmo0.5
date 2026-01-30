@@ -12,8 +12,8 @@ export const InitSupertokens = () => {
     },
     appInfo: {
       appName: "riski-ilmo-backend",
-      apiDomain: "http://localhost:3000",
-      websiteDomain: "http://localhost:5173",
+      apiDomain: process.env.API_DOMAIN!,
+      websiteDomain: process.env.WEBSITE_DOMAIN!,
       apiBasePath: "/auth",
       websiteBasePath: "/"
     },
