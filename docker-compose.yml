@@ -1,5 +1,3 @@
-
-
 services:
   miionpostgres:
     image: 'postgres:latest'
@@ -49,6 +47,8 @@ services:
         condition: service_healthy
     expose:
       - "3000"
+    networks:
+      - miion-asteriski-net
     restart: no
 
   riski_ilmo_frontend:
