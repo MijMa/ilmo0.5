@@ -22,7 +22,6 @@ const prisma = new PrismaClient({
 const fastify: FastifyInstance = Fastify({
   logger: true
 })
-const environment = process.env.ENVIRONMENT;
 
 // Register Prisma if you're using it as a plugin
 fastify.decorate('prisma', prisma); //or use fastify-plugin
@@ -44,7 +43,7 @@ await fastify.register(metaRoutes, { prefix: '/meta' });
 await fastify.register(fastifyCors, {
   origin: process.env.ENVIRONMENT === "development"
     ? "http://localhost:5173" // allowed origin(s)
-    : "productionURL",
+    : process.env.WEBSITE_DOMAIN,
   methods: ['GET', 'POST', 'PUT', 'HEAD', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ["content-type", ...SuperTokens.getAllCORSHeaders()],
   credentials: true, // Allow all cookies
@@ -60,7 +59,7 @@ await fastify.listen({ port: 3000 , host: "0.0.0.0"}, (err, address) => {
     fastify.log.error(err);
     process.exit(1);
   }
-  console.log(fastify.printRoutes()); 
+
   console.log("Server running on" + process.env.HOSTURL);
 
   async function ensureAdminUser() {
