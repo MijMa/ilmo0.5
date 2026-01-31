@@ -35,6 +35,8 @@ services:
     restart: no
 
   riski_ilmo_backend:
+    entrypoint: ["sh", "entrypoint.sh"]
+    command: ["pnpm", "start"]
     build: 
       context: ./riski-ilmo-backend
       dockerfile: Dockerfile
@@ -47,6 +49,8 @@ services:
         condition: service_healthy
     expose:
       - "3000"
+    ports:
+    - "3000:3000"
     networks:
       - miion-asteriski-net
     restart: no
