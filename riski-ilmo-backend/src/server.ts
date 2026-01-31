@@ -5,7 +5,7 @@ import { eventCrudRoutes, formCrudRoutes, participantCrudRoutes, metaRoutes,
   ilmoittautuminenRoutes, participantStreamRoutes
 } from "./routes/routeBarrel.js"
 import fastifyCors from '@fastify/cors';
-
+import EmailPassword from "supertokens-node/recipe/emailpassword";
 import supertokensFastify from "supertokens-node/framework/fastify";
 import { InitSupertokens } from './auth/InitSupertokens.js';
 import SuperTokens from 'supertokens-node';
@@ -49,11 +49,6 @@ await fastify.register(fastifyCors, {
   credentials: true, // Allow all cookies
 });
 
-//todo delete if not working
-import EmailPassword from "supertokens-node/recipe/emailpassword";
-import supertokens from "supertokens-node";
-
-
 await fastify.listen({ port: 3000 , host: "0.0.0.0"}, (err, address) => {
   if (err) {
     fastify.log.error(err);
@@ -66,7 +61,7 @@ await fastify.listen({ port: 3000 , host: "0.0.0.0"}, (err, address) => {
     const email = process.env.ADMIN_EMAIL!;
     const password = process.env.ADMIN_PASSWORD!;
 
-    const users = await supertokens.listUsersByAccountInfo("public", { email: email, });
+    const users = await SuperTokens.listUsersByAccountInfo("public", { email: email, });
      if (users.length > 0) {
       console.log("Admin user already exists:", users[0].id);
       return;
