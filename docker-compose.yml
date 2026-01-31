@@ -47,8 +47,8 @@ services:
         condition: service_healthy 
       supertokens:
         condition: service_healthy
-    expose:
-      - "3000"
+    ports:
+      - "3000:3000"
     networks:
       - miion-asteriski-net
     restart: no
