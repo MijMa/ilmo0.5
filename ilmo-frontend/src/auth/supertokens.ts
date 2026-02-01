@@ -6,9 +6,9 @@ export const supertokensInit = () => {
   SuperTokens.init({
     appInfo: {
       // learn more https://supertokens.com/docs/references/frontend-sdks/reference#sdk-configuration
-      appName: "ilmo1.0",
-      apiDomain: "localhost:3000",
-      websiteDomain: "localhost:5173",
+      appName: "ilmo0.5",
+      apiDomain: import.meta.env.VITE_BACKEND_URL,
+      websiteDomain: import.meta.env.VITE_FRONTEND_URL,
       apiBasePath: "/auth",
       websiteBasePath: "/kirjaudu",
     },

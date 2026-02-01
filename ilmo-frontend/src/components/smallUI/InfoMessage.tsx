@@ -15,12 +15,17 @@ const InfoMessage: React.FC<infoMessageTypes> = ({message, color = "grey"}) => {
         }, 10); // let the initial transform apply
 
         const fadeOut = setTimeout(() => {
-            setClasses("infomessage-container hide");
+            setClasses("infomessage-container");
         }, 2500);
+
+        const disappear = setTimeout(() => {
+            setClasses("infomessage-container hide");
+        }, 2500 + 400);
 
         return () => {
             clearTimeout(fadeIn);
             clearTimeout(fadeOut);
+            clearTimeout(disappear);
           };
     }, []);
 
