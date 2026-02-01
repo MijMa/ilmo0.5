@@ -48,6 +48,7 @@ const Kirjautuminen = () => {
             {signinFailure && 
                 <InfoMessage message={error} color="red"/>
             }
+            <InfoMessage message=':}' color='#ff9500'></InfoMessage>
 
             <BaseHeader/>
             <div className='kirjaudu-title-container'>
