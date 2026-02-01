@@ -71,7 +71,7 @@ export const eventCrudRoutes = async (fastify: FastifyInstance) => {
     } catch (err) {
       // request.log.error(err); forcing the error trough a string ruins formatting
       console.error(err);
-      return reply.status(500).send({ error: "Failed o create event" });
+      return reply.status(500).send({ error: "Failed to create event" });
     }
   });
 
