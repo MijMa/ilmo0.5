@@ -5,7 +5,7 @@ import { tapahtuma } from "src/types/event-types";
 export const newEvents: tapahtuma[] = [
   {
     id: "00000001",
-    name: "Tapahtuma",
+    name: "Iso tapahtuma",
     owner: "admin",
     description: "mennään yhdessä Tapahtumapaikalle",
     place: "Tapahtumapaikka",
@@ -25,8 +25,8 @@ export const newEvents: tapahtuma[] = [
         eventId: "00000001",
         fields: [
           { order: 0, label: "Nimikentän label", type: "name", value: "Nimi", validators: ["required"], subFields: [] },
-          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sahkopostiosoite@sahkoposti.sahko", validators: ["required"], subFields: [] },
-          { order: 2, label: "Vastauskenttä", type: "input", value: "namehere", validators: [], subFields: [] },
+          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sähköposti", validators: ["required"], subFields: [] },
+          { order: 2, label: "Vastauskenttä", type: "input", value: "Terveiset järjestäjälle", validators: [], subFields: [] },
           { order: 3, label: "Ison syötekentän otsikkoteksti", type: "textarea", value: "", validators: [], subFields: [] },
           { order: 4, label: "Irtonaisen otsikon teksti", type: "header", value: "Templatearvo jotta header näkyy", validators: [], subFields: [] },
           { order: 5, label: "Irtonaisen tekstielementin teksti", type: "div", value: "Templatearvo jotta div näkyy", validators: [], subFields: [] },
@@ -41,7 +41,7 @@ export const newEvents: tapahtuma[] = [
             userEmail: "Sahkopostiosoite@sahkoposti.sahko",
             answers: [
               { order: 0, label: "Nimikentän label", value: "Seppo Sähkömies", subFields: [] },
-              { order: 1, label: "Sähköpostin kysymiskentän label", value: "Sahkopostiosoite@sahkoposti.sahko", subFields: [] },
+              { order: 1, label: "Sähköpostin kysymiskentän label", value: "Sähköposti", subFields: [] },
               { order: 2, label: "Vastauskenttä", value: "Säpsin ja sähkötän", subFields: [] },
               { order: 3, label: "Ison syötekentän otsikkoteksti", value: "", subFields: [] },
               { order: 4, label: "Irtonaisen otsikon teksti", value: "Templatearvo jotta header näkyy", subFields: [] },
@@ -89,7 +89,7 @@ export const newEvents: tapahtuma[] = [
   },
   {
     id: "00000002",
-    name: "Tapahtuma2",
+    name: "Pikkutapahtuma",
     owner: "admin",
     description: "Mennään yhdessä Tapahtumapaikka2",
     place: "Tapahtuma2",
@@ -109,8 +109,8 @@ export const newEvents: tapahtuma[] = [
         eventId: "00000002",
         fields: [
           { order: 0, label: "Nimikentän label", type: "name", value: "Nimi", validators: ["required"], subFields: [] },
-          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sahkopostiosoite@sahkoposti.sahko", validators: ["required"], subFields: [] },
-          { order: 2, label: "VastauskenttäF2", type: "input", value: "namehere", validators: [], subFields: [] }
+          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sähköposti", validators: ["required"], subFields: [] },
+          { order: 2, label: "VastauskenttäF2", type: "input", value: "Terveiset järjestäjälle", validators: [], subFields: [] }
         ],
         participants: [
           {
@@ -121,7 +121,7 @@ export const newEvents: tapahtuma[] = [
             answers: [
               { order: 0, label: "Nimikentän label", value: "Test User for form 02", subFields: [] },
               { order: 1, label: "Sähköpostin kysymiskentän label", value: "test+02@example.com", subFields: [] },
-              { order: 2, label: "VastauskenttäF2", value: "namehere", subFields: [] }
+              { order: 2, label: "VastauskenttäF2", value: "Terveiset", subFields: [] }
             ]
           }
         ]
@@ -150,8 +150,8 @@ export const newEvents: tapahtuma[] = [
         eventId: "00000003",
         fields: [
           { order: 0, label: "Nimikentän label", type: "name", value: "Nimi", validators: ["required"], subFields: [] },
-          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sahkopostiosoite@sahkoposti.sahko", validators: ["required"], subFields: [] },
-          { order: 2, label: "VastauskenttäF3", type: "input", value: "namehere", validators: [], subFields: [] }
+          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sähköposti", validators: ["required"], subFields: [] },
+          { order: 2, label: "VastauskenttäF3", type: "input", value: "Terveiset järjestäjälle", validators: [], subFields: [] }
         ],
         participants: [
           {
@@ -162,7 +162,7 @@ export const newEvents: tapahtuma[] = [
             answers: [
               { order: 0, label: "Nimikentän label", value: "Test User for form 03", subFields: [] },
               { order: 1, label: "Sähköpostin kysymiskentän label", value: "test+03@example.com", subFields: [] },
-              { order: 2, label: "VastauskenttäF3", value: "namehere", subFields: [] }
+              { order: 2, label: "VastauskenttäF3", value: "Terveiset", subFields: [] }
             ]
           }
         ]
@@ -173,8 +173,8 @@ export const newEvents: tapahtuma[] = [
 
 export const upcomingEvents: tapahtuma[] = [
   {
-    id: "00000001",
-    name: "Tapahtuma",
+    id: "00000004",
+    name: "Iso tapahtuma 2",
     owner: "admin",
     description: "mennään yhdessä Tapahtumapaikalle",
     place: "Tapahtumapaikka",
@@ -191,11 +191,11 @@ export const upcomingEvents: tapahtuma[] = [
     forms: [
       {
         id: "01",
-        eventId: "00000001",
+        eventId: "00000004",
         fields: [
           { order: 0, label: "Nimikentän label", type: "name", value: "Nimi", validators: ["required"], subFields: [] },
-          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sahkopostiosoite@sahkoposti.sahko", validators: ["required"], subFields: [] },
-          { order: 2, label: "Vastauskenttä", type: "input", value: "namehere", validators: [], subFields: [] },
+          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sähköposti", validators: ["required"], subFields: [] },
+          { order: 2, label: "Vastauskenttä", type: "input", value: "Terveiset järjestäjälle", validators: [], subFields: [] },
           { order: 3, label: "Ison syötekentän otsikkoteksti", type: "textarea", value: "", validators: [], subFields: [] },
           { order: 4, label: "Irtonaisen otsikon teksti", type: "header", value: "Templatearvo jotta header näkyy", validators: [], subFields: [] },
           { order: 5, label: "Irtonaisen tekstielementin teksti", type: "div", value: "Templatearvo jotta div näkyy", validators: [], subFields: [] },
@@ -211,7 +211,7 @@ export const upcomingEvents: tapahtuma[] = [
             answers: [
               { order: 0, label: "Nimikentän label", value: "Test User for form 01 upcoming", subFields: [] },
               { order: 1, label: "Sähköpostin kysymiskentän label", value: "test+01up@example.com", subFields: [] },
-              { order: 2, label: "Vastauskenttä", value: "namehere", subFields: [] },
+              { order: 2, label: "Vastauskenttä", value: "Terveiset", subFields: [] },
               { order: 3, label: "Ison syötekentän otsikkoteksti", value: "", subFields: [] },
               { order: 4, label: "Irtonaisen otsikon teksti", value: "Templatearvo jotta header näkyy", subFields: [] },
               { order: 5, label: "Irtonaisen tekstielementin teksti", value: "Templatearvo jotta div näkyy", subFields: [] },
@@ -224,8 +224,8 @@ export const upcomingEvents: tapahtuma[] = [
     ]
   },
   {
-    id: "00000002",
-    name: "Tapahtuma2",
+    id: "00000005",
+    name: "Pikkutapahtuma 2",
     owner: "admin",
     description: "Mennään yhdessä Tapahtumapaikka2",
     place: "Tapahtuma2",
@@ -242,11 +242,11 @@ export const upcomingEvents: tapahtuma[] = [
     forms: [
       {
         id: "02",
-        eventId: "00000002",
+        eventId: "00000005",
         fields: [
           { order: 0, label: "Nimikentän label", type: "name", value: "Nimi", validators: ["required"], subFields: [] },
-          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sahkopostiosoite@sahkoposti.sahko", validators: ["required"], subFields: [] },
-          { order: 2, label: "VastauskenttäF2", type: "input", value: "namehere", validators: [], subFields: [] }
+          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sähköposti", validators: ["required"], subFields: [] },
+          { order: 2, label: "VastauskenttäF2", type: "input", value: "Terveiset järjestäjälle", validators: [], subFields: [] }
         ],
         participants: [
           {
@@ -257,7 +257,7 @@ export const upcomingEvents: tapahtuma[] = [
             answers: [
               { order: 0, label: "Nimikentän label", value: "Test User for form 02 upcoming", subFields: [] },
               { order: 1, label: "Sähköpostin kysymiskentän label", value: "test+02up@example.com", subFields: [] },
-              { order: 2, label: "VastauskenttäF2", value: "namehere", subFields: [] }
+              { order: 2, label: "VastauskenttäF2", value: "Terveiset", subFields: [] }
             ]
           }
         ]
@@ -266,7 +266,7 @@ export const upcomingEvents: tapahtuma[] = [
   },
   {
     id: "00000012",
-    name: "Tupahtuma2",
+    name: "Tupahtuma",
     owner: "admin",
     description: "Mennään yhdessä Tupahtumapaikka2",
     place: "Tupahtuma2",
@@ -286,8 +286,8 @@ export const upcomingEvents: tapahtuma[] = [
         eventId: "00000012",
         fields: [
           { order: 0, label: "Nimikentän label", type: "name", value: "Nimi", validators: ["required"], subFields: [] },
-          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sahkopostiosoite@sahkoposti.sahko", validators: ["required"], subFields: [] },
-          { order: 2, label: "Typahtuma", type: "input", value: "namehere", validators: [], subFields: [] }
+          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sähköposti", validators: ["required"], subFields: [] },
+          { order: 2, label: "Typahtuma", type: "input", value: "Terveiset järjestäjälle", validators: [], subFields: [] }
         ],
         participants: [
           {
@@ -298,7 +298,7 @@ export const upcomingEvents: tapahtuma[] = [
             answers: [
               { order: 0, label: "Nimikentän label", value: "Test User for form 12 upcoming", subFields: [] },
               { order: 1, label: "Sähköpostin kysymiskentän label", value: "test+12@example.com", subFields: [] },
-              { order: 2, label: "Typahtuma", value: "namehere", subFields: [] }
+              { order: 2, label: "Typahtuma", value: "Terveiset", subFields: [] }
             ]
           }
         ]
@@ -306,7 +306,7 @@ export const upcomingEvents: tapahtuma[] = [
     ]
   },
   {
-    id: "00000003",
+    id: "00000007",
     name: "ATK-YTP",
     owner: "admin",
     description: "yhteistoimintaa yhdessä",
@@ -323,23 +323,23 @@ export const upcomingEvents: tapahtuma[] = [
     updatedAt: "2024-09-28T16:57:00.000Z",
     forms: [
       {
-        id: "03",
-        eventId: "00000003",
+        id: "07",
+        eventId: "00000007",
         fields: [
           { order: 0, label: "Nimikentän label", type: "name", value: "Nimi", validators: ["required"], subFields: [] },
-          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sahkopostiosoite@sahkoposti.sahko", validators: ["required"], subFields: [] },
-          { order: 2, label: "VastauskenttäYTP", type: "input", value: "namehere", validators: [], subFields: [] }
+          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sähköposti", validators: ["required"], subFields: [] },
+          { order: 2, label: "VastauskenttäYTP", type: "input", value: "Terveiset järjestäjälle", validators: [], subFields: [] }
         ],
         participants: [
           {
-            id: "participant-03-up-1",
-            formId: "03",
-            name: "Test User for form 03 upcoming",
+            id: "participant-07-up-1",
+            formId: "07",
+            name: "Test User for form 07 upcoming",
             userEmail: "test+03up@example.com",
             answers: [
               { order: 0, label: "Nimikentän label", value: "Test User for form 03 upcoming", subFields: [] },
               { order: 1, label: "Sähköpostin kysymiskentän label", value: "test+03up@example.com", subFields: [] },
-              { order: 2, label: "VastauskenttäYTP", value: "namehere", subFields: [] }
+              { order: 2, label: "VastauskenttäYTP", value: "Terveiset", subFields: [] }
             ]
           }
         ]
@@ -371,8 +371,8 @@ export const pastEvents: tapahtuma[] = [
         eventId: "10101010",
         fields: [
           { order: 0, label: "Nimikentän label", type: "name", value: "Nimi", validators: ["required"], subFields: [] },
-          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sahkopostiosoite@sahkoposti.sahko", validators: ["required"], subFields: [] },
-          { order: 2, label: "VastauskenttäKesäafterit", type: "input", value: "namehere", validators: [], subFields: [] }
+          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sähköposti", validators: ["required"], subFields: [] },
+          { order: 2, label: "VastauskenttäKesäafterit", type: "input", value: "Terveiset järjestäjälle", validators: [], subFields: [] }
         ],
         participants: [
           {
@@ -383,7 +383,7 @@ export const pastEvents: tapahtuma[] = [
             answers: [
               { order: 0, label: "Nimikentän label", value: "Test User for form 10101010", subFields: [] },
               { order: 1, label: "Sähköpostin kysymiskentän label", value: "test+10101010@example.com", subFields: [] },
-              { order: 2, label: "VastauskenttäKesäafterit", value: "namehere", subFields: [] }
+              { order: 2, label: "VastauskenttäKesäafterit", value: "Terveiset", subFields: [] }
             ]
           }
         ]
@@ -412,8 +412,8 @@ export const pastEvents: tapahtuma[] = [
         eventId: "10101011",
         fields: [
           { order: 0, label: "Nimikentän label", type: "name", value: "Nimi", validators: ["required"], subFields: [] },
-          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sahkopostiosoite@sahkoposti.sahko", validators: ["required"], subFields: [] },
-          { order: 2, label: "VastauskenttäBali-excursio", type: "input", value: "namehere", validators: [], subFields: [] }
+          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sähköposti", validators: ["required"], subFields: [] },
+          { order: 2, label: "VastauskenttäBali-excursio", type: "input", value: "Terveiset järjestäjälle", validators: [], subFields: [] }
         ],
         participants: [
           {
@@ -424,7 +424,7 @@ export const pastEvents: tapahtuma[] = [
             answers: [
               { order: 0, label: "Nimikentän label", value: "Test User for form 10101011", subFields: [] },
               { order: 1, label: "Sähköpostin kysymiskentän label", value: "test+10101011@example.com", subFields: [] },
-              { order: 2, label: "VastauskenttäBali-excursio", value: "namehere", subFields: [] }
+              { order: 2, label: "VastauskenttäBali-excursio", value: "Terveiset", subFields: [] }
             ]
           }
         ]
@@ -453,8 +453,8 @@ export const pastEvents: tapahtuma[] = [
         eventId: "10101012",
         fields: [
           { order: 0, label: "Nimikentän label", type: "name", value: "Nimi", validators: ["required"], subFields: [] },
-          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sahkopostiosoite@sahkoposti.sahko", validators: ["required"], subFields: [] },
-          { order: 2, label: "VastauskenttäVirkistäytyminen", type: "input", value: "namehere", validators: [], subFields: [] }
+          { order: 1, label: "Sähköpostin kysymiskentän label", type: "email", value: "Sähköposti", validators: ["required"], subFields: [] },
+          { order: 2, label: "VastauskenttäVirkistäytyminen", type: "input", value: "Terveiset järjestäjälle", validators: [], subFields: [] }
         ],
         participants: [
           {
@@ -465,7 +465,7 @@ export const pastEvents: tapahtuma[] = [
             answers: [
               { order: 0, label: "Nimikentän label", value: "Test User for form 10101012", subFields: [] },
               { order: 1, label: "Sähköpostin kysymiskentän label", value: "test+10101012@example.com", subFields: [] },
-              { order: 2, label: "VastauskenttäVirkistäytyminen", value: "namehere", subFields: [] }
+              { order: 2, label: "VastauskenttäVirkistäytyminen", value: "Terveiset", subFields: [] }
             ]
           }
         ]
