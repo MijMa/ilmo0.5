@@ -11,7 +11,7 @@ import { emptyParticipant } from "src/tests&data/participantobj";
 //   etta CreateViewParticipant toiminta hajoaa
 const formToParticipant = (form: ilmoittautumislomake): osallistuja => {
     const tempstate = window.structuredClone(form);
-    const { fields, ...rest } = tempstate; //Tässä heitetään kaikki muu pois paitsi fields
+    const { fields } = tempstate; //Tässä heitetään kaikki muu pois paitsi fields
     const answers = fields.map(({ type, ...rest }) => {
 
         //checking that checkbox values start with false, and rest are set to empty ""
@@ -23,7 +23,7 @@ const formToParticipant = (form: ilmoittautumislomake): osallistuja => {
         return rest
     });
     const newParticipants = window.structuredClone( emptyParticipant );
-    newParticipants.answers = answers; //this should be a type error I think, type property is added
+    newParticipants.answers = answers as osallistuja["answers"]; //this should be a type error I think, type property is added
 
     return {
         ...newParticipants

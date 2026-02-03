@@ -1,12 +1,11 @@
 import "src/styles/formcreation/eventcreation.css"
 
 interface CCprops {
-    state: {[key: string]: any};
     formlink: string;
 }
 
 
-const ConfirmCreation: React.FC<CCprops> = ({state, formlink}) => {
+const ConfirmCreation: React.FC<CCprops> = ({formlink}) => {
     
     return(
         <div className="confirmcreation-container">
