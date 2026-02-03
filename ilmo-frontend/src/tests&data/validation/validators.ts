@@ -25,7 +25,7 @@ type FormValidateType = (
 
 export const formValidate: FormValidateType = (value, validators, statePath, setErrorState) => {
     //Results of each validation loop cycle
-    const results = validators.map((validatorString, key) => 
+    const results = validators.map(() => 
         validatorMap["formRequired" as keyof typeof validatorMap](value) //NOTE, ALWAYS uses this validator
     );
 
@@ -48,7 +48,7 @@ export const formValidate: FormValidateType = (value, validators, statePath, set
 
 export const participantValidate: FormValidateType = (value, validators, statePath, setErrorState) => {
     //Results of each validation loop cycle
-    const results = validators.map((validatorString, key) => 
+    const results = validators.map((validatorString, _) => 
         validatorMap[validatorString as keyof typeof validatorMap](value)
     );
 

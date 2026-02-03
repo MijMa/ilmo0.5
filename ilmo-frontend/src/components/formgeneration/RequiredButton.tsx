@@ -18,12 +18,12 @@ const RequiredButton: React.FC<RequiredButtonProps> = ({statePath, listObj, stat
             {listObj.validators.includes("required") ?
                 <>*<RemoveRequiredButton
                     onClick={() => {
-                        if (!disableinputs) handleChangeRequired(statePath, listObj.order, state, setState)}}
+                        if (!disableinputs) handleChangeRequired(statePath, state, setState)}}
                 /></>
                 :
                 <>&nbsp;&nbsp;<AddRequiredButton
                     onClick={() => {
-                        if (!disableinputs) handleChangeRequired(statePath, listObj.order, state, setState)}}
+                        if (!disableinputs) handleChangeRequired(statePath, state, setState)}}
                 /></>
             }
         </>

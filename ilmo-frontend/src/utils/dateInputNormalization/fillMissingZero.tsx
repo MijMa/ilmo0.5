@@ -7,8 +7,8 @@ import { createUTCDate } from "../createUTCDate";
 export const fillMissingZero = (
     name: string,
     length: number,
-    ref: React.RefObject<HTMLInputElement>,
-    refs: React.RefObject<HTMLInputElement>[],
+    ref: React.RefObject<HTMLInputElement | null>,
+    refs: React.RefObject<HTMLInputElement | null>[],
     setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
 ) => {
 

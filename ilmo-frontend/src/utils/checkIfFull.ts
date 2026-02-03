@@ -1,13 +1,13 @@
 
 
 type CheckIfDateFullFn = (
-    refs: React.RefObject<HTMLInputElement>[],
-    dateContainerRef: React.RefObject<HTMLInputElement>,
+    refs: React.RefObject<HTMLInputElement | null>[],
+    dateContainerRef: React.RefObject<HTMLInputElement | null>,
 ) => void;
 
 type CheckIfTimeFullFn = (
-    refs: React.RefObject<HTMLInputElement>[],
-    timeContainerRef: React.RefObject<HTMLInputElement>,
+    refs: React.RefObject<HTMLInputElement | null>[],
+    timeContainerRef: React.RefObject<HTMLInputElement | null>,
 ) => void;
 
 //Note, this celltemplate is also in checkIfFull.ts

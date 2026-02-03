@@ -94,7 +94,7 @@ const exampleParticipant3: osallistuja = {
         {
             order: 0,
             label: "Nimikentän label",
-            value: "Seppo Sihimies",
+            value: "Seppo Suhimies",
             subFields: [],
         },
         {

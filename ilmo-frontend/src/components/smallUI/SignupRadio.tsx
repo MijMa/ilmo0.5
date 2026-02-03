@@ -27,7 +27,7 @@ const SignupRadio: React.FC<SignupRadioProps> = ({
     return(
         <div className="form-radio-div">
             <ul className="radio-list">
-            {(Array.isArray(value)) ? value.map((kentta, index) => {
+            {(Array.isArray(value)) ? value.map((_, index) => {
                 return(
                     <li key={index}>
                         <input

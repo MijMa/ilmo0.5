@@ -5,7 +5,7 @@ import { handleLogin } from 'src/auth/handlers/handleLogin';
 import { doesSessionExist } from "supertokens-auth-react/recipe/session";
 import { useNavigate } from "react-router-dom";
 import InfoMessage from 'src/components/smallUI/InfoMessage';
-import { validateEmail, validatePassword, validateUsername } from 'src/tests&data/validation/validators';
+import { validateEmail, validatePassword } from 'src/tests&data/validation/validators';
 import BaseHeader from 'src/components/smallUI/Header';
 
 
