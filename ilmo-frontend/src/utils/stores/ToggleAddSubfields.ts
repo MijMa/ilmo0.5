@@ -13,5 +13,5 @@ export const useToggleAddSubfieldsStore = create<ToggleAddSubfieldsState>(set =>
   enabled: false,
   toggle: () => set(s => ({ enabled: !s.enabled })),
   fieldorder: null,
-  setOrder: (n: number) => set(s => ({ fieldorder: n })),
+  setOrder: (n: number) => set(() => ({ fieldorder: n })),
 }));

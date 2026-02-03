@@ -79,7 +79,7 @@ const ButtonView: React.FC<ButtonViewProps> = ({
                     <LoadingButton
                         buttontext="Luo tapahtuma ✨"
                         className="form-button"
-                        onClick={(e) => handleSubmit()}
+                        onClick={handleSubmit}
                         loading={loading}
                     />
                 </div>

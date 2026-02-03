@@ -19,7 +19,7 @@ const handleCreateEnF = async (eventState: tapahtuma, formState: ilmoittautumisl
         } else throw new Error("user has no ID/token");
 
         const response = await axios.post(
-            backendURI + "/event/create", {event: tempEventState, form: formState},
+            backendURI + "/event/create", {event: tempEventState, form: tempFormState},
                 {
                     timeout: 800 ,
                     headers: { 

@@ -54,7 +54,7 @@ const FormCreation = () => {
                     setErrorState={setErrorState}
                     />;
             case 3:
-                return <ConfirmCreation state={initFormState} formlink={formLink}></ConfirmCreation>;
+                return <ConfirmCreation formlink={formLink}></ConfirmCreation>;
             default:
                 return null;
         }

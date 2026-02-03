@@ -7,7 +7,7 @@ const removeFormTitles = (form: ilmoittautumislomake): ilmoittautumislomake => {
         if (!form) return form;
         const tempform = window.structuredClone(form);
 
-        const { fields, ...rest } = tempform; //Tässä heitetään kaikki muu pois paitsi fields
+        const { fields } = tempform; //Tässä heitetään kaikki muu pois paitsi fields
         const excludedTypes = ["header", "div"];
 
         //Poistetaan tyyppiproperty ja otsikot formin fieldsistä ja luodaan uusi lista

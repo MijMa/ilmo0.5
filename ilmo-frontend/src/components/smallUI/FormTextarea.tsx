@@ -2,7 +2,6 @@ import { handleChangeEvent } from "src/handlers/formHandlers/1handleChangeEvent"
 import "src/styles/smallUI/forminput.css"
 import { tapahtuma } from "src/types/event-types";
 import { useState } from "react";
-import z from "zod";
 import { formValidate } from "src/tests&data/validation/validators";
 
 
@@ -31,7 +30,9 @@ const FormTextarea: React.FC<textareaproptypes> = ({
     validator,
     disabled,
 }) => {
+
     const [error, setError] = useState<string | undefined>();
+    
     return(
         <div className="event-input-container">
             <label className={labelClassName ? labelClassName : "form-label"}>{label}</label>

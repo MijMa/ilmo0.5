@@ -1,5 +1,4 @@
 import { tapahtuma } from "src/types/event-types";
-import { ilmoittautumislomake } from "src/types/form-types";
 
 //Used as a default empty placeholder event object
 const emptyEvent: tapahtuma = {
