@@ -42,8 +42,6 @@ const handleUpperDrop: handleSideDropType = (
     if (draggedFrom >= draggedTo) copyState.fields.splice(draggedFrom + 1, 1); //if movin on itself, remove moved original self
     else copyState.fields.splice(draggedFrom, 1);
 
-    console.log("reorder: ", copyState.fields);
-
     reorderFields(copyState.fields);
     setState(copyState);
     setZIndex(-1);

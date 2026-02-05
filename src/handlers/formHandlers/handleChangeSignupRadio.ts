@@ -11,7 +11,7 @@ interface handlechangeradioprops {
 //Samanlainen kuten handleChangeState, mutta checkboxin labelien editointia varten
 //Käytetään CreateViewParticipant
 /** * Note, first property path key is irrelevant */
-const handleChangeSignupRadio = ({e, state, setState, radioIndex, statePath}: handlechangeradioprops) => {
+const handleChangeSignupRadio = ({e, state, setState, statePath}: handlechangeradioprops) => {
     
     const tempstate = window.structuredClone(state);
     const keys = statePath.split(".").concat("value");

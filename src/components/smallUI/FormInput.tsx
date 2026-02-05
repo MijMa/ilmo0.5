@@ -2,8 +2,6 @@ import "src/styles/smallUI/forminput.css"
 import { handleChangeEvent } from "src/handlers/formHandlers/1handleChangeEvent"
 import { tapahtuma } from "src/types/event-types";
 import { formValidate } from "src/tests&data/validation/validators";
-import z from "zod";
-
 
 interface inputproptypes {
     name: string,
@@ -12,7 +10,6 @@ interface inputproptypes {
     className: string,
     labelClassName?: string,
     value: string | number,
-    state: tapahtuma,
     setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
@@ -29,7 +26,6 @@ const FormInput: React.FC<inputproptypes> = ({
     className,
     labelClassName,
     value,
-    state,
     setState,
     errorState,
     setErrorState,

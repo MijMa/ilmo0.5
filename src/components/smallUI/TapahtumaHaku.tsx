@@ -1,4 +1,3 @@
-import { kaikkitapahtumat } from "src/tests&data/testData/eventdata";
 import { tapahtuma } from "src/types/event-types";
 import { ilmoittautumislomake } from "src/types/form-types";
 import { osallistuja } from "src/types/participant-types";

@@ -3,9 +3,6 @@ import DragFieldButton from "../../DragFieldButton";
 import RemoveFieldButton from "../../RemoveFieldButton";
 import { handleChangeState } from "src/handlers/formHandlers/2handleChangeState";
 import GenerateSubFields from "../GenerateSubFields";
-import { useToggleAddSubfieldsStore } from "src/utils/stores/ToggleAddSubfields";
-import SubPlusiconURL from "assets/images/SubPlusiconSquish.svg";
-
 
 type GenerateHeaderProps = {
     state: ilmoittautumislomake,
@@ -76,6 +73,8 @@ const GenerateHeader: React.FC<GenerateHeaderProps> = ({
                     <GenerateSubFields
                         state={state} 
                         setState={setState}
+                        errorState={errorState}
+                        setErrorState={setErrorState}
                         labelnum={labelnum}
                         statePath={statePath}
                         noControls={noControls}

@@ -14,7 +14,7 @@ import {
 import { checkIfDateFull, checkIfTimeFull } from "src/utils/checkIfFull";
 import { applyDatePartsToInputs } from "src/utils/applyDatePartsToInputs";
 import { fillMissingZero } from "src/utils/dateInputNormalization/fillMissingZero";
-import z from "zod";
+import { z } from "zod";
 
 
 interface inputproptypes {
@@ -38,7 +38,6 @@ const FormDateInput: React.FC<inputproptypes> = ({
     className,
     labelClassName,
     value,
-    state,
     setState,
     errorState,
     setErrorState,
@@ -80,9 +79,9 @@ const FormDateInput: React.FC<inputproptypes> = ({
                         //Huom dateArrayn formaatti; yyyy-mm-ddThh:mm:ss.000Z
                         // value={dateArray[2]}
                         onKeyDown={handleDateKeyDown}
-                        onPaste={(e) => handleDatePaste(e, name, setState, refs, dateContainerRef)}
-                        onChange={(e) => handleDayChange(name, setState, dateContainerRef, refs, refs[0], refs[1])}
-                        onBlur={e => {
+                        onPaste={(e) => handleDatePaste(e, name, setState, refs)}
+                        onChange={() => handleDayChange(name, setState, refs, refs[0], refs[1])}
+                        onBlur={() => {
                             fillMissingZero(name, 2, refs[0], refs, setState);
                             checkIfDateFull(refs, dateContainerRef);
                         }}
@@ -99,9 +98,9 @@ const FormDateInput: React.FC<inputproptypes> = ({
                         //Huom dateArrayn formaatti; yyyy-mm-ddThh:mm:ss.000Z
                         // value={dateArray[1]}
                         onKeyDown={handleDateKeyDown}
-                        onPaste={(e) => handleDatePaste(e, name, setState, refs, dateContainerRef)}
-                        onChange={(e) => handleMonthChange(name, setState, dateContainerRef, refs, refs[1], refs[2])}
-                        onBlur={e => {
+                        onPaste={(e) => handleDatePaste(e, name, setState, refs)}
+                        onChange={() => handleMonthChange(name, setState, refs, refs[1], refs[2])}
+                        onBlur={() => {
                             fillMissingZero(name, 2, refs[1], refs, setState);
                             checkIfDateFull(refs, dateContainerRef);
                         }}
@@ -118,9 +117,9 @@ const FormDateInput: React.FC<inputproptypes> = ({
                         //Huom dateArrayn formaatti; yyyy-mm-ddThh:mm:ss.000Z
                         // value={dateArray[0]}
                         onKeyDown={handleDateKeyDown}
-                        onPaste={(e) => handleDatePaste(e, name, setState, refs, dateContainerRef)}
-                        onChange={(e) => handleYearChange(name, setState, dateContainerRef, refs, refs[2], refs[3])}
-                        onBlur={e => {
+                        onPaste={(e) => handleDatePaste(e, name, setState, refs)}
+                        onChange={() => handleYearChange(name, setState, refs, refs[2], refs[3])}
+                        onBlur={() => {
                             fillMissingZero(name, 4, refs[2], refs, setState);
                             checkIfDateFull(refs, dateContainerRef);
                         }}
@@ -138,9 +137,9 @@ const FormDateInput: React.FC<inputproptypes> = ({
                         //Huom dateArrayn formaatti; yyyy-mm-ddThh:mm:ss.000Z
                         // value={dateArray[3]}
                         onKeyDown={handleDateKeyDown}
-                        onPaste={(e) => handleDatePaste(e, name, setState, refs, timeContainerRef)}
-                        onChange={(e) => handleMinuteChange(name, setState, timeContainerRef, refs, refs[3], refs[4])}
-                        onBlur={e => {
+                        onPaste={(e) => handleDatePaste(e, name, setState, refs)}
+                        onChange={() => handleMinuteChange(name, setState, refs, refs[3], refs[4])}
+                        onBlur={() => {
                             fillMissingZero(name, 2, refs[3], refs, setState);
                             checkIfTimeFull(refs, timeContainerRef);
                         }}
@@ -157,9 +156,9 @@ const FormDateInput: React.FC<inputproptypes> = ({
                         //Huom dateArrayn formaatti; yyyy-mm-ddThh:mm:ss.000Z
                         // value={dateArray[4]}
                         onKeyDown={handleDateKeyDown}
-                        onPaste={(e) => handleDatePaste(e, name, setState, refs, timeContainerRef)}
-                        onChange={(e) => handleSecondsChange(name, setState, timeContainerRef, refs, refs[4])}
-                        onBlur={e => {
+                        onPaste={(e) => handleDatePaste(e, name, setState, refs)}
+                        onChange={() => handleSecondsChange(name, setState, refs, refs[4])}
+                        onBlur={() => {
                             fillMissingZero(name, 2, refs[4], refs, setState);
                             checkIfTimeFull(refs, timeContainerRef);
                         }}

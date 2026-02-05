@@ -74,7 +74,7 @@ const CreateOrderingBounds: React.FC<createorderingboundsprops> = ({
                 onDragOver={(event) => event.preventDefault()}
                 onClick={() => setZindex(-1)}
             />
-            {boundingRects.map((element: {[key: string]: any}, index: number) => {
+            {boundingRects.map((_: {[key: string]: any}, index: number) => {
                 return (
                     <div
                         key={index}
@@ -94,7 +94,7 @@ const CreateOrderingBounds: React.FC<createorderingboundsprops> = ({
                                 pointerEvents: pointerEvents,
                                 zIndex: zindex,
                             }}
-                            onDrop={(event) => handleUpperDrop(
+                            onDrop={() => handleUpperDrop(
                                 index,
                                 draggedIndex,
                                 reorderFields,
@@ -117,7 +117,7 @@ const CreateOrderingBounds: React.FC<createorderingboundsprops> = ({
                                 pointerEvents: pointerEvents,
                                 zIndex: zindex,
                             }}
-                            onDrop={(event) => handleDrop(
+                            onDrop={() => handleDrop(
                                 index,
                                 draggedIndex,
                                 reorderFields,
@@ -140,7 +140,7 @@ const CreateOrderingBounds: React.FC<createorderingboundsprops> = ({
                                 pointerEvents: pointerEvents,
                                 zIndex: zindex,
                             }}
-                            onDrop={(event) => handleBottomDrop(
+                            onDrop={() => handleBottomDrop(
                                 index,
                                 draggedIndex,
                                 reorderFields,

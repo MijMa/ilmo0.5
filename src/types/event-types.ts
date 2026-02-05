@@ -1,7 +1,6 @@
 //Tää event-types paketti pitää joskus ladata tähän(package.json ja sieltä eventsignup_backend-types)
 
 import { ilmoittautumislomake } from "./form-types";
-import { osallistuja } from "./participant-types";
 export type tapahtuma = components['schemas']['eventDto'];
 
 //Huom, lähettäessä tapahtumia, ID kentät voivat olla nulla, backendissa eivät

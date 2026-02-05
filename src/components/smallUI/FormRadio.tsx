@@ -2,7 +2,6 @@ import "src/styles/smallUI/forminput.css"
 import 'src/styles/smallUI/formbutton.css'
 import plusIconURL from "assets/images/plus.png";
 
-import AddFieldButton from "../formgeneration/AddFieldButton";
 import RemoveRadioOption from "../formgeneration/RemoveRadioOption";
 import addRadioButton from "../formgeneration/AddRadioButton";
 import { ilmoittautumislomake } from "src/types/form-types";
@@ -36,7 +35,7 @@ const FormRadio: React.FC<inputproptypes> = ({
     return(
         <div className="form-radio-div">
             <ul className="radio-list">
-            {value.map((kentta, index) => {
+            {value.map((_, index) => {
                 return(
                     <li key={index}>
                         <input

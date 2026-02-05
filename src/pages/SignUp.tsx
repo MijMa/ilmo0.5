@@ -3,12 +3,12 @@ import FormButton from 'src/components/smallUI/FormButton';
 import { useEffect, useState } from 'react';
 import InfoMessage from 'src/components/smallUI/InfoMessage';
 import { handleSignUp } from 'src/auth/handlers/handleSignUp';
-import { validateEmail, validatePassword, validateUsername } from 'src/tests&data/validation/validators';
+import { validateEmail, validatePassword } from 'src/tests&data/validation/validators';
 import BaseHeader from 'src/components/smallUI/Header';
 import SmallNavbar from 'src/components/smallUI/SmallNavbar';
 
 
-export const SignUp = () => {
+const SignUp = () => {
 
     // const [username, setUsername] = useState("");
     const [email, setEmail] = useState("");
@@ -113,3 +113,5 @@ export const SignUp = () => {
         </div>
     );
 }
+
+export default SignUp;
