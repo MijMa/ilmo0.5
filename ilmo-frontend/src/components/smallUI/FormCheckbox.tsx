@@ -4,8 +4,6 @@ interface checkboxprops {
     label: string,
     className: string,
     value: string,
-    state: {[key: string]: any},
-    setState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
     disabled?: boolean,
 }
 
@@ -15,8 +13,8 @@ const handleClickAndChangeValue = (e: React.MouseEvent<HTMLInputElement>) => {
     checkbox.value = newValue;
 };
 
-//Toteutus vanhentunut, paras toteutus pöllittävissä CreateViewParticipant
-const FormCheckbox: React.FC<checkboxprops> = ({label, name, className, value, state, setState, disabled}) => {
+//Toteutus vanhentunut, paras toteutus pöllittävissä CreateViewParticipant TODO review
+const FormCheckbox: React.FC<checkboxprops> = ({label, name, className, value, disabled}) => {
 
     return (
         <div>

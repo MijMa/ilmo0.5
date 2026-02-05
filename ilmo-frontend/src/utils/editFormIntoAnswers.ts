@@ -19,7 +19,7 @@ const editFormIntoAnswers = (form: ilmoittautumislomake, participant: osallistuj
         const tempstate = window.structuredClone(form);
         const newParticipant = window.structuredClone(participant);
 
-        const { fields, ...rest } = tempstate; //Tässä heitetään kaikki muu pois paitsi fields
+        const { fields } = tempstate; //Tässä heitetään kaikki muu pois paitsi fields
         const excludedTypes = ["header", "div"];
 
         //Poistetaan tyyppiproperty(ja muutakin) formin fieldsistä ja tallennetaan uusi rakenne
@@ -36,7 +36,7 @@ const editFormIntoAnswers = (form: ilmoittautumislomake, participant: osallistuj
                 }))
             : [];
             
-        newParticipant.answers = answers;
+        newParticipant.answers = answers as osallistuja["answers"];
         
         return {
             ...newParticipant

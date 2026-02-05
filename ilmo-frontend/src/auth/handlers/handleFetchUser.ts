@@ -1,5 +1,4 @@
 import axios from "axios";
-import { doesSessionExist } from "supertokens-auth-react/recipe/session";
 
 const backendURI = import.meta.env.VITE_BACKEND_URL;
 

@@ -1,9 +1,9 @@
 import { lazy, Suspense } from 'react';
 const Koti = lazy(() => import('./pages/Koti.tsx'));
-import Ilmoittautuminen from './pages/Ilmoittautuminen.tsx'
+const Ilmoittautuminen = lazy(() => import('./pages/Ilmoittautuminen.tsx'));
 import Kirjautuminen from './pages/Kirjautuminen.tsx';
 import AllEvents from 'src/pages/AllEvents.tsx';
-import { SignUp } from './pages/SignUp.tsx';
+import SignUp from './pages/SignUp.tsx';
 import NotFound from './pages/404.tsx';
 import { createBrowserRouter } from "react-router-dom";
 import { SessionAuth } from 'supertokens-auth-react/recipe/session/index';

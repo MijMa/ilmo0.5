@@ -5,7 +5,7 @@ import { removeFormTitles } from "src/utils/removeFormTitles";
 import { handleChangeCheckbox } from "src/handlers/formHandlers/handleChangeCheckbox";
 import { handleChangeParticipant } from "src/handlers/formHandlers/3handleChangeParticipant";
 import { CreateSubfieldsParticipant } from "./CreateSubfieldsParticipant";
-import { formValidate, participantValidate } from "src/tests&data/validation/validators";
+import { participantValidate } from "src/tests&data/validation/validators";
 
 interface CreateParticipantFieldsProps {
     formState: ilmoittautumislomake,

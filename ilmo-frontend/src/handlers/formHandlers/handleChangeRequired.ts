@@ -1,6 +1,6 @@
 import { ilmoittautumislomake } from "src/types/form-types";
 
-export const handleChangeRequired = (statePath: string, order: number, state: ilmoittautumislomake, setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>): void => {
+export const handleChangeRequired = (statePath: string, state: ilmoittautumislomake, setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>): void => {
     const tempstate = window.structuredClone(state);
 
     let validatorTarget = tempstate as Record<string, any>;

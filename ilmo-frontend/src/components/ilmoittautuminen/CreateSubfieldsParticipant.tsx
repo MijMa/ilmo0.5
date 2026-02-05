@@ -3,7 +3,7 @@ import { ilmoittautumislomake } from "src/types/form-types";
 import { osallistuja } from "src/types/participant-types";
 import SignupRadio from "../smallUI/SignupRadio";
 import { handleChangeCheckbox } from "src/handlers/formHandlers/handleChangeCheckbox";
-import { formValidate, participantValidate } from "src/tests&data/validation/validators";
+import { participantValidate } from "src/tests&data/validation/validators";
 
 interface CreateSubfieldsParticipantProps {
     formState: ilmoittautumislomake,

@@ -1,4 +1,3 @@
-import EmailPassword from "supertokens-auth-react/recipe/emailpassword";
 import Session from "supertokens-auth-react/recipe/session";
 import { schemas } from "src/tests&data/validation/schema";
 import axios from "axios";

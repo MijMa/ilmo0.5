@@ -3,7 +3,7 @@
 type Result = { value: string; isFinal: boolean; nextFocus: boolean };
 
 
-export function normalizeYear(digits: string, lastvalue?: boolean): Result {
+export function normalizeYear(digits: string): Result {
   // Empty input → nothing
   if (digits === "") return { value: "", isFinal: false, nextFocus: false };
 

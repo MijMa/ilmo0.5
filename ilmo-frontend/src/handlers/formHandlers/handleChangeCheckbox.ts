@@ -10,7 +10,7 @@ type HandleChangeCheckboxProps = (
 
 
 export const handleChangeCheckbox: HandleChangeCheckboxProps = (e, state, setState, statePath) => {
-    const { name, checked }: {name: string, checked: boolean} = e.currentTarget;
+    const { checked }: {name: string, checked: boolean} = e.currentTarget;
 
     const keys = statePath.split(".").concat("value");
     const tempState = window.structuredClone(state);

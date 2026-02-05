@@ -1,9 +1,9 @@
 import { tapahtuma } from "src/types/event-types";
 
 
-type HandleChangeEvent<T extends Record<string, any>> = (
+type HandleChangeEvent = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-    setState: React.Dispatch<React.SetStateAction<T>> 
+    setState: React.Dispatch<React.SetStateAction<tapahtuma>> 
 ) => void;
 
 //Event ajaa kun frontin kenttää muutetaan, browser hoitaa arvon muutoksen
@@ -15,10 +15,7 @@ type HandleChangeEvent<T extends Record<string, any>> = (
 
     Toimii nyt mutta saattaa vaatia tulevaisuudessa laajentamista
 */
-const handleChangeEvent = <T extends Record<string, any>>(
-  e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  setState: React.Dispatch<React.SetStateAction<T>>
-) => {
+const handleChangeEvent: HandleChangeEvent = (e, setState) => {
     /*Tämä syntaksi tarkottaa: otetaan e.currenttargetista muuttuja nimellä value
     mikäli targetissa on property nimellä value ja nimetään se uusi property
     nimellä value ja laitetaan siihen propertyn 'value' arvo */

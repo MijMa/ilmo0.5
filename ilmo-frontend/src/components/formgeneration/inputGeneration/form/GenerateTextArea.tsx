@@ -1,13 +1,8 @@
 import { handleChangeState } from "src/handlers/formHandlers/2handleChangeState";
-import { handleChangeRequired } from "src/handlers/formHandlers/handleChangeRequired";
 import { ilmoittautumislomake } from "src/types/form-types";
-import AddRequiredButton from "../../AddRequiredButton";
-import RemoveRequiredButton from "../../removeRequiredButton";
 import RemoveFieldButton from "../../RemoveFieldButton";
 import DragFieldButton from "../../DragFieldButton";
 import GenerateSubFields from "../GenerateSubFields";
-import { useToggleAddSubfieldsStore } from "src/utils/stores/ToggleAddSubfields";
-import SubPlusiconURL from "assets/images/SubPlusiconSquish.svg";
 import { RequiredButton } from "../../RequiredButton";
 import { formValidate } from "src/tests&data/validation/validators";
 

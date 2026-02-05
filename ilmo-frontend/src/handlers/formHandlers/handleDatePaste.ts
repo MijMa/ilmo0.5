@@ -13,13 +13,12 @@ import { tapahtuma } from "src/types/event-types";
 
 /* Huom, tapa tyypittää funktio, tyyppiobjektille pitää antaa instanssi sen käyttämästä tyypistä 
  jotta sitä voi käyttää */ 
-type DateChangeHandlerType<E extends React.SyntheticEvent> = (
+type DateChangeHandlerType = (
 	name: string,
 	setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
-	dateContainerRef: React.RefObject<any>,
-	refs: React.RefObject<HTMLInputElement>[],
-	inputRef: React.RefObject<HTMLInputElement>,
-	nextInputRef?: React.RefObject<HTMLInputElement>,
+	refs: React.RefObject<HTMLInputElement | null>[],
+	inputRef: React.RefObject<HTMLInputElement | null>,
+	nextInputRef?: React.RefObject<HTMLInputElement | null>,
 	lastvalue?: boolean
 ) => void;
 
@@ -33,8 +32,7 @@ export const handleDatePaste = (
 	e: React.ClipboardEvent<HTMLInputElement>,
 	name: string,
 	setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
-	refs: React.RefObject<HTMLInputElement>[],
-	dateContainerRef: React.RefObject<any>,
+	refs: React.RefObject<HTMLInputElement | null>[],
 ) => {
 
 	e.preventDefault(); //This has to be done early so that my code is in full control
@@ -44,7 +42,7 @@ export const handleDatePaste = (
 
 	//Full date paste case
 	const dateArray = dateToArrayByRef(e, text); //Note: This function does most of the work
-	const changers: DateChangeHandlerType<React.ChangeEvent<HTMLInputElement>>[] = 
+	const changers: DateChangeHandlerType[] = 
 		[handleDayChange, handleMonthChange, handleYearChange, handleMinuteChange, handleSecondsChange];
 		
 	for (let i = 0; i < dateArray.length; i++) {
@@ -74,7 +72,7 @@ export const handleDatePaste = (
 			});
 			refs[i + refNameIndex].current?.dispatchEvent(ev); //This updates a new event target into the created event
 
-			changers[refIteratorIndex](name, setState, dateContainerRef, refs, refs[refIteratorIndex], refs[refIteratorIndex+1], true);
+			changers[refIteratorIndex](name, setState, refs, refs[refIteratorIndex], refs[refIteratorIndex+1], true);
 		};
 	}
 
