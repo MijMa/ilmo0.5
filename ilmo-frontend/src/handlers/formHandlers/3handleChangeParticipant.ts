@@ -17,7 +17,7 @@ const handleChangeParticipant: HandleChangeParticipant = (e,
     statePath,
     index,
 ) => {
-    const { name, value } = e.currentTarget; //name === order kun ollaan fields -rakenteissa
+    const { value } = e.currentTarget; //name === order kun ollaan fields -rakenteissa
 
     const tempstate = window.structuredClone(state);
     let clone = tempstate as Record<string, any>;

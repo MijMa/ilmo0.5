@@ -36,7 +36,6 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                     className={editToggle ? "form-input" : "form-input-readmode"}
                     labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
                     value={state.name}
-                    state={state}
                     setState={setState}
                     errorState={errorState}
                     setErrorState={setErrorState}
@@ -50,7 +49,6 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                     className={editToggle ? "form-input" : "form-input-readmode"}
                     labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
                     value={state.minParticipants}
-                    state={state}
                     setState={setState}
                     errorState={errorState}
                     setErrorState={setErrorState}
@@ -63,7 +61,6 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                     className={editToggle ? "form-input" : "form-input-readmode"}
                     labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
                     value={state.maxParticipants}
-                    state={state}
                     setState={setState}
                     errorState={errorState}
                     setErrorState={setErrorState}
@@ -76,7 +73,6 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                     className={editToggle ? "form-input" : "form-input-readmode"}
                     labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
                     value={state.place}
-                    state={state}
                     setState={setState}
                     errorState={errorState}
                     setErrorState={setErrorState}
@@ -156,7 +152,6 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                     className={editToggle ? "form-input" : "form-input-readmode"}
                     labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
                     value={state.price}
-                    state={state}
                     setState={setState}
                     errorState={errorState}
                     setErrorState={setErrorState}

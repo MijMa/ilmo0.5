@@ -11,10 +11,9 @@ import { createUTCDate } from "src/utils/createUTCDate";
 export const handleDayChange = (
 	name: string,
 	setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
-	dateContainerRef: React.RefObject<any>,
-	refs: React.RefObject<HTMLInputElement>[],
-	inputRef: React.RefObject<HTMLInputElement>,
-	nextInputRef?: React.RefObject<HTMLInputElement>,
+	refs: React.RefObject<HTMLInputElement | null>[],
+	inputRef: React.RefObject<HTMLInputElement | null>,
+	nextInputRef?: React.RefObject<HTMLInputElement | null>,
 	lastvalue?: boolean
 ) => {
 
@@ -40,10 +39,9 @@ export const handleDayChange = (
 export const handleMonthChange = (
 	name: string,
 	setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
-	dateContainerRef: React.RefObject<any>,
-	refs: React.RefObject<HTMLInputElement>[],
-	inputRef: React.RefObject<HTMLInputElement>,
-	nextInputRef?: React.RefObject<HTMLInputElement>,
+	refs: React.RefObject<HTMLInputElement | null>[],
+	inputRef: React.RefObject<HTMLInputElement | null>,
+	nextInputRef?: React.RefObject<HTMLInputElement | null>,
 	lastvalue?: boolean
 ) => {
 
@@ -67,15 +65,14 @@ export const handleMonthChange = (
 export const handleYearChange = (
 	name: string,
 	setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
-	dateContainerRef: React.RefObject<any>,
-	refs: React.RefObject<HTMLInputElement>[],
-	inputRef: React.RefObject<HTMLInputElement>,
-	nextInputRef?: React.RefObject<HTMLInputElement>,
+	refs: React.RefObject<HTMLInputElement | null>[],
+	inputRef: React.RefObject<HTMLInputElement | null>,
+	nextInputRef?: React.RefObject<HTMLInputElement | null>,
 	lastvalue?: boolean
 ) => {
 
 	const digits = inputRef.current!.value.replace(/\D/g, '').slice(0,4);
-	const res = normalizeYear(digits, lastvalue);
+	const res = normalizeYear(digits);
 	
 	const newStateDate = createUTCDate(refs);
 	setState((prev) => ({...prev, [name]: newStateDate}));
@@ -94,10 +91,9 @@ export const handleYearChange = (
 export const handleMinuteChange = (
 	name: string,
 	setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
-	dateContainerRef: React.RefObject<any>,
-	refs: React.RefObject<HTMLInputElement>[],
-	inputRef: React.RefObject<HTMLInputElement>,
-	nextInputRef?: React.RefObject<HTMLInputElement>,
+	refs: React.RefObject<HTMLInputElement | null>[],
+	inputRef: React.RefObject<HTMLInputElement | null>,
+	nextInputRef?: React.RefObject<HTMLInputElement | null>,
 	lastvalue?: boolean
 ) => {
 
@@ -121,10 +117,9 @@ export const handleMinuteChange = (
 export const handleSecondsChange = (
 	name: string,
 	setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
-	dateContainerRef: React.RefObject<any>,
-	refs: React.RefObject<HTMLInputElement>[],
-	inputRef: React.RefObject<HTMLInputElement>,
-	nextInputRef?: React.RefObject<HTMLInputElement>,
+	refs: React.RefObject<HTMLInputElement | null>[],
+	inputRef: React.RefObject<HTMLInputElement | null>,
+	nextInputRef?: React.RefObject<HTMLInputElement | null>,
 	lastvalue?: boolean
 ) => {
 

@@ -25,6 +25,7 @@ const AllEvents = () => {
     const [currentEventState, setCurrentEvent] = useState(emptyEvent);
 	const [currentFormState, setCurrentForm] = useState(emptyForm);
 	const [currentParticipantState, setCurrentParticipants] = useState<osallistuja[]>([emptyParticipant]);
+    const [currentErrorState, setCurrentErrorState] = useState<Record<string, any>>([]);
 
     const fetchData = useCallback(async () => {
         const newEvents = await handleFetchAllEvents();
@@ -68,6 +69,8 @@ const AllEvents = () => {
 					setCurrentFormState={setCurrentForm}
 					currentParticipantState={currentParticipantState}
 					setCurrentParticipantState={setCurrentParticipants}
+                    currentErrorState={currentErrorState}
+                    setCurrentErrorState={setCurrentErrorState}
                     onUpdate={fetchData}
 				/>
 				: null

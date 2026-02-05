@@ -4,7 +4,7 @@ import { dateToArray } from "./dateToArray";
 //Käytetään eventCreationFields näkymän lataamiseen useEffectissä
 export const applyDatePartsToInputs = (
 	value: string,
-	refs: React.RefObject<HTMLInputElement>[],
+	refs: React.RefObject<HTMLInputElement | null>[],
 ) => {
 
     //Dividing the string into cells and slicing seconds, milliseconds.

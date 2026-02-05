@@ -7,7 +7,7 @@ const handleEditParticipants = async (participantState: osallistuja[], formState
     const { VITE_BACKEND_URL } = import.meta.env;
     const tempParticipantObj = window.structuredClone(participantState);
 
-    tempParticipantObj.forEach((Participant, key) => {
+    tempParticipantObj.forEach((_, key) => {
         const emailfield = formState.fields.find(field => field.type === "email");
         const namefield = formState.fields.find(field => field.type === "name");
         const mailFieldNum = emailfield!.order;
