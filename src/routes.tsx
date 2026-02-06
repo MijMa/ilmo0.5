@@ -17,34 +17,36 @@ const adminroutes = [
         element: <Kirjautuminen/>,
     },
     {
-        path: "/kayttajienhallinta",
-        element: 
-            <SessionAuth>
-                <UserManagement />
-            </SessionAuth>
-    },
-    {
-        path: "/lisaa-kayttaja",
-        element: 
-            <SessionAuth>
-                <SignUp />
-            </SessionAuth>
-    },
-    {
-        path: "/",
+        path: "/admin",
         element: 
             <Suspense fallback={<div className='LoadingHome'>loading</div>}>
                 <SessionAuth>
                     <Koti />
                 </SessionAuth>
-            </Suspense>
-    },
-    {
-        path: "/allevents",
-        element: 
-            <SessionAuth>
-                <AllEvents />
-            </SessionAuth>,
+            </Suspense>,
+        children: [
+            {
+                path: "/kayttajienhallinta",
+                element: 
+                    <SessionAuth>
+                        <UserManagement />
+                    </SessionAuth>
+            },
+            {
+                path: "/lisaa-kayttaja",
+                element: 
+                    <SessionAuth>
+                        <SignUp />
+                    </SessionAuth>
+            },
+            {
+                path: "/allevents",
+                element: 
+                    <SessionAuth>
+                        <AllEvents />
+                    </SessionAuth>,
+            },
+        ],
     },
 ];
 

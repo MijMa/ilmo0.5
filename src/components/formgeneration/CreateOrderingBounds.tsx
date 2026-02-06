@@ -5,7 +5,7 @@ import { ilmoittautumislomake } from "src/types/form-types";
 import { handleShowDropLocation } from "src/handlers/visual/handleShowDropLocation";
 import { handleHideDropLocation } from "src/handlers/visual/handleHideDropLocation";
 import { reorderFields } from "src/utils/reorderFields";
-import { handleBottomDrop, handleDrop, handleUpperDrop } from "src/utils/handleDrops";
+import { handleBottomDrop, handleDrop, handleUpperDrop } from "src/handlers/formHandlers/handleDrops";
 
 interface createorderingboundsprops {
     state: ilmoittautumislomake,

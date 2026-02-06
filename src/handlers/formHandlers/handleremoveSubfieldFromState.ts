@@ -1,6 +1,6 @@
 import { ilmoittautumislomake } from "src/types/form-types";
-import { reorderFields } from "./reorderFields";
-import { useToggleAddSubfieldsStore } from "./stores/ToggleAddSubfields";
+import { reorderFields } from "../../utils/reorderFields";
+import { useToggleAddSubfieldsStore } from "../../utils/stores/ToggleAddSubfields";
 
 type RemoveSubfieldFromStateTypes = (
     state: ilmoittautumislomake,
