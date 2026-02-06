@@ -14,25 +14,25 @@ import { emptyParticipant } from "src/tests&data/participantobj";
 //Testaamisessa alkaa jo olla omituinen prop drilling rakenne
 //MyEvents -> Koti -> Tapahtumalista -> Koti -> Overlay -> Participantview...
 import { TestiListat } from "src/tests&data/testData/eventListsTestData";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { TapahtumaLista } from "src/components/overlay/Tapahtumalista";
 import { TapahtumaHaku } from "src/components/smallUI/TapahtumaHaku";
 import FormCreation from "src/components/formgeneration/FormCreation";
 import Overlay from "src/components/overlay/Overlay";
 import { eventAmalgam } from "src/types/amalgamations";
-import { handleFetchEventLists } from "src/handlers/network-handlers/fetch/handleFetchEventLists";
-import { handleFetchAllEvents } from "src/handlers/network-handlers/fetch/handleFetchAllEvents";
 import { handleLogout } from "src/auth/handlers/logout";
 import { onReset } from "src/utils/onReset";
-import { createTestTableData } from "src/utils/createTestTabledata";
+import { createTestTableData } from "src/utils/services/createTestTabledata";
 import { osallistuja } from "src/types/participant-types";
 import { UserInfo } from "src/components/smallUI/UserInfo";
+import { fetchData } from "src/utils/services/fetchData";
+import { tapahtuma } from "src/types/event-types";
 
 
 const Koti = () => {
 	const isLocalDev = import.meta.env.VITE_ENVIRONMENT === "localdev";
 	const isDev = import.meta.env.VITE_ENVIRONMENT === "development";
-	const [allEvents, setAllEvents] = useState<any>();
+	const [allEvents, setAllEvents] = useState<tapahtuma[]>([]);
 	const [tapahtumaListat, setTapahtumaListat] = useState<null | eventAmalgam>(null);
 
 	const [currentEventState, setCurrentEvent] = useState(emptyEvent);
@@ -49,16 +49,8 @@ const Koti = () => {
 		setSearchItem(searchTerm);
 	}
 
-	//Define function inside the useEffect so that it won't be redefined on every rerender
-	const fetchData = useCallback(async () => {
-		const newEvents = await handleFetchAllEvents();
-		setAllEvents(newEvents ?? {});
-		const data = await handleFetchEventLists();
-		setTapahtumaListat(data);
-	}, []);
-
 	useEffect(() => {
-		fetchData();
+		fetchData(setAllEvents, setTapahtumaListat);
 	}, []);
 
 	return (
@@ -76,7 +68,7 @@ const Koti = () => {
 					setCurrentParticipantState={setCurrentParticipants}
 					currentErrorState={currentErrorState}
 					setCurrentErrorState={setCurrentErrorState}
-					onUpdate={fetchData}
+					onUpdate={() => fetchData(setAllEvents, setTapahtumaListat)}
 				/>
 				: null
 			}
@@ -113,7 +105,7 @@ const Koti = () => {
 								<a 
 									href=""
 									className="koti-infotext" 
-									onClick={(e) => createTestTableData(e)}
+									onClick={(e) => createTestTableData(e, setAllEvents, setTapahtumaListat)}
 								> 
 									Repopulate tables
 								</a>
