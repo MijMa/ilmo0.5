@@ -14,7 +14,7 @@ import {
 import { checkIfDateFull, checkIfTimeFull } from "src/utils/checkIfFull";
 import { applyDatePartsToInputs } from "src/utils/applyDatePartsToInputs";
 import { fillMissingZero } from "src/utils/dateInputNormalization/fillMissingZero";
-import { z } from "zod";
+import type { ZodSafeParseResult } from 'zod'
 
 
 interface inputproptypes {
@@ -27,7 +27,7 @@ interface inputproptypes {
     setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
-    validator?: (value: string) => z.ZodSafeParseResult<string>,
+    validator?: (value: string) => ZodSafeParseResult<string>,
     disabled?: boolean,
 };
 

@@ -1,19 +1,32 @@
-import { schemas } from "src/tests&data/validation/schema"
+import { getSchemas } from "src/tests&data/validation/schema"
 import { validatorMap } from "./validatorMap";
 
-export const validateUsername = (value: string, setError: React.Dispatch<React.SetStateAction<string>>): void => {
+export const validateUsername = async (
+  value: string,
+  setError: React.Dispatch<React.SetStateAction<string>>
+): Promise<void> => {
+
+  const schemas = await getSchemas()
   const result = schemas.usernameSchema.safeParse(value);
   result.error ? setError(result.error.issues[0].message) : setError("");
 };
 
-export const validatePassword = (value: string, setError: React.Dispatch<React.SetStateAction<string>>) => {
-  const result = schemas.passwordSchema.safeParse(value);
-  result.error ? setError(result.error.issues[0].message) : setError("");
+export const validatePassword = async (
+    value: string,
+    setError: React.Dispatch<React.SetStateAction<string>>
+): Promise<void> => {
+    const schemas = await getSchemas();
+    const result = schemas.passwordSchema.safeParse(value);
+    result.error ? setError(result.error.issues[0].message) : setError("");
 };
 
-export const validateEmail = (value: string, setError: React.Dispatch<React.SetStateAction<string>>) => {
-  const result = schemas.emailSchema.safeParse(value);
-  result.error ? setError(result.error.issues[0].message) : setError("");
+export const validateEmail = async (
+    value: string,
+    setError: React.Dispatch<React.SetStateAction<string>>
+): Promise<void> => {
+    const schemas = await getSchemas();
+    const result = schemas.emailSchema.safeParse(value);
+    result.error ? setError(result.error.issues[0].message) : setError("");
 };
 
 type FormValidateType = (
