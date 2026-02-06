@@ -1,15 +1,15 @@
 import ReactDOM from 'react-dom/client';
 import App from './App.tsx';
 import { StrictMode } from "react";
-import { SuperTokensWrapper } from 'supertokens-auth-react';
-import { supertokensInit } from './auth/supertokens.ts';
+// import { SuperTokensWrapper } from 'supertokens-auth-react';
+import { loadZod } from './tests&data/validation/getZodSync.ts';
 
-supertokensInit();
+loadZod();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
-    <SuperTokensWrapper>
+    // <SuperTokensWrapper>
         <StrictMode>
             <App />
         </StrictMode>
-    </SuperTokensWrapper>
+    // </SuperTokensWrapper>
 );

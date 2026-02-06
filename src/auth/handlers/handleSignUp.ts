@@ -1,5 +1,5 @@
 import Session from "supertokens-auth-react/recipe/session";
-import { schemas } from "src/tests&data/validation/schema";
+import { getSchemas } from "src/tests&data/validation/schema";
 import axios from "axios";
 
 const backendURI = import.meta.env.VITE_BACKEND_URL;
@@ -29,6 +29,7 @@ export async function handleSignUp(
         setError("Password must contain at least one uppercase letter and one number")
         return;
     }
+    const schemas = await getSchemas()
     const emailParseresult = schemas.emailSchema.safeParse(email);
     if (emailParseresult.error) {
         emailParseresult.error ? setError(emailParseresult.error.issues[0].message) : setError("");

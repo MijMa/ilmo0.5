@@ -3,11 +3,17 @@ import { tapahtuma } from "src/types/event-types";
 import { ilmoittautumislomake } from "src/types/form-types";
 import Session from "supertokens-auth-react/recipe/session";
 
-type cEResult = Promise<{ success?: boolean; data?: {forms: ilmoittautumislomake[], event: tapahtuma}; error?: any }>;
+
+type cEResult = Promise<{
+    success?: boolean;
+    data?: {forms: ilmoittautumislomake[], event: tapahtuma};
+    error?: any
+}>;
+
 const backendURI = import.meta.env.VITE_BACKEND_URL;
 
 const handleCreateEnF = async (eventState: tapahtuma, formState: ilmoittautumislomake): cEResult => {
-
+    
     const userId = await Session.getUserId();
     //deep copy of eventstate and formstate for modification
     const tempEventState = window.structuredClone(eventState) as tapahtuma;

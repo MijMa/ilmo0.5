@@ -28,6 +28,7 @@ import { createTestTableData } from "src/utils/createTestTabledata";
 import { osallistuja } from "src/types/participant-types";
 import { UserInfo } from "src/components/smallUI/UserInfo";
 
+
 const Koti = () => {
 	const isLocalDev = import.meta.env.VITE_ENVIRONMENT === "localdev";
 	const isDev = import.meta.env.VITE_ENVIRONMENT === "development";
