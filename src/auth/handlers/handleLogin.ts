@@ -40,7 +40,7 @@ async function handleLogin(
         if (res.status === "OK") {
             // ✅ Logged in — redirect or update UI
             setSubmitSuccess(true);
-            window.location.href = "/";
+            window.location.href = import.meta.env.VITE_FRONTEND_PATH_ADMIN;
         } else if (res.status === "WRONG_CREDENTIALS_ERROR") {
             setSubmitFailure(true);
             setError("Invalid email or password");

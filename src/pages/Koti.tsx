@@ -87,7 +87,7 @@ const Koti = () => {
 							<UserInfo/>
 							{(isLocalDev || isDev) && <>
 								<a
-									href="http://localhost:5173/"
+									href={import.meta.env.VITE_FRONTEND_PATH_LOGIN}
 									className="koti-infotext" 
 									onClick={(e) => handleLogout(e)}
 								> 
@@ -105,7 +105,10 @@ const Koti = () => {
 								<a 
 									href=""
 									className="koti-infotext" 
-									onClick={(e) => createTestTableData(e, setAllEvents, setTapahtumaListat)}
+									onClick={(e) => {
+										createTestTableData(e, setAllEvents, setTapahtumaListat);
+										fetchData(setAllEvents, setTapahtumaListat);
+									}}
 								> 
 									Repopulate tables
 								</a>
@@ -149,13 +152,13 @@ const Koti = () => {
 								</button>
 								{dropdownactive ?
 									<nav className="navbar-dropdown-container">
-										<a href="/allevents" className="navbar-dropdown-item-container">
+										<a href="admin/allevents" className="navbar-dropdown-item-container">
 											<div className="navbar-dropdown-item">Kaikki tapahtumat</div>
 										</a>
-										<a href="/lisaa-kayttaja" className="navbar-dropdown-item-container">
+										<a href="admin/lisaa-kayttaja" className="navbar-dropdown-item-container">
 											<div className="navbar-dropdown-item">Lisää käyttäjiä</div>
 										</a>
-										<a href="/kayttajienhallinta" className="navbar-dropdown-item-container">
+										<a href="admin/kayttajienhallinta" className="navbar-dropdown-item-container">
 											<div className="navbar-dropdown-item">Käyttäjienhallinta</div>
 										</a>
 									</nav> : <></>
