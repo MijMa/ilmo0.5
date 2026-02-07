@@ -12,6 +12,7 @@ interface ImportMetaEnv {
     readonly VITE_API_PATH_SIGNUP: string;
     readonly VITE_API_PATH_FORM: string;
 
+    readonly VITE_FRONTEND_PATH_ADMIN: string;
     readonly VITE_FRONTEND_PATH_LOGIN: string;
     readonly VITE_FRONTEND_PATH_EVENT_SIGNUP: string;
 

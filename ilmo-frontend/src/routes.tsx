@@ -13,47 +13,45 @@ import AdminEntry from './AdminEntry.tsx';
 
 const adminroutes = [
     {
-        path: "/kirjaudu",
+        path: "kirjaudu",
         element: <Kirjautuminen/>,
     },
     {
-        path: "/admin",
+        path: "",
         element: 
             <Suspense fallback={<div className='LoadingHome'>loading</div>}>
                 <SessionAuth>
                     <Koti />
                 </SessionAuth>
             </Suspense>,
-        children: [
-            {
-                path: "/kayttajienhallinta",
-                element: 
-                    <SessionAuth>
-                        <UserManagement />
-                    </SessionAuth>
-            },
-            {
-                path: "/lisaa-kayttaja",
-                element: 
-                    <SessionAuth>
-                        <SignUp />
-                    </SessionAuth>
-            },
-            {
-                path: "/allevents",
-                element: 
-                    <SessionAuth>
-                        <AllEvents />
-                    </SessionAuth>,
-            },
-        ],
+    },
+    {
+        path: "kayttajienhallinta",
+        element: 
+            <SessionAuth>
+                <UserManagement />
+            </SessionAuth>
+    },
+    {
+        path: "lisaa-kayttaja",
+        element: 
+            <SessionAuth>
+                <SignUp />
+            </SessionAuth>
+    },
+    {
+        path: "allevents",
+        element: 
+            <SessionAuth>
+                <AllEvents />
+            </SessionAuth>,
     },
 ];
 
 export const routes = createBrowserRouter(
     [   
         {
-            path: "/",
+            path: "/admin",
             element: ( <Suspense fallback="Loading…"> <AdminEntry /> </Suspense> ),
             children: adminroutes,
         },
