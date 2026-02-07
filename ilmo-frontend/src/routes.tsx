@@ -1,52 +1,59 @@
 import { lazy, Suspense } from 'react';
+import Ilmoittautuminen from './pages/Ilmoittautuminen.tsx';
+const Kirjautuminen = lazy(() => import('./pages/Kirjautuminen.tsx'));
 const Koti = lazy(() => import('./pages/Koti.tsx'));
-import Ilmoittautuminen from './pages/Ilmoittautuminen.tsx'
-import Kirjautuminen from './pages/Kirjautuminen.tsx';
-import AllEvents from 'src/pages/AllEvents.tsx';
-import { SignUp } from './pages/SignUp.tsx';
+const AllEvents = lazy(() => import('src/pages/AllEvents.tsx'));
+const SignUp = lazy(() => import('./pages/SignUp.tsx'));
+const UserManagement = lazy(() => import('./pages/UserManagement.tsx'));
+import { SessionAuth } from 'supertokens-auth-react/recipe/session/index';
 import NotFound from './pages/404.tsx';
 import { createBrowserRouter } from "react-router-dom";
-import { SessionAuth } from 'supertokens-auth-react/recipe/session/index';
-import UserManagement from './pages/UserManagement.tsx';
+import AdminEntry from './AdminEntry.tsx';
 
-const loginRoute = {
+
+const adminroutes = [
+    {
         path: "kirjaudu",
         element: <Kirjautuminen/>,
-};
-
-
-const routes = createBrowserRouter(
-    [
-        loginRoute,
-        {
-            path: "/kayttajienhallinta",
-            element: 
+    },
+    {
+        path: "",
+        element: 
+            <Suspense fallback={<div className='LoadingHome'>loading</div>}>
                 <SessionAuth>
-                    <UserManagement />
+                    <Koti />
                 </SessionAuth>
-        },
+            </Suspense>,
+    },
+    {
+        path: "kayttajienhallinta",
+        element: 
+            <SessionAuth>
+                <UserManagement />
+            </SessionAuth>
+    },
+    {
+        path: "lisaa-kayttaja",
+        element: 
+            <SessionAuth>
+                <SignUp />
+            </SessionAuth>
+    },
+    {
+        path: "allevents",
+        element: 
+            <SessionAuth>
+                <AllEvents />
+            </SessionAuth>,
+    },
+];
+
+export const routes = createBrowserRouter(
+    [   
         {
-            path: "/lisaa-kayttaja",
-            element: 
-                <SessionAuth>
-                    <SignUp />
-                </SessionAuth>
-        },
-        {
-            path: "/",
-            element: 
-                <Suspense fallback={<div className='LoadingHome'>loading</div>}>
-                    <SessionAuth>
-                        <Koti />
-                    </SessionAuth>
-                </Suspense>
-        },
-        {
-            path: "allevents",
-            element: 
-                <SessionAuth>
-                    <AllEvents />
-                </SessionAuth>,
+            path: "/admin",
+            element: ( <Suspense fallback="Loading…"> <AdminEntry /> </Suspense> ),
+            children: adminroutes,
         },
         {
             path: "ilmoittautuminen/:formId",
@@ -63,5 +70,3 @@ const routes = createBrowserRouter(
         }
     }
 );
-
-export { routes };

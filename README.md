@@ -1,5 +1,18 @@
 # ilmo0.5
+
 Deployment repository for the student union Asteriski ry
+
+## Tavoitetila järjestelmälle:
+  
+Nodejs + typescript:
+Fastify (Express backup) - (Oon allerginen Nestjs syntaksille)
+Prisma (Sequelize/node-postgres backup)
+Supertokens autentikaatioon
+Mahd Cypress testit
+Zod validaatio välillä frontti-b
+Nginx reverse proxyksi servun liikenteen haltijaksi
+Arkkitehtuuriin lisäksi Bastion host, ssh avaimien hallinta
+
 
 To intialize subtrees, run the following commands:
 

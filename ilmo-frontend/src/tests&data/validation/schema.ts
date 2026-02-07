@@ -1,16 +1,20 @@
-import z from "zod";
 
-export const schemas = {
+import { getZodSync } from "./getZodSync";
 
-  usernameSchema: z.string()
-      .min(3, "Username must be at least 3 characters long")
-      .regex(/^[a-zA-Z0-9_]+$/, "Username can only contain letters, numbers, and underscores"),
+export async function getSchemas() {
+	const { z } = getZodSync();
 
-  emailSchema: z.email(),
+	return {
+		usernameSchema: z.string()
+			.min(3, "Username must be at least 3 characters long")
+			.regex(/^[a-zA-Z0-9_]+$/, "Username can only contain letters, numbers, and underscores"),
 
-  passwordSchema: z.string()
-    .min(8, "Password must be at least 8 characters long")
-    .refine((val: string) => /[A-Z]/.test(val) && /[0-9]/.test(val), {
-      message: "Password must contain at least one uppercase letter and one number",
-    })
+		emailSchema: z.email(),
+
+		passwordSchema: z.string()
+			.min(8, "Password must be at least 8 characters long")
+			.refine((val: string) => /[A-Z]/.test(val) && /[0-9]/.test(val), {
+				message: "Password must contain at least one uppercase letter and one number",
+		})
+  }
 }

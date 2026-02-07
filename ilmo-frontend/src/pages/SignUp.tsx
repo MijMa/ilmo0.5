@@ -8,7 +8,7 @@ import BaseHeader from 'src/components/smallUI/Header';
 import SmallNavbar from 'src/components/smallUI/SmallNavbar';
 
 
-export const SignUp = () => {
+const SignUp = () => {
 
     // const [username, setUsername] = useState("");
     const [email, setEmail] = useState("");
@@ -44,7 +44,7 @@ export const SignUp = () => {
             <div className='leftarea'/>
             <div className='signup-mainarea'>
                 <SmallNavbar 
-                    links={["/allevents", "/kayttajienhallinta"]}
+                    links={["/admin/allevents", "/admin/kayttajienhallinta"]}
                     linktexts={["Kaikki tapahtumat", "Käyttäjienhallinta"]}
                 />
             </div>
@@ -113,3 +113,5 @@ export const SignUp = () => {
         </div>
     );
 }
+
+export default SignUp;

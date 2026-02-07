@@ -1,7 +1,7 @@
 import minusIcon from "assets/images/minus.png";
 import 'src/styles/smallUI/formbutton.css'
 import { ilmoittautumislomake } from "src/types/form-types";
-import { handleRemoveFieldFromState } from "src/utils/handleremoveSubfieldFromState";
+import { handleRemoveFieldFromState } from "src/handlers/formHandlers/handleremoveSubfieldFromState";
 
 interface buttonproptypes {
     className?: string; //For radio removal buttons

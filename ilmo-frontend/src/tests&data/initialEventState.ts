@@ -5,7 +5,7 @@ const event: tapahtuma = {
     id: null,
     name: "Testitapahtuma",
     owner: "Testiomistaja",
-    description: "Kuavaus mahtavalle tapahtumallemme jossa tehdään x ja höpistään y",
+    description: "Kuvaus mahtavalle tapahtumallemme jossa tehdään x ja höpistään y",
     place: "Paikannimi",
     startDate: "2026-06-06T16:16:00.000Z",
     endDate: "2027-07-07T17:17:00.000Z",

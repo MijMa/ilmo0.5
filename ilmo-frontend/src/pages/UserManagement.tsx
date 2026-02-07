@@ -29,7 +29,7 @@ const UserManagement = () => {
             <div className="rightarea" />
             <div className="mainarea">
                 <SmallNavbar 
-                    links={["/allevents", "/lisaa-kayttaja"]}
+                    links={["/admin/allevents", "/admin/lisaa-kayttaja"]}
                     linktexts={["Kaikki tapahtumat", "Lisää käyttäjiä"]}
                 />
                 <div className="mainarea-header">

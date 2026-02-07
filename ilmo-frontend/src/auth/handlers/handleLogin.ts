@@ -1,6 +1,5 @@
 
-import EmailPassword from "supertokens-auth-react/recipe/emailpassword";
-import { schemas } from "src/tests&data/validation/schema"
+import { getSchemas } from "src/tests&data/validation/schema";
 
 async function handleLogin(
     // username: string,
@@ -10,12 +9,12 @@ async function handleLogin(
     setSubmitSuccess: React.Dispatch<React.SetStateAction<boolean>>,
     setSubmitFailure: React.Dispatch<React.SetStateAction<boolean>>,
 ) {
-    // Run your own validation first (optional)
-    // if (username.trim().length < 3) {
-    //     setSubmitFailure(true);
-    //     setError("Username must be at least 3 characters long");
-    //     return;
-    // }
+
+    const EmailPassword = (await import(
+        "supertokens-auth-react/recipe/emailpassword"
+    )).default;
+
+    const schemas = await getSchemas()
     const emailParseresult = schemas.emailSchema.safeParse(email);
     if (emailParseresult.error) {
         emailParseresult.error ? setError(emailParseresult.error.issues[0].message) : setError("");
@@ -41,7 +40,7 @@ async function handleLogin(
         if (res.status === "OK") {
             // ✅ Logged in — redirect or update UI
             setSubmitSuccess(true);
-            window.location.href = "/";
+            window.location.href = import.meta.env.VITE_FRONTEND_PATH_ADMIN;
         } else if (res.status === "WRONG_CREDENTIALS_ERROR") {
             setSubmitFailure(true);
             setError("Invalid email or password");
