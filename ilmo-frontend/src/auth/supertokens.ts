@@ -13,7 +13,7 @@ export const supertokensInit = async () => {
       apiDomain: import.meta.env.VITE_BACKEND_URL,
       websiteDomain: import.meta.env.VITE_FRONTEND_URL,
       apiBasePath: "/auth",
-      websiteBasePath: "/kirjaudu",
+      websiteBasePath: import.meta.env.VITE_FRONTEND_PATH_LOGIN,
     },
     recipeList: recipeList,
   });

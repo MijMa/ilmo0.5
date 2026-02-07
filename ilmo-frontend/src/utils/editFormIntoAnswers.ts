@@ -28,11 +28,9 @@ const editFormIntoAnswers = (form: ilmoittautumislomake, participant: osallistuj
                 .filter(field => !excludedTypes.includes(field.type))
                 .map(({ type, ...restField }, index) => (console.log(index), {
                     ...restField,
-                    //This throws an error when form (tempstate) has more fiels
-                     //Than what participants has answers to
-                        //In those cases, no signup happens
-                    value: (participant.answers[index].value) ?? ""
-                    //value: participant.answers.find(ans => ans.order === order)?.value ?? ""
+                    //This can result in answers being empty on some forms,
+                    // especially with test data seeders
+                    value: (participant.answers[index]?.value) ?? ""
                 }))
             : [];
             

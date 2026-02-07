@@ -44,7 +44,7 @@ const SignUp = () => {
             <div className='leftarea'/>
             <div className='signup-mainarea'>
                 <SmallNavbar 
-                    links={["/allevents", "/kayttajienhallinta"]}
+                    links={["/admin/allevents", "/admin/kayttajienhallinta"]}
                     linktexts={["Kaikki tapahtumat", "Käyttäjienhallinta"]}
                 />
             </div>

@@ -26,7 +26,7 @@ const Kirjautuminen = () => {
         async function checkSession() {
             if (await doesSessionExist()) {
                 // Redirect to homepage if logged in
-                navigate("/");
+                navigate(import.meta.env.VITE_FRONTEND_PATH_ADMIN);
             }
         }
         checkSession();

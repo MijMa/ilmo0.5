@@ -80,7 +80,7 @@ const AllEvents = () => {
             <div className="rightarea" />
             <div className="mainarea">
                 <SmallNavbar 
-                    links={["/lisaa-kayttaja", "/kayttajienhallinta"]}
+                    links={["/admin/lisaa-kayttaja", "/admin/kayttajienhallinta"]}
                     linktexts={["Lisää käyttäjiä", "Käyttäjienhallinta"]}
                 />
                 <div className="mainarea-header">

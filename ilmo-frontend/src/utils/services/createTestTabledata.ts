@@ -23,13 +23,17 @@ const createTestTableData: onresetTypes = async (
     for (let i = 0; i < kaikkitapahtumat.length; i++) {
         const createdobjects = await handleCreateEnF(kaikkitapahtumat[i], kaikkiLomakkeet[i])
         const createdform = createdobjects.data?.forms[0];
-        createdform && (
+        if (createdform && createdform.fields.length < 4) {
             await handleCreateSignup(createdform, kaikkiosallistujat[0]),
             await handleCreateSignup(createdform, kaikkiosallistujat[1]),
             await handleCreateSignup(createdform, kaikkiosallistujat[2])
-        )
+        } else if (createdform && createdform.fields.length > 4) {
+            await handleCreateSignup(createdform, kaikkiosallistujat[3]),
+            await handleCreateSignup(createdform, kaikkiosallistujat[1]),
+            await handleCreateSignup(createdform, kaikkiosallistujat[2])
+        }
     }
-    fetchData(setAllEvents, setTapahtumaListat);
+    await fetchData(setAllEvents, setTapahtumaListat);
 };
 
 export {createTestTableData};
