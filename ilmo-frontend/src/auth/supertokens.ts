@@ -1,8 +1,11 @@
 
 import SuperTokens from "supertokens-auth-react";
-import { recipes } from "./recipes";
+import { getRecipes } from "./recipes";
 
-export const supertokensInit = () => {
+export const supertokensInit = async () => {
+
+  const recipeList = await getRecipes();
+  
   SuperTokens.init({
     appInfo: {
       // learn more https://supertokens.com/docs/references/frontend-sdks/reference#sdk-configuration
@@ -10,8 +13,8 @@ export const supertokensInit = () => {
       apiDomain: import.meta.env.VITE_BACKEND_URL,
       websiteDomain: import.meta.env.VITE_FRONTEND_URL,
       apiBasePath: "/auth",
-      websiteBasePath: "/kirjaudu",
+      websiteBasePath: import.meta.env.VITE_FRONTEND_PATH_LOGIN,
     },
-    recipeList: recipes,
+    recipeList: recipeList,
   });
 }
