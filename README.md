@@ -18,9 +18,35 @@ To intialize subtrees, run the following commands:
 
 git subtree add --prefix=ilmo-frontend https://github.com/mijma/ilmo-frontend.git master --squash
 git subtree pull --prefix=ilmo-frontend https://github.com/mijma/ilmo-frontend.git master --squash
+(git subtree pull --prefix=ilmo-frontend git@ilmofront:mijma/ilmo-frontend.git master --squash)
 
 git subtree add --prefix=riski-ilmo-backend https://github.com/mijma/riski-ilmo-backend.git master --squash
 git subtree pull --prefix=riski-ilmo-backend https://github.com/mijma/riski-ilmo-backend.git master --squash
+(git subtree pull --prefix=riski-ilmo-backend git@ilmoback:mijma/riski-ilmo-backend.git master --squash)
 
 Than proceed with running the dockerfile
-docker-compose up?
+docker-compose up
+
+
+
+
+# Certificate Management
+
+We use Certbot on the host machine to manage TLS certificates.
+
+1. Install Certbot:
+   sudo apt install certbot
+
+2. Issue certificate:
+   sudo certbot certonly --standalone -d example.com
+
+3. Certificates are stored in:
+   /etc/letsencrypt/live/example.com/
+
+4. Nginx container mounts this directory read-only:
+   volumes:
+     - /etc/letsencrypt:/etc/letsencrypt:ro
+
+5. Renewal:
+   Certbot auto-renews via systemd timer.
+   Nginx reloads automatically after renewal.
