@@ -67,18 +67,18 @@ services:
       - miion-asteriski-net
     restart: no
 
-  riski_ilmo_frontend:
+  riski_ilmo_frontend_build:
     build:
       context: ./ilmo-frontend
       dockerfile: Dockerfile
+    volumes:
+      - ./ilmo-frontend/dist:/app/dist
     env_file:
       - .env.frontend
     depends_on:
       - riski_ilmo_backend
     networks:
       - miion-asteriski-net
-    ports:
-      - "5173:5173"
     restart: no
 
 volumes:
