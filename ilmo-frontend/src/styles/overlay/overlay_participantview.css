@@ -1,0 +1,99 @@
+.participant-overlay-container-inner {
+    box-sizing: border-box;
+    background-color: #5C8374;
+    font-size: large;
+    border-radius: 25px;
+    height: 57.5vh;
+    height: fit-content;
+    width: 100%;
+
+    display: grid;
+    grid-template-areas: 
+    "header header header"
+    "left middle right";
+}
+.participant-overlay-left {
+    grid-area: left;
+    width: 0vw;
+    margin-left: 2.5vw;
+    height: fit-content;
+}
+.participant-overlay-middle {
+    grid-area: middle;
+    width: 48vw;
+    height: fit-content;
+}
+.participant-overlay-right {
+    grid-area: right;
+    width: 2vw;
+    margin-right: 2.5vw;
+    height: fit-content;
+}
+
+.createparticipantslist-container {
+    display: grid;
+    grid-template-areas:
+    'index main'
+    '. participantinfo';
+    grid-template-columns: 2vw auto;
+}
+.participant-index {
+    grid-area: 'index';
+    grid-column: 'index';
+    width: 2vw;
+    color: #fcfafa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.form-input-container-participants {
+    grid-area: 'main';
+    background-color: transparent;
+    display: grid;
+    width: 100%;
+    margin: 6px 0px 6px 0px;
+    grid-template-columns: 10fr 30fr 30fr 30fr;
+    cursor: pointer;
+
+    background-image: url('assets/images/participantContainerPlain.svg'); /* custom pixel border SVG */
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 4px;
+}
+.form-input-container-participants:hover {
+  filter: brightness(105%);
+}
+.form-input-container-participants:active {
+  filter: brightness(0.9);
+}
+
+.participant-item-container {
+    display: flex;
+    width: 100%;
+    flex-grow: 1;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.arrow {
+    display: inline-block;
+    transform-origin: center center;
+    transition: transform 0.3s ease;
+}
+.arrow.down { 
+    transform-origin: center center;
+    transform: rotate(90deg); }
+
+.participantinfo-div {
+    display: flex;
+    height: 4.5vh;
+    margin-left: 1vw;
+    align-items: center;
+}
+.participant-signupfields-container {
+    grid-area: participantinfo;
+}
