@@ -1,0 +1,39 @@
+
+
+
+.headerarea-infopage {
+    width: 100vw;
+    height: 7.5vh;
+    margin-bottom: 0px;
+    background-color: #529962;
+    display: inline-flex;
+}
+.form-container-infopage {
+    box-sizing: border-box; /* Makes it so that vh includes the padding */
+    margin: auto;
+    width: 50%;
+    height: 92.5vh;
+    border: 1px solid grey;
+    border-radius: 10px;
+    padding: 10px;
+    background-color: white;
+    
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+@media (max-width: 600px) {
+    .form-container-infopage {
+        width: 100%;
+    }
+}
+.infopage-header {
+    font-size: 2vw;
+    margin: 0vh auto 0vh auto;
+    padding-top: 10vh;
+    padding-bottom: 5vh;
+}
+.infopage-infotext {
+    font-size: large;
+    margin: 0vh auto 0vh auto;
+}
