@@ -1,0 +1,10 @@
+//one for dev, one for prod
+{
+  "files": [],
+  "references": [
+    //dev stuff
+    { "path": "./tsconfig.app.json" },
+    //prod stuff
+    { "path": "./tsconfig.node.json" }
+  ]
+}
