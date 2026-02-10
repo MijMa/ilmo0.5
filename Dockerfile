@@ -14,10 +14,7 @@ RUN pnpm install
 
 COPY . .
 
-#Note also vite.config host prop if ypu're manipulating environments
-EXPOSE 5173
-
-CMD ["pnpm", "vite"]
+CMD ["pnpm", "build"]
 
 
 #Prod template:
