@@ -96,7 +96,7 @@ const Koti = () => {
 								<br/>
 								<a 
 									href=""
-									className="koti-infotext" 
+									className="koti-infotext h" 
 									style={{ marginRight: "1rem" }}
 									onClick={(e) => onReset(e, setTapahtumaListat, setAllEvents)}
 									> 
@@ -104,7 +104,7 @@ const Koti = () => {
 								</a>
 								<a 
 									href=""
-									className="koti-infotext" 
+									className="koti-infotext h" 
 									onClick={(e) => {
 										createTestTableData(e, setAllEvents, setTapahtumaListat);
 										fetchData(setAllEvents, setTapahtumaListat);

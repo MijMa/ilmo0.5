@@ -82,6 +82,9 @@ body{
     font-size: 1.1vmax;
     margin: 0px;
 }
+.koti-infotext.h {
+    display: none;
+}
 
 .mainarea {
     background-color: #5C8374;

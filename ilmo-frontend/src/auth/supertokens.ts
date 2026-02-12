@@ -1,11 +1,9 @@
 
 import SuperTokens from "supertokens-auth-react";
-import { getRecipes } from "./recipes";
+import { recipes } from "./recipes";
 
-export const supertokensInit = async () => {
+export const supertokensInit = () => {
 
-  const recipeList = await getRecipes();
-  
   SuperTokens.init({
     appInfo: {
       // learn more https://supertokens.com/docs/references/frontend-sdks/reference#sdk-configuration
@@ -15,6 +13,6 @@ export const supertokensInit = async () => {
       apiBasePath: "/auth",
       websiteBasePath: import.meta.env.VITE_FRONTEND_PATH_LOGIN,
     },
-    recipeList: recipeList,
+    recipeList: recipes,
   });
 }
