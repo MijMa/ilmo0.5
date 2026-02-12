@@ -48,25 +48,27 @@ const adminroutes = [
     },
 ];
 
-export const routes = createBrowserRouter(
-    [   
-        {
-            path: "/admin",
-            element: ( <Suspense fallback="Loading…"> <AdminEntry /> </Suspense> ),
-            children: adminroutes,
-        },
-        {
-            path: "ilmoittautuminen/:formId",
-            element: <Ilmoittautuminen />,
-        },
-        {
-            path: "*",
-            element: <NotFound />,
-        },
-    ], 
+const routes = [   
     {
-        future: {
-            v7_relativeSplatPath: true,
+        path: "admin",
+        element: <AdminEntry />,
+        children: adminroutes,
+    },
+    {
+        path: "ilmoittautuminen/:formId",
+        element: <Ilmoittautuminen />,
+    },
+    {
+        path: "*",
+        element: <NotFound />,
+    },
+];
+
+export const routerEntry = createBrowserRouter(
+    [
+        {
+            path: "/",
+            children: routes,
         }
-    }
+    ]
 );
