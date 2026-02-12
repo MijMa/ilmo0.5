@@ -27,7 +27,7 @@ git subtree pull --prefix=riski-ilmo-backend https://github.com/mijma/riski-ilmo
 Than proceed with running the dockerfile
 docker-compose up
 
-
+Note! The nginx instance on the server requires folders like /dist to be readable without admin priviledges, folder path might need to be modified
 
 
 # Certificate Management
