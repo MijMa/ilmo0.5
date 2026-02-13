@@ -52,3 +52,12 @@ We use Certbot on the host machine to manage TLS certificates.
 5. Renewal:
    Certbot auto-renews via systemd timer.
    Nginx reloads automatically after renewal.
+
+# Manua certificate process:
+
+sudo certbot certonly --manual --preferred-challenges http -d mysite.fi
+
+You get a foler path and code.
+Place the code in dist folder with the CA's provided filepath 
+
+than place acquired certificates in nginx https server config
