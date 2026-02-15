@@ -10,7 +10,7 @@ export const supertokensInit = () => {
       appName: "ilmo0.5",
       apiDomain: import.meta.env.VITE_BACKEND_URL,
       websiteDomain: import.meta.env.VITE_FRONTEND_URL,
-      apiBasePath: "/auth",
+      apiBasePath: import.meta.env.VITE_SUPERTOKENS_BASE,
       websiteBasePath: import.meta.env.VITE_FRONTEND_PATH_LOGIN,
     },
     recipeList: recipes,

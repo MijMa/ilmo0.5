@@ -13,6 +13,13 @@ Zod validaatio välillä frontti-b
 Nginx reverse proxyksi servun liikenteen haltijaksi
 Arkkitehtuuriin lisäksi Bastion host, ssh avaimien hallinta
 
+# Run instructions
+
+Locally, .env.frontend and .env.backend paths need to be set to localhost.
+You can skip straight to the docker compose up command below
+
+On the server:
+Configure git so that the project can be pulled (git keys)
 
 To intialize subtrees, run the following commands:
 
@@ -26,10 +33,13 @@ git subtree pull --prefix=riski-ilmo-backend https://github.com/mijma/riski-ilmo
 And on the server:
 git subtree pull --prefix=riski-ilmo-backend git@ilmoback:mijma/riski-ilmo-backend.git master --squash
 
-Than proceed with running the dockerfile
-docker-compose up
+Make sure .env variables have server's domain URLS
 
 Note! The nginx instance on the server requires folders like /dist to be readable without admin priviledges, folder path might need to be modified
+Note! Current setup uses cloudfare proxy, which has a multitude of fallbacks.
+The server setup likely needs additional configuration on a non-cloudfare nameserver
+
+docker compose up -d --build && docker image prune -f
 
 
 # Certificate Management
