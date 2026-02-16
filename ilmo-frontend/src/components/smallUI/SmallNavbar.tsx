@@ -20,7 +20,11 @@ const SmallNavbar: React.FC<SmallNavbarProps> = ({links, linktexts}) => {
                 </div>
                 <div className="navbar-item">
                     <p className="nappi-ikonicredit">icon credit: Freepik @flaticon.com</p>
-                    <button className="navbarnappi" role="button" onClick={() => window.location.href = "/"}>
+                    <button className="navbarnappi" role="button" 
+                        onClick={
+                            () => window.location.href = import.meta.env.VITE_FRONTEND_PATH_ADMIN
+                        }
+                    >
                         Takaisin alkuun
                     </button>
                 </div>

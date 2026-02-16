@@ -45,8 +45,8 @@ const SignUp = () => {
             <div className='signup-mainarea'>
                 <SmallNavbar 
                     links={[
-                        import.meta.env.VITE_BACKEND_PATH_ALLEVENTS,
-                        import.meta.env.VITE_BACKEND_PATH_USERMANAGEMENT
+                        import.meta.env.VITE_FRONTEND_PATH_ALLEVENTS,
+                        import.meta.env.VITE_FRONTEND_PATH_USERMANAGEMENT
                     ]}
                     linktexts={["Kaikki tapahtumat", "Käyttäjienhallinta"]}
                 />
