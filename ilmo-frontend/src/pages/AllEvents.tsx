@@ -81,8 +81,8 @@ const AllEvents = () => {
             <div className="mainarea">
                 <SmallNavbar 
                     links={[
-                        import.meta.env.VITE_BACKEND_PATH_ADDUSER,
-                        import.meta.env.VITE_BACKEND_PATH_USERMANAGEMENT
+                        import.meta.env.VITE_FRONTEND_PATH_ADDUSER,
+                        import.meta.env.VITE_FRONTEND_PATH_USERMANAGEMENT
                     ]}
                     linktexts={["Lisää käyttäjiä", "Käyttäjienhallinta"]}
                 />
