@@ -48,7 +48,7 @@ const adminroutes = [
     },
 ];
 
-const routes = [   
+const routes = [
     {
         path: "admin",
         element: <AdminEntry />,
