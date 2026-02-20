@@ -16,9 +16,10 @@ Arkkitehtuuriin lisäksi Bastion host, ssh avaimien hallinta
 # Run instructions
 
 Locally, .env.frontend and .env.backend paths need to be set to localhost.
-You can skip straight to the docker compose up command below
+You can skip straight to the docker compose up command below if working locally
 
 On the server:
+Check that .env files are in order in terms of build(production) and addresses
 Configure git so that the project can be pulled (git keys)
 
 To intialize subtrees, run the following commands:
