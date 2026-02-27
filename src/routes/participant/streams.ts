@@ -19,7 +19,7 @@ export const participantStreamRoutes = async (fastify: FastifyInstance) => {
 
     reply.raw.setHeader('Access-Control-Allow-Origin', process.env.ENVIRONMENT === "development"
       ? "http://localhost:5173"
-      : "productionURL");
+      : process.env.WEBSITE_URL!);
     reply.raw.setHeader('Access-Control-Allow-Credentials', 'true');
     reply.raw.setHeader('Access-Control-Allow-Headers', 'Content-Type, Cache-Control, Connection');
     reply.raw.setHeader('Content-Type', 'text/event-stream');
@@ -40,8 +40,8 @@ export const participantStreamRoutes = async (fastify: FastifyInstance) => {
 
   fastify.options('/participantcountstream/:id', (request, reply) => {
     reply.header('Access-Control-Allow-Origin', process.env.ENVIRONMENT === "development"
-      ? "http://localhost:5173" //TODO Portscheck - env vars and all that
-      : "productionURL");
+      ? "http://localhost:5173"
+      : process.env.WEBSITE_DOMAIN);
     reply.header('Access-Control-Allow-Credentials', 'true');
     reply.header('Access-Control-Allow-Headers', 'Content-Type, Cache-Control, Connection');
     reply.header('Access-Control-Allow-Methods', 'GET, OPTIONS');

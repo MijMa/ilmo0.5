@@ -25,7 +25,7 @@ interface createTypes {
 
 export const eventCrudRoutes = async (fastify: FastifyInstance) => {
 
-  //Creates a event
+  //Creates an event with its associated form
   fastify.post<createTypes>("/create", async (request, reply) => {
 
     //Could also just use .strip() in the zod schema, to rid exess fields

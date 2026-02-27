@@ -1,5 +1,6 @@
-import { nullable, z } from "zod";
+import { z } from "zod";
 import { FormBase } from "./form.schema.js";
+import { makeOptionalDateSchema } from "./helpers.js";
 
 export const EventBase = z.object({
   id: z.string(), //uuid?
@@ -17,8 +18,8 @@ export const EventBase = z.object({
   // }),
   minParticipants: z.number().int().nonnegative().optional(),
   maxParticipants: z.number().int().nonnegative().optional(),
-  signupStarts: z.coerce.date().optional(),
-  signupEnds: z.coerce.date().optional(),
+  signupStarts: makeOptionalDateSchema(),
+  signupEnds: makeOptionalDateSchema(),
   price: z.number().nonnegative().optional(),
   // metaData: z.record(z.string(), z.any()),
   createdAt: z.coerce.date(),
