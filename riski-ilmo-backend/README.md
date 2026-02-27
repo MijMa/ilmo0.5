@@ -60,31 +60,6 @@ docker run -d --name supertokens --network miion-asteriski-net -p 3567:3567 -e E
 docker build -t riski-ilmo-backend .
 docker run -d --name riski_ilmo_backend --network miion-asteriski-net --env-file .env -p 3000:3000 riski-ilmo-backend
 
-
 # CONTAINERIZED setup on the SERVER:
 
-1.
-Creating a network, run:
-docker network create -d bridge miion-asteriski-net
-↑ This might not be necessary, as the docker compose file uses container names instead of just addresses in a network, keeping this for pure local container run usage though 
-
-2.
-DB: initial run (Includes supertokens DB)
-docker run -d --name miionpostgres --network miion-asteriski-net -e POSTGRES_DB=postgres -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=1234 -p 5432:5432 -v /home/mijma/workspace/riski-ilmo-backend/scripts/create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql postgres:latest
-
-3.
-Supertokens initial run
--First, create a database called 'supertokens' within your existing postgresql connection databases folder
-
--Then run the following command in the project root:
-docker run -d --name supertokens --network miion-asteriski-net -p 3567:3567 --env-file /home/mijma/workspace/riski-ilmo-backend/.env.supertokens registry.supertokens.io/supertokens/supertokens-postgresql:latest
-
-4.
-Running the backend container
-docker build -t riski-ilmo-backend .
-docker run -d --name riski_ilmo_backend --network miion-asteriski-net --env-file .env.docker -p 3000:3000 riski-ilmo-backend
-
-5.
--Creating a user into the supertokens database:
- curl -X POST http://localhost:3000/auth/signup -H "Content-Type: application/json" -d '{"formFields":[{"id":"email","value":"admin@admin.fi"},{"id":"password", "value":"StrongPassword123!"}]}'
-
+Instructions on how to run the full system are in the readme of the production repository

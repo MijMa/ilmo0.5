@@ -43,7 +43,7 @@ await fastify.register(metaRoutes, { prefix: '/meta' });
 await fastify.register(fastifyCors, {
   origin: process.env.ENVIRONMENT === "development"
     ? "http://localhost:5173" // allowed origin(s)
-    : process.env.WEBSITE_DOMAIN,
+    : [process.env.WEBSITE_DOMAIN!, "www." + process.env.WEBSITE_DOMAIN!],
   methods: ['GET', 'POST', 'PUT', 'HEAD', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ["content-type", ...SuperTokens.getAllCORSHeaders()],
   credentials: true, // Allow all cookies
