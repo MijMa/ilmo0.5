@@ -62,6 +62,10 @@ const routes = [
         path: "*",
         element: <NotFound />,
     },
+    {
+        index: true,
+        element: <NotFound />,
+    },
 ];
 
 export const routerEntry = createBrowserRouter(

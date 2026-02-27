@@ -47,11 +47,10 @@
 }
 .form-input-checkbox {
     all: revert;
-    width: 2vw;
-    height: 5vh;
+    width: 33px;
+    height: 33px;
     border: solid 1px rgb(95, 95, 95);
     border-radius: 5px;
-    margin: 0.4vh 0.2vw 0.4vh 0.5vw;
     cursor: pointer;
     font-size: medium;
 }

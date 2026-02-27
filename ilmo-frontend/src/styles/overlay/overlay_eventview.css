@@ -1,7 +1,7 @@
 
 .overlay-header-div {
     display: grid;
-    grid-area: header;
+    flex-basis: 100%;
     grid-auto-flow: row;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 0.5fr;
@@ -9,28 +9,28 @@
 .editnappi-container {
     display: flex;
     align-items: center;
-    justify-content: center;
-    margin-left: 1vw;
+    margin-left: 38px;
     margin-top: 3vh;
     margin-bottom: 3vh;
 }
 @media (max-width: 600px) {
     .editnappi-container {
-        margin-left: 10vw;
+        margin-left: 7.5vw;
     }
 }
 .editnappi {
-    width: 3vw;
-    min-width: 30px;
-    min-height: 30px;
+    width: 54px;
+    height: 54px;
+    padding: 4px;
     aspect-ratio: 1/1;
-    border: solid 1px black;
+    box-sizing: border-box;
+    border: 2px solid black;
     border-radius: 5px;
     cursor: pointer;
     background-color: rgb(255, 255, 255);
 }
-.event-overlay-title {
-    margin-left: 1vw;
+.event-overlay-instruct {
+    margin-left: 10px;
     color: #fcfafa;
 }
 .editnappi-toggled {
@@ -40,19 +40,26 @@
     box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.5)
 }
 .buttonicon-overlay {
-    max-width: 100%;
-    max-height: 100%;
-    min-width: 25px;
-    min-height: 25px;
-    width: 2vw;
-    height: 2vw;
+    width: 100%;
+    height: 100%;
     margin: auto;
 }
+.closebutton-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3vh;
+    margin-bottom: 3vh;
+}
+@media (max-width: 600px) {
+    .closebutton-container {
+        margin-right: 7.5vw;
+    }
+}
 .close-button {
-    min-width: 25px;
-    min-height: 25px;
+    width: 50px;
+    height: 50px;
     aspect-ratio: 1/1;
-    padding: 0.1vh 0.8vw 0.5vh 0.8vw;
     margin: 1.8vh 1vw 0vh 0vw;
     margin-left: auto;
     cursor: pointer;
@@ -65,40 +72,43 @@
     background: #00000059;
 }
 
+.overlay-formlink {
+    overflow: hidden;
+    white-space: nowrap;
+    flex-basis: 100%;
+    text-wrap-mode: nowrap;
+    text-overflow: ellipsis;
+}
+
 .event-overlay-container-inner {
     box-sizing: border-box;
     background-color: rgb(150, 31, 150);
     font-size: large;
     border-radius: 25px;
-    height: 57.5vh;
     height: fit-content;
     width: 100%;
+    padding: 0px 2.5vw 13px 2.5vw;
 
-    display: grid;
-    grid-template-areas: 
-    "header header header"
-    "left middle right";
+    display: flex;
+    flex-wrap: wrap;
+}
+.overlay-eventcreation-container {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
 }
 .event-overlay-left {
-    grid-area: left;
-    width: 24vw;
-    margin-left: 2.5vw;
-    height: fit-content;
-}
-.event-overlay-middle {
-    grid-area: middle;
-    width: 2vw;
+    flex: 1;
+    margin-right: clamp(0px, -9px + 2.4vw, 38px);
     height: fit-content;
 }
 .event-overlay-right {
-    grid-area: right;
-    width: 24vw;
-    margin-right: 2.5vw;
+    flex: 1;
     height: fit-content;
 }
 
-.overlay-button-spacer1 {
-    margin-top: 4vh;
-    margin-left: 75%;
-    margin-bottom: 4vh;
+.overlay-button-spacer {
+    align-self: end;
+    margin-top: clamp(8px, 6.6px + 0.38vw, 14px);;
+    margin-right: 3vw;
 }

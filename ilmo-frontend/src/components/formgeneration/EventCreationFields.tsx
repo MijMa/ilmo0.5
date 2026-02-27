@@ -21,10 +21,12 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
     setState,
     errorState,
     setErrorState,
-    editToggle, 
+    editToggle,
     disableToggle,
     middlepart
 }) => {
+
+    console.log("eventstate: ", state);
 
     return(
         <>
@@ -92,13 +94,11 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                     disabled={disableToggle}
                 />
             </div>
-            <div className={middlepart === "overlay" ? "event-overlay-middle" : "formconstruction-2"}/>
-
             <div className={middlepart === "overlay" ? "event-overlay-right" : "formconstruction-3"}>
                 <FormDateInput
-                    name="startDate *"
+                    name="startDate"
                     label="Tapahtuma alkaa"
-                    className={editToggle ? "form-input-date" : "form-input-date dateinput-readmode"}
+                    className={"form-input-date"}
                     labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
                     value={state.startDate}
                     state={state}
@@ -109,9 +109,9 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                     disabled={disableToggle}
                 />
                 <FormDateInput
-                    name="endDate *"
+                    name="endDate"
                     label="Tapahtuma loppuu"
-                    className={editToggle ? "form-input-date" : "form-input-date dateinput-readmode"}
+                    className={"form-input-date"}
                     labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
                     value={state.endDate}
                     state={state}
@@ -124,7 +124,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                 <FormDateInput
                     name="signupStarts"
                     label="Ilmoittautuminen alkaa"
-                    className={editToggle ? "form-input-date" : "form-input-date dateinput-readmode"}
+                    className={"form-input-date"}
                     labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
                     value={state.signupStarts}
                     state={state}
@@ -136,7 +136,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                 <FormDateInput
                     name="signupEnds"
                     label="Ilmoittautuminen loppuu"
-                    className={editToggle ? "form-input-date" : "form-input-date dateinput-readmode"}
+                    className={"form-input-date"}
                     labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
                     value={state.signupEnds}
                     state={state}

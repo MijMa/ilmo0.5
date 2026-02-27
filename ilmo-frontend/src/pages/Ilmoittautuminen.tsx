@@ -114,7 +114,6 @@ const Ilmoittautuminen = () => {
             />
     }
 
-
     return (
         (form) ?
             <>

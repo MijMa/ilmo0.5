@@ -47,27 +47,31 @@ const EventView: React.FC<eventpageprops> = ({
                             >
                             <img src={editnappikuva} className="buttonicon-overlay"></img>
                         </button>
-                        <header className="event-overlay-title">
+                        <header className="event-overlay-instruct">
                             ← muokkaa Arvoja klikkaamalla 
                         </header>
                     </div>
-                    <p className="nappi-ikonicredit">icon credit: xnimrodx @flaticon.com</p>
-                    <button className="close-button" role="button" onClick={() => setOverlay(false)}>
-                        <img src={closenappikuva} className="buttonicon-overlay"></img>
-                    </button>
-                    <a rel="stylesheet" style={{marginLeft: "2.5vw", overflow: "hidden", whiteSpace: "nowrap"}} href={link}>{link}</a>
+                    <div className="closebutton-container">
+                        <p className="nappi-ikonicredit">icon credit: xnimrodx @flaticon.com</p>
+                        <button className="close-button" role="button" onClick={() => setOverlay(false)}>
+                            <img src={closenappikuva} className="buttonicon-overlay"></img>
+                        </button>
+                    </div>
                 </div>
-                <EventCreationFields 
-                    state={currentEventState}
-                    setState={setCurrentEventState}
-                    errorState={currentErrorState}
-                    setErrorState={setCurrentErrorState}
-                    editToggle={editToggle}
-                    disableToggle={disableToggle}
-                    middlepart="overlay"
-                />
+                <a rel="stylesheet" className="overlay-formlink" href={link}>{link}</a>
+                <div className="overlay-eventcreation-container">
+                    <EventCreationFields
+                        state={currentEventState}
+                        setState={setCurrentEventState}
+                        errorState={currentErrorState}
+                        setErrorState={setCurrentErrorState}
+                        editToggle={editToggle}
+                        disableToggle={disableToggle}
+                        middlepart="overlay"
+                    />
+                </div>
             </div>
-            <div className="overlay-button-spacer1">
+            <div className="overlay-button-spacer">
                 <FormButton
                     buttontext="Lähetä"
                     onClick={async () => {

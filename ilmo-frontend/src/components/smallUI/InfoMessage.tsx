@@ -30,7 +30,11 @@ const InfoMessage: React.FC<infoMessageTypes> = ({message, color = "grey"}) => {
     }, []);
 
   return (
-    <div style={{"backgroundColor": color}} className={classes}>
+    <div 
+    style={{"backgroundColor": color}}
+    className={classes}
+    onClick={() => setClasses("infomessage-container hide")}
+    >
       {message}
     </div>
   );

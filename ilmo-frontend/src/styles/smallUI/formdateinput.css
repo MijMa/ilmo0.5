@@ -1,13 +1,9 @@
-/* Yksittäisien input-komponenttien käyttämä (EventCreation) */
-.event-input-container {
-    margin: 0.3vh 0vw 0.3vh 0vw;
-    display: grid;
-}
+
 .date-container {
     display: flex; 
     align-items: center;
     width: 100%;
-    gap: 6px;
+    gap: 1px;
 }
 
 /* Datetimefieldit joissa on kaksi aika-inputtia vierekkäin labelin jälkeen */
@@ -22,7 +18,6 @@
     padding: 8px;
     gap: 6px;
     font-family: monospace;
-    width: 33%;
 }
 .time-input-container {
     display: flex;
@@ -34,7 +29,6 @@
     padding: 8px;
     gap: 6px;
     font-family: monospace;
-    width: 20%;
 }
 .date-input-container:has(input:focus), .time-input-container:has(input:focus) {
   margin: 1px;
@@ -91,16 +85,6 @@
   }
 }
 
-
-.form-input-time {
-    background: transparent;
-    border: none;              /* no bottom border */
-    color: #00ff00;
-    font-size: 18px;
-    text-align: center;
-    width: 40px;
-    outline: none;
-}
 .form-input-date {
     background: transparent;
     border: none;              /* no bottom border */
@@ -110,9 +94,24 @@
     width: 40px;
     outline: none;
 }
+.dateinput-space-separator {
+	width: clamp(0px, -1px + 0.32vw, 5px);
+}
+/* .form-input-time {
+    background: transparent;
+    border: none;
+    color: #00ff00;
+    font-size: 18px;
+    text-align: center;
+    width: 40px;
+    outline: none;
+} */
 .form-input-date::placeholder, .form-input-time::placeholder {
     color: #00ff00;            /* underscores are green */
 }
+/* .form-input-date::placeholder, .form-input-time::placeholder {
+    color: #00ff00;
+} */
 .separator {
     color: #00ff00;            /* slashes are permanent */
     font-size: 18px;

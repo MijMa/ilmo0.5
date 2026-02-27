@@ -16,7 +16,7 @@
     justify-content: center; /* Centers horizontally */
     align-items: center; /* Centers vertically */
     
-    padding: 2vh 0vw 2vh 0vw;
+    padding: 2vh 0vw 1vh 0vw;
     position: absolute;
     box-sizing: border-box;
     width: 57vw;
@@ -42,11 +42,11 @@
 @media (max-width: 600px) {
     .event-overlay-container-outer {
         width: 100vw;
-        height: 100vh;
+        height: fit-content;
     }
     .event-overlay-container-middle {
         width: 95vw;
-        height: 90vh;
+        height: fit-content;
     }
 }
 

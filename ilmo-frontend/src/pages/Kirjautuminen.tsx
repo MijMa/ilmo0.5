@@ -1,4 +1,4 @@
-import 'src/styles/kirjaudu.css';
+import styles from 'src/styles/kirjaudu.module.css';
 import FormButton from 'src/components/smallUI/FormButton';
 import { useEffect, useState } from 'react';
 import { handleLogin } from 'src/auth/handlers/handleLogin';
@@ -26,7 +26,7 @@ const Kirjautuminen = () => {
         async function checkSession() {
             if (await doesSessionExist()) {
                 // Redirect to homepage if logged in
-                navigate(import.meta.env.VITE_FRONTEND_PATH_ADMIN);
+                window.location.assign(import.meta.env.VITE_FRONTEND_PATH_ADMIN);
             }
         }
         checkSession();
@@ -44,71 +44,75 @@ const Kirjautuminen = () => {
     }, [signinFailure, signinSuccess]);
 
     return(        
-        <div className='kirjaudu-main-container'>
+        <div className={styles['kirjaudu-main-container']}>
             {signinFailure && 
                 <InfoMessage message={error} color="red"/>
             }
             <InfoMessage message=':}' color='#ff9500'></InfoMessage>
 
             <BaseHeader/>
-            <div className='kirjaudu-title-container'>
-                <div className="kirjaudu-title">
-                        Kirjaudu sisään
+            <div className={styles['kirjaudu-page-content']}>
+                <div style={{height: "100%"}}/>
+                <div className={styles["kirjaudu-title-container"]}>
+                    <div className={styles["kirjaudu-title"]}>
+                            Kirjaudu sisään
+                    </div>
+                    <div className={styles["kirjaudu-outer-container"]}>
+                        <form className={styles["kirjaudu-inputs-container"]} 
+                            onSubmit={(e) => {
+                                e.preventDefault(); //Prevent default form submit behaviour while enabling enter press
+                                handleLogin(
+                                        email,
+                                        password,
+                                        setError,
+                                        setSignInSuccess,
+                                        setSignInFailure
+                                )
+                            }}>
+                            {/*<div className='login-input-container'>
+                                <label className={"form-label"}>Käyttäjänimi</label>
+                                <input
+                                    name="login-username"
+                                    className={"form-input"}
+                                    value={username}
+                                    onChange={(e) => setUsername(e.target.value)}
+                                    onBlur={() => validateUsername(username, setUsernameError)}
+                                />
+                                <div className='validation-error'>{usernameError}</div>
+                            </div> */}
+                            <div className={styles['login-input-container']}>
+                                <label className={"form-label"}>Email</label>
+                                <input
+                                    name="login-email"
+                                    className={"form-input"}
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    onBlur={() => validateEmail(email, setEmailError)}
+                                />
+                                <div className='validation-error'>{emailError}</div>
+                            </div>
+                            <div className={styles["login-input-container"]}>
+                                <label className={"form-label"}>Salasana</label>
+                                <input
+                                    name="login-username"
+                                    className={"form-input"}
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    onBlur={() => validatePassword(password, setPasswordError)}
+                                />
+                                <div className='validation-error'>{passwordError}</div>
+                            </div>
+                            <div className={styles['login-buttonbox']}>
+                                <FormButton 
+                                    buttontext='Kirjaudu'
+                                    className={'form-button-kirjaudu'}
+                                    type='submit'
+                                />
+                            </div>
+                        </form>
+                    </div>
                 </div>
-                <div className="kirjaudu-outer-container">
-                    <form className="kirjaudu-inputs-container" 
-                        onSubmit={(e) => {
-                            e.preventDefault(); //Prevent default form submit behaviour while enabling enter press
-                            handleLogin(
-                                    email,
-                                    password,
-                                    setError,
-                                    setSignInSuccess,
-                                    setSignInFailure
-                            )
-                        }}>
-                        {/*<div className='login-input-container'>
-                            <label className={"form-label"}>Käyttäjänimi</label>
-                            <input
-                                name="login-username"
-                                className={"form-input"}
-                                value={username}
-                                onChange={(e) => setUsername(e.target.value)}
-                                onBlur={() => validateUsername(username, setUsernameError)}
-                            />
-                            <div className='validation-error'>{usernameError}</div>
-                        </div> */}
-                        <div className='login-input-container'>
-                            <label className={"form-label"}>Email</label>
-                            <input
-                                name="login-email"
-                                className={"form-input"}
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                onBlur={() => validateEmail(email, setEmailError)}
-                            />
-                            <div className='validation-error'>{emailError}</div>
-                        </div>
-                        <div className="login-input-container">
-                            <label className={"form-label"}>Salasana</label>
-                            <input
-                                name="login-username"
-                                className={"form-input"}
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                onBlur={() => validatePassword(password, setPasswordError)}
-                            />
-                            <div className='validation-error'>{passwordError}</div>
-                        </div>
-                        <div className='login-buttonbox'>
-                            <FormButton 
-                                buttontext='Kirjaudu'
-                                className='form-button-kirjaudu'
-                                type='submit'
-                            />
-                        </div>
-                    </form>
-                </div>
+                <div style={{height: "100%"}}/>
             </div>
         </div>
     );

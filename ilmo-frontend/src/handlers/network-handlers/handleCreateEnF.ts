@@ -27,7 +27,7 @@ const handleCreateEnF = async (eventState: tapahtuma, formState: ilmoittautumisl
         const response = await axios.post(
             backendURI + "/event/create", {event: tempEventState, form: tempFormState},
                 {
-                    timeout: 800 ,
+                    timeout: 800,
                     headers: { 
                         'Content-Type': 'application/json', 
                     }
