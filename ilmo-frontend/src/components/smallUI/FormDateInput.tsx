@@ -56,11 +56,13 @@ const FormDateInput: React.FC<inputproptypes> = ({
     const timeContainerRef = useRef<HTMLInputElement>(null);
     const [error, setError] = useState<string | undefined>();
 
+    //unholy code, basically reinventing a controlled input
+    //I'm taking the react state value from the state above (a full date), than spreading it
     useEffect(() => {
         applyDatePartsToInputs(String(value), refs);
         checkIfDateFull(refs, dateContainerRef);
         checkIfTimeFull(refs, timeContainerRef);
-    }, [value]) //unholy code, basically reinventing a controlled input
+    }, [])
 
     return (
         <div className="event-input-container">
@@ -72,7 +74,7 @@ const FormDateInput: React.FC<inputproptypes> = ({
                     <input
                         name={"0"}
                         type="text"
-                        className={className}
+                        className={disabled ? className + " dateinput-readmode" : className}
                         ref={refs[0]}
                         maxLength={2}
                         placeholder="__"
@@ -87,11 +89,11 @@ const FormDateInput: React.FC<inputproptypes> = ({
                         }}
                         disabled={disabled}
                     />
-                    <div className="separator">/</div>
+                    <div className={disabled ? "separator dateinput-readmode" : "separator"}>/</div>
                     <input
                         name={"1"}
                         type="text"
-                        className={className}
+                        className={disabled ? className + " dateinput-readmode" : className}
                         ref={refs[1]}
                         maxLength={2}
                         placeholder="__"
@@ -106,11 +108,11 @@ const FormDateInput: React.FC<inputproptypes> = ({
                         }}
                         disabled={disabled}
                     />
-                    <div className="separator">/</div>
+                    <div className={disabled ? "separator dateinput-readmode" : "separator"}>/</div>
                     <input
                         name={"2"}
                         type="text"
-                        className={className}
+                        className={disabled ? className + " dateinput-readmode" : className}
                         ref={refs[2]}
                         maxLength={4}
                         placeholder="____"
@@ -125,12 +127,13 @@ const FormDateInput: React.FC<inputproptypes> = ({
                         }}
                         disabled={disabled}
                     />
-                </div>&nbsp;
+                </div>
+                <div className="dateinput-space-separator"></div>
                 <div className="time-input-container" ref={timeContainerRef}>
                     <input
                         name={"3"}
                         type="text"
-                        className="form-input-time"
+                        className={disabled ? className + " dateinput-readmode" : className}
                         ref={refs[3]}
                         maxLength={2}
                         placeholder="__"
@@ -145,11 +148,11 @@ const FormDateInput: React.FC<inputproptypes> = ({
                         }}
                         disabled={disabled}
                     />
-                    <div className="separator">/</div>
+                    <div className={disabled ? "separator dateinput-readmode" : "separator"}>/</div>
                     <input
                         name={"4"}
                         type="text"
-                        className="form-input-time"
+                        className={disabled ? className + " dateinput-readmode" : className}
                         ref={refs[4]}
                         maxLength={2}
                         placeholder="__"

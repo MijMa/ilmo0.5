@@ -31,14 +31,15 @@
     display: flex;
     justify-content: center; /* Centers horizontally */
     align-items: flex-end; /* Aligns buttons to the bottom */
+    margin-bottom: clamp(10px, 9px + 0.32vw, 15px);
 }
 
 .form-button-separator {
     vertical-align: bottom;
     display: inline-block;
     box-sizing: border-box;
-    width: 8vw;
+    width: clamp(10px, -23px + 9.2vw, 153.6px);
     height: 5vh;
     padding: 1vh 1vw 1vh 1vw;
-    margin-bottom: 0.5vw;
+    margin-bottom: clamp(10px, 9px + 0.32vw, 15px);
 }

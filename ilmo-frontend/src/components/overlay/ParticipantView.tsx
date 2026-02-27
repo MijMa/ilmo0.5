@@ -52,12 +52,13 @@ const ParticipantView: React.FC<participantviewprops> = ({
                             ← muokkaa Arvoja klikkaamalla
                         </header>
                     </div>
-                    <p className="nappi-ikonicredit">icon credit: xnimrodx @flaticon.com</p>
-                    <button className="close-button" role="button" onClick={() => setOverlay(false)}>
-                        <img src={closenappikuva} className="buttonicon-overlay"></img>
-                    </button>
+                    <div className="closebutton-container">
+                        <p className="nappi-ikonicredit">icon credit: xnimrodx @flaticon.com</p>
+                        <button className="close-button" role="button" onClick={() => setOverlay(false)}>
+                            <img src={closenappikuva} className="buttonicon-overlay"></img>
+                        </button>
+                    </div>
                 </div>
-                <div className="participant-overlay-left"></div>
                 <div className="participant-overlay-middle">
                     <CreateParticipantsList
                         currentFormState={currentFormState}
@@ -68,9 +69,8 @@ const ParticipantView: React.FC<participantviewprops> = ({
                         disableinputs={disableToggle}
                     />
                 </div>
-                <div className="participant-overlay-right"></div>
             </div>
-            <div className="overlay-button-spacer2">
+            <div className="overlay-button-spacer">
                     <FormButton
                         buttontext="Lähetä"
                         onClick={async () => {

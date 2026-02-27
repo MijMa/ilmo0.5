@@ -8,8 +8,10 @@ export const applyDatePartsToInputs = (
 ) => {
 
     //Dividing the string into cells and slicing seconds, milliseconds.
-    //  Original date value is in format yyy/mm/dd/hh/mm (ss.msmsms) 
+    //  Original date value is in format yyyy/mm/dd/hh/mm (ss.msmsms) 
     const dateparts = dateToArray(value).slice(0, -2);
+
+    console.log("value to spread from useEffect:", value);
 
     const mapping = {
         day: dateparts[2],

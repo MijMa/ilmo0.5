@@ -6,28 +6,26 @@
 .form-construction-container {
     all: revert;
     margin: 0vh 0vw 0vh 0vw;
-    display: grid;
-    grid-area: top;
-    grid-template-areas: 
-    'left middle right';
+    display: flex;
+    flex-wrap: wrap;
 }
 
 .formconstruction-1 {
-    grid-area: left;
-    width: 30vw;
+    flex-grow: 1;
+    flex-basis: 120px;
     height: fit-content;
-    margin-left: 1vw;
+    margin-left: clamp(5px, 1.8px + 0.9vw, 19px);
+    margin-right: clamp(15px, 18px + -0.96vw, 0px);
 }
 
 .formconstruction-2 {
-    grid-area: middle;
-    width: 3vw;
+    width: clamp(0px, calc(-13.4px + 3.7vw), 58px);
     height: fit-content;
 }
 
 .formconstruction-3 {
-    grid-area: right;
-    width: 30vw;
+    flex-grow: 1;
+    flex-basis: 120px;
     height: fit-content;
     margin-right: 1vw;
 }
