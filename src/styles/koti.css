@@ -108,8 +108,7 @@ body{
 .luo-tapahtuma-buttonicon {
     max-width: 100%;
     max-height: 100%;
-    width: 2vw;
-    height: 2vw;
+    height: clamp(36px, calc(35.4462px + 1.54vw), 38.4px);
     margin: 0vh 0.25vw 0vh 0vw;
 }
 .nappi-ikonicredit {
@@ -167,7 +166,7 @@ body{
     font-size: large;
     overflow: hidden;
     display: grid;
-    align-items: flex-end;
+    align-items: center;
     grid-template-areas:
     't-nimi t-osallistujat t-aika'
     'bottomborder bottomborder bottomborder';

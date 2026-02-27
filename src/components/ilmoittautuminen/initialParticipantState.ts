@@ -23,12 +23,6 @@ const participant: osallistuja = {
             order: 2,
             label: "Syötekentän otsikkoteksti",
             value: "Säpsin ja sähkötän",
-            subFields: []
-        },
-        {
-            order: 3,
-            label: "Ison syötekentän otsikkoteksti",
-            value: "",
             subFields: [
                 {
                     order: 0,
@@ -37,6 +31,12 @@ const participant: osallistuja = {
                     subFields: [],
                 }
             ]
+        },
+        {
+            order: 3,
+            label: "Ison syötekentän otsikkoteksti",
+            value: "",
+            subFields: []
         },
         {
             order: 4,

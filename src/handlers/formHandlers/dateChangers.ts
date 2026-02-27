@@ -20,10 +20,10 @@ export const handleDayChange = (
 	//Digit regex test, throws out non digits. Technically exessive as onkeydown already prevents letters
 	const digits = inputRef.current!.value.replace(/\D/g, '').slice(0,2);
 	const res = normalizeDay(digits, lastvalue);
-	inputRef.current!.value = res.value;
 	
 	const newStateDate = createUTCDate(refs); //2026-06-06T16:16:00.000Z
 	setState((prev) => ({...prev, [name]: newStateDate}));
+	inputRef.current!.value = res.value;
 	
 	if (res.nextFocus && !!nextInputRef) {
 		nextInputRef.current?.focus();

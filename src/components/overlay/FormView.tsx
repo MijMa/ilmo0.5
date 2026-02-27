@@ -50,14 +50,17 @@ const FormView: React.FC<formpageprops> = ({
                             ← muokkaa Arvoja klikkaamalla
                         </header>
                     </div>
-                    <p className="nappi-ikonicredit">icon credit: xnimrodx @flaticon.com</p>
-                    <button className="close-button" role="button" onClick={() => setOverlay(false)}>
-                        <img src={closenappikuva} className="buttonicon-overlay"></img>
-                    </button>
+                    <div className="closebutton-container">
+                        <p className="nappi-ikonicredit">icon credit: xnimrodx @flaticon.com</p>
+                        <button className="close-button" role="button" onClick={() => setOverlay(false)}>
+                            <img src={closenappikuva} className="buttonicon-overlay"></img>
+                        </button>
+                    </div>
                 </div>
-                <div className="form-overlay-left"></div>
+                <div className="form-overlay-link-container">
+                    <a className="overlay-formlink" href={link}>{link}</a>
+                </div>
                 <div className="form-overlay-middle">
-                    <a rel="stylesheet" href={link}>{link}</a>
                     <CreateEditableFields
                         state={currentFormState}
                         setState={setCurrentFormState}
@@ -67,9 +70,8 @@ const FormView: React.FC<formpageprops> = ({
                         disableinputs={disableToggle}
                     />
                 </div>
-                <div className="form-overlay-right"></div>
             </div>
-            <div className="overlay-button-spacer2">
+            <div className="overlay-button-spacer">
                     <FormButton
                         buttontext="Lähetä"
                         onClick={async () => {
