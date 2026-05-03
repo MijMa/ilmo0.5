@@ -68,7 +68,10 @@ We use Certbot on the host machine to manage TLS certificates.
 
 sudo certbot certonly --manual --preferred-challenges http -d mysite.fi
 
-You get a foler path and code.
+You get a folder path and code.
 Place the code in dist folder with the CA's provided filepath 
 
 than place acquired certificates in nginx https server config
+
+# Additional note:
+If the dns server provider blocks traffic outside finland, certbot can't renew ssl keys
