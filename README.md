@@ -16,9 +16,10 @@ Arkkitehtuuriin lisäksi Bastion host, ssh avaimien hallinta
 # Run instructions
 
 Locally, .env.frontend and .env.backend paths need to be set to localhost.
-You can skip straight to the docker compose up command below
+You can skip straight to the docker compose up command below if working locally
 
 On the server:
+Check that .env files are in order in terms of build(production) and addresses
 Configure git so that the project can be pulled (git keys)
 
 To intialize subtrees, run the following commands:
@@ -67,7 +68,7 @@ We use Certbot on the host machine to manage TLS certificates.
 
 sudo certbot certonly --manual --preferred-challenges http -d mysite.fi
 
-You get a foler path and code.
+You get a folder path and code.
 Place the code in dist folder with the CA's provided filepath 
 
 than place acquired certificates in nginx https server config
@@ -75,3 +76,5 @@ than place acquired certificates in nginx https server config
 # Additional notes:
 
 Do not dev on the subtrees of this project, they're meant to be readonly, dev on the actual base project repositories
+
+If the dns server provider blocks traffic outside finland, certbot can't renew ssl keys
