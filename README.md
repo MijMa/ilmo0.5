@@ -71,3 +71,7 @@ You get a foler path and code.
 Place the code in dist folder with the CA's provided filepath 
 
 than place acquired certificates in nginx https server config
+
+# Additional notes:
+
+Do not dev on the subtrees of this project, they're meant to be readonly, dev on the actual base project repositories
