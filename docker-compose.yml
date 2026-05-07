@@ -1,5 +1,6 @@
 services:
 
+  # Can't have my own nginx on the current server so nginx has to be managed seperately
   # nginx:
   #   image: nginx:latest
   #   container_name: miion_nginx
