@@ -40,8 +40,8 @@ Note! The nginx instance on the server requires folders like /dist to be readabl
 Note! Current setup uses cloudfare proxy, which has a multitude of fallbacks.
 The server setup likely needs additional configuration on a non-cloudfare nameserver
 
+Run command for the entire project:
 docker compose up -d --build && docker image prune -f
-
 
 # Certificate Management
 
