@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   preserveAspectRatio="none"
+   width="242.72301mm"
+   height="39.400002mm"
+   viewBox="12 33 1111.8835 180.48649"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4 (86a8ad7, 2024-10-11)"
+   sodipodi:docname="tabicon5F.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="1.0268353"
+     inkscape:cx="585.29347"
+     inkscape:cy="165.07029"
+     inkscape:window-width="1920"
+     inkscape:window-height="1017"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <linearGradient
+       id="swatch20"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="0"
+         id="stop20" />
+    </linearGradient>
+  </defs>
+  <g
+     inkscape:label="Taso 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(29.54198,-8.8983912)">
+    <path
+       style="opacity:1;fill:#969696;fill-opacity:1;stroke:none;stroke-width:25.63457415;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+       d="M 863.05379,236.77459 C 742.80569,236.42492 497.39235,236.07493 317.6908,235.99681 L -9.0392844,235.85478 81.526337,145.28524 172.09194,54.715691 h 367.15139 367.15139 l 91.53957,91.543419 c 90.62411,90.62797 91.50061,91.54145 87.64601,91.34732 -2.1414,-0.10785 -102.27841,-0.48217 -222.52651,-0.83184 z"
+       id="path3" />
+    <path
+       style="fill:#961fff;fill-opacity:1;stroke-width:0.0860784"
+       d=""
+       id="path14"
+       transform="translate(9.1444852,11.312097)" />
+  </g>
+</svg>

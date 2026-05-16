@@ -1,0 +1,131 @@
+import { handleChangeState } from "src/handlers/formHandlers/2handleChangeState";
+import { ilmoittautumislomake } from "src/types/form-types";
+import RemoveFieldButton from "../../RemoveFieldButton";
+import DragFieldButton from "../../DragFieldButton";
+import GenerateSubFields from "../GenerateSubFields";
+import { RequiredButton } from "../../RequiredButton";
+import { formValidate } from "src/tests&data/validation/validators";
+
+
+type GenerateTextAreaProps = {
+    state: ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    errorState: Record<string, any>,
+    setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
+    listObj: Omit<ilmoittautumislomake["fields"][0], "subFields"> & Partial<Pick<ilmoittautumislomake["fields"][0], "subFields">>,
+    labelnum: number,
+    statePath: string,
+    noControls?: boolean,
+    disableinputs?: boolean,
+    setZindex?: React.Dispatch<React.SetStateAction<number>>;
+    setPointerEvents?: React.Dispatch<React.SetStateAction<React.CSSProperties["pointerEvents"]>>,
+    setDraggedIndex?: React.Dispatch<React.SetStateAction<number | undefined>>,
+    handleBlur?: (event: FocusEvent) => void,
+    subFields?: boolean,
+    validators?: string[],
+};
+
+const GenerateTextArea: React.FC<GenerateTextAreaProps> = ({
+    state, 
+    setState,
+    errorState,
+    setErrorState,
+    listObj,
+    labelnum,
+    statePath,
+    noControls,
+    disableinputs,
+    setZindex = () => {},
+    setPointerEvents = () => {},
+    setDraggedIndex = () => {},
+    handleBlur = () => {},
+    subFields,
+    validators,
+}) => {
+
+    return(
+        <div className="form-input-container">
+            <label className="form-label">{"Ison syötekentän otsikkoteksti " + labelnum}
+                {!noControls && 
+                    <RequiredButton 
+                        statePath={statePath}
+                        listObj={listObj}
+                        state={state}
+                        setState={setState}
+                        validator={validators?.[0]}
+                    />
+                }
+            </label>                           
+            <div className="createfields-container">
+                {(noControls || !subFields) ? <></> :
+                    <DragFieldButton
+                        fieldIndex={labelnum}
+                        className="dragbutton"
+                        setZindex={setZindex}
+                        setPointerEvents={setPointerEvents}
+                        setDraggedIndex={setDraggedIndex}
+                        handleBlur={handleBlur}
+                    />
+                }
+                <textarea 
+                    name={String(listObj.order)}
+                    className={disableinputs ? "form-textarea-readmode" : "form-textarea"} 
+                    value={listObj.label}
+                    onChange={(e) => {
+                        handleChangeState(statePath, e, setState )
+                        formValidate(
+                            e.target.value,
+                            ["formRequired"],
+                            statePath,
+                            setErrorState
+                        )
+                    }}
+                    rows={3}
+                    cols={50}
+                    disabled={disableinputs}
+                />
+                {noControls ? <></> :
+                        <>
+                            <p className="nappi-ikonicredit">icon credit: Fathema Khanom @flaticon.com</p>
+                            <RemoveFieldButton state={state} setState={setState} statePath={statePath}/>
+                        </>
+                }
+            </div>
+            {(Object.keys(errorState).includes(""+statePath)) && 
+                <div className='validation-error'>{errorState[statePath]}</div>
+            }
+            <div className="subfields-container">
+                {subFields &&
+                    <GenerateSubFields
+                        state={state} 
+                        setState={setState}
+                        errorState={errorState}
+                        setErrorState={setErrorState}
+                        labelnum={labelnum}
+                        statePath={statePath}
+                        noControls={noControls}
+                        disableinputs={disableinputs}
+                        subFields={false}
+                    />
+                }
+            </div>
+            {/* {subFields && <div className="addsubfield">
+                <button 
+                    className={useToggleAddSubfieldsStore.getState().enabled ?
+                        "addsubfield-button glow"
+                        : "addsubfield-button"
+                    }
+                    role="button"
+                    onClick={() => {
+                        useToggleAddSubfieldsStore.getState().toggle();
+                        useToggleAddSubfieldsStore.getState().setOrder(listObj.order);
+                    }}
+                >
+                    <img src={SubPlusiconURL} className="addsubfield-icon"></img>
+                </button>
+            </div>} */}
+        </div>
+    )
+}
+
+export default GenerateTextArea;
