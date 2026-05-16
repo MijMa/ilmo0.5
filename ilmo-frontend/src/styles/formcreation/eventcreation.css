@@ -1,0 +1,97 @@
+/* Jotta formin upottaminen on sujuvaa, tulee kaikkien css-tyylittelyiden olla erotettuja sivun omasta tyylittelystä */
+
+/* Revert ja initial -css propertyjä käytetään tässä dokumentissa aika vähällä ymmärryksellä */
+/* Ne eivät välttämättä estä css ominaisuuksien periytymistä ylemmiltä css luokilta */
+
+.form-construction-container {
+    all: revert;
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(0px, calc(-13.4px + 3.7vw), 58px);
+    margin: 0vh 0vw 0vh 0vw;
+}
+.form-construction-paddings {
+    padding-left: clamp(5px, 1.8px + 0.9vw, 19px);
+    padding-right: clamp(15px, 14px + 0.26vw, 19px);
+}
+
+.formconstruction-1 {
+    flex-grow: 1;
+    flex-basis: 250px;
+    height: fit-content;
+}
+.formconstruction-2 {
+    flex-grow: 1;
+    flex-basis: 250px;
+    height: fit-content;
+}
+.outter-formconstruction-container {
+    flex-grow: 1;
+    height: fit-content;
+}
+
+.form-header {
+    all: initial;
+    display: grid;
+    font-size: larger;
+    font-family: "Inter";
+    margin: 1vh 0vw 1vh 0vw;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.form-text-div {
+    all: initial;
+    font-family: "Inter";
+    margin: 1vh 0vw 1vh 0vw;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.divider {
+    padding: 0vh 1vw 0vh 1vw;
+    margin: 2vh 0vw 5vh 0vw;
+    border-radius: 25px;
+    box-shadow: 0px 4px 4px 4px rgba(0, 0, 0, 0.3),
+                0px 6px 20px 0px rgba(0, 0, 0, 0.3);
+}
+
+.confirmcreation-container {
+    all: revert;
+    margin: 0vh 0vw 0vh 0vw;
+    width: 65vw;
+    min-height: 38vh;
+    text-wrap: nowrap;
+    text-align: left;
+    padding: 2vh 0vw 0vh 1vw;
+
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.confirm-form-infotext {
+    position: absolute;
+    top: 2%;
+    left: 2%;
+}
+.confirm-form-contents {
+    display: grid;
+}
+.confirmcreation-linkcontainer1 {
+    background-color: #fcfafa;
+    padding: 1em 3em 1em 3em;
+    border: solid;
+    border-width: 1px 1px 1px 1px;
+}
+.confirmcreation-linkcontainer2 {
+    background-color: #fcfafa;
+    padding: 1em 3em 1em 3em;
+    border: solid;
+    border-width: 0px 1px 1px 1px;
+}
+.confirm-form-link-active {
+}
+.confirm-form-link-dead {
+}

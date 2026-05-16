@@ -1,0 +1,118 @@
+
+.date-container {
+    display: flex; 
+    align-items: center;
+    width: 100%;
+    gap: 1px;
+}
+
+/* Datetimefieldit joissa on kaksi aika-inputtia vierekkäin labelin jälkeen */
+.date-input-container {
+    display: flex;
+    align-items: center;
+    background-color: #000;
+    margin: 1px;
+    border: solid 1px rgb(95, 95, 95);
+      /* border: 2px solid #00ff00; green outline */
+    border-radius: 6px;
+    padding: 8px;
+    gap: 6px;
+    font-family: monospace;
+}
+.time-input-container {
+    display: flex;
+    align-items: center;
+    background-color: #000;
+    margin: 1px;
+    border: solid 1px rgb(95, 95, 95);
+    border-radius: 6px;
+    padding: 8px;
+    gap: 6px;
+    font-family: monospace;
+}
+.date-input-container:has(input:focus), .time-input-container:has(input:focus) {
+  margin: 1px;
+  border: solid 1px rgb(148, 148, 148);
+}
+.inputsfull {
+  position: relative;
+  outline: none;
+  margin: 0px;
+  border: 2px solid #4dafff; /* base border */
+  border-radius: 6px;
+  padding: 8px;
+}
+.inputsfull::before {
+  content: "";
+  position: absolute;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+
+  /* Thin streak + glow layered together */
+  background: 
+    linear-gradient(
+      to right,
+      rgba(255,255,255,0) 48%,
+      rgba(255,255,255,1) 50%,
+      rgba(255,255,255,0) 52%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255,255,255,0.6) 0%,
+      rgba(255,255,255,0) 30%
+    );
+
+  /* Make both gradients animate together */
+  background-size: 200% 100%, 200% 100%;
+  background-position: 0 0, 0 0;
+
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  animation: sweep 1.5s linear forwards;
+  pointer-events: none;
+}
+@keyframes sweep {
+  from { 
+    background-position: 90% 0, 90% 0;
+    border-color: transparent;
+  }
+  to   {
+    background-position: 10% 0, 10% 0;
+    border-color: #4dafff;
+  }
+}
+
+.admin-input-date {
+    background: transparent;
+    border: none;              /* no bottom border */
+    color: #00ff00;
+    font-size: 18px;
+    text-align: center;
+    width: 40px;
+    outline: none;
+}
+.dateinput-space-separator {
+	width: clamp(0px, -1px + 0.32vw, 5px);
+}
+/* .admin-input-time {
+    background: transparent;
+    border: none;
+    color: #00ff00;
+    font-size: 18px;
+    text-align: center;
+    width: 40px;
+    outline: none;
+} */
+.admin-input-date::placeholder, .admin-input-time::placeholder {
+    color: #00ff00;            /* underscores are green */
+}
+.separator {
+    color: #00ff00;            /* slashes are permanent */
+    font-size: 18px;
+}
+.dateinput-readmode {
+  color: #009200;
+}

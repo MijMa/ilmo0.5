@@ -1,0 +1,116 @@
+body {
+    background-color: #fcfafa;
+}
+
+
+.signup-grid-container {
+    display: grid;
+    align-items:flex-end;
+    grid-template-areas:
+    'header header header'
+    'left main right';
+    grid-template-columns: 15% 70% 15%;
+    /* This is for chrome (overflow-x) */
+    overflow-x:hidden;
+}
+.headerarea-baseheader { grid-area: header }
+.leftarea { grid-area: left;}
+.signup-middle-container { background-color: #fcfafa; grid-area: main;}
+.rightarea { grid-area: right; }
+@media (max-width: 600px) {
+    .signup-grid-container {
+        grid-template-areas:
+        'header header header'
+        'main main main';
+    }
+}
+@media (min-width: 600px) {
+    .signup-grid-container {
+        grid-template-columns: calc(30% - 180px) calc(40% + 360px) calc(30% - 180px);
+    }
+}
+@media (min-width: 1200px) { 
+    .signup-grid-container {
+        grid-template-columns: 15% 70% 15%;
+    }
+}
+.signup-mainarea {
+    background-color: #5C8374;
+    border-radius: 25px;
+    border: 4px solid #529962;
+    font-size: 1rem;
+    padding: 0px 1vw 0px 1vw;
+    min-height: calc(10vh - 8px);
+    grid-area: main;
+}
+@media (max-width: 600px) {
+    .signup-mainarea {
+        padding: 0px;
+        border-radius: 0px;
+    }
+}
+
+.signup-title-container {
+    height: auto;
+    width: fit-content;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    float: left;
+    color: #fcfafa;
+}
+.signup-outer-container {
+    height: auto;
+    width: clamp(324px, calc(313px + 2.5vw), 363px);
+    float: left;
+    box-sizing: border-box;
+    border-left: 1px solid rgb(90, 90, 90);
+    display: block;
+    background-color: #fcfafa;
+}
+.signup-title {
+    color: black;
+    font-size: large;
+    width: fit-content;
+}
+.signup-inputs-container {
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 2vh;
+    display: block;
+    border-radius: 4px;
+}
+
+.signup-input-container {
+    display: grid;
+    width: clamp(300px, calc(294px + 1.66vw), 326px);
+    margin: 0.3vh 0vw 0.3vh 0vw;
+}
+
+.signup-buttonbox {
+    float: right;
+    margin: 1.8vh 0vw 0.5vh 0vw;
+}
+.form-button-adduser {
+    width: clamp(111px, 106px + 1.34vw, 132px);
+    height: 25px;
+    padding: 1vh 0.5vw 1vh 0.5vw;
+    margin-bottom: 0.5vw;
+    border: none;
+    border-radius: 5px;
+    background-image: linear-gradient(to top, rgb(120, 230, 144) 16%, rgb(120, 200, 144) 79%);
+    font-family: Georgia, serif;
+    cursor: pointer
+}
+.form-button-adduser:hover {
+    background: rgb(39, 174, 96);
+    box-shadow:
+      0 0 0 2px rgba(64, 64, 64, 0.8); /* subtle edge outline */
+    filter: brightness(1.03);
+}
+.form-button-adduser:active {
+    background: rgb(87, 180, 126);
+    transform: translateY(4px);
+}
