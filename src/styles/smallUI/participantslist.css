@@ -1,0 +1,91 @@
+
+.enrollment-participants-main {
+    display: flex;
+    border-top: 1px solid rgb(201, 201, 201);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    padding-left: clamp(10px, 3px + 1.9vw, 40px);
+    padding-right: clamp(10px, 3px + 1.9vw, 40px);
+    background-color: white;
+}
+
+.enrollment-main-header {
+    all: initial;
+    display: grid;
+    font-size: 18px;
+    margin: 0vh 0vw 0vh 0vw;
+    font-family: "Inter";
+    font-weight: 700;
+}
+
+.signup-participants-container {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+}
+
+.signed-up-container {
+
+}
+.signed-up-names {
+
+}
+.enrolled-header {
+    font-family: "Inter";
+    font-weight: 700;
+    font-size: 14px;
+    color: #5FA66F;
+    padding-bottom: 4px;
+}
+.enrolledblock {
+    font-family: "Inter";
+    font-weight: 400;
+    display: flex;
+    justify-content: space-between;
+    padding: 0px 4px 0px 4px;
+    margin: 0px 0px 0px 0px;
+    border-bottom: 1px solid #EEEEEE;
+}
+.enrolledname {
+    align-self: flex-start;
+    font-family: "Inter";
+    font-weight: 400;
+    font-size: 14px;
+    margin: auto 0px auto 0px;
+    overflow-wrap: anywhere;
+}
+.enrolledporg {
+    align-self: flex-end;
+    font-family: "Inter";
+    font-weight: 400;
+    font-size: 14px;
+}
+
+.on-reserve-container {
+
+}
+.on-reserve-header {
+    font-family: "Inter";
+    font-weight: 700;
+    font-size: 14px;
+    color: #757575;
+    padding-bottom: 4px;
+}
+.on-reserve-names {
+    align-self: flex-start;
+    font-family: "Inter";
+    font-weight: 400;
+    font-size: 14px;
+    margin: auto 0px auto 0px;
+}
+.reservedblock {
+    font-family: "Inter";
+    font-weight: 400;
+    display: flex;
+    justify-content: space-between;
+    padding: 0px 4px 0px 4px;
+    margin: 0px 0px 0px 0px;
+    border-bottom: 1px solid #EEEEEE;
+}

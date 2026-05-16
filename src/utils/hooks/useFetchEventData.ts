@@ -1,0 +1,97 @@
+import { useEffect, useState } from "react"
+import { fetchEventData, FetchEventDataReturn } from "../services/fetchEventData";
+
+import initialEventState from "src/tests&data/initialEventState";
+import initialFormState from "src/tests&data/initialFormState"
+import { initParticipantNameData } from "src/tests&data/testData/participantNameData";
+import { emptyParticipant } from "src/tests&data/participantobj";
+import initParticipant from "src/components/ilmoittautuminen/initialParticipantState";
+import { osallistuja } from "src/types/participant-types";
+import { establishpantCountStream } from "src/handlers/network-handlers/stream/setStreamParticipants";
+
+type FetchEventDataArgs = (
+    formId: string,
+    devmode?: string,
+) => {
+    data: FetchEventDataReturn | undefined,
+    setData: React.Dispatch<React.SetStateAction<FetchEventDataReturn | undefined>>,
+    participantState: osallistuja,
+    setParticipantState: React.Dispatch<React.SetStateAction<osallistuja>>,
+    loading: boolean,
+    error: any
+};
+
+export const useFetchEventData: FetchEventDataArgs = (formId, devmode) => {
+
+    const [loading, setLoading] = useState(true);
+    const [data, setData] = useState<FetchEventDataReturn>();
+    const [participantState, setParticipantState] = useState<osallistuja>(emptyParticipant);
+    const [error, setError] = useState<Error|null>(null);
+    const baseparticipant = window.structuredClone(emptyParticipant);
+
+    useEffect(() => {
+
+        const ac = new AbortController();
+        setLoading(true);
+        setError(null);
+
+        const dataFetchFunction = async () => {
+            try {
+
+                if (devmode === "localdev") {
+                    setData({
+                        eventData: initialEventState,
+                        formData: initialFormState,
+                        participantCount: [initParticipantNameData.length, initialEventState.maxParticipants],
+                        participantNames: initParticipantNameData
+                    });
+                    setParticipantState(initParticipant);
+                    setLoading(false)
+                    return;
+                }
+
+                const eventdata = await fetchEventData(formId, ac.signal);
+                setData(eventdata);
+
+                (eventdata.formData && eventdata.formData.id) && establishpantCountStream(eventdata.formData.id, setData);
+                //Adding answer cells to baseparticipant that match form input fields into the answers object
+                //we're basically constructing participantstate from nothing(using formstate's structure)
+                if (eventdata.formData) {
+                    let  y = 0;
+                    for (let i = 0; i < eventdata.formData.fields.length; i++) {
+                        //If we're looking at a form field which is not a header/div, push a new cell into answers
+                        if (eventdata.formData.fields[i].type !== "header" && eventdata.formData.fields[i].type !== "div") {
+                            baseparticipant.answers.push({order: y, value: [""], subFields: []})
+                            //Subfield push part if there's subfields in formstate
+                            if (eventdata.formData.fields[i].subFields.length > 0) {
+                                const currSubfields = eventdata.formData.fields[i].subFields;
+                                for(let i2 = 0; i2 < currSubfields.length; i2++) {
+                                    baseparticipant.answers[y].subFields.push({order: i2, value: [""]})
+                                }                        
+                            }
+                            y++
+                        } else {
+                            y--
+                        }
+                    }
+                }
+                setParticipantState(baseparticipant);
+                setLoading(false);
+
+            } catch (err: any) { //error can be typed as unknown and then checked like if error instanceof Error ...
+                if (err.name === "AbortError") {
+                    console.log("Fetch aborted");
+                } else {
+                    setError(err);
+                }
+            }
+        };
+
+        dataFetchFunction();
+
+        return () => ac.abort(); //Cancel the hook on unmount or changing formId
+    }, [formId]);
+
+
+    return { data, setData, participantState, setParticipantState, loading, error };
+};

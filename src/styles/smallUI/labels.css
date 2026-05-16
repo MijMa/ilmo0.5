@@ -1,0 +1,22 @@
+/*
+For dedicated label tags and labels of inputs
+
+Some label stylings are written in their component's respective css files
+*/
+
+.form-label {
+    all: initial;
+    font-size: medium;
+    display: inline-flex;
+    align-items: center;
+    line-height: normal;
+    font-family: "Inter";
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+.form-label-overlay {
+    all: initial;
+    font-size: medium;
+    color: #fcfafa;
+}
