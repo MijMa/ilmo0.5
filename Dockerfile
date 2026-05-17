@@ -31,7 +31,7 @@
 
 
 # ---------- 1) BUILDER STAGE ----------
-FROM node:20 AS builder
+FROM node:18-alpine AS builder
 WORKDIR /app
 
 RUN npm install -g pnpm
@@ -51,16 +51,15 @@ RUN npx prisma generate
 # Build TypeScript → dist/
 RUN pnpm tsc
 
-
 # ---------- 2) RUNTIME STAGE ----------
-FROM node:20 AS runtime
+FROM node:18-alpine AS runtime
 WORKDIR /app
 
 # Install pnpm globally (optional but matches my CMD)
 RUN npm install -g pnpm
 
 # Copy only production dependencies
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml entrypoint.sh prisma ./
 RUN pnpm install --prod
 
 # Copy compiled JS + Prisma client
