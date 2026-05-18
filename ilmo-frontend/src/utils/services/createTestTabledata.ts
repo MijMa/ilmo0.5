@@ -10,7 +10,7 @@ import { fetchAdminData } from "./fetchAdminData";
 type onresetTypes = (
     e: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
     setAllEvents: React.Dispatch<React.SetStateAction<tapahtuma[]>>,
-    setTapahtumaListat: React.Dispatch<React.SetStateAction<null | eventAmalgam>>,
+    setTapahtumaListat: React.Dispatch<React.SetStateAction<eventAmalgam | null>>,
 ) => Promise<void>;
 
 const createTestTableData: onresetTypes = async (
