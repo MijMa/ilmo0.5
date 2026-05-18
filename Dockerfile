@@ -44,7 +44,7 @@ RUN corepack prepare pnpm@latest --activate
 COPY package.json pnpm-lock.yaml ./
 
 # Install ALL deps (including devDeps)
-RUN pnpm install
+RUN pnpm install --ignore-scripts=false
 
 # Copy the rest of the project into image
 COPY . .
@@ -53,7 +53,7 @@ COPY . .
 RUN npx prisma generate
 
 # Build TypeScript → dist/
-RUN pnpm tsc
+RUN pnpm tsc --ignore-scripts=false
 
 # ---------- 2) RUNTIME STAGE ----------
 FROM node:22-slim AS runtime
@@ -67,7 +67,7 @@ RUN corepack prepare pnpm@latest --activate
 
 # Copy only production dependencies
 COPY package.json pnpm-lock.yaml entrypoint.sh prisma ./
-RUN pnpm install --prod
+RUN pnpm install --prod --ignore-scripts=false
 
 # Copy compiled JS + Prisma client
 COPY --from=builder /app/dist ./dist
