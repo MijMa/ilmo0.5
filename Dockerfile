@@ -31,10 +31,14 @@
 
 
 # ---------- 1) BUILDER STAGE ----------
-FROM node:18-alpine AS builder
+#Using 22-slim for both so that prisma generate can run and be used (Slim (glibc) ≠ Alpine (musl))
+FROM node:22-slim AS builder
 WORKDIR /app
 
-RUN npm install -g pnpm
+# Enable Corepack (comes with Node)
+RUN corepack enable
+# Downloads the pnpm binary. Activate a specific pnpm version globally
+RUN corepack prepare pnpm@latest --activate
 
 # Copy package files first (better caching)
 COPY package.json pnpm-lock.yaml ./
@@ -52,11 +56,14 @@ RUN npx prisma generate
 RUN pnpm tsc
 
 # ---------- 2) RUNTIME STAGE ----------
-FROM node:18-alpine AS runtime
+FROM node:22-slim AS runtime
 WORKDIR /app
 
-# Install pnpm globally (optional but matches my CMD)
-RUN npm install -g pnpm
+# Install pnpm (optional but matches my CMD)
+# Enable Corepack (comes with Node)
+RUN corepack enable
+# Downloads the pnpm binary. Activate a specific pnpm version globally
+RUN corepack prepare pnpm@latest --activate
 
 # Copy only production dependencies
 COPY package.json pnpm-lock.yaml entrypoint.sh prisma ./
@@ -64,8 +71,6 @@ RUN pnpm install --prod
 
 # Copy compiled JS + Prisma client
 COPY --from=builder /app/dist ./dist
-# COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
-# COPY --from=builder /app/node_modules/@prisma ./node_modules/@prisma
 
 # Expose port
 EXPOSE 3000
