@@ -10,7 +10,7 @@ RUN corepack prepare pnpm@latest --activate
 # Copy everything needed for dependency resolution
 COPY package.json pnpm-lock.yaml ./
 
-RUN pnpm install --prod
+RUN pnpm install --prod --ignore-scripts=false
 
 COPY . .
 
