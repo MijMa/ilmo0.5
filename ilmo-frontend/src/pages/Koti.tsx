@@ -14,9 +14,7 @@ import findIconURL from "assets/images/findIcon.png";
 import { emptyEvent } from "src/tests&data/eventobj"
 import { emptyForm } from "src/tests&data/formobj";
 import { emptyParticipant } from "src/tests&data/participantobj";
-//Testaamisessa alkaa jo olla omituinen prop drilling rakenne
-//MyEvents -> Koti -> Tapahtumalista -> Koti -> Overlay -> Participantview...
-import { TestiListat } from "src/tests&data/testData/eventListsTestData";
+import { emptyEventListObj } from "src/tests&data/eventlistobj";
 import { useEffect, useState } from "react";
 import { TapahtumaLista } from "src/components/overlay/Tapahtumalista";
 import { TapahtumaHaku } from "src/components/smallUI/TapahtumaHaku";
@@ -36,8 +34,7 @@ const Koti = () => {
 	const isLocalDev = import.meta.env.VITE_ENVIRONMENT === "localdev";
 	const isDev = import.meta.env.VITE_ENVIRONMENT === "development";
 	const [allEvents, setAllEvents] = useState<tapahtuma[]>([]);
-	const [tapahtumaListat, setTapahtumaListat] = useState<null | eventAmalgam>(null);
-
+	const [tapahtumaListat, setTapahtumaListat] = useState<eventAmalgam | null>(emptyEventListObj);
 	const [currentEventState, setCurrentEvent] = useState(emptyEvent);
 	const [currentFormState, setCurrentForm] = useState(emptyForm);
 	const [currentParticipantState, setCurrentParticipants] = useState<osallistuja[]>([emptyParticipant]);
@@ -53,7 +50,7 @@ const Koti = () => {
 	}
 
 	useEffect(() => {
-		fetchAdminData(setAllEvents, setTapahtumaListat);
+		fetchAdminData(setAllEvents, setTapahtumaListat, isLocalDev);
 	}, []);
 
 	return (
@@ -71,7 +68,7 @@ const Koti = () => {
 					setCurrentParticipantState={setCurrentParticipants}
 					currentErrorState={currentErrorState}
 					setCurrentErrorState={setCurrentErrorState}
-					onUpdate={() => fetchAdminData(setAllEvents, setTapahtumaListat)}
+					onUpdate={() => fetchAdminData(setAllEvents, setTapahtumaListat, isLocalDev)}
 				/>
 				: null
 			}
@@ -110,7 +107,7 @@ const Koti = () => {
 									className="koti-infotext h" 
 									onClick={(e) => {
 										createTestTableData(e, setAllEvents, setTapahtumaListat);
-										fetchAdminData(setAllEvents, setTapahtumaListat);
+										fetchAdminData(setAllEvents, setTapahtumaListat, isLocalDev);
 									}}
 								> 
 									Repopulate tables
@@ -206,64 +203,34 @@ const Koti = () => {
 
 					<div className="mainitem">
 						<div className="mainitem-otsikko">Uusimmat luodut tapahtumat:</div>
-						{(tapahtumaListat && tapahtumaListat.newEvents && !isLocalDev) ?
 							<TapahtumaLista 
-								tapahtumat={tapahtumaListat.newEvents} 
+								tapahtumat={tapahtumaListat?.newEvents ?? null} 
 								setOverlay={setOverlayVisible}
 								setCurrentEvent={setCurrentEvent}
 								setCurrentForm={setCurrentForm}
 								setCurrentParticipants={setCurrentParticipants}
 							/>
-							:
-							<TapahtumaLista 
-								tapahtumat={TestiListat.newEvents} 
-								setOverlay={setOverlayVisible}
-								setCurrentEvent={setCurrentEvent}
-								setCurrentForm={setCurrentForm}
-								setCurrentParticipants={setCurrentParticipants}
-							/>
-						}
 					</div>
 					
 					<div className="mainitem">
 						<div className="mainitem-otsikko">Tulevat tapahtumat:</div>
-						{(tapahtumaListat && tapahtumaListat?.upcomingEvents && !isLocalDev) ?
 							<TapahtumaLista 
-								tapahtumat={tapahtumaListat.upcomingEvents} 
+								tapahtumat={tapahtumaListat?.upcomingEvents ?? null} 
 								setOverlay={setOverlayVisible}
 								setCurrentEvent={setCurrentEvent}
 								setCurrentForm={setCurrentForm}
 								setCurrentParticipants={setCurrentParticipants}
 							/>
-							:
-							<TapahtumaLista 
-								tapahtumat={TestiListat.upcomingEvents} 
-								setOverlay={setOverlayVisible}
-								setCurrentEvent={setCurrentEvent}
-								setCurrentForm={setCurrentForm}
-								setCurrentParticipants={setCurrentParticipants}
-							/>
-						}
 					</div>
 					<div className="mainitem">
 						<div className="mainitem-otsikko">Menneet tapahtumat:</div>
-						{(tapahtumaListat && tapahtumaListat?.pastEvents && !isLocalDev) ?
 							<TapahtumaLista 
-								tapahtumat={tapahtumaListat.pastEvents}
+								tapahtumat={tapahtumaListat?.pastEvents ?? null}
 								setOverlay={setOverlayVisible}
 								setCurrentEvent={setCurrentEvent}
 								setCurrentForm={setCurrentForm}
 								setCurrentParticipants={setCurrentParticipants}
 							/>
-							:
-							<TapahtumaLista 
-								tapahtumat={TestiListat.pastEvents} 
-								setOverlay={setOverlayVisible}
-								setCurrentEvent={setCurrentEvent}
-								setCurrentForm={setCurrentForm}
-								setCurrentParticipants={setCurrentParticipants}
-							/>
-						}
 					</div>
 				</div>
 				<div className="rightarea" />
