@@ -3,7 +3,7 @@ import { ilmoittautumislomake } from "src/types/form-types";
 import { osallistuja } from "src/types/participant-types";
 
 interface tapahtumalistaprops {
-    tapahtumat: tapahtuma[];
+    tapahtumat: tapahtuma[] | null;
     setOverlay: React.Dispatch<React.SetStateAction<boolean>>;
     setCurrentEvent: React.Dispatch<React.SetStateAction<tapahtuma>>;
     setCurrentForm: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>;
@@ -28,8 +28,7 @@ export const TapahtumaLista: React.FC<tapahtumalistaprops> = ({
         setOverlay(true);
     }
 
-
-    const lista = tapahtumat.map((tapahtuma, index) => {
+    const lista = tapahtumat?.map((tapahtuma, index) => {
 
         const datePart = new Date (tapahtuma.startDate).toLocaleDateString("fi-FI", {
             year: "numeric",
@@ -60,7 +59,7 @@ export const TapahtumaLista: React.FC<tapahtumalistaprops> = ({
             </div>
         )
     })
-
+    console.log("tapahtumat", tapahtumat);
     return (
         <>
             <div className="tapahtumaikonit">
@@ -74,9 +73,15 @@ export const TapahtumaLista: React.FC<tapahtumalistaprops> = ({
                     ⏱
                 </div>
             </div>
+            {
+            (tapahtumat !== null && tapahtumat.length > 0) &&
             <div className="tapahtumatkentta">
                 {lista}
             </div>
+            }
+            {
+            (tapahtumat === null || tapahtumat === undefined) && <div>Failed to fetch event lists</div>
+            }
         </>
     );
 }

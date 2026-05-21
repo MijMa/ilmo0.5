@@ -6,6 +6,7 @@
   "author": "mijma <mio.maxx@hotmail.com>",
   "license": "MIT",
   "repository": "https://github.com/MijMa/ilmo-frontend.git",
+  "packageManager": "pnpm@10.18.3",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
