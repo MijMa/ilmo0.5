@@ -34,7 +34,7 @@ git subtree pull --prefix=riski-ilmo-backend https://github.com/mijma/riski-ilmo
 And on the server:
 git subtree pull --prefix=riski-ilmo-backend git@ilmoback:mijma/riski-ilmo-backend.git master --squash
 
-Make sure .env variables have server's domain URLS
+Make sure .env variables have server's domain URLS, uncomment SUPERTOKENS_CORE_URI in .env.backend
 
 Note! The nginx instance on the server requires folders like /dist to be readable without admin priviledges, folder path might need to be modified
 Note! Current setup uses cloudfare proxy, which has a multitude of fallbacks.
