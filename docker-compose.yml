@@ -15,7 +15,7 @@ services:
   #     - riski_ilmo_backend
 
   miionpostgres:
-    image: 'postgres:latest'
+    image: 'postgres:18.4'
     env_file:
       - .env.postgres
     volumes:
