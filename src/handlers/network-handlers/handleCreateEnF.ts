@@ -21,6 +21,8 @@ const handleCreateEnF = async (eventState: tapahtuma, formState: ilmoittautumisl
 
     try {
         if (userId) {
+            //I don't think this is actually secure at all TODO, check on backend
+            //Why is this if check even here?
             tempEventState.owner = userId;
         } else throw new Error("user has no ID/token");
 

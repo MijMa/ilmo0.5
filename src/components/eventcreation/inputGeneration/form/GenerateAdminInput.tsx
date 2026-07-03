@@ -1,5 +1,5 @@
 
-import { handleChangeState } from "src/handlers/formHandlers/2handleChangeState";
+import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";
 import RemoveFieldButton from "../../RemoveFieldButton";
 import "src/styles/smallUI/admininput.css"
 import DragFieldButton from "../../DragFieldButton";
@@ -81,7 +81,7 @@ const GenerateAdminInput: React.FC<GenerateFormInputProps> = ({
                     className={disableinputs ? "admin-input-readmode" : "admin-input"}
                     value={listObj.label}
                     onChange={(e) => {
-                        handleChangeState(statePath, e, setState )
+                        handleChangeForm(statePath, e, setState )
                         formValidate( //Validoidaan että admin laittaa otsikot kenttiin
                             e.target.value,
                             ["formRequired"],

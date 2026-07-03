@@ -22,3 +22,82 @@
     transform: translateY(-17.5px); /* Moves the element up without affecting layout */
     margin-left: 1.5vw;
 }
+
+
+.signup-radio-div {
+    width: 100%;
+}
+.radio-li {
+    color: #5fa66f;
+    width: 100%;
+}
+.radio-li-container {
+    display: flex;
+    box-sizing: border-box;
+    border-radius: 10px;
+    transition: box-shadow 0.2s ease;
+    background-color: rgba(240, 248, 244, 1);
+    /* box-shadow: 0px 2px 8px 0px rgba(95, 166, 111, 0.15); */
+    
+    --shadow-base: inset 0 0 0 1px #BBBBBB; /* PRIORISOINTI, VOISH, VS RADIO CONTAINER SELECTED/UNSELECTED */
+    box-shadow: var(--shadow-base);
+
+    width: 100%;
+    padding: 12px 2px 12px 2px; /* 2px right left Undermining the border shadow not as a part of layout */
+    align-items: center;
+}
+.radio-container-unselected {
+    background-color: rgba(255, 255, 255, 1);
+    --shadow-base: inset 0px 0px 0px 2px #D8E5DD;
+}
+.radio-container-selected {
+    --shadow-base: inset 0px 0px 0px 2px #5FA66F;
+}
+.radio-input {
+    appearance: none;
+    box-sizing: border-box;
+    background-color: #fff;
+    margin: 0; /*override for normal radio-input button*/
+    margin-left: 4%;
+    margin-right: 4%;
+    transform: translateZ(0); /* makes the pseudo element visible in the stacking context */
+    content: "";
+    font: inherit;
+    width: 16px;
+    height: 16px;
+    align-self: center;
+    cursor: pointer;
+
+    transition: box-shadow 0.2s ease;
+}
+.radio-input-unselected {
+    box-shadow: inset 0px 0px 0px 1px #D8E5DD;
+    border-radius: 50%;
+}
+.radio-input-selected {
+    color: currentColor;
+    background-image: linear-gradient(to bottom, #F0F8F4 0, #F0F8F4 100%, transparent 12px);
+    box-shadow: inset 0px 0px 0px 1px #5FA66F;
+    border-radius: 50%;
+}
+.radio-input-selected::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #5FA66F;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.form-label-radio {
+    all: initial;
+    font-size: medium;
+    display: inline-flex;
+    align-items: center;
+    line-height: normal;
+    font-family: "Inter";
+    font-weight: 400;
+    cursor: pointer;
+}

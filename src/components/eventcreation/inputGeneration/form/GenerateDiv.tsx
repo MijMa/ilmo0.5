@@ -1,7 +1,7 @@
 import { ilmoittautumislomake } from "src/types/form-types";
 import DragFieldButton from "../../DragFieldButton";
 import RemoveFieldButton from "../../RemoveFieldButton";
-import { handleChangeState } from "src/handlers/formHandlers/2handleChangeState";
+import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";
 import GenerateSubFields from "../GenerateSubFields";
 import { formValidate } from "src/tests&data/validation/validators";
 
@@ -62,7 +62,7 @@ const GenerateDiv: React.FC<GenerateDivProps> = ({
                     className={disableinputs ? "admin-input-readmode" : "admin-input-div"}
                     value={listObj.label}
                     onChange={(e) => {
-                        handleChangeState( statePath, e, setState )
+                        handleChangeForm( statePath, e, setState )
                         formValidate( //Validoidaan että admin laittaa otsikot kenttiin
                             e.target.value,
                             ["formRequired"],

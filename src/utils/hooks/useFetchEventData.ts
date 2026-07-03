@@ -21,6 +21,8 @@ type FetchEventDataArgs = (
     error: any
 };
 
+//Hook used by ilmoittautuminen page to fetch all the data it requires to load the page and
+// establish the participant count stream
 export const useFetchEventData: FetchEventDataArgs = (formId, devmode) => {
 
     const [loading, setLoading] = useState(true);

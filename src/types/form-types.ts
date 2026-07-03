@@ -7,8 +7,8 @@ export type ilmoittautumislomake = components['formDto'];
 //Huom, backendissa ID:t ei saa olla null, täällä saa
 export interface components {
     formDto: {
-        id: string| null;
-        eventId: string | null;
+        id: string;
+        eventId: string;
         fields: {
             order: number;
             label: string[];
