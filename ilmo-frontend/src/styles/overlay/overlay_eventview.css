@@ -72,6 +72,14 @@
     background: #00000059;
 }
 
+.overlay-actionsheader-container {
+    display: block;
+}
+.overlay-actionsbar-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
 .overlay-formlink {
     overflow: hidden;
     white-space: nowrap;
@@ -84,16 +92,17 @@
 }
 
 .event-overlay-container-inner {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+
     box-sizing: border-box;
-    background-color: rgb(150, 31, 150);
+    background-color: #3D8A57;
     font-size: large;
     border-radius: 25px;
     height: fit-content;
     width: 100%;
     padding: 0px 2.5vw 13px 2.5vw;
-
-    display: flex;
-    flex-wrap: wrap;
 }
 .overlay-eventcreation-container {
     display: flex;
@@ -115,4 +124,5 @@
     align-self: end;
     margin-top: clamp(8px, 6.6px + 0.38vw, 14px);;
     margin-right: 3vw;
+    margin-bottom: 0.5vw;
 }

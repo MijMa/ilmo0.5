@@ -6,6 +6,7 @@ const participant: osallistuja = {
     formId: "01",
     name: "Seppo Sähkömies",
     userEmail: "Sahkopostiosoite@sahkoposti.sahko",
+    hasAttended: false,
     answers: [
         {
             order: 0,

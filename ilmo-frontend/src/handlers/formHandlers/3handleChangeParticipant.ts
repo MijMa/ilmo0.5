@@ -11,7 +11,8 @@ type HandleChangeParticipant = (
 
 
 // Muuttaa Participant staten arvoja sen mukaan mitä osallistujaa tarkastellaan (key)
-const handleChangeParticipant: HandleChangeParticipant = (e,
+const handleChangeParticipant: HandleChangeParticipant = (
+    e,
     state,
     setState,
     statePath,

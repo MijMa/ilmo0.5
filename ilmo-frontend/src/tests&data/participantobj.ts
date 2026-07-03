@@ -7,6 +7,7 @@ const emptyParticipant: osallistuja = {
     formId: "",
     name: "",
     userEmail: "",
+    hasAttended: false,
     answers: []
 }
 

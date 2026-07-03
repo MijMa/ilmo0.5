@@ -5,6 +5,7 @@ import { handleFetchAdmins } from "src/auth/handlers/handleFetchAdmins";
 import { handleDeleteAdmin } from "src/auth/handlers/handleDeleteAdmin";
 import SmallNavbar from "src/components/smallUI/SmallNavbar";
 
+
 //sivu jonka kautta voi tarkastella ja poistaa admintason käyttäjiä
 const UserManagement = () => {
     const [userState, setUserState] = useState<Record<string, any> | null>(null);

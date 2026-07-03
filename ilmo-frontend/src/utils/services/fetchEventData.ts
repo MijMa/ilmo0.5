@@ -17,6 +17,9 @@ export type FetchEventDataReturn = {
 	participantNames: { name: string }[] | null,
 };
 
+//Gets all the data associated with a event and by extension, signup form
+// Used by useFetchEventData hook. 
+// Participantstate not included as it's supposed to be hidden and it's not really a real thing 
 export const fetchEventData: FetchEventData = async (formId, signal?) => {
 	const [eventData, formData, participantCount, participantNames] = await Promise.all([
 		handleFetchSignupEvent(formId, signal ),

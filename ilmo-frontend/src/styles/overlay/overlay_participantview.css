@@ -17,27 +17,24 @@
 }
 
 .createparticipantslist-container {
-    display: grid;
-    grid-template-areas:
-    'index main'
-    '. participantinfo';
+    display: flex;
+    flex-direction: column;
     grid-template-columns: clamp(20px, 16px + 1.15vw, 38px) auto;
 }
 .participant-index {
-    grid-area: 'index';
-    grid-column: 'index';
-    color: #fcfafa;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    width: clamp(20px, 16px + 1.15vw, 38px);
+    justify-content: center; /* middle horizontally */
+    padding-top: 5px;
+    align-items: start;
+    color: black;
 }
 .form-input-container-participants {
-    grid-area: 'main';
     background-color: transparent;
-    display: grid;
+    display: flex;
+    height: 60px;
     width: 100%;
     margin: 6px 0px 6px 0px;
-    grid-template-columns: 10fr 30fr 30fr minmax(0px, 30fr);
     overflow: hidden;
     cursor: pointer;
     font-size: smaller;
@@ -65,6 +62,9 @@
     align-items: center;
     justify-content: center;
 }
+.leftborder {
+    box-shadow: -4px 0 8px rgba(0, 0, 0, 0.2);
+}
 
 .arrow {
     display: inline-block;
@@ -77,10 +77,32 @@
 
 .participantinfo-div {
     display: flex;
-    height: 4.5vh;
+    text-wrap: wrap;
+    height: 100%;
     margin-left: 1vw;
+    margin-right: 1vw;
     align-items: center;
+    gap: 15px;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
+.participantinfo-arrow-container {
+    width: 30px;
+    max-width: 30px;
+}
+.participantinfo-name-container {
+    width: clamp(150px, 124px + 6.5vw, 250px);
+}
+.participantinfo-email-container {
+    width: clamp(0px, -59px + 15vw, 230px);
+}
+.participantinfo-buttons-container {
+    display: flex;
+    width: 150px;
+}
+
 .participant-signupfields-container {
     grid-area: participantinfo;
 }

@@ -29,12 +29,13 @@ jobs:
           ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST_ASTERISKI_MEMBERS }} '
             cd ${{ secrets.PROJECTPATH }} &&
             git subtree pull --prefix=ilmo-frontend git@ilmofront:mijma/ilmo-frontend.git master --squash
-          '
+          '        
 
       - name: Run the build container
         run: |
           ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST_ASTERISKI_MEMBERS }} '
             cd ${{ secrets.PROJECTPATH }} &&
             docker compose run --rm --build riski_ilmo_frontend_build &&
-            docker image prune -f
+            docker image prune -f &&
+            docker builder prune -f
           '

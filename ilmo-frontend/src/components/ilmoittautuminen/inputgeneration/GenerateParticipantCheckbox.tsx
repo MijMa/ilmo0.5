@@ -82,8 +82,8 @@ export const GenerateParticipantCheckbox: React.FC<GenerateParticipantCheckboxPr
                             participantState.answers[participantFieldObj.order].subFields[subFieldIndex].value[0]
                         }
                         checked={participantState.answers[participantFieldObj.order].value[0] === "true"}
-                        onChange={(e) => {
-                            handleChangeCheckbox(
+                        onChange={(e) => { //Called natively by browser on user click which invokes: click, input, change
+                            handleChangeCheckbox( //Handles change between true/false to state
                                 e,
                                 participantState,
                                 setParticipantState,

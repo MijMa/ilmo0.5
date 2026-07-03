@@ -1,6 +1,6 @@
 import { ilmoittautumislomake } from "src/types/form-types";
 import DragFieldButton from "../../DragFieldButton";
-import { handleChangeState } from "src/handlers/formHandlers/2handleChangeState";
+import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";
 import RemoveFieldButton from "../../RemoveFieldButton";
 import GenerateSubFields from "../GenerateSubFields";
 import { useToggleAddSubfieldsStore } from "src/utils/stores/ToggleAddSubfields";
@@ -77,7 +77,7 @@ const GenerateCheckbox: React.FC<GenerateCheckboxProps> = ({
                         className={disableinputs ? "admin-input-readmode" : "form-checkbox-label-div"}
                         value={listObj.label}
                         onChange={(e) => {
-                            handleChangeState(statePath, e, setState )
+                            handleChangeForm(statePath, e, setState )
                             formValidate(
                                 e.target.value,
                                 ["formRequired"],
