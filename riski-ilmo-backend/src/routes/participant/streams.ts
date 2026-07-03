@@ -1,9 +1,6 @@
 import { FastifyInstance } from "fastify";
-import { PrismaClient } from '@prisma/client';
 import { getParticipantCount } from "../../util/getParticipantCount.js";
 import { IncomingMessage, ServerResponse } from "http";
-
-const prisma = new PrismaClient();
 
 export const streamClients: Set<ServerResponse<IncomingMessage>> = new Set();
 export const participantStreamRoutes = async (fastify: FastifyInstance) => {  

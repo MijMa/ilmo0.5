@@ -37,5 +37,3 @@ export const FormUpdate = FormBase.omit({
   eventId: true,
 }).strip();
 export type FormUpdateTypes = z.infer<typeof FormUpdate>;
-
-export const FormResponse = FormBase.extend({ id: z.string().uuid(), createdAt: z.date() });

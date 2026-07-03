@@ -60,7 +60,7 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
     });
 
     //Get all users, or at least the parts of the data we wish to show
-    fastify.get("/admins", async (req, res) => {
+    fastify.get("/admins", { preHandler: verifySession() }, async (req, res) => {
         try {
             const usersResponse = await getUsersOldestFirst({
                 limit: 200,
@@ -76,7 +76,7 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
         }
     });
     //Delete a admin
-    fastify.delete("/delete-admin/:id", async (request, reply) => {
+    fastify.delete("/delete-admin/:id", { preHandler: verifySession() }, async (request, reply) => {
         const { id } = request.params as { id: string };
         const user = await supertokens.getUser(id);
 
