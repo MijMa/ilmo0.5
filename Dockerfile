@@ -30,47 +30,45 @@
 # CMD ["pnpm", "start"]
 
 
-# ---------- 1) BUILDER STAGE ----------
 #Using 22-slim for both so that prisma generate can run and be used (Slim (glibc) ≠ Alpine (musl))
-FROM node:22-slim AS builder
-WORKDIR /app
-
+FROM node:22-slim AS base
+ENV PNPM_HOME="/pnpm"
+#Prepending /pnpm to the existing PATH, weird linuxstuff
+ENV PATH="$PNPM_HOME:$PATH"
 # Enable Corepack (comes with Node)
 RUN corepack enable
-# Downloads the pnpm binary. Activate a specific pnpm version globally
-RUN corepack prepare pnpm@latest --activate
+COPY . /app
+WORKDIR /app
 
-# Copy package files first (better caching)
-COPY package.json pnpm-lock.yaml ./
+# ---------- BUILDER STAGE ----------
+FROM base AS prod-deps
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --prod --frozen-lockfile
 
-# Install ALL deps (including devDeps)
-RUN pnpm install --ignore-scripts=false
+FROM base AS build
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
-# Copy the rest of the project into image
-COPY . .
+# Experimental/cursed code to trick prisma into letting us past builder stage, later inject real url env
+ARG DATABASE_URL="postgresql://placeholder:placeholder@localhost:5432/placeholder"
+ENV DATABASE_URL=$DATABASE_URL
 
 # Generate Prisma client
 RUN npx prisma generate
-
+# now that client is generated, remove the prisma cli tool, might be inefficient way of doing things
+RUN pnpm remove prisma
 # Build TypeScript → dist/
-RUN pnpm tsc --ignore-scripts=false
+RUN pnpm run build
 
-# ---------- 2) RUNTIME STAGE ----------
-FROM node:22-slim AS runtime
-WORKDIR /app
+#-----RUNNER-----
+FROM base
 
-# Install pnpm (optional but matches my CMD)
-# Enable Corepack (comes with Node)
-RUN corepack enable
-# Downloads the pnpm binary. Activate a specific pnpm version globally
-RUN corepack prepare pnpm@latest --activate
+# Copy only production dependencies - PROLLY DONT NEED THIS SINCE ALREADY IN BUILDER FROM ORIG. REPO
+# COPY package.json pnpm-lock.yaml entrypoint.sh prisma ./
 
-# Copy only production dependencies
-COPY package.json pnpm-lock.yaml entrypoint.sh prisma ./
-RUN pnpm install --prod --ignore-scripts=false
-
-# Copy compiled JS + Prisma client
-COPY --from=builder /app/dist ./dist
+COPY --from=prod-deps /app/node_modules /app/node_modules
+COPY --from=build /app/dist /app/dist
+#Copy generated prisma client code from builder to runner
+# COPY --from=build /app/src/generated/prisma /app/dist/generated/prisma
+# obsolete as generated prisma client is in the node_modules
 
 # Expose port
 EXPOSE 3000

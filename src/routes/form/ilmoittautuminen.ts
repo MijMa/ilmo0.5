@@ -6,11 +6,32 @@ import { getFormsMaxParticipants } from "../../util/getFormsMaxParticipants.js";
 import { broadcastParticipantCount } from "../../util/broadCastParticipantCount.js";
 
 import { streamClients } from "../routeBarrel.js";
-import { PrismaClient } from '@prisma/client';
-const prisma = new PrismaClient();
+import { prisma } from "../../lib/initprisma.js"
 
 
 export const ilmoittautuminenRoutes = async (fastify: FastifyInstance) => {
+
+  //Get a singular form, used by user event signup (part of frontend's useFetchEventData hook)
+  fastify.get('/ilmoittautuminen/form/:id', async (request, reply) => {
+    const { id } = request.params as { id: string };
+
+    try {
+      const form = await prisma.form.findUnique({
+        where: { id },
+      });
+
+      if (!form) {
+        return reply.status(404).send({ error: 'Form not found' });
+      } else {
+        request.log.info(form);
+        return form;
+      }
+
+    } catch (err) {
+      console.error(err);
+      return reply.status(500).send({ error: 'Failed to retrieve form' });
+    }
+  });
 
   //Creating a new participant and linking them to a form, eg. signup
   fastify.post('/form/:id/signup', async (request, reply) => {
@@ -84,6 +105,5 @@ export const ilmoittautuminenRoutes = async (fastify: FastifyInstance) => {
       return reply.status(500).send({ error: 'Failed to fetch participant count' });    
     }
   })
-
 
 }
