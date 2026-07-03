@@ -1,9 +1,9 @@
 import { ReactElement } from 'react';
 import { RouterProvider } from "react-router-dom";
-import { routerEntry } from './routes.tsx';
+import routes from './routes.tsx';
 
 const IlmoRouter = (): ReactElement => {
-    return <RouterProvider router={routerEntry}/>
+    return <RouterProvider router={routes}/>
 }
 
 export default IlmoRouter;

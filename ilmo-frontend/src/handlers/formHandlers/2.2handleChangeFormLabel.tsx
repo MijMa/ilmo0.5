@@ -1,12 +1,12 @@
 
 
-type handleChangeStateLabelType = (
+type handleChangeFormLabelType = (
     path: string,
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     setState: React.Dispatch<React.SetStateAction<any>>,
 ) => void;
 
-const handleChangeStateLabel: handleChangeStateLabelType = (path, e, setState) => {
+const handleChangeFormLabel: handleChangeFormLabelType = (path, e, setState) => {
     setState((prev: any) => {
         const clone = structuredClone(prev);
         const keys = path.split(".").concat(["label", "0"]); //Lisään nollan koska käytös vaan radion ryhmän otsikos
@@ -23,4 +23,4 @@ const handleChangeStateLabel: handleChangeStateLabelType = (path, e, setState) =
     });
 };
 
-export { handleChangeStateLabel };
+export { handleChangeFormLabel };

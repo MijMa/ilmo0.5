@@ -184,7 +184,7 @@ const CreateEditableFields: React.FC<editablefieldstypes> = ({
                     />
                 )
                 else return (
-                    <div>INVALID FIELD INPUT</div>
+                    <div key={key}>INVALID FIELD INPUT</div>
                 )
             })}
         </>

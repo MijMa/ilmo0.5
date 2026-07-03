@@ -6,6 +6,7 @@ const exampleParticipant1: osallistuja = {
     formId: "01",
     name: "Seppo Sähkömies",
     userEmail: "Sahkopostiosoite@sahkoposti.sahko",
+    hasAttended: false,
     answers: [
         {
             order: 0,
@@ -30,6 +31,7 @@ const exampleParticipant2: osallistuja = {
     formId: "01",
     name: "Seppo Sihimies",
     userEmail: "Sahkopostiosoite@sihiposti.sihi",
+    hasAttended: false,
     answers: [
         {
             order: 0,
@@ -54,6 +56,7 @@ const exampleParticipant3: osallistuja = {
     formId: "01",
     name: "Seppo Suhimies",
     userEmail: "Sahkopostiosoite@suhiposti.suhi",
+    hasAttended: false,
     answers: [
         {
             order: 0,
@@ -78,6 +81,7 @@ const exampleParticipant4: osallistuja = {
     formId: "01",
     name: "Seppo Sähkömies",
     userEmail: "Sahkopostiosoite@sahkoposti.sahko",
+    hasAttended: false,
     answers: [
         {
             order: 0,

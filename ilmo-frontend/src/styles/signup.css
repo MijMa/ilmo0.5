@@ -95,7 +95,7 @@ body {
 }
 .form-button-adduser {
     width: clamp(111px, 106px + 1.34vw, 132px);
-    height: 25px;
+    height: 43px;
     padding: 1vh 0.5vw 1vh 0.5vw;
     margin-bottom: 0.5vw;
     border: none;

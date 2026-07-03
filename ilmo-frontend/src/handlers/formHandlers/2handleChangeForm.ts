@@ -2,12 +2,12 @@ type handleChangeStateType = (
     path: string,
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     setstate: React.Dispatch<React.SetStateAction<any>>,
-    index?: string,
+    index?: string, //Index of a radio button label input if we're dealing with a radio input
 ) => void;
 
 //Generic change state handler that uses a path variable to access an object
 /** * Note, first key is irrelevant in the property tree. */
-const handleChangeState: handleChangeStateType = (path, e, setState, index) => {
+const handleChangeForm: handleChangeStateType = (path, e, setState, index) => {
     setState((prev: any) => {
         const clone = structuredClone(prev);
         const keys = path.split(".").concat("label");
@@ -26,4 +26,4 @@ const handleChangeState: handleChangeStateType = (path, e, setState, index) => {
     });
 };
 
-export { handleChangeState };
+export { handleChangeForm };

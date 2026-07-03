@@ -6,6 +6,7 @@
   "author": "mijma <mio.maxx@hotmail.com>",
   "license": "MIT",
   "repository": "https://github.com/MijMa/ilmo-frontend.git",
+  "packageManager": "pnpm@10.18.3",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -26,7 +27,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router": "^7.5.0",
-    "react-router-dom": "^6.24.0",
+    "react-router-dom": "^7.5.0",
     "supertokens-auth-react": "^0.50.0",
     "zod": "^4.1.12",
     "zustand": "^5.0.9"

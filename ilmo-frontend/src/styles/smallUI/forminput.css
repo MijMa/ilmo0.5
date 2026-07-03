@@ -16,7 +16,6 @@
     font-size: medium;
     width: 100%;
     color: #757575;
-    background-color: #f9f9f9;
     padding: 16px;
 
     --shadow-base: 0 0 0 0 transparent;
@@ -29,7 +28,6 @@
         var(--shadow-filled);
     transition: box-shadow 0.2s ease;
 }
-
 .form-input:focus {
     --shadow-focus: 0 0 0 3px rgba(95, 166, 111, 0.10); /*Very light green*/
 }
@@ -39,7 +37,14 @@
 .form-input:not(:placeholder-shown) { /* Applied when input has text */
     --shadow-filled: inset 0 0 0 1px #5FA66F; /*Riskinvihreä*/
     color: #000000;
-    background-color: #ffffff;
+    /* background-color: #ffffff; */
+}
+:placeholder-shown { /* Applied when input has text */
+    background-color: #f9f9f9;
+}
+:disabled {
+    background-color: rgba(235, 235, 228, 0.5);
+    font-size: medium;
 }
 
 .form-textarea {

@@ -4,7 +4,7 @@ import DragFieldButton from "../../DragFieldButton";
 import RemoveFieldButton from "../../RemoveFieldButton";
 import FormRadio from "src/components/smallUI/FormRadio";
 import GenerateSubFields from "../GenerateSubFields";
-import { handleChangeStateLabel } from "src/handlers/formHandlers/2.2handleChangeStateLabel";
+import { handleChangeFormLabel } from "src/handlers/formHandlers/2.2handleChangeFormLabel";
 import SubPlusiconURL from "assets/images/SubPlusiconSquish.svg";
 import { useToggleAddSubfieldsStore } from "src/utils/stores/ToggleAddSubfields";
 import { RequiredButton } from "../../RequiredButton";
@@ -70,7 +70,7 @@ const GenerateRadio: React.FC<GenerateRadioProps> = ({
                 className={disableinputs ? "form-label-input" : "form-label-input-readmode"}
                 value={listObj.label[0]} // First label of the group sets main label
                 onChange={(e) => {
-                    handleChangeStateLabel( statePath, e, setState)
+                    handleChangeFormLabel( statePath, e, setState)
                     formValidate(
                         e.target.value,
                         ["formRequired"],

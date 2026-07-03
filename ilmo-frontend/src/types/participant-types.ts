@@ -5,10 +5,11 @@ export type osallistuja = components['participantDto'];
 //Huom, lähettäessä tapahtumia, ID kentät voivat olla nullia, backendissa eivät
 export interface components {
     participantDto: {
-        id: string | null;
+        id: string;
         formId: string| null;
         userEmail: string;
         name: string;
+        hasAttended: boolean;
         answers: {
             order: number;
             value: string[];

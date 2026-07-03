@@ -4,7 +4,6 @@
     height: 5vh;
     border: none;
     border-radius: 5px;
-    background-image: linear-gradient(to top, rgb(120, 230, 144) 16%, rgb(120, 200, 144) 79%);
     font-family: Georgia, serif;
     cursor: pointer;
     align-content: center;
@@ -12,9 +11,6 @@
 .form-button-centered {
     margin-left: auto;
     margin-right: auto;
-}
-.form-button:hover {
-    background: rgb(39, 174, 96);
 }
 .form-button:active {
     background: rgb(87, 180, 126);
@@ -27,10 +23,9 @@
     border: none;
     border-radius: 5px;
     background-image: linear-gradient(to top, rgb(120, 230, 144) 16%, rgb(120, 200, 144) 79%);
-    font-family: Georgia, serif;
+    font-family: "Inter";
     cursor: pointer;
     align-content: center;
-    font: normal;
 }
 .form-button-kirjaudu:hover {
     background: rgb(39, 174, 96);
@@ -49,9 +44,6 @@
     border: 0;
     padding: 0;
     margin: 0;
-    
-    padding: 1vh 1vw 1vh 1vw;
-    margin-bottom: 0.5vw;
 }
 
 .fieldbutton {
@@ -105,4 +97,62 @@
 .dragbutton.nograb {
     cursor: default;
     background-color: #bebebe;
+}
+
+.paddedbutton {
+    width: 100px;
+    height: 45px;
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    align-content: center;
+}
+.small-paddedbutton {
+    box-sizing: border-box;
+    width: 78px;
+    height: 43px;
+    padding: 5px;
+    margin: 2px;
+    border: none;
+    border-radius: 5px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    align-content: center;
+}
+
+.form-button-disabled {
+    background-image: linear-gradient(to top, rgb(180, 180, 180) 16%, rgb(165, 165, 165) 79%);
+    box-shadow:
+        inset 0 0 0 2px #fcfafa;
+    filter: brightness(0.50);
+}
+.form-button-green {
+    background-image: linear-gradient(to top, rgb(120, 230, 144) 16%, rgb(120, 200, 144) 79%);
+}
+.form-button-green:hover {
+    background: rgb(39, 174, 96);
+}
+.form-button-red {
+    background-image: linear-gradient(to top, rgb(161, 0, 62) 33%, rgb(68, 12, 50) 95%);
+    box-shadow:
+        inset 0 0 0 2px #8b8b8b;
+}
+.form-button-red:hover {
+    background: rgb(196, 0, 33);
+    box-shadow:
+      0 0 0 2px rgba(64, 64, 64, 0.8); /* subtle edge outline */
+    filter: brightness(1.03);
+}
+.form-button-grey {
+    background-image: linear-gradient(to top, rgb(180, 180, 180) 16%, rgb(165, 165, 165) 79%);
+    box-shadow:
+        inset 0 0 0 2px #fcfafa;
+}
+.form-button-grey:hover {
+    background: rgb(136, 136, 136);
+    box-shadow:
+      0 0 0 2px rgba(64, 64, 64, 0.8); /* subtle edge outline */
+    filter: brightness(1.03);
 }

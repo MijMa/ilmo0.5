@@ -92,9 +92,10 @@ const Overlay: React.FC<eventoverlayprops> = ({
         }
     }
 
-     const vhToPx = window.innerHeight * 0.10;
-     useEffect(() => {
-         mainOverlayRef.current ? mainOverlayRef.current.style.top = `${window.scrollY + vhToPx}px` : null;
+    //Start the overlay 1/10 below the screen top bar + current scroll
+    const pxToVh = window.innerHeight * 0.10;
+    useEffect(() => {
+        mainOverlayRef.current ? mainOverlayRef.current.style.top = `${window.scrollY + pxToVh}px` : null;
     }, []);
 
     return (

@@ -59,7 +59,7 @@ export const TapahtumaLista: React.FC<tapahtumalistaprops> = ({
             </div>
         )
     })
-    console.log("tapahtumat", tapahtumat);
+
     return (
         <>
             <div className="tapahtumaikonit">

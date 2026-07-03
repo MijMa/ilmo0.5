@@ -39,6 +39,7 @@ export const newEvents: tapahtuma[] = [
             formId: "01",
             name: "Seppo Sähkömies",
             userEmail: "Sahkopostiosoite@sahkoposti.sahko",
+            hasAttended: false,
             answers: [
               { order: 0, value: ["Seppo Sähkömies"], subFields: [] },
               { order: 1, value: ["Sähköposti"], subFields: [] },
@@ -53,6 +54,7 @@ export const newEvents: tapahtuma[] = [
             formId: "01",
             name: "Seppo Sihimies",
             userEmail: "Sahkopostiosoite@sihiposti.sihi",
+            hasAttended: false,
             answers: [
               { order: 0, value: ["Seppo Sihimies"], subFields: [] },
               { order: 1, value: ["Sahkopostiosoite@sihiposti.sihi"], subFields: [] },
@@ -67,6 +69,7 @@ export const newEvents: tapahtuma[] = [
             formId: "01",
             name: "Seppo Suhimies",
             userEmail: "Sahkopostiosoite@suhiposti.suhi",
+            hasAttended: false,
             answers: [
               { order: 0, value: ["Seppo Suhimies"], subFields: [] },
               { order: 1, value: ["Sahkopostiosoite@suhiposti.suhi"], subFields: [] },
@@ -111,6 +114,7 @@ export const newEvents: tapahtuma[] = [
             formId: "02",
             name: "Test User for form 02",
             userEmail: "test+02@example.com",
+            hasAttended: false,
             answers: [
               { order: 0, value: ["Test User for form 02"], subFields: [] },
               { order: 1, value: ["test+02@example.com"], subFields: [] },
@@ -152,6 +156,7 @@ export const newEvents: tapahtuma[] = [
             formId: "03",
             name: "Test User for form 03",
             userEmail: "test+03@example.com",
+            hasAttended: false,
             answers: [
               { order: 0, value: ["Test User for form 03"], subFields: [] },
               { order: 1, value: ["test+03@example.com"], subFields: [] },
@@ -201,6 +206,7 @@ export const upcomingEvents: tapahtuma[] = [
             formId: "01",
             name: "Test User for form 01 upcoming",
             userEmail: "test+01up@example.com",
+            hasAttended: false,
             answers: [
               { order: 0, value: ["Test User for form 01 upcoming"], subFields: [] },
               { order: 1, value: ["test+01up@example.com"], subFields: [] },
@@ -245,6 +251,7 @@ export const upcomingEvents: tapahtuma[] = [
             formId: "02",
             name: "Test User for form 02 upcoming",
             userEmail: "test+02up@example.com",
+            hasAttended: false,
             answers: [
               { order: 0, value: ["Test User for form 02 upcoming"], subFields: [] },
               { order: 1, value: ["test+02up@example.com"], subFields: [] },
@@ -286,6 +293,7 @@ forms: [
             formId: "02",
             name: "Test User for form 02 upcoming",
             userEmail: "test+02up@example.com",
+            hasAttended: false,
             answers: [
               { order: 0, value: ["Test User for form 02 upcoming"], subFields: [] },
               { order: 1, value: ["test+02up@example.com"], subFields: [] },
@@ -327,6 +335,7 @@ forms: [
             formId: "02",
             name: "Test User for form 02 upcoming",
             userEmail: "test+02up@example.com",
+            hasAttended: false,
             answers: [
               { order: 0, value: ["Test User for form 02 upcoming"], subFields: [] },
               { order: 1, value: ["test+02up@example.com"], subFields: [] },
@@ -372,6 +381,7 @@ forms: [
             formId: "10101010",
             name: "Test User for form 10101010",
             userEmail: "test+10101010@example.com",
+            hasAttended: false,
             answers: [
               { order: 0, value: ["Test User for form 10101010"], subFields: [] },
               { order: 1, value: ["test+10101010@example.com"], subFields: [] },
@@ -413,6 +423,7 @@ forms: [
             formId: "10101011",
             name: "Test User for form 10101011",
             userEmail: "test+10101011@example.com",
+            hasAttended: false,
             answers: [
               { order: 0, value: ["Test User for form 10101011"], subFields: [] },
               { order: 1, value: ["test+10101011@example.com"], subFields: [] },
@@ -454,6 +465,7 @@ forms: [
             formId: "10101012",
             name: "Test User for form 10101012",
             userEmail: "test+10101012@example.com",
+            hasAttended: false,
             answers: [
               { order: 0, value: ["Test User for form 10101012"], subFields: [] },
               { order: 1, value: ["test+10101012@example.com"], subFields: [] },

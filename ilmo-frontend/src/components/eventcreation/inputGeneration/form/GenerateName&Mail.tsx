@@ -1,4 +1,4 @@
-import { handleChangeState } from "src/handlers/formHandlers/2handleChangeState";
+import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";
 import "src/styles/smallUI/admininput.css"
 import DragFieldButton from "../../DragFieldButton";
 import { ilmoittautumislomake } from "src/types/form-types";
@@ -59,7 +59,7 @@ const GenerateNameMail: React.FC<GenerateNameMailProps> = ({
                     type={listObj.type}
                     className={disableinputs ? "admin-input-readmode" : "admin-input"}
                     value={listObj.label}
-                    onChange={(e) => handleChangeState( statePath, e, setState )}
+                    onChange={(e) => handleChangeForm( statePath, e, setState )}
                     disabled={true}
                 />
                 {noControls ? <></> :

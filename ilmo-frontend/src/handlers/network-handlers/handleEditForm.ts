@@ -3,6 +3,7 @@ import { ilmoittautumislomake } from "src/types/form-types";
 
 const backendURI = import.meta.env.VITE_BACKEND_URL;
 
+//Updates existing event, strips participants and eventId from the data
 const handleEditForm = async (formState: ilmoittautumislomake) => {
     try {
         const response = await axios.put(backendURI + '/form/update', {

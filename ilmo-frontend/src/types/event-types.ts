@@ -6,7 +6,7 @@ export type tapahtuma = components['eventDto'];
 //Huom, lähettäessä tapahtumia, ID kentät voivat olla nulla, backendissa eivät
 export interface components {
     eventDto: {
-        id: string | null;
+        id: string;
         name: string;
         owner: string;
         description: string;

@@ -9,6 +9,7 @@ import { SessionAuth } from 'supertokens-auth-react/recipe/session/index';
 import NotFound from './pages/404.tsx';
 import { createBrowserRouter } from "react-router-dom";
 import AdminEntry from './AdminEntry.tsx';
+const isLocalDev = import.meta.env.VITE_ENVIRONMENT === "localdev";
 
 
 const adminroutes = [
@@ -20,9 +21,13 @@ const adminroutes = [
         path: "",
         element: 
             <Suspense fallback={<div className='LoadingHome'>loading</div>}>
-                <SessionAuth>
-                    <Koti/>
-                </SessionAuth>
+                {isLocalDev ? (
+                    <Koti />
+                ) : (
+                    <SessionAuth>
+                        <Koti />
+                    </SessionAuth>
+                )}
             </Suspense>,
     },
     {
@@ -48,7 +53,7 @@ const adminroutes = [
     },
 ];
 
-const routes = [
+const openroutes = [
     {
         path: "admin",
         element: <AdminEntry/>,
@@ -68,11 +73,12 @@ const routes = [
     },
 ];
 
-export const routerEntry = createBrowserRouter(
+const routerEntry = createBrowserRouter(
     [
         {
             path: "/",
-            children: routes,
+            children: openroutes,
         }
     ]
 );
+export default routerEntry;

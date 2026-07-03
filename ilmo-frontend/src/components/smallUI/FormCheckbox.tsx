@@ -1,35 +1,53 @@
+import "src/styles/smallUI/formcheckbox.css";
+
 
 interface checkboxprops {
-    name?: string,
-    label: string,
-    className: string,
-    value: string,
+    label?: string,
+    className?: string,
+    size?: "default" | "small" | "big",
+    value?: boolean,
+    setValue?: (e: boolean) => void;
+    onChange?: (e: boolean) => void;
     disabled?: boolean,
 }
 
-const handleClickAndChangeValue = (e: React.MouseEvent<HTMLInputElement>) => {
-    const checkbox = e.currentTarget as HTMLInputElement;
-    const newValue = checkbox.value === "true" ? "false" : "true";
-    checkbox.value = newValue;
-};
+const FormCheckbox: React.FC<checkboxprops> = ({
+    label,
+    className,
+    size,
+    value,
+    setValue,
+    onChange,
+    disabled
+}) => {
 
-//Toteutus vanhentunut, paras toteutus pöllittävissä CreateViewParticipant TODO review
-const FormCheckbox: React.FC<checkboxprops> = ({label, name, className, value, disabled}) => {
+    const sizeSelection = size && "checkbox-size-" + size; 
+    const classes = [
+        className ? className : "form-input-checkbox form-checkbox-white",
+        size ? sizeSelection : "checkbox-size-default",
+        (disabled === true) && "form-button-disabled"
+    ].filter(Boolean).join(" ");
 
     return (
         <div>
             <div className="checkbox-div">
                 <input
-                    name={name}
                     type="checkbox"
-                    className={className}
-                    value={value}
-                    checked={value === "true"}
-                    onClick={handleClickAndChangeValue}
-                    // onChange={(e) => handleChangeCheckbox(e, state, setState, 0)}                    
+                    className={classes + " clear-checkbox"}
+                    //value={value === false ? "false" : "true"} //Don't use this, confuses usage, use target.checked for checkbox
+                    checked={value}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={(e) => e.stopPropagation()}
+                    onChange={(e) => {
+                        const valAfterChange = e.target.checked;
+                        console.log("Behold, I run", setValue, onChange, value, valAfterChange);
+                        //This is in danger of becoming callback hell levels of unreadable, took me a while to get it
+                        setValue && setValue(valAfterChange); //invert the controlled value after click
+                        onChange ? onChange(valAfterChange) : {}; //pass orig func args + e
+                    }}
                     disabled={disabled}
                 />
-                <label className="checkbox-label">{label}</label>
+                {label && <label className="checkbox-label">{label}</label>}
             </div>
         </div>
     )

@@ -1,4 +1,3 @@
-import styles from 'src/styles/kirjaudu.module.css';
 import FormButton from 'src/components/smallUI/FormButton';
 import { useEffect, useState } from 'react';
 import { handleLogin } from 'src/auth/handlers/handleLogin';
@@ -8,6 +7,8 @@ import InfoMessage from 'src/components/smallUI/InfoMessage';
 import { validateEmail, validatePassword } from 'src/tests&data/validation/validators';
 import BaseHeader from 'src/components/smallUI/Headers';
 
+import styles from 'src/styles/kirjaudu.module.css';
+import "@fontsource/inter/400.css";
 
 const Kirjautuminen = () => {
     const navigate = useNavigate();

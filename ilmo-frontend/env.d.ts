@@ -16,9 +16,9 @@ interface ImportMetaEnv {
     readonly VITE_FRONTEND_PATH_LOGIN: string;
     readonly VITE_FRONTEND_PATH_EVENT_SIGNUP: string;
 
-    readonly VITE_BACKEND_PATH_ALLEVENTS: string
-    readonly VITE_BACKEND_PATH_USERMANAGEMENT: string
-    readonly VITE_BACKEND_PATH_ADDUSER: string
+    readonly VITE_FRONTEND_PATH_ALLEVENTS: string
+    readonly VITE_FRONTEND_PATH_USERMANAGEMENT: string
+    readonly VITE_FRONTEND_PATH_ADDUSER: string
 
     readonly VITE_KEYCLOAK_REALM: string;
     readonly VITE_KEYCLOAK_CLIENT_ID: string;

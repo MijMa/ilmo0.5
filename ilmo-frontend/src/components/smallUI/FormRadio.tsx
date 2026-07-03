@@ -6,7 +6,7 @@ import plusIconURL from "assets/images/plus.png";
 import RemoveRadioOption from "../eventcreation/RemoveRadioOption";
 import addRadioButton from "../eventcreation/AddRadioButton";
 import { ilmoittautumislomake } from "src/types/form-types";
-import { handleChangeState } from "src/handlers/formHandlers/2handleChangeState";
+import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";
 import { formValidate } from "src/tests&data/validation/validators";
 
 interface inputproptypes {
@@ -47,8 +47,8 @@ const FormRadio: React.FC<inputproptypes> = ({
             {label.slice(1).map((_, index) => {
                 const indexSublabel = index +1;
                 return(
-                    <>
-                        <li key={index}>
+                    <div key={index}>
+                        <li>
                             <input
                                 name={"" + order} //Huom, sama kaikille ryhmässä, ryhmittää labelit
                                 id={order.toString()} //Tämä linkitystä varten, eri per radio button (for-määrre)
@@ -63,7 +63,7 @@ const FormRadio: React.FC<inputproptypes> = ({
                                 placeholder={" valinnan " + index + " teksti"}
                                 value={label[indexSublabel]}
                                 onChange={(e) => {
-                                    handleChangeState( statePath, e, setState, indexSublabel.toString() )
+                                    handleChangeForm( statePath, e, setState, indexSublabel.toString() )
                                     formValidate(
                                         e.target.value,
                                         ["formRequired"],
@@ -82,9 +82,9 @@ const FormRadio: React.FC<inputproptypes> = ({
                             }
                         </li>
                         {(Object.keys(errorState).includes(""+statePath)) && 
-                            <div className='validation-error' key={index}>{errorState[statePath]}</div>
+                            <div className='validation-error'>{errorState[statePath]}</div>
                         }
-                    </>
+                    </div>
                     )
                 })}
                 {noControls ? <></> :

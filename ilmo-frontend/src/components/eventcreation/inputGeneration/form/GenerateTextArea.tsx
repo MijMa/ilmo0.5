@@ -1,4 +1,4 @@
-import { handleChangeState } from "src/handlers/formHandlers/2handleChangeState";
+import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";
 import { ilmoittautumislomake } from "src/types/form-types";
 import RemoveFieldButton from "../../RemoveFieldButton";
 import DragFieldButton from "../../DragFieldButton";
@@ -72,7 +72,7 @@ const GenerateTextArea: React.FC<GenerateTextAreaProps> = ({
                     className={disableinputs ? "form-textarea-readmode" : "form-textarea"} 
                     value={listObj.label}
                     onChange={(e) => {
-                        handleChangeState(statePath, e, setState )
+                        handleChangeForm(statePath, e, setState )
                         formValidate(
                             e.target.value,
                             ["formRequired"],
