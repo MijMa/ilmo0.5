@@ -1,10 +1,17 @@
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+
+  // Optional
+  engineType             = "client"
+  runtime                = "nodejs"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "js"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model User {
@@ -52,6 +59,7 @@ model Participant {
   answers   Json
   formId    String
   userEmail String
+  hasAttended Boolean
   form      Form   @relation(fields: [formId], references: [id])
 
   @@map("participants")

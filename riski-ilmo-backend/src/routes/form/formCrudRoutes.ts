@@ -1,17 +1,14 @@
 import { FastifyInstance } from "fastify";
 import { FormBase, FormBaseTypes, FormCreate, FormCreateTypes, FormUpdate, FormUpdateTypes } from "../../validation/form.schema.js";
-//Note there's a centralized pattern for using Prisma with fastify.
-// This pattern makes it so that the prisma instance is only created once
-//  and can be accessed from multiple locations that might need it
-import { PrismaClient } from '@prisma/client';
-const prisma = new PrismaClient();
+import { prisma } from "../../lib/initprisma.js"
+import { verifySession } from "supertokens-node/recipe/session/framework/fastify";
 
 
 export const formCrudRoutes = async (fastify: FastifyInstance) => {
   
   //Creating a form
   //Huom, olettaa että eventId tulee mukana
-  fastify.post('/forms/create', async (req, reply) => {
+  fastify.post('/forms/create', { preHandler: verifySession() }, async (req, reply) => {
 
     const parseResult = FormCreate.safeParse(req.body);
     if (!parseResult.success) {
@@ -37,7 +34,7 @@ export const formCrudRoutes = async (fastify: FastifyInstance) => {
   });
 
   //Update a singular form
-  fastify.put('/form/update', async (request, reply) => {
+  fastify.put('/form/update', { preHandler: verifySession() }, async (request, reply) => {
 
     const parseResult = FormUpdate.safeParse(request.body);
     if (!parseResult.success) {
@@ -61,30 +58,8 @@ export const formCrudRoutes = async (fastify: FastifyInstance) => {
     }
   });
 
-  //Get a singular form, used by user event signup
-  fastify.get('/ilmoittautuminen/form/:id', async (request, reply) => {
-    const { id } = request.params as { id: string };
-
-    try {
-      const form = await prisma.form.findUnique({
-        where: { id },
-      });
-
-      if (!form) {
-        return reply.status(404).send({ error: 'Form not found' });
-      } else {
-        request.log.info(form);
-        return form;
-      }
-
-    } catch (err) {
-      console.error(err);
-      return reply.status(500).send({ error: 'Failed to retrieve form' });
-    }
-  });
-
   //By form Id, Get full participant data of all associated participants
-  fastify.get('/form/:id/participants/data', async (request, reply) => {
+  fastify.get('/form/:id/participants/data', { preHandler: verifySession() }, async (request, reply) => {
     const { id } = request.params as { id: string };
 
     try {

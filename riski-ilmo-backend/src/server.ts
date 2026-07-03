@@ -1,6 +1,6 @@
 
 import Fastify, { FastifyInstance } from 'fastify';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from "./lib/initprisma.js"
 import { eventCrudRoutes, formCrudRoutes, participantCrudRoutes, metaRoutes,
   ilmoittautuminenRoutes, participantStreamRoutes
 } from "./routes/routeBarrel.js"
@@ -14,10 +14,6 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 InitSupertokens();
-
-const prisma = new PrismaClient({
-  errorFormat: "minimal"
-});
 
 const fastify: FastifyInstance = Fastify({
   logger: true
@@ -57,7 +53,7 @@ await fastify.listen({ port: 3000 , host: "0.0.0.0"}, (err, address) => {
 
   console.log("Server running on" + process.env.HOSTURL);
 
-  async function ensureAdminUser() {
+  async function ensureAdminUserExists() {
     const email = process.env.ADMIN_EMAIL!;
     const password = process.env.ADMIN_PASSWORD!;
 
@@ -69,5 +65,5 @@ await fastify.listen({ port: 3000 , host: "0.0.0.0"}, (err, address) => {
     const result = await EmailPassword.signUp("public", email, password);
     console.log("Admin user creation says:", result);
   }
-  ensureAdminUser();
+  ensureAdminUserExists();
 });

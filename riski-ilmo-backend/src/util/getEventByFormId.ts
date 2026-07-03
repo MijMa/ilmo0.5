@@ -1,5 +1,5 @@
-import { PrismaClient } from '@prisma/client';
-const prisma = new PrismaClient();
+import { prisma } from "../lib/initprisma.js"
+
 
 //For fetching a event associated with a formid and stripping 
 export const getEventByFormId = async (id: string) => {

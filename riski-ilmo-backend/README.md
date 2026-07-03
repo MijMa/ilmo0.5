@@ -16,9 +16,9 @@ Prereq: install node, pnpm, run pnpm install in the project root
 1. Creating a network, run:
 docker network create -d bridge miion-asteriski-net
 
-2. DB: initial run on project root (Includes supertokens DB creation)
+2. DB: initial run on project root (Includes supertokens DB creation, run in anything but not git bash)
 
-docker run -d --name miionpostgres --network miion-asteriski-net --env-file .env.postgres -p 5432:5432 -v .\scripts\create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql postgres:latest
+docker run -d --name miionpostgres --network miion-asteriski-net --env-file .env.postgres -p 5432:5432 -v ./scripts/create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql postgres:latest
 
 3. Supertokens initial run: Run the following command in the project root
 
@@ -31,7 +31,7 @@ than run the following for ts types based on prisma schema
 npx prisma generate
 
 5. run the following commands in project root:
-pnpm build | pnpm dev
+pnpm build | pnpm start
 
 After this, the system should be ready to accept requests from the frontend
 
@@ -53,12 +53,12 @@ docker run -d --name miionpostgres --network miion-asteriski-net --env-file .env
 
 3. Supertokens initial run: Run the following command in the project root
 
-docker run -d --name supertokens --network miion-asteriski-net -p 3567:3567 -e ENABLE_HEALTHCHECK="true" --env-file .\.env.supertokens registry.supertokens.io/supertokens/supertokens-postgresql:latest
+docker run -d --name supertokens --network miion-asteriski-net -p 3567:3567 -e ENABLE_HEALTHCHECK="true" --env-file .env.supertokens registry.supertokens.io/supertokens/supertokens-postgresql:latest
 
 4. Running the backend container
 
 docker build -t riski-ilmo-backend .
-docker run -d --name riski_ilmo_backend --network miion-asteriski-net --env-file .env -p 3000:3000 riski-ilmo-backend
+docker run -d --name riski_ilmo_backend --network miion-asteriski-net -e SUPERTOKENS_CORE_URI="http://supertokens:3567" --env-file .env -p 3000:3000 riski-ilmo-backend
 
 # CONTAINERIZED setup on the SERVER:
 

@@ -1,5 +1,5 @@
 -- CreateTable
-CREATE TABLE "public"."user" (
+CREATE TABLE "user" (
     "id" SERIAL NOT NULL,
     "name" TEXT NOT NULL,
     "email" TEXT NOT NULL,
@@ -8,7 +8,7 @@ CREATE TABLE "public"."user" (
 );
 
 -- CreateTable
-CREATE TABLE "public"."events" (
+CREATE TABLE "events" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "owner" TEXT NOT NULL,
@@ -29,7 +29,7 @@ CREATE TABLE "public"."events" (
 );
 
 -- CreateTable
-CREATE TABLE "public"."forms" (
+CREATE TABLE "forms" (
     "id" TEXT NOT NULL,
     "fields" JSONB NOT NULL,
     "eventId" TEXT NOT NULL,
@@ -38,21 +38,22 @@ CREATE TABLE "public"."forms" (
 );
 
 -- CreateTable
-CREATE TABLE "public"."participants" (
+CREATE TABLE "participants" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "answers" JSONB NOT NULL,
     "formId" TEXT NOT NULL,
     "userEmail" TEXT NOT NULL,
+    "hasAttended" BOOLEAN NOT NULL,
 
     CONSTRAINT "participants_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateIndex
-CREATE UNIQUE INDEX "user_email_key" ON "public"."user"("email");
+CREATE UNIQUE INDEX "user_email_key" ON "user"("email");
 
 -- AddForeignKey
-ALTER TABLE "public"."forms" ADD CONSTRAINT "forms_eventId_fkey" FOREIGN KEY ("eventId") REFERENCES "public"."events"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "forms" ADD CONSTRAINT "forms_eventId_fkey" FOREIGN KEY ("eventId") REFERENCES "events"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "public"."participants" ADD CONSTRAINT "participants_formId_fkey" FOREIGN KEY ("formId") REFERENCES "public"."forms"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "participants" ADD CONSTRAINT "participants_formId_fkey" FOREIGN KEY ("formId") REFERENCES "forms"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

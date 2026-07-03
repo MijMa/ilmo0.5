@@ -6,13 +6,11 @@ import { FormBase, FormBaseTypes, FormCreate, FormCreateTypes } from "../../vali
 //Note there's a centralized pattern for using Prisma with fastify.
 // This pattern makes it so that the prisma instance is only created once
 //  and can be accessed from multiple locations that might need it
-import { PrismaClient } from '@prisma/client';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '../../generated/prisma/client.js';
+import { prisma } from "../../lib/initprisma.js"
 import { getEventByFormId } from "../../util/getEventByFormId.js";
 import { verifySession } from "supertokens-node/recipe/session/framework/fastify";
 import { SessionRequest } from "supertokens-node/framework/fastify";
-
-const prisma = new PrismaClient();
 
 
 //Type definition for the body payload of create event(and form) route
@@ -26,7 +24,7 @@ interface createTypes {
 export const eventCrudRoutes = async (fastify: FastifyInstance) => {
 
   //Creates an event with its associated form
-  fastify.post<createTypes>("/create", async (request, reply) => {
+  fastify.post<createTypes>("/create", { preHandler: verifySession() }, async (request, reply) => {
 
     //Could also just use .strip() in the zod schema, to rid exess fields
     // I'll leave this abomination up for reflection
@@ -65,7 +63,7 @@ export const eventCrudRoutes = async (fastify: FastifyInstance) => {
         }
       });
 
-      reply.status(201).send(newEventnForm);
+      reply.status(201).send(newEventnForm); //(same as a return since it's fastify)
 
     } catch (err) {
       // request.log.error(err); forcing the error trough a string ruins formatting
@@ -75,7 +73,7 @@ export const eventCrudRoutes = async (fastify: FastifyInstance) => {
   });
 
   //Update an existing event
-  fastify.put<{ Body: EventBaseTypes }>("/update", async (request, reply) => {
+  fastify.put<{ Body: EventBaseTypes }>("/update", { preHandler: verifySession() }, async (request, reply) => {
     const parseResult = EventUpdate.safeParse(request.body);
     if (!parseResult.success) {
       return reply.status(400).send({ errors: parseResult.error.issues });
@@ -101,15 +99,15 @@ export const eventCrudRoutes = async (fastify: FastifyInstance) => {
   });
 
   //Delete a event, note that associated form and participants are deleted
-  fastify.delete("delete/:id", async (request, reply) => {
+  fastify.delete("delete/:id", { preHandler: verifySession() }, async (request, reply) => {
     const { id } = request.params as { id: string };
 
     try {
       const deleted = await prisma.event.delete({
         where: { id: id }
       });
-
-      return { success: true, deletedId: deleted.id };
+      return { success: true, deletedID: deleted.id };
+      
     } catch (error: any) {
       // Prisma throws if the record doesn't exist
       if (error.code === "P2025") {
@@ -117,7 +115,6 @@ export const eventCrudRoutes = async (fastify: FastifyInstance) => {
         reply.status(404).send({ error: "Event not found" });
         return;
       }
-
       console.error(error);
       reply.status(500).send({ error: error });
     }

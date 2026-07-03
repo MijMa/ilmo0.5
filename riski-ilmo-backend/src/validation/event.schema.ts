@@ -54,8 +54,6 @@ export const EventUpdate = EventBase.omit({
 }).strip();
 export type EventUpdateTypes = z.infer<typeof EventUpdate>;
 
-export const EventResponse = EventBase.extend({ id: z.string().uuid(), createdAt: z.date() });
-
 //The version of the event object that we give to user clients(non-admin)
   //The nullables are there because the database may contain missing values 
 export const EventPublic = z.object({
