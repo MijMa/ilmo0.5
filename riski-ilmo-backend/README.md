@@ -17,6 +17,7 @@ Prereq: install node, pnpm, run pnpm install in the project root
 docker network create -d bridge miion-asteriski-net
 
 2. DB: initial run on project root (Includes supertokens DB creation, run in anything but not git bash)
+If ran with git bash, a new folder is created within backend folder and supertokens table isn't created
 
 docker run -d --name miionpostgres --network miion-asteriski-net --env-file .env.postgres -p 5432:5432 -v ./scripts/create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql postgres:latest
 
@@ -47,7 +48,7 @@ Note that the prisma client must always run prisma generate after the database s
 Creating a network, run:
 docker network create -d bridge miion-asteriski-net
 
-2. DB: initial run on project root (Includes supertokens DB creation)
+2. DB: initial run on project root (Includes supertokens DB creation, run in anything but not git bash)
 
 docker run -d --name miionpostgres --network miion-asteriski-net --env-file .env.postgres -p 5432:5432 -v .\scripts\create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql postgres:latest
 

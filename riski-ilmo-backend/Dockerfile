@@ -51,10 +51,8 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 ARG DATABASE_URL="postgresql://placeholder:placeholder@localhost:5432/placeholder"
 ENV DATABASE_URL=$DATABASE_URL
 
-# Generate Prisma client
+# Generate Prisma client (Note; migrate to create tables is in separate entrypoint file)
 RUN npx prisma generate
-# now that client is generated, remove the prisma cli tool, might be inefficient way of doing things
-RUN pnpm remove prisma
 # Build TypeScript → dist/
 RUN pnpm run build
 
