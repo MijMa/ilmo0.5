@@ -1,6 +1,6 @@
-import { z } from "zod";
+import { boolean, z } from "zod";
 import { FormBase } from "./form.schema.js";
-import { makeOptionalDateSchema } from "./helpers.js";
+import { makeOptionalDateSchema, emptyStringToNumberNull, emptyStringToStringNull } from "./helpers.js";
 
 export const EventBase = z.object({
   id: z.string(), //uuid?
@@ -16,14 +16,25 @@ export const EventBase = z.object({
   // endDate: z.string().refine(val => !isNaN(Date.parse(val)), {
   //   message: "Invalid end date format",
   // }),
-  minParticipants: z.number().int().nonnegative().optional(),
-  maxParticipants: z.number().int().nonnegative().optional(),
+  maxParticipants: emptyStringToNumberNull(),
   signupStarts: makeOptionalDateSchema(),
   signupEnds: makeOptionalDateSchema(),
-  price: z.number().nonnegative().optional(),
+  price: z.preprocess(
+    value => value === "" ? null : Number(value),
+    z.number()
+      .nonnegative()
+      .refine((value) => Number.isInteger(value * 100), {
+        message: "Must have at most 2 decimal places",
+      })
+      .max(99_999_999.99)
+      .nullable(),
+  ),
+  bannerImgURL: emptyStringToStringNull().optional(),
+  hideParticipantNames: z.boolean(),
   // metaData: z.record(z.string(), z.any()),
   createdAt: z.coerce.date(),
   updatedAt: z.coerce.date(),
+
   forms: z.array(z.lazy(() => FormBase)),
 }).strict();
 export type EventBaseTypes = z.infer<typeof EventBase>;
@@ -37,11 +48,12 @@ export const EventCreate = EventBase.pick({
   place: true,
   startDate: true,
   endDate: true,
-  minParticipants: true,
   maxParticipants: true,
   signupStarts: true,
   signupEnds: true,
   price: true,
+  bannerImgURL: true,
+  hideParticipantNames: true,
   // metaData: true,
 });
 export type EventCreateTypes = z.infer<typeof EventCreate>;
@@ -64,11 +76,12 @@ export const EventPublic = z.object({
   place: z.string().nullable(),
   startDate: z.coerce.date(),
   endDate: z.coerce.date(),
-  minParticipants: z.number().int().nonnegative().nullable(),
   maxParticipants: z.number().int().nonnegative().nullable(),
   signupStarts: z.coerce.date().nullable(),
   signupEnds: z.coerce.date().nullable(),
   price: z.number().nonnegative().nullable(),
+  bannerImgURL: z.string().nullable(),
+  hideParticipantNames: boolean(),
   // createdAt: z.coerce.date(),
   // updatedAt: z.coerce.date(),
   // forms: z.array(z.lazy(() => FormBase)),

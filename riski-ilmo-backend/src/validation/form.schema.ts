@@ -9,12 +9,17 @@ export const FormBase = z.object({
       order: z.number(),
       label: z.array(z.string()),
       type: z.string(),
+      groupNumber: z.number().nullable(),
+      groupedTo: z.array(z.string()),
       validators: z.array(z.string()),
       subFields: z.array(
         z.object({
           order: z.number(),
           label: z.array(z.string()),
           type: z.string(),
+          groupNumber: z.number().nullable(),
+          groupedTo: z.array(z.string()),
+          opens: z.boolean(),
           validators: z.array(z.string()),
         })
       )
@@ -26,9 +31,7 @@ export type FormBaseTypes = z.infer<typeof FormBase>;
 
 
 export const FormCreate = FormBase.pick({
-  //eventId: true,
   fields: true,
-  eventId: true,
 });
 export type FormCreateTypes = z.infer<typeof FormCreate>;
 
