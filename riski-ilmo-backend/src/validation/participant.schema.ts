@@ -9,7 +9,7 @@ export const ParticipantBase = z.object({
   answers: z.array(
     z.object({
       order: z.number(),
-      value: z.array(z.string()),
+      value: z.array(z.string()), //Values can come as empty strings [""] = truthy
       subFields: z.array(
         z.object({
           order: z.number(),

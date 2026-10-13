@@ -1,5 +1,5 @@
 import { FastifyInstance } from "fastify";
-import { getParticipantCount } from "../../util/getParticipantCount.js";
+import { getFormsParticipantCount } from "./participant.service.js";
 import { IncomingMessage, ServerResponse } from "http";
 
 export const streamClients: Set<ServerResponse<IncomingMessage>> = new Set();
@@ -8,7 +8,7 @@ export const participantStreamRoutes = async (fastify: FastifyInstance) => {
   //Subscribe a user to a participant count stream
   fastify.get('/participantcountstream/:id', async (request, reply) => {
     const MAX_CONNECTIONS = process.env.VITE_MAX_STREAM_CONNECTIONS ?? 200;
-    if (streamClients.size >= +!MAX_CONNECTIONS) {
+    if (streamClients.size >= +MAX_CONNECTIONS) {
       reply.code(429).send('Too many connections');
       return;
     }
@@ -22,12 +22,13 @@ export const participantStreamRoutes = async (fastify: FastifyInstance) => {
     reply.raw.setHeader('Content-Type', 'text/event-stream');
     reply.raw.setHeader('Cache-Control', 'no-cache');
     reply.raw.setHeader('Connection', 'keep-alive');
-    //reply.raw.flushHeaders();
+    // reply.raw.flushHeaders();
 
     streamClients.add(reply.raw);
 
-    const count = await getParticipantCount(id);
-    reply.raw.write(JSON.stringify(count))
+    const count = await getFormsParticipantCount(id);
+    // reply.raw.write(JSON.stringify(count))
+    reply.raw.write(`data: ${JSON.stringify(count)}\n\n`); //Every message must end with 2 newlines
 
     request.raw.on("close", () => {
       streamClients.delete(reply.raw);

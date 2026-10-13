@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+//For handling invalid or empty date submissions on the backend
 export function makeOptionalDateSchema() {
   return z
     .string()
@@ -20,3 +21,16 @@ export function makeOptionalDateSchema() {
     })
     .optional();
 }
+
+//For turning empty strings to nulls and validating them as positive nubers
+export const emptyStringToNumberNull = () => {
+ return z.preprocess(
+  value => value === "" ? null : value,
+  z.number().int().nonnegative().nullable())
+};
+
+export const emptyStringToStringNull = () => {
+ return z.preprocess(
+  value => value === "" ? null : value,
+  z.string().nullable())
+};
