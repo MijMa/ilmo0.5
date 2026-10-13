@@ -1,15 +1,15 @@
 
 import "src/styles/formcreation/createorderingbounds.css";
 import { useEffect, useState } from "react";
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 import { handleShowDropLocation } from "src/handlers/visual/handleShowDropLocation";
 import { handleHideDropLocation } from "src/handlers/visual/handleHideDropLocation";
 import { reorderFields } from "src/utils/reorderFields";
 import { handleBottomDrop, handleDrop, handleUpperDrop } from "src/handlers/formHandlers/handleDrops";
 
 interface createorderingboundsprops {
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     zindex: number;
     setZindex: React.Dispatch<React.SetStateAction<number>>;
     pointerEvents: React.CSSProperties["pointerEvents"];

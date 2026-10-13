@@ -8,7 +8,7 @@ interface buttonprops {
     loading: boolean;
 }
 
-const FormButton: React.FC<buttonprops> = ({loading, ...props}) => {
+const LoadingButton: React.FC<buttonprops> = ({loading, ...props}) => {
     const [dots, setDots] = useState("");
     useEffect(() => {
         if (!loading) {
@@ -33,4 +33,4 @@ const FormButton: React.FC<buttonprops> = ({loading, ...props}) => {
     )
 }
 
-export default FormButton;
+export default LoadingButton;

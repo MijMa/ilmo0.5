@@ -5,17 +5,18 @@ import {
     handleDayChange,
     handleMonthChange,
     handleYearChange,
+	handleHourChange,
     handleMinuteChange,
     handleSecondsChange
 } from "../../handlers/formHandlers/dateChangers";
-import { tapahtuma } from "src/types/event-types";
+import { Tapahtuma } from "src/types/event-types";
 
 
 /* Huom, tapa tyypittää funktio, tyyppiobjektille pitää antaa instanssi sen käyttämästä tyypistä 
  jotta sitä voi käyttää */ 
 type DateChangeHandlerType = (
 	name: string,
-	setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
+	setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
 	refs: React.RefObject<HTMLInputElement | null>[],
 	inputRef: React.RefObject<HTMLInputElement | null>,
 	nextInputRef?: React.RefObject<HTMLInputElement | null>,
@@ -31,7 +32,7 @@ type DateChangeHandlerType = (
 export const handleDatePaste = (
 	e: React.ClipboardEvent<HTMLInputElement>,
 	name: string,
-	setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
+	setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
 	refs: React.RefObject<HTMLInputElement | null>[],
 ) => {
 
@@ -43,7 +44,7 @@ export const handleDatePaste = (
 	//Full date paste case
 	const dateArray = dateToArrayByRef(e, text); //Note: This function does most of the work
 	const changers: DateChangeHandlerType[] = 
-		[handleDayChange, handleMonthChange, handleYearChange, handleMinuteChange, handleSecondsChange];
+		[handleDayChange, handleMonthChange, handleYearChange, handleHourChange, handleMinuteChange];
 		
 	for (let i = 0; i < dateArray.length; i++) {
 		const refIteratorIndex = i + refNameIndex;

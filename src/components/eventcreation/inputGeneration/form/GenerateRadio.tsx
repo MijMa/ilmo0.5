@@ -1,21 +1,23 @@
 
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 import DragFieldButton from "../../DragFieldButton";
 import RemoveFieldButton from "../../RemoveFieldButton";
-import FormRadio from "src/components/smallUI/FormRadio";
+import FormRadio from "src/components/eventcreation/inputGeneration/form/FormRadio";
 import GenerateSubFields from "../GenerateSubFields";
-import { handleChangeFormLabel } from "src/handlers/formHandlers/2.2handleChangeFormLabel";
 import SubPlusiconURL from "assets/images/SubPlusiconSquish.svg";
 import { useToggleAddSubfieldsStore } from "src/utils/stores/ToggleAddSubfields";
 import { RequiredButton } from "../../RequiredButton";
-import { formValidate } from "src/tests&data/validation/validators";
+import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
+import { OpensButton } from "../../OpensButton";
+import { ControlGroupButton } from "../../ControlGroupButton";
+import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";
 
 type GenerateRadioProps = {
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
-    listObj: Omit<ilmoittautumislomake["fields"][0], "subFields"> & Partial<Pick<ilmoittautumislomake["fields"][0], "subFields">>,
+    listObj: | Ilmoittautumislomake["fields"][0] | Ilmoittautumislomake["fields"][0]["subFields"][0],
     labelnum: number,
     statePath: string,
     noControls?: boolean,
@@ -52,8 +54,9 @@ const GenerateRadio: React.FC<GenerateRadioProps> = ({
 
     return(
         <div className="form-input-container">
-            <label className="form-label">{"Monivalintalementin otsikkoteksti" + labelnum}
-                {!noControls && 
+            <div className="form-label-container">
+                <label className="form-label">{"Monivalintalementin otsikkoteksti " + labelnum}
+                    <p className="nappi-ikonicredit">icon credit: meaicon @flaticon.com</p>
                     <RequiredButton 
                         statePath={statePath}
                         listObj={listObj}
@@ -62,16 +65,29 @@ const GenerateRadio: React.FC<GenerateRadioProps> = ({
                         disableinputs={disableinputs}
                         validator={validators?.[0]}
                     />
-                }
-            </label>
+                </label>
+                <ControlGroupButton 
+                    path={statePath} 
+                    groupnum={listObj.groupNumber}
+                    setState={setState}
+                    disableinputs={disableinputs}
+                />
+                {("opens" in listObj && !subFields) && 
+                <OpensButton
+                    path={statePath + ".opens"}
+                    opensVal={listObj.opens}
+                    setState={setState}
+                    disableInputs={disableinputs}
+                />}
+            </div>
             <input
                 name={String(listObj.order)}
                 type={"input"}
                 className={disableinputs ? "form-label-input" : "form-label-input-readmode"}
                 value={listObj.label[0]} // First label of the group sets main label
                 onChange={(e) => {
-                    handleChangeFormLabel( statePath, e, setState)
-                    formValidate(
+                    handleChangeForm( statePath, e, setState, "0" )
+                    formValidatorMap(
                         e.target.value,
                         ["formRequired"],
                         statePath,

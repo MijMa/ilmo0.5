@@ -1,7 +1,8 @@
 import "src/styles/smallUI/admininput.css"
 import { handleChangeEvent } from "src/handlers/formHandlers/1handleChangeEvent"
-import { tapahtuma } from "src/types/event-types";
-import { formValidate } from "src/tests&data/validation/validators";
+import { Tapahtuma } from "src/types/event-types";
+import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
+import { cancelUnallowedChar } from "src/utils/cancelUnallowedChar";
 
 interface inputproptypes {
     name: string,
@@ -9,8 +10,8 @@ interface inputproptypes {
     type?: string,
     className: string,
     labelClassName?: string,
-    value: string | number,
-    setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
+    value: string | number | undefined,
+    setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
     validator?: string,
@@ -32,7 +33,7 @@ const FormInput: React.FC<inputproptypes> = ({
     validator,
     disabled,
 }) => {
-    
+
     return(
         <div className="event-input-container">
             <label className={labelClassName ? labelClassName : "form-label"}>{label}</label>
@@ -42,10 +43,11 @@ const FormInput: React.FC<inputproptypes> = ({
                 className={className}
                 value={value}
                 onChange={(e) => {
+                    if (cancelUnallowedChar(type, value)) return; //If unallowed keypress, cancel keypress
                     handleChangeEvent( e, setState ),
-                    validator && formValidate(e.target.value, [validator], name, setErrorState)
+                    validator && formValidatorMap(e.target.value, [validator], name, setErrorState)
                 }}
-                onBlur={(e) => validator && formValidate(e.target.value, [validator], name, setErrorState)}
+                onBlur={(e) => validator && formValidatorMap(e.target.value, [validator], name, setErrorState)}
                 disabled={disabled}
             />
             {(Object.keys(errorState).includes(name)) && <div className='validation-error'>{errorState[name]}</div>}

@@ -1,10 +1,10 @@
 {
   "name": "ilmo-frontend",
   "private": true,
+  "license": "UNLICENSED",
   "version": "0.5.0",
   "type": "module",
   "author": "mijma <mio.maxx@hotmail.com>",
-  "license": "MIT",
   "repository": "https://github.com/MijMa/ilmo-frontend.git",
   "packageManager": "pnpm@10.18.3",
   "scripts": {

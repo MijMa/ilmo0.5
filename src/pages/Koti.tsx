@@ -11,9 +11,6 @@ import downwardArrowURL from "assets/images/navbtn-downward.png";
 import upwardArrowURL from "assets/images/navbtn-upward-arrow.png";
 import findIconURL from "assets/images/findIcon.png";
 
-import { emptyEvent } from "src/tests&data/eventobj"
-import { emptyForm } from "src/tests&data/formobj";
-import { emptyParticipant } from "src/tests&data/participantobj";
 import { emptyEventListObj } from "src/tests&data/eventlistobj";
 import { useEffect, useState } from "react";
 import { TapahtumaLista } from "src/components/overlay/Tapahtumalista";
@@ -24,25 +21,23 @@ import { eventAmalgam } from "src/types/amalgamations";
 import { handleLogout } from "src/auth/handlers/logout";
 import { onReset } from "src/utils/onReset";
 import { createTestTableData } from "src/utils/services/createTestTabledata";
-import { osallistuja } from "src/types/participant-types";
 import { UserInfo } from "src/components/smallUI/UserInfo";
 import { fetchAdminData } from "src/utils/services/fetchAdminData";
-import { tapahtuma } from "src/types/event-types";
+import { Tapahtuma } from "src/types/event-types";
 
 
 const Koti = () => {
 	const isLocalDev = import.meta.env.VITE_ENVIRONMENT === "localdev";
 	const isDev = import.meta.env.VITE_ENVIRONMENT === "development";
-	const [allEvents, setAllEvents] = useState<tapahtuma[]>([]);
+	const [allEvents, setAllEvents] = useState<Tapahtuma[]>([]);
 	const [tapahtumaListat, setTapahtumaListat] = useState<eventAmalgam | null>(emptyEventListObj);
-	const [currentEventState, setCurrentEvent] = useState(emptyEvent);
-	const [currentFormState, setCurrentForm] = useState(emptyForm);
-	const [currentParticipantState, setCurrentParticipants] = useState<osallistuja[]>([emptyParticipant]);
-	const [currentErrorState, setCurrentErrorState] = useState<Record<string, any>>([]);
+	
+	const [overlayVisible, setOverlayVisible] = useState(false);
+	const [clickedEvent, setClickedEvent] = useState<string>(); //Tracks most recently clicked event id to not add multiples
+	const [clickedEvents, setClickedEvents] = useState<Tapahtuma[]>([]); //Storage for modified events within the session
 	const [searchItem, setSearchItem] = useState("");
 	const [showCreation, setShowCreation] = useState<boolean>(false);
 	const [showSearchbar, setShowSearchbar] = useState<boolean>(false);
-	const [overlayvisible, setOverlayVisible] = useState(false);
 	const [dropdownactive, setDropdownactive] = useState(false);
 	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const searchTerm = e.target.value;
@@ -56,18 +51,13 @@ const Koti = () => {
 	return (
 		<main className="landing">
 			{
-				overlayvisible ?
+				overlayVisible ?
 				<Overlay
-					overlayvisible={overlayvisible}
+					overlayVisible={overlayVisible}
 					setOverlay={setOverlayVisible}
-					currentEventState={currentEventState}
-					setCurrentEventState={setCurrentEvent}
-					currentFormState={currentFormState}
-					setCurrentFormState={setCurrentForm}
-					currentParticipantState={currentParticipantState}
-					setCurrentParticipantState={setCurrentParticipants}
-					currentErrorState={currentErrorState}
-					setCurrentErrorState={setCurrentErrorState}
+					clickedEvent={clickedEvent}
+					clickedEvents={clickedEvents}
+					setClickedEvents={setClickedEvents}
 					onUpdate={() => fetchAdminData(setAllEvents, setTapahtumaListat, isLocalDev)}
 				/>
 				: null
@@ -194,9 +184,8 @@ const Koti = () => {
 								hakusana={searchItem}
 								tapahtumat={allEvents}
 								setOverlay={setOverlayVisible}
-								setCurrentEvent={setCurrentEvent}
-								setCurrentForm={setCurrentForm}
-								setCurrentParticipants={setCurrentParticipants}
+								setClickedEvent={setClickedEvent}
+								setClickedEvents={setClickedEvents}
 							/>
 						</div>
 					}
@@ -206,9 +195,8 @@ const Koti = () => {
 							<TapahtumaLista 
 								tapahtumat={tapahtumaListat?.newEvents ?? null} 
 								setOverlay={setOverlayVisible}
-								setCurrentEvent={setCurrentEvent}
-								setCurrentForm={setCurrentForm}
-								setCurrentParticipants={setCurrentParticipants}
+								setClickedEvent={setClickedEvent}
+								setClickedEvents={setClickedEvents}
 							/>
 					</div>
 					
@@ -217,9 +205,8 @@ const Koti = () => {
 							<TapahtumaLista 
 								tapahtumat={tapahtumaListat?.upcomingEvents ?? null} 
 								setOverlay={setOverlayVisible}
-								setCurrentEvent={setCurrentEvent}
-								setCurrentForm={setCurrentForm}
-								setCurrentParticipants={setCurrentParticipants}
+								setClickedEvent={setClickedEvent}
+								setClickedEvents={setClickedEvents}
 							/>
 					</div>
 					<div className="mainitem">
@@ -227,9 +214,8 @@ const Koti = () => {
 							<TapahtumaLista 
 								tapahtumat={tapahtumaListat?.pastEvents ?? null}
 								setOverlay={setOverlayVisible}
-								setCurrentEvent={setCurrentEvent}
-								setCurrentForm={setCurrentForm}
-								setCurrentParticipants={setCurrentParticipants}
+								setClickedEvent={setClickedEvent}
+								setClickedEvents={setClickedEvents}
 							/>
 					</div>
 				</div>

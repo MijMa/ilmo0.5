@@ -2,29 +2,33 @@ import "src/styles/overlay/overlay_participantview.css"
 import FormButton from "../smallUI/FormButton";
 import { useState } from "react";
 import { handleEditParticipants } from "src/handlers/network-handlers/handleEditParticipants";
-import { osallistuja } from "src/types/participant-types";
+import { Osallistuja } from "src/types/participant-types";
 import CreateParticipantsList from "./CreateParticipantsList";
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 import { OverlayActionsHeader } from "./OverlayActionsHeader";
+import { ConfirmationPopup } from "../smallUI/ConfirmationPopup";
+import { handleDeleteParticipant } from "src/handlers/network-handlers/handleDeleteParticipant";
 
 interface participantviewprops {
-    currentFormState: ilmoittautumislomake;
-    currentParticipantState: osallistuja[];
-    setCurrentParticipantState: React.Dispatch<React.SetStateAction<osallistuja[]>>;
+    closeOverlay: () => void;
+    updateClickedEvents: () => void;
+    currentFormState: Ilmoittautumislomake;
+    currentParticipantState: Osallistuja[];
+    setCurrentParticipantState: React.Dispatch<React.SetStateAction<Osallistuja[]>>;
     currentErrorState: Record<string, any>;
     setCurrentErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>;
-    setOverlay: React.Dispatch<React.SetStateAction<boolean>>;
     onUpdate: () => Promise<void>;
 }
 
 const ParticipantView: React.FC<participantviewprops> = ({ 
+        closeOverlay, //update event state to clicked events and close overlay
+        updateClickedEvents, //reset clicked events and close
         currentFormState,
         currentParticipantState,
         setCurrentParticipantState,
         currentErrorState,
         setCurrentErrorState,
-        setOverlay,
-        onUpdate
+        onUpdate,
     }) => {
 
     const [editToggle, setEditToggle] = useState(false);
@@ -33,16 +37,32 @@ const ParticipantView: React.FC<participantviewprops> = ({
         setEditToggle(!editToggle);
         setDisableToggle(!disableToggle);
     }
+    //Practically unused as ilmoittautuminen needs this for showing errors, overlay does not, might need in the future TODO
     const [hasSubmitted, setHasSubmitted] = useState<boolean | undefined>(undefined);
+    const [selectedParticipantID, setSelectedParticipantID] = useState<string>();
     
     return (
         <>
             <div className="participant-overlay-container-inner">
                 <OverlayActionsHeader
-                    setOverlay={setOverlay}
+                    closeOverlay={() => closeOverlay()}
                     editToggle={editToggle}
                     handleEditClick={handleEditClick}
                     noButtons={true}
+                />
+                <ConfirmationPopup
+                    popupText="Haluatko todella poistaa osallistujan tapahtumasta?"
+                    isVisible={!!selectedParticipantID}
+                    setPopupVisible={setSelectedParticipantID}
+                    hasButtons={true}
+                    yesOnclick={async () => {
+                        if (!selectedParticipantID) return //Handles null and undefined
+                        const participantResponse = await handleDeleteParticipant(
+                            selectedParticipantID);
+                        if (participantResponse.participants) { //only success returns participants list
+                            setCurrentParticipantState(participantResponse.participants);
+                        }
+                    }}
                 />
                 <div className="participant-overlay-middle">
                     <CreateParticipantsList
@@ -54,21 +74,30 @@ const ParticipantView: React.FC<participantviewprops> = ({
                         disableinputs={disableToggle}
                         hasSubmitted={hasSubmitted}
                         setHasSubmitted={setHasSubmitted}
+                        setSelectedParticipantID={setSelectedParticipantID}
                     />
                 </div>
                 <div className="overlay-button-spacer">
                     <FormButton
+                        className="form-button form-button-green"
                         buttontext="Lähetä"
                         onClick={async () => {
-                            handleEditParticipants(currentParticipantState, currentFormState);
-                            try {
-                                //Here's a possibility to invoke loading spinners and such
-                                await onUpdate();
-                            } catch (err) {
-                                console.error("Update failed", err);
+                            if ((Object.entries(currentErrorState).length === 0) === false) {
+                                return;
+                            }
+                            //should I await this? updates the backend data
+                            const editreturn = await handleEditParticipants(currentParticipantState, currentFormState);
+                            if (editreturn.success) {
+                                try {
+                                    setCurrentParticipantState(editreturn.data); //im not sure about this line
+                                    updateClickedEvents();
+                                    //Here's a possibility to invoke loading spinners and such
+                                    onUpdate(); //this fetches the frontend event lists
+                                } catch (err) {
+                                    console.error("Update failed", err);
+                                }
                             }
                         }}
-                        className="form-button form-button-green"
                     />
                 </div>
             </div>

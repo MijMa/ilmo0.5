@@ -5,8 +5,8 @@ import initialEventState from "src/tests&data/initialEventState";
 import initialFormState from "src/tests&data/initialFormState"
 import { initParticipantNameData } from "src/tests&data/testData/participantNameData";
 import { emptyParticipant } from "src/tests&data/participantobj";
-import initParticipant from "src/components/ilmoittautuminen/initialParticipantState";
-import { osallistuja } from "src/types/participant-types";
+import initParticipant from "src/tests&data/initialParticipantState";
+import { Osallistuja } from "src/types/participant-types";
 import { establishpantCountStream } from "src/handlers/network-handlers/stream/setStreamParticipants";
 
 type FetchEventDataArgs = (
@@ -14,11 +14,10 @@ type FetchEventDataArgs = (
     devmode?: string,
 ) => {
     data: FetchEventDataReturn | undefined,
-    setData: React.Dispatch<React.SetStateAction<FetchEventDataReturn | undefined>>,
-    participantState: osallistuja,
-    setParticipantState: React.Dispatch<React.SetStateAction<osallistuja>>,
+    participantState: Osallistuja,
+    setParticipantState: React.Dispatch<React.SetStateAction<Osallistuja>>,
     loading: boolean,
-    error: any
+    // error: any //For displaying errors, likely won't be used, removed from return
 };
 
 //Hook used by ilmoittautuminen page to fetch all the data it requires to load the page and
@@ -27,7 +26,7 @@ export const useFetchEventData: FetchEventDataArgs = (formId, devmode) => {
 
     const [loading, setLoading] = useState(true);
     const [data, setData] = useState<FetchEventDataReturn>();
-    const [participantState, setParticipantState] = useState<osallistuja>(emptyParticipant);
+    const [participantState, setParticipantState] = useState<Osallistuja>(emptyParticipant);
     const [error, setError] = useState<Error|null>(null);
     const baseparticipant = window.structuredClone(emptyParticipant);
 
@@ -62,18 +61,17 @@ export const useFetchEventData: FetchEventDataArgs = (formId, devmode) => {
                     let  y = 0;
                     for (let i = 0; i < eventdata.formData.fields.length; i++) {
                         //If we're looking at a form field which is not a header/div, push a new cell into answers
+                        //The point is to leave titles and headers out of the pstate, they don't represent answer data
                         if (eventdata.formData.fields[i].type !== "header" && eventdata.formData.fields[i].type !== "div") {
-                            baseparticipant.answers.push({order: y, value: [""], subFields: []})
+                            baseparticipant.answers.push({order: y, value: "", subFields: []})
                             //Subfield push part if there's subfields in formstate
                             if (eventdata.formData.fields[i].subFields.length > 0) {
                                 const currSubfields = eventdata.formData.fields[i].subFields;
                                 for(let i2 = 0; i2 < currSubfields.length; i2++) {
-                                    baseparticipant.answers[y].subFields.push({order: i2, value: [""]})
+                                    baseparticipant.answers[y].subFields.push({order: i2, value: ""})
                                 }                        
                             }
                             y++
-                        } else {
-                            y--
                         }
                     }
                 }
@@ -95,5 +93,5 @@ export const useFetchEventData: FetchEventDataArgs = (formId, devmode) => {
     }, [formId]);
 
 
-    return { data, setData, participantState, setParticipantState, loading, error };
+    return { data, participantState, setParticipantState, loading };
 };

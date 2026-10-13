@@ -9,15 +9,15 @@ import initialEventState from "../../tests&data/initialEventState.ts"
 import initialFormState from "../../tests&data/initialFormState.ts"
 import InfoMessage from "../smallUI/InfoMessage.tsx"
 import ButtonView from "./ButtonView.tsx"
-import { tapahtuma } from "src/types/event-types.ts"
-import { ilmoittautumislomake } from "src/types/form-types.ts"
+import { Tapahtuma } from "src/types/event-types.ts"
+import { Ilmoittautumislomake } from "src/types/form-types.ts"
 import EventCreationFields from "./EventCreationFields.tsx"
 
 /* Napista siirtymisen skaalautuvuus pitää olla suhteellinen
     Ensimmäisen elementin kokoon */
 const EventCreation = () => {
-    const [initEventState, setEventState] = useState<tapahtuma>(initialEventState);
-    const [initFormState, setFormState] = useState<ilmoittautumislomake>(initialFormState);
+    const [initEventState, setEventState] = useState<Tapahtuma>(initialEventState);
+    const [initFormState, setFormState] = useState<Ilmoittautumislomake>(initialFormState);
     const [errorState, setErrorState] = useState<Record<string, any>>({});
     const [formCreationView, setFCView] = useState(1);
     const [formLink, setFormLink] = useState("");

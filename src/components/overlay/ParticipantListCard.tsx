@@ -1,23 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { handleChangeState } from "src/handlers/formHandlers/handleChangeState";
 import { handleSetAttended } from "src/handlers/network-handlers/handleSetAttended";
-import FormCheckbox from "../smallUI/FormCheckbox";
+import FormCheckbox from "../eventcreation/adminInputs/FormCheckbox";
 import FormButton from "../smallUI/FormButton";
 
 import deleteIconURL from "assets/images/deleteicon.svg";
-import { osallistuja } from "src/types/participant-types";
+import { Osallistuja } from "src/types/participant-types";
 import { useAttendanceStore } from "src/utils/stores/AttendanceStore";
-import { ConfirmationPopup } from "../smallUI/ConfirmationPopup";
-import { handleDeleteParticipant } from "src/handlers/network-handlers/handleDeleteParticipant";
-
 
 interface ParticipantListCardProps {
     keyindex: number;
-    participant: osallistuja;
-    setCurrentParticipantState: React.Dispatch<React.SetStateAction<osallistuja[]>>;
+    participant: Osallistuja;
+    setCurrentParticipantState: React.Dispatch<React.SetStateAction<Osallistuja[]>>;
     openItems: number[];
     handleToggle: (index: number) => void;
     disableinputs: boolean;
+    setSelectedParticipantID: React.Dispatch<React.SetStateAction<string | undefined>>
 };
 
 const ParticipantListCard: React.FC<ParticipantListCardProps> = ({
@@ -26,35 +24,26 @@ const ParticipantListCard: React.FC<ParticipantListCardProps> = ({
     setCurrentParticipantState,
     openItems,
     handleToggle,
-    disableinputs
+    disableinputs,
+    setSelectedParticipantID
 }) => {
 
     const [requestSent, setRequestSent] = useState(false); 
     const [requestFail, setRequestFail] = useState(false);
-    const [popupVisible, setPopupVisible] = useState(false);
 
-    //using stored function in AttendanceStore.ts
-    const beforeChecked = useAttendanceStore((state) => state.isInList(participant.id))
-    if (!!beforeChecked) { //if the object exists
-        setRequestSent(beforeChecked.requestSent); //Take the object's attendance statuses and set them to state
-        setRequestFail(beforeChecked.requestFail);
-    }
+    //if the object exists, aka has been modified within this session,
+    // take the object's attendance statuses and set them to state, 
+    // so that the colour coded statuses of requests can be shown
+    const beforeChecked = useAttendanceStore((state) => state.isInList(participant.id)); //using a stored function
+    useEffect( ()=> {
+        if (!!beforeChecked) {
+            setRequestSent(beforeChecked.requestSent);
+            setRequestFail(beforeChecked.requestFail);
+        }
+    }, [])
 
     return (
         <div className="form-input-container-participants" onClick={() => handleToggle(keyindex)}>
-            <ConfirmationPopup
-                popupText="Haluatko todella poistaa osallistujan tapahtumasta?"
-                isVisible={popupVisible}
-                setPopupVisible={setPopupVisible}
-                hasButtons={true}
-                yesOnclick={async () => {
-                    const participantResponse = await handleDeleteParticipant(
-                        participant.id);
-                    if (participantResponse.participants) { //only success returns participants list
-                        setCurrentParticipantState(participantResponse.participants);
-                    }
-                }}
-            />
             <div className="participant-index">{keyindex+1}</div>
             <div className="participant-item-container participantinfo-arrow-container">
                 <div className={`arrow`}>
@@ -74,10 +63,10 @@ const ParticipantListCard: React.FC<ParticipantListCardProps> = ({
             <div className="participant-item-container participantinfo-buttons-container leftborder">
                 <div className={"participantinfo-div"}>
                     <FormButton 
-                        onClick={() => {
-                            setPopupVisible((prev) => !prev);
-                        }}
                         className="small-paddedbutton form-button-red"
+                        onClick={() => {
+                            setSelectedParticipantID(participant.id);
+                        }}
                         disabled={disableinputs}
                     >
                         <img src={deleteIconURL} className="buttonicon-overlay"></img>
@@ -90,13 +79,13 @@ const ParticipantListCard: React.FC<ParticipantListCardProps> = ({
                         }
                         size="big"
                         value={participant.hasAttended}
-                        setValue={(CheckboxBoolean: boolean) => {
+                        setValue={(CheckboxBoolean: boolean) => { //sets attended status to local state
                             handleChangeState(
                                 "participant." + keyindex + ".hasAttended",
                                 CheckboxBoolean,
                                 setCurrentParticipantState)
                         }}
-                        onChange={(CheckboxBoolean: boolean) => {
+                        onChange={(CheckboxBoolean: boolean) => { //sends attended status to server(and visual)
                             setRequestSent(true);
                             useAttendanceStore.getState().setList(
                                 {participantId: participant.id, requestSent: true}

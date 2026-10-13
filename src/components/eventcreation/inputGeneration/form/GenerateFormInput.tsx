@@ -3,20 +3,24 @@ import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";
 import RemoveFieldButton from "../../RemoveFieldButton";
 import "src/styles/smallUI/admininput.css"
 import DragFieldButton from "../../DragFieldButton";
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 import GenerateSubFields from "../GenerateSubFields";
 import SubPlusiconURL from "assets/images/SubPlusiconSquish.svg";
 import { useToggleAddSubfieldsStore } from "src/utils/stores/ToggleAddSubfields";
-import { formValidate } from "src/tests&data/validation/validators";
+import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
 import { RequiredButton } from "../../RequiredButton";
-
+import { OpensButton } from "../../OpensButton";
+import { ControlGroupButton } from "../../ControlGroupButton";
 
 type GenerateFormInputProps = {
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
-    listObj: Omit<ilmoittautumislomake["fields"][0], "subFields"> & Partial<Pick<ilmoittautumislomake["fields"][0], "subFields">>,
+    //Here we construct the type so that subfields is optional.
+    //This is essentially a hack, as a wider state obj property structure would cover both objects
+    //refer to form-types for a clearer picture
+    listObj: | Ilmoittautumislomake["fields"][0] | Ilmoittautumislomake["fields"][0]["subFields"][0],
     labelnum: number,
     statePath: string,
     noControls?: boolean,
@@ -30,7 +34,7 @@ type GenerateFormInputProps = {
 };
 
 
-const GenerateAdminInput: React.FC<GenerateFormInputProps> = ({
+const GenerateFormInput: React.FC<GenerateFormInputProps> = ({
     state, 
     setState,
     errorState,
@@ -38,14 +42,14 @@ const GenerateAdminInput: React.FC<GenerateFormInputProps> = ({
     listObj,
     labelnum,
     statePath,
-    noControls,
+    noControls, //If true, things like drag, delete, addsubfield buttons disappear
     disableinputs,
+    subFields,
+    validators,
     setZindex = () => {},
     setPointerEvents = () => {},
     setDraggedIndex = () => {},
     handleBlur = () => {},
-    subFields,
-    validators,
 }) => {
 
     const enabled = useToggleAddSubfieldsStore(state => state.enabled);
@@ -53,17 +57,29 @@ const GenerateAdminInput: React.FC<GenerateFormInputProps> = ({
 
     return(
         <div className="form-input-container" key={labelnum}>
-            <label className="form-label">{"Syötekentän otsikkoteksti " + labelnum}
-                <p className="nappi-ikonicredit">icon credit: meaicon @flaticon.com</p>
-                <RequiredButton 
-                    statePath={statePath}
-                    listObj={listObj}
-                    state={state}
+            <div className="form-label-container">
+                <label className="form-label">{"Syötekentän otsikkoteksti " + labelnum}
+                    <p className="nappi-ikonicredit">icon credit: meaicon @flaticon.com</p>
+                    <RequiredButton 
+                        statePath={statePath}
+                        listObj={listObj}
+                        state={state}
+                        setState={setState}
+                        disableinputs={disableinputs}
+                        validator={validators?.[0]}
+                    />
+                </label>
+                <ControlGroupButton 
+                    path={statePath} 
+                    groupnum={listObj.groupNumber} 
                     setState={setState}
                     disableinputs={disableinputs}
-                    validator={validators?.[0]}
                 />
-            </label>
+                {("opens" in listObj && !subFields) && 
+                <OpensButton 
+                    path={statePath + ".opens"} opensVal={listObj.opens} setState={setState} disableInputs={disableinputs}
+                />}
+            </div>
             <div className="createfields-container">
                 {(noControls || !subFields) ? <></> :
                     <DragFieldButton
@@ -82,7 +98,7 @@ const GenerateAdminInput: React.FC<GenerateFormInputProps> = ({
                     value={listObj.label}
                     onChange={(e) => {
                         handleChangeForm(statePath, e, setState )
-                        formValidate( //Validoidaan että admin laittaa otsikot kenttiin
+                        formValidatorMap( //Validoidaan että admin laittaa otsikot kenttiin
                             e.target.value,
                             ["formRequired"],
                             statePath,
@@ -124,8 +140,12 @@ const GenerateAdminInput: React.FC<GenerateFormInputProps> = ({
                     }
                     role="button"
                     onClick={() => {
-                        useToggleAddSubfieldsStore.getState().toggle();
-                        useToggleAddSubfieldsStore.getState().setOrder(listObj.order);
+                        if (toggledOrder !== listObj.order && enabled) { //if clicking new button while enabled
+                            useToggleAddSubfieldsStore.getState().setOrder(listObj.order); //only set target
+                        } else {
+                            useToggleAddSubfieldsStore.getState().toggle();
+                            useToggleAddSubfieldsStore.getState().setOrder(listObj.order);
+                        }
                     }}
                 >
                     <img src={SubPlusiconURL} className="addsubfield-icon"></img>
@@ -135,4 +155,4 @@ const GenerateAdminInput: React.FC<GenerateFormInputProps> = ({
     )
 }
 
-export default GenerateAdminInput;
+export default GenerateFormInput;

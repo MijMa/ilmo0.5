@@ -2,17 +2,17 @@ import { handleFetchForm } from "src/handlers/network-handlers/fetch/handleFetch
 import { handleFetchNames } from "src/handlers/network-handlers/fetch/handleFetchNames";
 import { handleFetchParticipantCount } from "src/handlers/network-handlers/fetch/handleFetchParticipantCount";
 import { handleFetchSignupEvent } from "src/handlers/network-handlers/fetch/handleFetchSignupEvent";
-import { tapahtuma } from "src/types/event-types";
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Tapahtuma } from "src/types/event-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 
 type FetchEventData = (
-	formId: string,
+	formId: string, //This is actually eventid
 	signal?: AbortSignal
 ) => Promise<FetchEventDataReturn>;
 
 export type FetchEventDataReturn = {
-	eventData: tapahtuma | null,
-	formData: ilmoittautumislomake | null,
+	eventData: Tapahtuma | null,
+	formData: Ilmoittautumislomake | null,
 	participantCount: (number | null)[],
 	participantNames: { name: string }[] | null,
 };

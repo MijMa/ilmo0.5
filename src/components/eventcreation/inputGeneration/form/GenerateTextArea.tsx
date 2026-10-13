@@ -1,18 +1,20 @@
 import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 import RemoveFieldButton from "../../RemoveFieldButton";
 import DragFieldButton from "../../DragFieldButton";
 import GenerateSubFields from "../GenerateSubFields";
 import { RequiredButton } from "../../RequiredButton";
-import { formValidate } from "src/tests&data/validation/validators";
+import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
+import { ControlGroupButton } from "../../ControlGroupButton";
+import { OpensButton } from "../../OpensButton";
 
 
 type GenerateTextAreaProps = {
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
-    listObj: Omit<ilmoittautumislomake["fields"][0], "subFields"> & Partial<Pick<ilmoittautumislomake["fields"][0], "subFields">>,
+    listObj: | Ilmoittautumislomake["fields"][0] | Ilmoittautumislomake["fields"][0]["subFields"][0],
     labelnum: number,
     statePath: string,
     noControls?: boolean,
@@ -45,17 +47,27 @@ const GenerateTextArea: React.FC<GenerateTextAreaProps> = ({
 
     return(
         <div className="form-input-container">
-            <label className="form-label">{"Ison syötekentän otsikkoteksti " + labelnum}
-                {!noControls && 
+            <div className="form-label-container">
+                <label className="form-label">{"Ison syötekentän otsikkoteksti " + labelnum}
+                    <p className="nappi-ikonicredit">icon credit: meaicon @flaticon.com</p>
                     <RequiredButton 
                         statePath={statePath}
                         listObj={listObj}
                         state={state}
                         setState={setState}
+                        disableinputs={disableinputs}
                         validator={validators?.[0]}
                     />
-                }
-            </label>                           
+                </label>
+                <ControlGroupButton 
+                    path={statePath} 
+                    groupnum={listObj.groupNumber} 
+                    setState={setState}
+                    disableinputs={disableinputs}
+                />
+                {("opens" in listObj && !subFields) && 
+                <OpensButton path={statePath + ".opens"} opensVal={listObj.opens} setState={setState} disableInputs={disableinputs}/>}
+            </div>                        
             <div className="createfields-container">
                 {(noControls || !subFields) ? <></> :
                     <DragFieldButton
@@ -73,7 +85,7 @@ const GenerateTextArea: React.FC<GenerateTextAreaProps> = ({
                     value={listObj.label}
                     onChange={(e) => {
                         handleChangeForm(statePath, e, setState )
-                        formValidate(
+                        formValidatorMap(
                             e.target.value,
                             ["formRequired"],
                             statePath,

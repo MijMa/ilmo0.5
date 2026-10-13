@@ -1,0 +1,66 @@
+import { useState } from "react";
+import { handleCreateSignup } from "src/handlers/network-handlers/handleCreateSignup";
+import { Osallistuja } from "src/types/participant-types";
+import { clearParticipantValues } from "../recursiveNonsense/clearParticipantValues";
+import { Ilmoittautumislomake } from "src/types/form-types";
+import { IlmoittautumisError } from "src/types/networkErrors/ilmoittautumisError";
+
+type useParticipantSubmit = (
+    participantState: Osallistuja,
+    setParticipantState: React.Dispatch<React.SetStateAction<Osallistuja>>,
+    formData: Ilmoittautumislomake | null | undefined,
+    errorState: Record<string, any>,
+) => {
+    requestError: IlmoittautumisError,
+    hasSignedUp: boolean,
+    setHasSignedUp: React.Dispatch<React.SetStateAction<boolean>>,
+    hasSubmitted: boolean | undefined,
+    submitAttempts: number,
+    handleSubmit: () => Promise<void>,
+};
+
+export const useParticipantSubmit: useParticipantSubmit = (
+    participantState, setParticipantState, formData, errorState
+) => {
+    const [requestError, setRequestError] = useState({status: 0, message: ""});
+    //Has the user successfully signed up?
+    const [hasSignedUp, setHasSignedUp] = useState<boolean>(false);
+    //Has the user tried to submit the form?
+    const [hasSubmitted, setHasSubmitted] = useState<boolean | undefined>(undefined);
+    const [submitAttempts, setSubmitAttempts] = useState<number>(0);
+
+    //Sets a bunch of setters and submits participantstate
+    const handleSubmit = (async () => {
+        try {
+            if (formData === null || formData === undefined) return; //mostly ts error guard, better ways needed
+            setHasSubmitted(true);
+            setSubmitAttempts((prev) => (prev+1));
+            if ((Object.entries(errorState).length === 0) === false) {
+                return; // fast return if errors exist
+            }
+            await handleCreateSignup(
+                formData,
+                participantState,
+            );
+            setHasSignedUp(true);
+            setHasSubmitted(undefined);
+            setSubmitAttempts(0);
+            //clear participant values from form after successful request
+            setParticipantState && setParticipantState(prev => clearParticipantValues(prev));
+
+        } catch (error: any) {
+            console.log("error is: ", error);
+            setHasSignedUp && setHasSignedUp(false);
+            setRequestError(error);
+        }
+    })
+
+    return {
+        requestError,
+        hasSignedUp,
+        setHasSignedUp,
+        hasSubmitted,
+        submitAttempts,
+        handleSubmit,
+    };
+}

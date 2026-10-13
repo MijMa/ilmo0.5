@@ -1,16 +1,16 @@
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 import DragFieldButton from "../../DragFieldButton";
 import RemoveFieldButton from "../../RemoveFieldButton";
 import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";
 import GenerateSubFields from "../GenerateSubFields";
-import { formValidate } from "src/tests&data/validation/validators";
+import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
 
 type GenerateHeaderProps = {
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
-    listObj: Omit<ilmoittautumislomake["fields"][0], "subFields"> & Partial<Pick<ilmoittautumislomake["fields"][0], "subFields">>,
+    listObj: | Ilmoittautumislomake["fields"][0] | Ilmoittautumislomake["fields"][0]["subFields"][0],
     labelnum: number,
     statePath: string,
     noControls?: boolean,
@@ -63,7 +63,7 @@ const GenerateHeader: React.FC<GenerateHeaderProps> = ({
                     value={listObj.label}
                     onChange={(e) => {
                         handleChangeForm( statePath, e, setState )
-                        formValidate( //Validoidaan että admin laittaa otsikot kenttiin
+                        formValidatorMap( //Validoidaan että admin laittaa otsikot kenttiin
                             e.target.value,
                             ["formRequired"],
                             statePath,

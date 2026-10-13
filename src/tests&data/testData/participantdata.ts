@@ -1,7 +1,7 @@
-import { osallistuja } from "src/types/participant-types";
+import { Osallistuja } from "src/types/participant-types";
 
 //State object that represents event participant's signup data
-const exampleParticipant1: osallistuja = {
+const exampleParticipant1: Osallistuja = {
     id: "",
     formId: "01",
     name: "Seppo Sähkömies",
@@ -26,7 +26,7 @@ const exampleParticipant1: osallistuja = {
     ],
 };
 
-const exampleParticipant2: osallistuja = {
+const exampleParticipant2: Osallistuja = {
     id: "",
     formId: "01",
     name: "Seppo Sihimies",
@@ -51,7 +51,7 @@ const exampleParticipant2: osallistuja = {
     ],
 };
 
-const exampleParticipant3: osallistuja = {
+const exampleParticipant3: Osallistuja = {
     id: "",
     formId: "01",
     name: "Seppo Suhimies",
@@ -76,7 +76,7 @@ const exampleParticipant3: osallistuja = {
     ],
 };
 
-const exampleParticipant4: osallistuja = {
+const exampleParticipant4: Osallistuja = {
     id: "",
     formId: "01",
     name: "Seppo Sähkömies",
