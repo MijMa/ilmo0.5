@@ -3,6 +3,8 @@ import "src/styles/smallUI/formcheckbox.css";
 
 interface checkboxprops {
     label?: string,
+    containerClasses?: string;
+    labelClasses?: string,
     className?: string,
     size?: "default" | "small" | "big",
     value?: boolean,
@@ -13,6 +15,8 @@ interface checkboxprops {
 
 const FormCheckbox: React.FC<checkboxprops> = ({
     label,
+    containerClasses,
+    labelClasses,
     className,
     size,
     value,
@@ -30,24 +34,23 @@ const FormCheckbox: React.FC<checkboxprops> = ({
 
     return (
         <div>
-            <div className="checkbox-div">
+            <div className={containerClasses + " checkbox-div"}>
                 <input
                     type="checkbox"
                     className={classes + " clear-checkbox"}
-                    //value={value === false ? "false" : "true"} //Don't use this, confuses usage, use target.checked for checkbox
+                    // value={value === false ? "false" : "true"} //Don't use this, confuses usage, use target.checked for checkbox
                     checked={value}
                     onPointerDown={(e) => e.stopPropagation()}
                     onClick={(e) => e.stopPropagation()}
                     onChange={(e) => {
                         const valAfterChange = e.target.checked;
-                        console.log("Behold, I run", setValue, onChange, value, valAfterChange);
                         //This is in danger of becoming callback hell levels of unreadable, took me a while to get it
                         setValue && setValue(valAfterChange); //invert the controlled value after click
                         onChange ? onChange(valAfterChange) : {}; //pass orig func args + e
                     }}
                     disabled={disabled}
                 />
-                {label && <label className="checkbox-label">{label}</label>}
+                {label && <label className={labelClasses + " checkbox-label"}>{label}</label>}
             </div>
         </div>
     )

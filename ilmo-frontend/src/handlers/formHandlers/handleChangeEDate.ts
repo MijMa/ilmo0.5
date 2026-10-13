@@ -1,10 +1,10 @@
-import { tapahtuma } from "src/types/event-types";
+import { Tapahtuma } from "src/types/event-types";
 
 
 type HandleChangeEvent = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-    state: tapahtuma,
-    setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
+    state: Tapahtuma,
+    setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
 ) => void;
 
 // UTC → Helsinki for display, apply time shift and formatting

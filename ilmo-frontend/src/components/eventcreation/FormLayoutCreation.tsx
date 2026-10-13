@@ -1,11 +1,11 @@
 import "src/styles/formcreation/eventcreation.css"
 import FormConstruction from "src/components/eventcreation/FormConstruction";
 import AddFields from "./AddFields";
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 
 interface LayoutCreationprops {
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     errorState: Record<string, any>;
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>}
 

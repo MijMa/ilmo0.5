@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import CreateEditableFields from 'src/components/eventcreation/CreateEditableFields';
 import CreateOrderingBounds from 'src/components/eventcreation/CreateOrderingBounds';
-import { ilmoittautumislomake } from 'src/types/form-types';
-import { mouseLeaveReset } from 'src/utils/mouseLeaveReset';
+import { Ilmoittautumislomake } from 'src/types/form-types';
+
 
 interface formconstructionprops {
-    state: ilmoittautumislomake;
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>;
+    state: Ilmoittautumislomake;
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>;
     errorState: Record<string, any>;
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>
 }
@@ -17,7 +17,7 @@ const FormConstruction: React.FC<formconstructionprops> = ({state, setState, err
     const [zindex, setZindex] = useState<number>(-1);
     const [pointerEvents, setPointerEvents] = useState<React.CSSProperties["pointerEvents"]>("none");
     const [draggedIndex, setDraggedIndex] = useState<number | undefined>(undefined);
-    const handleBlur = () => mouseLeaveReset(setZindex); //Original function reference for efficient cleanup
+    const handleBlur = () => setZindex(-1);
 
     return(
         <>

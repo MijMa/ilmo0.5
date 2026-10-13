@@ -1,6 +1,6 @@
 //Tää event-types paketti pitää joskus ladata tähän(package.json ja sieltä eventsignup_backend-types)
 
-export type osallistuja = components['participantDto'];
+export type Osallistuja = components['participantDto'];
 
 //Huom, lähettäessä tapahtumia, ID kentät voivat olla nullia, backendissa eivät
 export interface components {
@@ -12,10 +12,10 @@ export interface components {
         hasAttended: boolean;
         answers: {
             order: number;
-            value: string[];
+            value: string;
             subFields: {
                 order: number;
-                value: string[];
+                value: string;
                 }[]
         }[];
     }

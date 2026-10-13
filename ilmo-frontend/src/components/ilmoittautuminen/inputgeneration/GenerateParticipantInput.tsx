@@ -1,27 +1,29 @@
-import { ilmoittautumislomake } from "src/types/form-types";
-import { osallistuja } from "src/types/participant-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
+import { Osallistuja } from "src/types/participant-types";
 
 import { handleChangeParticipant } from "src/handlers/formHandlers/3handleChangeParticipant";
-import { participantValidate } from "src/tests&data/validation/validators";
+import { participantValidatorMap } from "src/tests&data/validation/participantValidatorMap";
 import { CreateSubfieldsParticipant } from "../CreateSubfieldsParticipant";
 import { useEffect, useState } from "react";
 import { getValueByStatePath } from "src/utils/getValueByStatePath";
 
+import "src/styles/smallUI/forminput.css"
+import { useUnmountInput } from "src/utils/hooks/useUnmountInput";
+
 type GenerateParticipantInputProps = {
-    formState: ilmoittautumislomake,
-    formFieldObj: Omit<ilmoittautumislomake["fields"][0], "subFields"> & Partial<Pick<ilmoittautumislomake["fields"][0], "subFields">>,
-    participantState: osallistuja,
-    setParticipantState: React.Dispatch<React.SetStateAction<osallistuja>>,
-    participantFieldObj: Omit<osallistuja["answers"][0], "subFields"> & Partial<Pick<osallistuja["answers"][0], "subFields">>,
-    statePath: string,
+    formState: Ilmoittautumislomake,
+    formFieldObj: Ilmoittautumislomake["fields"][0] | Ilmoittautumislomake["fields"][0]["subFields"][0],
+    participantState: Osallistuja,
+    setParticipantState: React.Dispatch<React.SetStateAction<Osallistuja>>,
+    participantFieldObj: Osallistuja["answers"][0] | Osallistuja["answers"][0]["subFields"][0],
+    statePath: string, //Path to object in answers state
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
-    hasSubmitted: boolean | undefined,
-    setHasSubmitted: React.Dispatch<React.SetStateAction<boolean | undefined>>,
+    submitAttempts: number,
     placeholder?: string,
+    parentVal?: string | boolean | number, //truthy parentval check for (opens? and subfields) rendering
+    groupBoolMap?: Map<object, boolean>,
     disabled?: boolean,
-    subFields?: boolean,
-    validators?: string[],
 };
 
 export const GenerateParticipantInput: React.FC<GenerateParticipantInputProps> = ({
@@ -33,13 +35,15 @@ export const GenerateParticipantInput: React.FC<GenerateParticipantInputProps> =
     statePath,
     errorState,
     setErrorState,
-    hasSubmitted,
-    setHasSubmitted,
+    submitAttempts,
     placeholder,
+    parentVal,
+    groupBoolMap,
     disabled,
-    subFields,
-    validators,
 }) => {
+
+    useUnmountInput(setErrorState, statePath);
+    const groupFilled = groupBoolMap?.get(formFieldObj); //Note, breaks easily if kentätfields is modified(refs change)
 
     //The following error and class logic could be hidden behind a hook that provides classes, include the end of onchange
     const hasError = (Object.keys(errorState).includes(statePath));
@@ -47,33 +51,39 @@ export const GenerateParticipantInput: React.FC<GenerateParticipantInputProps> =
     const [hasEmptiedAfterTyping, setHasEmptied] = useState(false);
 
     //Logiikka: on painanut submit n errori on errorstatessa n kenttää ei ole tyhjätty errorin jälkeen
-    const showErrorBorder = (hasSubmitted != null) && hasError && !hasEmptiedAfterTyping;
-    const showErrorText = (hasSubmitted != null) && hasError && !hasEmptiedAfterTyping;
+    const showErrorBorder = (submitAttempts != 0) && hasError && !hasEmptiedAfterTyping;
+    const showErrorText = (submitAttempts != 0) && hasError && !hasEmptiedAfterTyping;
 
+    //Validaattorit ajaa kun komponentti mountataan, asettaen erroreja errorstateen, 
+    // errorit näytetään vasta submitin yhteydessä
     useEffect(() => {
         setHasTyped(false);
         setHasEmptied(false);
 
-        validators && //validation is also ran after submit, affects cases where submission is done without touching inputs
-        participantValidate(
+        formFieldObj.validators && //validation is also ran after submit, affects cases where submission is done without touching inputs
+        participantValidatorMap(
             getValueByStatePath(participantState, statePath)[0],
             formFieldObj.validators,
             statePath,
             setErrorState
         )
-    }, [hasSubmitted]);
+    }, [submitAttempts]);
 
     const classes = " " + [
         (participantFieldObj.value[0] === "") && "form-input-base",
         (showErrorBorder && hasTyped) && "error-border-yellow",
         (showErrorBorder && !hasTyped) && "error-border-red",
-        (disabled === true) && "admin-input-readmode"
+        (disabled === true || groupFilled) && "admin-input-readmode"
     ].filter(Boolean).join(" ");
-    const containerClasses = (subFields === false) ? " subfield" : "";
-
+    const containerClasses = ("opens" in formFieldObj && formFieldObj.opens !== undefined) 
+        ? " subfield"
+        : "";
+    
     return (
         <div className={"form-input-container" + containerClasses} key={formFieldObj.order}> 
-            <label className="form-label">{formFieldObj.label[0] + ((validators?.length !== 0) ? "*" : "")}</label>
+            <label className="form-label">
+                {formFieldObj.label[0] + ((formFieldObj.validators?.length !== 0) ? "*" : "")}
+            </label>
             <div>
                 <input
                     name={formFieldObj.order.toString()}
@@ -88,8 +98,7 @@ export const GenerateParticipantInput: React.FC<GenerateParticipantInputProps> =
                             setParticipantState,
                             statePath,
                         )
-                        validators && 
-                        participantValidate(
+                        participantValidatorMap(
                             e.target.value,
                             formFieldObj.validators,
                             statePath,
@@ -98,14 +107,18 @@ export const GenerateParticipantInput: React.FC<GenerateParticipantInputProps> =
                         setHasTyped(true)
                         e.target.value === "" && setHasEmptied(true) //Olettaa implisiittisesti että käyttäjä kirjoittanut ja sitten tyhjännyt koska onchangessa
                     }}
-                    onBlur={(e) => validators && participantValidate(e.target.value, validators, statePath, setErrorState)}
-                    disabled={disabled}
+                    onBlur={(e) => formFieldObj.validators && participantValidatorMap(
+                        e.target.value, formFieldObj.validators, statePath, setErrorState
+                    )}
+                    disabled={disabled || groupFilled}
                 />
             </div>
             {(showErrorText) && 
-                <div className={hasTyped ? 'validation-error yellowerror' : 'validation-error'}>{errorState[statePath]}</div>
+                <div
+                    className={hasTyped ? 'validation-error yellowerror' : 'validation-error'}>{errorState[statePath]}
+                </div>
             }
-            {(subFields && (formFieldObj.subFields !== undefined) && participantFieldObj.subFields !== undefined) &&
+            {(("subFields" in formFieldObj) && "subFields" in participantFieldObj) &&
                 <CreateSubfieldsParticipant 
                     formState={formState}
                     formFieldArr={formFieldObj.subFields}
@@ -114,10 +127,10 @@ export const GenerateParticipantInput: React.FC<GenerateParticipantInputProps> =
                     participantFieldArr={participantFieldObj.subFields}
                     errorState={errorState}
                     setErrorState={setErrorState}
-                    hasSubmitted={hasSubmitted}
-                    setHasSubmitted={setHasSubmitted}
+                    submitAttempts={submitAttempts}
                     statePath={statePath}
-                    subFields={false}
+                    parentVal={parentVal}
+                    groupBoolMap={groupBoolMap}
                 />
             }
         </div>

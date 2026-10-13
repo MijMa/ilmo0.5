@@ -11,7 +11,7 @@ import { ConfirmationPopup } from "../smallUI/ConfirmationPopup";
 import { useState } from "react";
 
 type OverlayActionsType = {
-    setOverlay: React.Dispatch<React.SetStateAction<boolean>>;
+    closeOverlay: () => void;
     editToggle: boolean;
     handleEditClick: () => void;
     handleDeleteFunc?: (() => Promise<object>) | (() => Promise<void>) | void;
@@ -20,7 +20,7 @@ type OverlayActionsType = {
 }
 
 const OverlayActionsHeader: React.FC<OverlayActionsType> = ({
-    setOverlay,
+    closeOverlay,
     editToggle,
     handleEditClick,
     handleDeleteFunc,
@@ -39,14 +39,15 @@ const OverlayActionsHeader: React.FC<OverlayActionsType> = ({
                 hasButtons={true}
                 yesOnclick={async () => {
                     handleDeleteFunc && (await handleDeleteFunc());
-                    setOverlay(false);
                 }}
             />
             <div className="overlay-header-div">
                 <div className="editnappi-container">
                     <p className="nappi-ikonicredit">icon credit: Phoenix Group @flaticon.com</p>
                     <button 
-                        className={editToggle ? "editnappi editnappi-toggled" : "editnappi"} 
+                        className={editToggle ? "editnappi editnappi-toggled" : "editnappi"}
+                        aria-label="Kytke lomakearvojen muokkaaminen päälle/pois"
+                        title="Kytke lomakearvojen muokkaaminen päälle/pois"
                         role="button" 
                         onClick={handleEditClick}
                         >
@@ -58,7 +59,12 @@ const OverlayActionsHeader: React.FC<OverlayActionsType> = ({
                 </div>
                 <div className="closebutton-container">
                     <p className="nappi-ikonicredit">icon credit: xnimrodx @flaticon.com</p>
-                    <button className="close-button" role="button" onClick={() => setOverlay(false)}>
+                    <button
+                        className="close-button"
+                        aria-label="Sulje ikkuna"
+                        title="Sulje ikkuna"
+                        role="button"
+                        onClick={() => closeOverlay()}>
                         <img src={closenappikuva} className="buttonicon-overlay"></img>
                     </button>
                 </div>
@@ -66,6 +72,8 @@ const OverlayActionsHeader: React.FC<OverlayActionsType> = ({
             {!noButtons && <div className="overlay-actionsbar-container">
                 <FormButton
                     className="paddedbutton form-button-grey"
+                    ariaLabel="Kopioi linkki leikepöydälle"
+                    title="Kopioi linkki leikepöydälle"
                     onClick={async () => {
                         if (link) {
                             await navigator.clipboard.writeText(link);
@@ -75,20 +83,33 @@ const OverlayActionsHeader: React.FC<OverlayActionsType> = ({
                     <img src={copylinkiconURL} className="buttonicon-overlay"></img>
                     <p className="nappi-ikonicredit">Icon credit: Rikas Dzihab & Muhamad Chabib Alwi @ Vecteezy.com</p>
                 </FormButton>
-                <FormButton
-                    className="paddedbutton form-button-grey"
-                    onClick={() => window.open(link, "_blank")}
+                <a 
+                    href={link}
+                    onClickCapture={(e) => {
+                        e.preventDefault(); //makes the thing not do thing but browser show link
+                    }}
                 >
-                    <img src={newtabiconURL} className="buttonicon-overlay"></img>
-                </FormButton>
+                    <FormButton
+                        className="paddedbutton form-button-grey"
+                        ariaLabel="Avaa ilmoittautumislomake uuteen välilehteen"
+                        title="Avaa ilmoittautumislomake uuteen välilehteen"
+                        onClick={() => window.open(link, "_blank")}
+                    >
+                        <img src={newtabiconURL} className="buttonicon-overlay"></img>
+                    </FormButton>
+                </a>
                 <FormButton
                     className="paddedbutton form-button-grey"
+                    ariaLabel="Avaa exelissä"
+                    title="Avaa exelissä"
                     onClick={() => console.log("Implement open in exel")}
                 >
                     <img src={exelIconURL} className="buttonicon-overlay"></img>
                 </FormButton>
                 <FormButton
                     className={"paddedbutton form-button-red" + (!editToggle ? " button-disabled" : "")}
+                    ariaLabel="Poista tapahtuma lomakkeineen"
+                    title="Poista tapahtuma lomakkeineen"
                     onClick={() => setPopupVisible(true)}
                     disabled={!editToggle} //Opposite of 'are we able to edit right now?'
                 >

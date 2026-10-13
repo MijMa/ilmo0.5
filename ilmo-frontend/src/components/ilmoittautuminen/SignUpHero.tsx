@@ -8,15 +8,15 @@ import priceiconURL from "assets/images/priceicon.svg"
 import calendariconURL from "assets/images/calendaricon.svg"
 import alanuoliURL from "assets/images/alanuoliTapahtumaKuvaus.svg"
 import ylanuoliURL from "assets/images/ylanuoliTapahtumaKuvaus.svg"
-import aurinkoURL from "assets/images/mun_aurinko.png"
 
+import { checkBannerImg } from "./checkBannerImg";
 import { useState } from "react"
 import { useIsWide } from "src/utils/hooks/useIsWide";
 import { formatFinnishDate } from "src/utils/formatFinnishDate";
-import { tapahtuma } from "src/types/event-types";
+import { Tapahtuma } from "src/types/event-types";
 
 type SignUpHeroProps = {
-    event: tapahtuma | null,
+    event: Tapahtuma | null,
     participantCount: (number | null)[],
 }
 
@@ -34,7 +34,7 @@ export const SignUpHero: React.FC<SignUpHeroProps> = ({
         <section className="hero-container-signup">
             <meta name="viewport" content="width=device-width, initial-scale=1" />
             <div className="form-image-container">
-               <img src={aurinkoURL} className="ilmokuva"></img>
+               <img src={checkBannerImg(event?.bannerImgURL)} className="ilmokuva"></img>
             </div>
             <div className="event-details-signup">
                 <div className="form-header-container">

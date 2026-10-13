@@ -1,8 +1,8 @@
 //Tää event-types paketti pitää joskus ladata tähän(package.json ja sieltä eventsignup_backend-types)
 
-import { osallistuja } from "./participant-types";
+import { Osallistuja } from "./participant-types";
 
-export type ilmoittautumislomake = components['formDto'];
+export type Ilmoittautumislomake = components['formDto'];
 
 //Huom, backendissa ID:t ei saa olla null, täällä saa
 export interface components {
@@ -11,17 +11,25 @@ export interface components {
         eventId: string;
         fields: {
             order: number;
-            label: string[];
+            label: string | string[];
             type: string;
+            groupNumber: number | null;
+            groupedTo: string[];
             validators: string[];
             subFields: {
                 order: number;
-                label: string[];
+                label: string | string[];
                 type: string;
+                groupNumber: number | null;
+                groupedTo: string[];
+                opens: boolean;
                 validators: string[];
-                }[]
+                // subFields: {...}Tähän vois tehdä rekursiivisen tyypin jos haluaa tehdä
+                //  superdynaamista jälkeä(täl hetkel CreateEfields on kovakoodattu 2 tasoiseksi)
+                }[];
         }[];
-        participants: osallistuja[] | null;
+        participants?: Osallistuja[] | null; //on overlay, forms obj does not have participants
+        //Ideally the above type would be required and a seperate type would be made for the overlay view
         // quota: {
         //     group?: string;
         //     quota?: string;

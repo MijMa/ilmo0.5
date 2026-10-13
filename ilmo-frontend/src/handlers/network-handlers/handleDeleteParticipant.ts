@@ -1,5 +1,5 @@
 import axios from "axios";
-import { osallistuja } from "src/types/participant-types";
+import { Osallistuja } from "src/types/participant-types";
 
 type DeleteParticipant = (
     participantID: string,
@@ -9,7 +9,7 @@ type DeleteParticipantResult = Promise<{
     success: boolean;
     deletedID?: string;
     error?: any;
-    participants?: osallistuja[]
+    participants?: Osallistuja[]
 }>;
 
 const backendURI = import.meta.env.VITE_BACKEND_URL;

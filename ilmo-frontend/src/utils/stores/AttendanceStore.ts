@@ -40,20 +40,20 @@ export const useAttendanceStore = create<AttendanceMarkStore>((set, get) => ({
             requestSent: false,
             requestFail: false
         }
-        const addedprop = {...baseobj, ...newprop} //This is all wrong
+        const addedprop = {...baseobj, ...newprop}
         const exists: boolean = state.attendList.some((item: attendaceItem) => item.participantId === newprop.participantId);
 
         if (exists) {
             return {attendList: state.attendList.map((item: attendaceItem) => {
                 if (item.participantId === newprop.participantId) {
-                    return {...item, addedprop};
+                    return {...item, ...addedprop};
                 } else {
                     return item;
                 };
             }) };
         }
         else {
-            return {attendList: [...state.attendList, {...baseobj, addedprop}]}
+            return {attendList: [...state.attendList, {...baseobj, ...addedprop}]}
         }
     }),
 

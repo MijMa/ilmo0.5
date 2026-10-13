@@ -1,13 +1,10 @@
-import { tapahtuma } from "src/types/event-types";
-import { ilmoittautumislomake } from "src/types/form-types";
-import { osallistuja } from "src/types/participant-types";
+import { Tapahtuma } from "src/types/event-types";
 
 interface tapahtumalistaprops {
-    tapahtumat: tapahtuma[] | null;
+    tapahtumat: Tapahtuma[] | null;
     setOverlay: React.Dispatch<React.SetStateAction<boolean>>;
-    setCurrentEvent: React.Dispatch<React.SetStateAction<tapahtuma>>;
-    setCurrentForm: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>;
-    setCurrentParticipants: React.Dispatch<React.SetStateAction<osallistuja[]>>;
+    setClickedEvent: React.Dispatch<React.SetStateAction<string | undefined>>,
+    setClickedEvents: React.Dispatch<React.SetStateAction<Tapahtuma[]>>;
 }
 
 //Ottaa vastaan kuhunkin tapahtumalistaukseen liittyvät tapahtumat, formit, osallistujat
@@ -16,20 +13,29 @@ interface tapahtumalistaprops {
 export const TapahtumaLista: React.FC<tapahtumalistaprops> = ({
     tapahtumat,
     setOverlay,
-    setCurrentEvent,
-    setCurrentForm,
-    setCurrentParticipants
+    setClickedEvent,
+    setClickedEvents,
 }) => {
-    //kun tapahtumaa klikataan, haetaan siihen kuuluva formi ja osallistujat overlayhyn
-    const activateOverlay = (tapahtuma: tapahtuma) => {
-        setCurrentEvent(tapahtuma);
-        tapahtuma.forms && setCurrentForm(tapahtuma.forms[0]);
-        tapahtuma.forms && setCurrentParticipants(tapahtuma.forms[0].participants ?? []);
+
+    //kun tapahtumaa klikataan, lisätään tapahtuma overalyn käyttämään clickedevents listaan
+    const activateOverlay = (tapahtuma: Tapahtuma) => {
+        // setCurrentEvent(tapahtuma);
+        setClickedEvents(events => {
+            if (events.some(event => {return(event.id === tapahtuma.id)})) {
+                setClickedEvent(tapahtuma.id)
+                return events //Jos tapahtuma on jo listassa, ei tehdä mitään
+            } else { //muutoin, lisätään tapahtuma klikattujen tapahtumien listaan
+                setClickedEvent(tapahtuma.id)
+                return [...events, tapahtuma]
+            }
+        })
+        // tapahtuma.forms && setCurrentForm(tapahtuma.forms[0]);
+        // tapahtuma.forms && setCurrentParticipants(tapahtuma.forms[0].participants ?? []);
         setOverlay(true);
     }
 
     const lista = tapahtumat?.map((tapahtuma, index) => {
-
+        if (tapahtuma.forms === undefined) return; //The type allows forms? so this safeguards the rest of code
         const datePart = new Date (tapahtuma.startDate).toLocaleDateString("fi-FI", {
             year: "numeric",
             month: "2-digit",

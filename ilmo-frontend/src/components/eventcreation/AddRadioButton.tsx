@@ -1,8 +1,8 @@
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 
 interface addfieldsprops {
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     order: number;
 }
 

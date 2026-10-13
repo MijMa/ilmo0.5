@@ -1,5 +1,5 @@
-import { ilmoittautumislomake } from "src/types/form-types";
-import GenerateAdminInput from "./form/GenerateAdminInput";
+import { Ilmoittautumislomake } from "src/types/form-types";
+import GenerateFormInput from "./form/GenerateFormInput";
 import GenerateNameMail from "./form/GenerateName&Mail";
 import GenerateCheckbox from "./form/GenerateCheckbox";
 import GenerateTextArea from "./form/GenerateTextArea";
@@ -9,8 +9,8 @@ import GenerateRadio from "./form/GenerateRadio";
 
 
 type GenerateFormInputProps = {
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
     labelnum: number,
@@ -34,12 +34,12 @@ const GenerateSubFields: React.FC<GenerateFormInputProps> = ({
 }) => {
     
     let subLabelNum = 0;
-    const subFieldsList: ilmoittautumislomake["fields"][0]["subFields"] = state.fields[labelnum - 1].subFields ?? [];
+    const subFieldsList: Ilmoittautumislomake["fields"][0]["subFields"] = state.fields[labelnum - 1].subFields ?? [];
 
     //0 is falsy
     if (!!subFieldsList.length === true) return(
         <>
-            {subFieldsList.map((listObj: ilmoittautumislomake["fields"][0]["subFields"][0], key: number) => {
+            {subFieldsList.map((listObj: Ilmoittautumislomake["fields"][0]["subFields"][0], key: number) => {
                 subLabelNum = subLabelNum + 1;
                 if (listObj.type === "email" || listObj.type === "name") return(
                     <GenerateNameMail
@@ -57,7 +57,7 @@ const GenerateSubFields: React.FC<GenerateFormInputProps> = ({
                     />
                 )
                 else if (listObj.type === "input") return(
-                    <GenerateAdminInput
+                    <GenerateFormInput
                         key={key}
                         state={state} 
                         setState={setState}

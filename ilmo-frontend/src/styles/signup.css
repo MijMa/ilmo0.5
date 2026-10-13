@@ -8,7 +8,8 @@ body {
     align-items:flex-end;
     grid-template-areas:
     'header header header'
-    'left main right';
+    'left main right'
+    'left form right';
     grid-template-columns: 15% 70% 15%;
     /* This is for chrome (overflow-x) */
     overflow-x:hidden;
@@ -21,7 +22,8 @@ body {
     .signup-grid-container {
         grid-template-areas:
         'header header header'
-        'main main main';
+        'main main main'
+        'form form form';
     }
 }
 @media (min-width: 600px) {
@@ -53,12 +55,10 @@ body {
 .signup-title-container {
     height: auto;
     width: fit-content;
-    position: fixed;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    float: left;
+    justify-self: center;
+    margin-top: 2vw;
     color: #fcfafa;
+    grid-area: form;
 }
 .signup-outer-container {
     height: auto;

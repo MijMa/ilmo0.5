@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { osallistuja } from "src/types/participant-types";
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Osallistuja } from "src/types/participant-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 import { CreateParticipantFields } from "../ilmoittautuminen/CreateParticipantFields";
 import "src/styles/smallUI/formcheckbox.css";
 import "src/styles/overlay/overlay_participantview.css";
@@ -9,14 +9,15 @@ import { ParticipantListCard } from "./ParticipantListCard";
 
 
 interface CreateParticipantFieldsProps {
-    currentFormState: ilmoittautumislomake;
-    currentParticipantState: osallistuja[];
-    setCurrentParticipantState: React.Dispatch<React.SetStateAction<osallistuja[]>>;
+    currentFormState: Ilmoittautumislomake;
+    currentParticipantState: Osallistuja[];
+    setCurrentParticipantState: React.Dispatch<React.SetStateAction<Osallistuja[]>>;
     currentErrorState: Record<string, any>;
     setCurrentErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>;
     disableinputs: boolean;
     hasSubmitted: boolean | undefined;
     setHasSubmitted: React.Dispatch<React.SetStateAction<boolean | undefined>>;
+    setSelectedParticipantID: React.Dispatch<React.SetStateAction<string | undefined>>
 }
 
 const CreateParticipantsList: React.FC<CreateParticipantFieldsProps> = ({
@@ -28,6 +29,7 @@ const CreateParticipantsList: React.FC<CreateParticipantFieldsProps> = ({
     disableinputs,
     hasSubmitted,
     setHasSubmitted,
+    setSelectedParticipantID,
 }) => {
     const [openItems, setOpenItems] = useState<number[]>([]);
         
@@ -51,6 +53,7 @@ const CreateParticipantsList: React.FC<CreateParticipantFieldsProps> = ({
                         openItems={openItems}
                         handleToggle={handleToggle}
                         disableinputs={disableinputs}
+                        setSelectedParticipantID={setSelectedParticipantID}
                     ></ParticipantListCard>
 
                     <div className="participant-signupfields-container">
@@ -59,7 +62,7 @@ const CreateParticipantsList: React.FC<CreateParticipantFieldsProps> = ({
                             <CreateParticipantFields 
                                 formState={currentFormState} 
                                 participantState={participant}
-                                setState={(update: React.SetStateAction<osallistuja>) => {
+                                setState={(update: React.SetStateAction<Osallistuja>) => {
                                     setCurrentParticipantState(prev => {
                                         const copy = [...prev];
                                         const newItem =
@@ -74,7 +77,6 @@ const CreateParticipantsList: React.FC<CreateParticipantFieldsProps> = ({
                                 errorState={currentErrorState}
                                 setErrorState={setCurrentErrorState}
                                 hasSubmitted={hasSubmitted}
-                                setHasSubmitted={setHasSubmitted}
                                 disabled={disableinputs}
                                 titleless={true}
                             />

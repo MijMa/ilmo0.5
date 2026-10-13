@@ -44,6 +44,7 @@
 .event-input-container {
     margin: 0.3vh 0vw 0.3vh 0vw;
     display: grid;
+    gap: 1px;
 }
 /* tää on muiden kuin yksittäisien komponenttien generointia varten, Createfieldsit ja addfields */
 .form-input-container {

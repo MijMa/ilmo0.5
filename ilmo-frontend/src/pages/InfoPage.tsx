@@ -22,14 +22,16 @@ const IlmoPage: React.FC<infoPage> = ({headerMessage, text1, text2, buttontext, 
     		<BaseHeader/>
 
             <div className="form-container-infopage">
-                <meta name="viewport" content="width=device-width, initial-scale=1" />
                 <header className="infopage-header">{headerMessage}</header>
                 <p className="infopage-infotext">{text1}</p>
                 <p className="infopage-infotext">{text2}</p>
                 {buttontext ?
                     <FormButton 
-                        buttontext={buttontext} className="form-button form-button-centered"
-                        onClick={() => buttonOnClick()}>
+                        className="form-button form-button-green form-button-centered paddedbutton"
+                        buttontext={buttontext}
+                        onClick={() => buttonOnClick()}
+                        size="stretch"
+                    >
                     </FormButton>
                  : <></>}
             </div>

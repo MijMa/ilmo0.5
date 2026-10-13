@@ -2,7 +2,7 @@
 .label-checkbox-container {
     display: inline-flex;
     align-items: center;
-    height: 33px;
+    /* height: 33px; */
     gap: 8px; /* space between box and text */
     cursor: pointer;
     position: relative;
@@ -33,6 +33,7 @@
     --shadow-base: inset 0 0 0 1px #BBBBBB;
     box-shadow: var(--shadow-base);
 
+    margin: 4px 4px 4px 10px;
     position: relative;
     vertical-align: middle;
     cursor: pointer;
@@ -55,6 +56,14 @@
     background-size: 60% 60%;        /* tune size */
     transform: scale(.9);
     transition: opacity .18s, transform .18s;
+}
+.form-checkbox-readmode {
+    box-sizing: border-box;
+    color: black;
+    height: clamp(32.5px, calc(40.5px - 0.7vw), 43px);
+    padding: 2px 0px 2px 0px;
+    /* margin: 0px; */
+    border: none;
 }
 
 .form-checkbox-tietosuojaseloste {

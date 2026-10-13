@@ -52,20 +52,20 @@ const ConfirmationPopup: React.FC<ConfirmationPopupTypes> = ({
                     { hasButtons &&
                     <>
                         <FormButton 
+                            className="form-button form-button-red"
                             buttontext="Kyllä"
                             onClick={() => {
                                 setPopupVisible && setPopupVisible(undefined);
                                 yesOnclick && yesOnclick()
                             }}
-                            className="form-button form-button-red"
                         >
                         </FormButton>
                         <FormButton 
+                            className="form-button form-button-grey"
                             buttontext="En"
                             onClick={() => {
                                 setPopupVisible && setPopupVisible(undefined)
                             }}
-                            className="form-button form-button-grey"
                         >
                         </FormButton>                    
                     </>

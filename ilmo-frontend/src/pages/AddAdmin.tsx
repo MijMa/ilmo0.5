@@ -3,7 +3,7 @@ import FormButton from 'src/components/smallUI/FormButton';
 import { useEffect, useState } from 'react';
 import InfoMessage from 'src/components/smallUI/InfoMessage';
 import { handleSignUp } from 'src/auth/handlers/handleSignUp';
-import { validateEmail, validatePassword } from 'src/tests&data/validation/validators';
+import { validateEmail, validatePassword } from 'src/tests&data/validation/userValidation';
 import BaseHeader from 'src/components/smallUI/Headers';
 import SmallNavbar from 'src/components/smallUI/SmallNavbar';
 
@@ -103,9 +103,9 @@ const AddAdmin = () => {
                             </div>
                             <div className='signup-buttonbox'>
                                 <FormButton 
-                                    buttontext='Lisää käyttäjä'
-                                    className='form-button-adduser' 
-                                    type='submit'
+                                    className="form-button-adduser form-button-green"
+                                    buttontext="Lisää käyttäjä"
+                                    type="submit"
                                 />
                             </div>
                         </form>

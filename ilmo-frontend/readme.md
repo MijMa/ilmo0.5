@@ -7,10 +7,9 @@ Dev environment requirements and development:
 
 Jos devaat ilman backendia, VITE_ENVIRONMENT env variableen tulee asettaa: localdev
 
-ps. tee robots.txt
+Frontti buildaa /dist kansion käyttäjien jakelua varten. Buildaus tapahtuu prodissa kontin kautta.
 
-
-Ohje docker konttia varten:
+Ohje lokaalia docker builder konttia varten:
 
 docker build -t riski-ilmo-frontend .
-docker run -d --name riski_ilmo_frontend --network miion-asteriski-net --env-file .env -p 5173:5173 riski-ilmo-frontend
+docker run --name riski_ilmo_frontend --env-file .env -v "./dist:/app/dist" -p 5173:5173 riski-ilmo-frontend

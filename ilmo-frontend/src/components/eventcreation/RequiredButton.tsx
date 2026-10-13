@@ -1,16 +1,16 @@
 import { handleChangeRequired } from "src/handlers/formHandlers/handleChangeRequired"
 import AddRequiredButton from "./AddRequiredButton"
 import RemoveRequiredButton from "./removeRequiredButton"
-import { ilmoittautumislomake } from "src/types/form-types"
-import { validatorMap } from "src/tests&data/validation/validatorMap"
+import { Ilmoittautumislomake } from "src/types/form-types"
+import { inputValidators } from "src/tests&data/validation/inputValidators"
 
 interface RequiredButtonProps {
     statePath: string,
-    listObj: Omit<ilmoittautumislomake["fields"][0], "subFields"> & Partial<Pick<ilmoittautumislomake["fields"][0], "subFields">>,
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    listObj: | Ilmoittautumislomake["fields"][0] | Ilmoittautumislomake["fields"][0]["subFields"][0],
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     validator?: string | undefined;
-    disableinputs?: boolean;
+    disableinputs?: boolean | undefined;
 }
 
 //Currently only accepts 1 validator, same for handler
@@ -23,7 +23,7 @@ const RequiredButton: React.FC<RequiredButtonProps> = ({
     disableinputs
 }) => {
 
-    const validators: string[] = Object.keys(validatorMap);
+    const validators: string[] = Object.keys(inputValidators);
 
     return(
         <>
@@ -31,11 +31,13 @@ const RequiredButton: React.FC<RequiredButtonProps> = ({
                 <>*<RemoveRequiredButton
                     onClick={() => {
                         if (!disableinputs) handleChangeRequired(statePath, state, setState, validator)}}
+                    disableinputs={disableinputs}
                 /></>
                 :
                 <>&nbsp;&nbsp;<AddRequiredButton
                     onClick={() => {
                         if (!disableinputs) handleChangeRequired(statePath, state, setState, validator)}}
+                    disableinputs={disableinputs}
                 /></>
             }
         </>

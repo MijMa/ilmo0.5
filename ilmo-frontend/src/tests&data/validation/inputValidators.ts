@@ -1,25 +1,26 @@
 import { getZodSync } from "./getZodSync";
 
 //A collection of validators for string selection
-export const validatorMap = {
+//These are used by the field value validators of formValidation
+export const inputValidators = {
 	
     required: (value: string) => {
 		const z = getZodSync();
 		if (!z) return; // ←↑ stuff required for zod to be lazily loaded at runtime
     //the only case where the value is naturally undefined aka not string is radio buttons, thus the different message
-		return z.string("Valitsethan vaihtoehdon").min(1, "Ethän jätä kenttää tyhjäksi").safeParse(value)
+		  return z.string("Valitsethan vaihtoehdon").min(1, "Ethän jätä kenttää tyhjäksi").safeParse(value)
     },
 
     checkboxrequired: (value: string) => {
 		const z = getZodSync();
 		if (!z) return;
-		return z.literal("true", "Tämä valinta on pakollinen").safeParse(value);
+		  return z.literal("true", "Tämä valinta on pakollinen").safeParse(value);
     },
 
     formRequired: (value: string) => {
 		const z = getZodSync();
 		if (!z) return;
-		return z.string().min(1, "Muista antaa kentälle otsikko").safeParse(value)
+		  return z.string().min(1, "Muista antaa kentälle otsikko").safeParse(value)
     },
 
     // minLength: (len: number) => (value: string) =>
@@ -31,6 +32,6 @@ export const validatorMap = {
     email: (value: string) => {
 		const z = getZodSync();
 		if (!z) return;
-		return z.email("Syötteen tulee olla sähköpostiosoite").safeParse(value);
+		  return z.email("Syötteen tulee olla sähköpostiosoite").safeParse(value);
     }
 };

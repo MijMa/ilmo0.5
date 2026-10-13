@@ -1,11 +1,11 @@
 import "src/styles/smallUI/formradio.css"
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 import AddFieldButton from "./AddFieldButton";
 import { useToggleAddSubfieldsStore } from "src/utils/stores/ToggleAddSubfields";
 
 interface addfieldsprops {
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
 }
 
 //Funktio joka lisää formstateen objekteja 
@@ -16,25 +16,26 @@ const AddFields: React.FC<addfieldsprops> = ({state, setState}) => {
     const subField = useToggleAddSubfieldsStore((s) => s.enabled);
     const subFieldOrder = useToggleAddSubfieldsStore((s) => s.fieldorder);
 
-    const addField = (subfield: boolean, fieldType: string, label: string[]) => {
+    const addField = (subfield: boolean, fieldType: string, label: string | string[]) => {
         const lastKey = subField ? 
-                            +Object.keys(state.fields[subFieldOrder!].subFields).slice(-1)[0] + 1 :
-                            +Object.keys(state.fields).slice(-1)[0] + 1;
-        const lastEntryNum = lastKey !== undefined || NaN || null ? +lastKey : 1;
-        const fieldlabel = label ? label : [""];
+                            state.fields[subFieldOrder!].subFields.length :
+                            state.fields.length; //Starting at length means the placement is always 1 ahead of order
+        const lastEntryNum = lastKey !== undefined || NaN || null ? +lastKey : 0; //Fields start from 0
         fieldNameNum = lastEntryNum;
 
-        const fieldobj: ilmoittautumislomake["fields"][0] = {
+        const fieldobj: Ilmoittautumislomake["fields"][0] = {
             order: fieldNameNum,
-            label: fieldlabel,
+            label: label,
             type: fieldType,
+            groupNumber: null,
+            groupedTo: [],
             validators: [],
             subFields: [],
         };
         
         const tempfields = [...state.fields];
         if (subfield) { //Check & guarding against empty subFieldOrder
-            subFieldOrder && tempfields[subFieldOrder].subFields.push(fieldobj);
+            subFieldOrder && tempfields[subFieldOrder].subFields.push({...fieldobj, opens: false});
         } else tempfields.push(fieldobj); //Normal field
         setState({...state, fields: tempfields});
     }
@@ -48,7 +49,7 @@ const AddFields: React.FC<addfieldsprops> = ({state, setState}) => {
                     <input type="text" className="form-input"/>
                     <p className="nappi-ikonicredit">icon credit: klivir art @flaticon.com</p>
                     <AddFieldButton onClick={() => 
-                        addField(subField, "input", ["Syötekentän otsikkoteksti"])
+                        addField(subField, "input", "Syötekentän otsikkoteksti")
                         }/>
                 </div>
             </div>
@@ -60,7 +61,7 @@ const AddFields: React.FC<addfieldsprops> = ({state, setState}) => {
 
                     <p className="nappi-ikonicredit">icon credit: klivir art @flaticon.com</p>
                     <AddFieldButton onClick={() => 
-                        addField(subField, "textarea", ["Ison syötekentän otsikkoteksti"])
+                        addField(subField, "textarea", "Ison syötekentän otsikkoteksti")
                         }/>
                 </div>
             </div>
@@ -72,7 +73,7 @@ const AddFields: React.FC<addfieldsprops> = ({state, setState}) => {
                     <input type="checkbox" name="checboxhere" className="form-input-checkbox"/>
                     <p className="nappi-ikonicredit">icon credit: klivir art @flaticon.com</p>
                     <AddFieldButton onClick={() => 
-                        addField(subField, "checkbox", ["Valintaruudun teksti"])
+                        addField(subField, "checkbox", "Valintaruudun teksti")
                         }/>
                 </div>
             </div>
@@ -81,7 +82,7 @@ const AddFields: React.FC<addfieldsprops> = ({state, setState}) => {
                 <header className="form-header">Otsikkoelementti</header>
                 <p className="nappi-ikonicredit">icon credit: klivir art @flaticon.com</p>
                 <AddFieldButton onClick={() => 
-                    addField(subField, "header", ["Irtonaisen otsikon teksti"])
+                    addField(subField, "header", "Irtonaisen otsikon teksti")
                    }/>
             </div>
 
@@ -89,7 +90,7 @@ const AddFields: React.FC<addfieldsprops> = ({state, setState}) => {
                 <div style={{all: "initial"}}>Pikkuteksti-elementti</div>
                 <p className="nappi-ikonicredit">icon credit: klivir art @flaticon.com</p>
                 <AddFieldButton onClick={() => 
-                    addField(subField, "div", ["Irtonaisen tekstielementin teksti"])
+                    addField(subField, "div", "Irtonaisen tekstielementin teksti")
                     }/>
             </div>
 

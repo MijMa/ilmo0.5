@@ -1,4 +1,4 @@
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 import DragFieldButton from "../../DragFieldButton";
 import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";
 import RemoveFieldButton from "../../RemoveFieldButton";
@@ -6,15 +6,17 @@ import GenerateSubFields from "../GenerateSubFields";
 import { useToggleAddSubfieldsStore } from "src/utils/stores/ToggleAddSubfields";
 import SubPlusiconURL from "assets/images/SubPlusiconSquish.svg";
 import { RequiredButton } from "../../RequiredButton";
-import { formValidate } from "src/tests&data/validation/validators";
+import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
+import { OpensButton } from "../../OpensButton";
+import { ControlGroupButton } from "../../ControlGroupButton";
 
 
 type GenerateCheckboxProps = {
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
-    listObj: Omit<ilmoittautumislomake["fields"][0], "subFields"> & Partial<Pick<ilmoittautumislomake["fields"][0], "subFields">>,
+    listObj: | Ilmoittautumislomake["fields"][0] | Ilmoittautumislomake["fields"][0]["subFields"][0],
     labelnum: number,
     statePath: string,
     noControls?: boolean,
@@ -67,7 +69,7 @@ const GenerateCheckbox: React.FC<GenerateCheckboxProps> = ({
                         type="checkbox"
                         className={"form-input-checkbox"}
                         value={""}
-                        checked={listObj.label[listObj.order] === "true"}
+                        checked={listObj.label === "true"}
                         //onChange={(e) => handleChangeState( statePath, e, setState )}
                         disabled
                     />
@@ -77,8 +79,8 @@ const GenerateCheckbox: React.FC<GenerateCheckboxProps> = ({
                         className={disableinputs ? "admin-input-readmode" : "form-checkbox-label-div"}
                         value={listObj.label}
                         onChange={(e) => {
-                            handleChangeForm(statePath, e, setState )
-                            formValidate(
+                            handleChangeForm(statePath, e, setState)
+                            formValidatorMap(
                                 e.target.value,
                                 ["formRequired"],
                                 statePath,
@@ -95,6 +97,14 @@ const GenerateCheckbox: React.FC<GenerateCheckboxProps> = ({
                         disableinputs={disableinputs}
                         validator={validators?.[0]}
                     />
+                    <ControlGroupButton 
+                        path={statePath} 
+                        groupnum={listObj.groupNumber} 
+                        setState={setState}
+                        disableinputs={disableinputs}
+                    />
+                    {("opens" in listObj && !subFields) && 
+                    <OpensButton path={statePath + ".opens"} opensVal={listObj.opens} setState={setState} disableInputs={disableinputs}/>}
                 </div>
                 {noControls ? <></> :
                     <>

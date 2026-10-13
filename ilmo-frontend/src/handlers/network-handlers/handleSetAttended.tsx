@@ -13,6 +13,7 @@ type SetAttendedResult = Promise<{
 
 const backendURI = import.meta.env.VITE_BACKEND_URL;
 
+//network handler for setting attended status
 const handleSetAttended: SetAttendedTypes = async (
     participantID,
     hasAttended

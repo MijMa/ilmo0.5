@@ -1,17 +1,17 @@
 import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";
 import "src/styles/smallUI/admininput.css"
 import DragFieldButton from "../../DragFieldButton";
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 import GenerateSubFields from "../GenerateSubFields";
 import minusIconDisabled from "assets/images/minusBlack.png";
 
 
 type GenerateNameMailProps = {
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
-    listObj: Omit<ilmoittautumislomake["fields"][0], "subFields"> & Partial<Pick<ilmoittautumislomake["fields"][0], "subFields">>,
+    listObj:  | Ilmoittautumislomake["fields"][0] | Ilmoittautumislomake["fields"][0]["subFields"][0],
     labelnum: number,
     statePath: string,
     noControls?: boolean,

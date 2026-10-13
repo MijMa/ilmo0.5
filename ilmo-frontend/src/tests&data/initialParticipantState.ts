@@ -1,7 +1,7 @@
-import { osallistuja } from "src/types/participant-types";
+import { Osallistuja } from "src/types/participant-types";
 
 //State object that represents event participant's signup data
-const participant: osallistuja = {
+const participant: Osallistuja = {
     id: "",
     formId: "01",
     name: "Seppo Sähkömies",
@@ -10,37 +10,37 @@ const participant: osallistuja = {
     answers: [
         {
             order: 0,
-            value: ["Seppo Sähkömies"],
+            value: "Seppo Sähkömies",
             subFields: []
         },
         {
             order: 1,
-            value: ["Sahkopostiosoite@sahkoposti.sahko"],
+            value: "Sahkopostiosoite@sahkoposti.sahko",
             subFields: []
         },
         {
             order: 2,
-            value: ["Säpsin ja sähkötän"],
+            value: "Säpsin ja sähkötän",
             subFields: [
                 {
                     order: 0,
-                    value: [""],
+                    value: "",
                 }
             ]
         },
         {
             order: 3,
-            value: [""],
+            value: "",
             subFields: []
         },
         {
             order: 4,
-            value: [""],
+            value: "",
             subFields: []
         },
         {
             order: 5,
-            value: ["Kolmosvalinta"],
+            value: "Kolmosvalinta",
             subFields: []
         },
     ],

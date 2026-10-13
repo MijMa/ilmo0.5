@@ -1,19 +1,17 @@
-import { tapahtuma } from "src/types/event-types";
-import { ilmoittautumislomake } from "src/types/form-types";
-import { osallistuja } from "src/types/participant-types";
+import { Tapahtuma } from "src/types/event-types";
 import { TapahtumaLista } from "../overlay/Tapahtumalista";
 
 interface TapahtumaHakuProps {
     hakusana: string;
-    tapahtumat: tapahtuma[];
+    tapahtumat: Tapahtuma[];
     setOverlay: React.Dispatch<React.SetStateAction<boolean>>;
-    setCurrentEvent: React.Dispatch<React.SetStateAction<tapahtuma>>;
-    setCurrentForm: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>;
-    setCurrentParticipants: React.Dispatch<React.SetStateAction<osallistuja[]>>;
+    setClickedEvent: React.Dispatch<React.SetStateAction<string | undefined>>;
+    setClickedEvents: React.Dispatch<React.SetStateAction<Tapahtuma[]>>;
 }
 
-//Apufunktio, vertaa hakusanan viimeistä kirjainta tapahtuman nimen vastaavaa krijainta vastaan
-const selvitaJakso = (sana: string, tapahtumanimi: string) :boolean => {
+
+//Apufunktio, vertaa hakusanan viimeistä kirjainta tapahtuman nimen vastaavaa kirjainta vastaan
+const selvitaJakso = (sana: string, tapahtumanimi: string): boolean => {
     const hakusanaPituus = sana.length;
     const vertailusana = tapahtumanimi.slice(0, hakusanaPituus)
     const hakuKirjain = sana.slice(-1);
@@ -34,9 +32,8 @@ export const TapahtumaHaku: React.FC<TapahtumaHakuProps> = ({
     hakusana,
     tapahtumat,
     setOverlay,
-    setCurrentEvent,
-    setCurrentForm,
-    setCurrentParticipants
+    setClickedEvent,
+    setClickedEvents,
 }) => {
 
     let hakutulosarr: any[] = [];
@@ -51,10 +48,8 @@ export const TapahtumaHaku: React.FC<TapahtumaHakuProps> = ({
         <TapahtumaLista
             tapahtumat={hakutulosarr}
             setOverlay={setOverlay}
-            setCurrentEvent={setCurrentEvent}
-            setCurrentForm={setCurrentForm}
-            setCurrentParticipants={setCurrentParticipants}
-
+            setClickedEvent={setClickedEvent}
+            setClickedEvents={setClickedEvents}
         />
     )
 }

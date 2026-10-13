@@ -1,7 +1,7 @@
-import { ilmoittautumislomake } from "src/types/form-types"
+import { Ilmoittautumislomake } from "src/types/form-types"
 
 type ReorderFieldsTypes = (
-    fields: ilmoittautumislomake["fields"],
+    fields: Ilmoittautumislomake["fields"],
 ) => void
 
 export const reorderFields: ReorderFieldsTypes = (fields) => {

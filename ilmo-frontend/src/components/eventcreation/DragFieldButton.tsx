@@ -16,7 +16,7 @@ const handleDragStart = ({fieldIndex, setZindex, setPointerEvents, setDraggedInd
     setDraggedIndex(fieldIndex -1) //Fieldindex from createEditablefields starts at 1
     setZindex(1);
 
-    //Mouseleave function is in src/utils folder (called through handleBlur)
+    //Mouseleave function is in formconstruction, sets z index to -1 to hide orderingbounds(called on drag buttons)
     window.addEventListener("blur", handleBlur);
 }
 

@@ -1,7 +1,7 @@
 //Tää event-types paketti pitää joskus ladata tähän(package.json ja sieltä eventsignup_backend-types)
 
-import { ilmoittautumislomake } from "./form-types";
-export type tapahtuma = components['eventDto'];
+import { Ilmoittautumislomake } from "./form-types";
+export type Tapahtuma = components['eventDto'];
 
 //Huom, lähettäessä tapahtumia, ID kentät voivat olla nulla, backendissa eivät
 export interface components {
@@ -13,29 +13,23 @@ export interface components {
         place: string;
         /** Format: date-time */
         startDate: string;
-        /** Format: date-time */
         endDate: string;
-        /** Format: int32 */
-        minParticipants: number;
-        /** Format: int32 */
         maxParticipants: number;
-        /** Format: date-time */
-        signupStarts: string;
-        /** Format: date-time */
-        signupEnds: string;
+        signupStarts?: string;
+        signupEnds?: string;
         price: number;
         // metaData?: {
         //     [key: string]: Record<string, never>;
         // };
         createdAt: string;
         updatedAt: string;
-        forms: ilmoittautumislomake[];
-        //bannerImg?: string;
+        bannerImgURL?: string;
+        hideParticipantNames: boolean;
+        forms?: Ilmoittautumislomake[];
         //quotas?: components["schemas"]["quota"][];
-        /** Format: double */
     };
-    quota: {
-        group?: string;
-        quota?: string;
-    };
+    // quota: {
+    //     group?: string;
+    //     quota?: string;
+    // };
 }

@@ -1,11 +1,11 @@
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 
 type handleSideDropType = (
     index: number,
     draggedIndex: number | undefined,
-    reorderFields: ([]: ilmoittautumislomake["fields"]) => void,
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    reorderFields: ([]: Ilmoittautumislomake["fields"]) => void,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     setZindex: React.Dispatch<React.SetStateAction<number>>,
     handleBlur: (event: FocusEvent) => void,
 ) => void;
@@ -13,9 +13,9 @@ type handleSideDropType = (
 type handleDropType = (
     index: number,
     draggedIndex: number | undefined,
-    reorderFields: ([]: ilmoittautumislomake["fields"]) => void,
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    reorderFields: ([]: Ilmoittautumislomake["fields"]) => void,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     setZindex: React.Dispatch<React.SetStateAction<number>>,
     handleBlur: (event: FocusEvent) => void,
 ) => void;

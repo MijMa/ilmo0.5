@@ -6,9 +6,11 @@ type handleChangeStateType = (
     setstate: React.Dispatch<React.SetStateAction<any>>,
 ) => void;
 
-// Generic handler for changing state values
+// Generic handler for changing state values by statepath
+// requires passing the actual states setter function as an argument
+//More efficient paradigm might be trough react state structural sharing, for now state is small enough though
 export const handleChangeState: handleChangeStateType = (path, value, setState) => {
-
+    
     setState((prev: any) => {
         const clone = structuredClone(prev);
         const keys = path.split(".");

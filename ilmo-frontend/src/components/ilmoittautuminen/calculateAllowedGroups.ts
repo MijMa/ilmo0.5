@@ -1,0 +1,45 @@
+import { Ilmoittautumislomake } from "src/types/form-types";
+import { Osallistuja } from "src/types/participant-types";
+import { processGrouped } from "src/utils/cleanup/processGrouped";
+
+type calculateAllowedGroupsType = (
+    collectedGroupBools: Map<object, boolean>,
+    participantState: Osallistuja,
+    kentatArr: Ilmoittautumislomake["fields"] | Ilmoittautumislomake["fields"][0]["subFields"],
+    ObjectListPath: string, //Tää annetaan jos pitää check subfieldei
+) => void;
+
+//Modifies the given collectedGroupBools map variable for disabling/enabling 
+// grouped inputs upon user input
+export const calculateAllowedGroups: calculateAllowedGroupsType = (
+    collectedGroupBools,
+    participantState, 
+    kentatArr, 
+    ObjectListPath,
+) => {
+    //For each field object that has a group
+    for (const [formIndex, fieldObj] of kentatArr.entries()) {
+        if (fieldObj.groupedTo.length == 0) continue; //don't loop non-grouped
+
+        //And check all the groupedto references of that object
+        const isFieldGroupFull = processGrouped(
+            participantState.answers[formIndex].value[0],
+            fieldObj.groupedTo,
+            participantState,
+            ObjectListPath + formIndex,
+        );
+
+        collectedGroupBools.set(fieldObj, isFieldGroupFull);
+
+        //If there are subfields on the field, go againe
+        if ("subFields" in fieldObj && fieldObj.subFields.length > 0) {
+            calculateAllowedGroups(
+                collectedGroupBools,
+                participantState,
+                fieldObj.subFields,
+                ObjectListPath + formIndex + ".subfields.",
+            )
+        }
+
+    };
+}

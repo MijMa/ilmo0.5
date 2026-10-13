@@ -1,10 +1,10 @@
-import { osallistuja } from "src/types/participant-types";
+import { Osallistuja } from "src/types/participant-types";
 
 
 type HandleChangeCheckboxProps = (
     e: React.ChangeEvent<HTMLInputElement>,
-    state: osallistuja,
-    setState: React.Dispatch<React.SetStateAction<osallistuja>>,
+    state: Osallistuja,
+    setState: React.Dispatch<React.SetStateAction<Osallistuja>>,
     statePath: string,
 ) => void;
 
@@ -21,6 +21,6 @@ export const handleChangeCheckbox: HandleChangeCheckboxProps = (e, state, setSta
     }
     obj[String(keys[keys.length - 1])] = e.target.checked;
 
-    obj[keys[keys.length - 1]] = checked ? ["true"] : ["false"];
+    obj[keys[keys.length - 1]] = checked ? "true" : "false";
     setState(tempState);
 };
