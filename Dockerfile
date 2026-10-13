@@ -51,7 +51,7 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 ARG DATABASE_URL="postgresql://placeholder:placeholder@localhost:5432/placeholder"
 ENV DATABASE_URL=$DATABASE_URL
 
-# Generate Prisma client (Note; migrate to create tables is in separate entrypoint file)
+# Generate Prisma client (Note; migrate to create tables is in docker compose file of prod project)
 RUN npx prisma generate
 # Build TypeScript → dist/
 RUN pnpm run build
@@ -60,6 +60,9 @@ RUN pnpm run build
 FROM base
 
 # Copy only production dependencies - PROLLY DONT NEED THIS SINCE ALREADY IN BUILDER FROM ORIG. REPO
+#The entrypoint file is not ran without the docker compose file, this should be fixed TODO
+#What the upper line means is that if the database tables do not exist yet, 
+# running this container won't create them
 # COPY package.json pnpm-lock.yaml entrypoint.sh prisma ./
 
 COPY --from=prod-deps /app/node_modules /app/node_modules

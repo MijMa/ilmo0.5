@@ -1,6 +1,7 @@
 import { verifySession } from "supertokens-node/recipe/session/framework/fastify";
 import { deleteUser, getUsersNewestFirst, getUsersOldestFirst } from "supertokens-node";
 import supertokens from "supertokens-node";
+import UserRoles from "supertokens-node/recipe/userroles";
 
 import { FastifyInstance } from "fastify";
 import { SessionRequest } from "supertokens-node/framework/fastify";
@@ -15,7 +16,15 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
     //The purpose of this endpoint is to enable user creation without immediately signing in
     // the user that has been created.
     //Note that there's also an override written into supertokens recipe api.signupPOST
-    fastify.post("/admin/signup", { preHandler: verifySession() }, async (request, response) => {
+    fastify.post("/admin/signup", {
+        preHandler: verifySession({ //only the user with role of "admin" can create new users
+            overrideGlobalClaimValidators: async (globalValidators) => [
+                ...globalValidators,
+                UserRoles.UserRoleClaim.validators.includes("admin"),
+            ],
+        })
+    }, 
+    async (request, response) => {
         const session = (request as SessionRequest).session;
         if (!session) {
             response.status(404).send({ error: "session not found" });
