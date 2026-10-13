@@ -23,7 +23,9 @@
 }
 .navbar-dropdown-container {
     margin-top: 2px;
-    position: fixed;
+    position: absolute;
+    top: 100%;
+    left: 0;
     z-index: 1;
     border: solid 1px black;
     box-sizing: border-box;

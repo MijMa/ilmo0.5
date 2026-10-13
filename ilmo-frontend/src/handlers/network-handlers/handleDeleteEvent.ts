@@ -12,7 +12,7 @@ const handleDeleteEvent = async (eventID: string): DeleteEventResult => {
     
     try {
         const response = await axios.delete(
-            backendURI + "/delete/" + eventID,
+            backendURI + "/event/delete/" + eventID,
             {
                 timeout: 800,
                 headers: { 

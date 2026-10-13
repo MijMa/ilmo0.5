@@ -1,16 +1,17 @@
 
-import { normalizeDay } from "src/utils/dateInputNormalization/normalizeDay";
-import { normalizeMonth } from "src/utils/dateInputNormalization/normalizeMonth";
-import { normalizeYear } from "src/utils/dateInputNormalization/normalizeYear";
-import { normalizeMinutes } from "src/utils/dateInputNormalization/normalizeMinutes";
-import { normalizeSeconds } from "src/utils/dateInputNormalization/normalizeSeconds";
-import { tapahtuma } from "src/types/event-types";
+import { normalizeDay } from "src/utils/inputNormalization/dateInputNormalization/normalizeDay";
+import { normalizeMonth } from "src/utils/inputNormalization/dateInputNormalization/normalizeMonth";
+import { normalizeYear } from "src/utils/inputNormalization/dateInputNormalization/normalizeYear";
+import { normalizeSeconds } from "src/utils/inputNormalization/dateInputNormalization/normalizeSeconds";
+import { normalizeMinutes } from "src/utils/inputNormalization/dateInputNormalization/normalizeMinutes";
+import { normalizeHours } from "src/utils/inputNormalization/dateInputNormalization/normalizeHours";
+import { Tapahtuma } from "src/types/event-types";
 import { createUTCDate } from "src/utils/createUTCDate";
 
 
 export const handleDayChange = (
 	name: string,
-	setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
+	setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
 	refs: React.RefObject<HTMLInputElement | null>[],
 	inputRef: React.RefObject<HTMLInputElement | null>,
 	nextInputRef?: React.RefObject<HTMLInputElement | null>,
@@ -38,7 +39,7 @@ export const handleDayChange = (
 //Month
 export const handleMonthChange = (
 	name: string,
-	setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
+	setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
 	refs: React.RefObject<HTMLInputElement | null>[],
 	inputRef: React.RefObject<HTMLInputElement | null>,
 	nextInputRef?: React.RefObject<HTMLInputElement | null>,
@@ -64,7 +65,7 @@ export const handleMonthChange = (
 //Year
 export const handleYearChange = (
 	name: string,
-	setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
+	setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
 	refs: React.RefObject<HTMLInputElement | null>[],
 	inputRef: React.RefObject<HTMLInputElement | null>,
 	nextInputRef?: React.RefObject<HTMLInputElement | null>,
@@ -87,10 +88,34 @@ export const handleYearChange = (
 };
 
 
+//Seconds
+export const handleSecondsChange = (
+	name: string,
+	setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
+	refs: React.RefObject<HTMLInputElement | null>[],
+	inputRef: React.RefObject<HTMLInputElement | null>,
+	nextInputRef?: React.RefObject<HTMLInputElement | null>,
+	lastvalue?: boolean
+) => {
+
+	const digits = inputRef.current!.value.replace(/\D/g, '').slice(0,2);
+	const res = normalizeSeconds(digits, lastvalue);
+	
+	const newStateDate = createUTCDate(refs);
+	setState((prev) => ({...prev, [name]: newStateDate}));
+	inputRef.current!.value = res.value;
+
+	if (res.nextFocus) {
+		requestAnimationFrame(() => {
+  			inputRef.current?.blur();
+		});
+	}
+};
+
 //Minutes
 export const handleMinuteChange = (
 	name: string,
-	setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
+	setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
 	refs: React.RefObject<HTMLInputElement | null>[],
 	inputRef: React.RefObject<HTMLInputElement | null>,
 	nextInputRef?: React.RefObject<HTMLInputElement | null>,
@@ -112,11 +137,10 @@ export const handleMinuteChange = (
 	}
 };
 
-
-//Seconds
-export const handleSecondsChange = (
+//Hours
+export const handleHourChange = (
 	name: string,
-	setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
+	setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
 	refs: React.RefObject<HTMLInputElement | null>[],
 	inputRef: React.RefObject<HTMLInputElement | null>,
 	nextInputRef?: React.RefObject<HTMLInputElement | null>,
@@ -124,15 +148,16 @@ export const handleSecondsChange = (
 ) => {
 
 	const digits = inputRef.current!.value.replace(/\D/g, '').slice(0,2);
-	const res = normalizeSeconds(digits, lastvalue);
+	const res = normalizeHours(digits, lastvalue);
 	
 	const newStateDate = createUTCDate(refs);
 	setState((prev) => ({...prev, [name]: newStateDate}));
 	inputRef.current!.value = res.value;
 
-	if (res.nextFocus) {
+	if (res.nextFocus && !!nextInputRef) {
+		nextInputRef.current?.focus();
 		requestAnimationFrame(() => {
-  			inputRef.current?.blur();
+  			nextInputRef.current?.select();
 		});
 	}
 };

@@ -1,11 +1,12 @@
-import { tapahtuma } from "src/types/event-types";
-import FormInput from "../smallUI/FormInput"
-import FormTextarea from "../smallUI/FormTextarea";
-import FormDateInput from "../smallUI/FormDateInput";
+import { Tapahtuma } from "src/types/event-types";
+import FormInput from "./adminInputs/FormInput"
+import FormTextarea from "./adminInputs/FormTextarea";
+import FormDateInput from "./adminInputs/FormDateInput";
+import FormCheckbox from "./adminInputs/FormCheckbox";
 
 interface EventCreationFieldsprops {
-    state: tapahtuma,
-    setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
+    state: Tapahtuma,
+    setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
     errorState: Record<string, any>;
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>
     editToggle: boolean,
@@ -42,19 +43,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         setState={setState}
                         errorState={errorState}
                         setErrorState={setErrorState}
-                        validator={"required"} //Could also pass the function; validatorMap.required
-                        disabled={disableToggle}
-                    />
-                    <FormInput
-                        name="minParticipants"
-                        label="Minimiosallistujat" 
-                        type="number"
-                        className={editToggle ? "admin-input" : "admin-input-readmode"}
-                        labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
-                        value={state.minParticipants}
-                        setState={setState}
-                        errorState={errorState}
-                        setErrorState={setErrorState}
+                        validator={"required"} //Could also pass the function; formValidators.required
                         disabled={disableToggle}
                     />
                     <FormInput
@@ -94,6 +83,30 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         validator={"required"}
                         disabled={disableToggle}
                     />
+                    <FormInput
+                        name="price"
+                        label="Osallistumisen hinta"
+                        type="number"
+                        className={editToggle ? "admin-input" : "admin-input-readmode"}
+                        labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
+                        value={state.price}
+                        setState={setState}
+                        errorState={errorState}
+                        setErrorState={setErrorState}
+                        disabled={disableToggle}
+                    />
+                    <FormInput
+                        name="bannerImgURL"
+                        label="Kuvan URL lähde"
+                        type="text"
+                        className={editToggle ? "admin-input" : "admin-input-readmode"}
+                        labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
+                        value={state.bannerImgURL}
+                        setState={setState}
+                        errorState={errorState}
+                        setErrorState={setErrorState}
+                        disabled={disableToggle}
+                    />
                 </div>
                 <div className={"formconstruction-2"}>
                     <FormDateInput
@@ -106,6 +119,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         setState={setState}
                         errorState={errorState}
                         setErrorState={setErrorState}
+                        infoButton={true}
                         validator={"required"} //TODO not used
                         disabled={disableToggle}
                     />
@@ -146,27 +160,13 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         setErrorState={setErrorState}
                         disabled={disableToggle}
                     />
-                    <FormInput
-                        name="price"
-                        label="Osallistumisen hinta"
-                        type="number"
-                        className={editToggle ? "admin-input" : "admin-input-readmode"}
-                        labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
-                        value={state.price}
-                        setState={setState}
-                        errorState={errorState}
-                        setErrorState={setErrorState}
-                        disabled={disableToggle}
+                    <FormCheckbox
+                        size="big"
+                        labelClasses="form-label"
+                        className=""
+                        label="Piilota osallistujien nimet"
+                        value={state.hideParticipantNames}
                     />
-                    <div className="event-input-container">
-                        <label className={"form-label"}>Kuvan URL lähde</label>
-                        <input
-                            className={editToggle ? "admin-input" : "admin-input-readmode"}
-                            /*ELI: Kun käyttäjä muuttaa kentän arvoa, event objekti lähtee onchangeen
-                            
-                            onChange on jo ajanut siinä vaiheessa kun (e) => nuolifunktio alkaa*/
-                        />
-                    </div>
                     {/* <FormInput
                         name="owner"
                         label="Tapahtuman omistaja *"
@@ -196,17 +196,6 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         onChange={changeState}
                     />
                     */}
-                    {/* <FormInput
-                        name="bannerImg"
-                        label="Bannerimg URL"
-                        type="text"
-                        className={editToggle ? "admin-input" : "admin-input-readmode"}
-                        labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
-                        value={state.bannerImg}
-                        state={state}
-                        setState={setState}
-                        disabled={disableToggle}
-                    /> */}
                 </div>
             </div>
         </>

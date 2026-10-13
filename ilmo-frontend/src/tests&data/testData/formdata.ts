@@ -1,8 +1,8 @@
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 
 
 //Used for storing and modifying the contents of the form document's fields per adminpage catergory
-export const uusimmatTapahtumatForms :ilmoittautumislomake[] = [
+export const uusimmatTapahtumatForms :Ilmoittautumislomake[] = [
     {
         id: "01",
         eventId: "00000001",
@@ -10,50 +10,64 @@ export const uusimmatTapahtumatForms :ilmoittautumislomake[] = [
         fields: [
             {
                 order: 0,
-                label: ["Nimi"],
+                label: "Nimi",
                 type: "name",
+                groupNumber: null,
+                groupedTo: [],
                 validators: ["required"], 
                 subFields: []
             },
             {
                 order: 1,
-                label: ["Sahkopostiosoite@sahkoposti.sahko"],
+                label: "Sahkopostiosoite",
                 type: "email",
-                validators: ["required"], 
+                groupNumber: null,
+                groupedTo: [],
+                validators: ["email"], 
                 subFields: []
             },
             {
                 order: 2,
-                label: ["namehere"],
+                label: "namehere",
                 type: "input",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
             {
                 order: 3,
-                label: [""],
+                label: "",
                 type: "textarea",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
             {
                 order: 4,
-                label: ["Templatearvo jotta header näkyy"],
+                label: "Templatearvo jotta header näkyy",
                 type: "header",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
             {
                 order: 5,
-                label: ["Templatearvo jotta div näkyy"],
+                label: "Templatearvo jotta div näkyy",
                 type: "div",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
             {
                 order: 6,
-                label: ["Tiedän mikä on lomake"],
+                label: "Tiedän mikä on lomake",
                 type: "checkbox",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
@@ -61,6 +75,8 @@ export const uusimmatTapahtumatForms :ilmoittautumislomake[] = [
                 order: 7,
                 label: ["Valitse vaihtoehtosi", "ykkösvalinta", "Kakkosvalinta", "Kolmosvalinta"],
                 type: "radio",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
@@ -73,22 +89,28 @@ export const uusimmatTapahtumatForms :ilmoittautumislomake[] = [
         fields: [
                     {
                 order: 0,
-                label: ["Nimi"],
+                label: "Nimi",
                 type: "name",
+                groupNumber: null,
+                groupedTo: [],
                 validators: ["required"], 
                 subFields: []
             },
             {
                 order: 1,
-                label: ["Sahkopostiosoite@sahkoposti.sahko"],
+                label: "Sahkopostiosoite",
                 type: "email",
-                validators: ["required"], 
+                groupNumber: null,
+                groupedTo: [],
+                validators: ["email"], 
                 subFields: []
             },
             {
                 order: 2,
-                label: ["namehere"],
+                label: "namehere",
                 type: "input",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
@@ -99,32 +121,86 @@ export const uusimmatTapahtumatForms :ilmoittautumislomake[] = [
         eventId: "00000003",
         participants: [],
         fields: [
-                    {
-                order: 0,
-                label: ["Nimi"],
-                type: "name",
-                validators: ["required"], 
-                subFields: []
-            },
-            {
+          {
+            order: 0,
+            label: "Nimi",
+            type: "name",
+            groupNumber: null,
+            groupedTo: [],
+            validators: ["required"],
+            subFields: []
+          },
+          {
+            order: 1,
+            label: "Sähköpostiosoite",
+            type: "email",
+            groupNumber: null,
+            groupedTo: [],
+            validators: ["email"],
+            subFields: []
+          },
+          {
+            order: 2,
+            label: "Ykköskenttä ryhmässä 1",
+            type: "input",
+            groupNumber: 1,
+            groupedTo: ["state.fields.2"],
+            validators: [],
+            subFields: [
+              {
                 order: 1,
-                label: ["Sahkopostiosoite@sahkoposti.sahko"],
-                type: "email",
-                validators: ["required"], 
-                subFields: []
-            },
-            {
-                order: 2,
-                label: ["namehere"],
+                label: "2.1",
                 type: "input",
-                validators: [], 
-                subFields: []
-            },
-        ]
+                groupNumber: 2,
+                groupedTo: ["state.fields.2.subFields.0"],
+                validators: [],
+                opens: false
+              }
+            ]
+          },
+          {
+            order: 3,
+            label: "Kakkoskenttä ryhmässä 1",
+            type: "input",
+            groupNumber: 1,
+            groupedTo: ["state.fields.3"],
+            validators: [],
+            subFields: [
+              {
+                order: 1,
+                label: "3.1",
+                type: "input",
+                groupNumber: 2,
+                groupedTo: ["state.fields.3.subFields.0"],
+                validators: [],
+                opens: false
+              }
+            ]
+          },
+          {
+            order: 4,
+            label: "Kolmoskenttä ryhmässä 1",
+            type: "input",
+            groupNumber: 1,
+            groupedTo: ["state.fields.4"],
+            validators: [],
+            subFields: [
+              {
+                order: 1,
+                label: "4.1",
+                type: "input",
+                groupNumber: 2,
+                groupedTo: ["state.fields.4.subFields.0"],
+                validators: [],
+                opens: false
+              }
+            ]
+          }
+        ],
     },
 ]
 
-export const tulevatTapahtumatForms:ilmoittautumislomake[] = [
+export const tulevatTapahtumatForms:Ilmoittautumislomake[] = [
     {
         id: "01",
         eventId: "00000001",
@@ -132,50 +208,64 @@ export const tulevatTapahtumatForms:ilmoittautumislomake[] = [
         fields: [
                     {
                 order: 0,
-                label: ["Nimi"],
+                label: "Nimi",
                 type: "name",
+                groupNumber: null,
+                groupedTo: [],
                 validators: ["required"], 
                 subFields: []
             },
             {
                 order: 1,
-                label: ["Sahkopostiosoite@sahkoposti.sahko"],
+                label: "Sahkopostiosoite",
                 type: "email",
-                validators: ["required"], 
+                groupNumber: null,
+                groupedTo: [],
+                validators: ["email"], 
                 subFields: []
             },
             {
                 order: 2,
-                label: ["namehere"],
+                label: "namehere",
                 type: "input",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
             {
                 order: 3,
-                label: [""],
+                label: "",
                 type: "textarea",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
             {
                 order: 4,
-                label: ["Templatearvo jotta header näkyy"],
+                label: "Templatearvo jotta header näkyy",
                 type: "header",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
             {
                 order: 5,
-                label: ["Templatearvo jotta div näkyy"],
+                label: "Templatearvo jotta div näkyy",
                 type: "div",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
             {
                 order: 6,
-                label: [""],
+                label: "",
                 type: "checkbox",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
@@ -183,6 +273,8 @@ export const tulevatTapahtumatForms:ilmoittautumislomake[] = [
                 order: 7,
                 label: ["Valitse vaihtoehtosi", "ykkösvalinta", "Kakkosvalinta", "Kolmosvalinta"],
                 type: "radio",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
@@ -195,22 +287,28 @@ export const tulevatTapahtumatForms:ilmoittautumislomake[] = [
         fields: [
                     {
                 order: 0,
-                label: ["Nimi"],
+                label: "Nimi",
                 type: "name",
+                groupNumber: null,
+                groupedTo: [],
                 validators: ["required"], 
                 subFields: []
             },
             {
                 order: 1,
-                label: ["Sahkopostiosoite@sahkoposti.sahko"],
+                label: "Sahkopostiosoite",
                 type: "email",
-                validators: ["required"], 
+                groupNumber: null,
+                groupedTo: [],
+                validators: ["email"], 
                 subFields: []
             },
             {
                 order: 2,
-                label: ["namehere"],
+                label: "namehere",
                 type: "input",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
@@ -223,22 +321,28 @@ export const tulevatTapahtumatForms:ilmoittautumislomake[] = [
         fields: [
                     {
                 order: 0,
-                label: ["Nimi"],
+                label: "Nimi",
                 type: "name",
+                groupNumber: null,
+                groupedTo: [],
                 validators: ["required"], 
                 subFields: []
             },
             {
                 order: 1,
-                label: ["Sahkopostiosoite@sahkoposti.sahko"],
+                label: "Sahkopostiosoite",
                 type: "email",
-                validators: ["required"], 
+                groupNumber: null,
+                groupedTo: [],
+                validators: ["email"], 
                 subFields: []
             },
             {
                 order: 2,
-                label: ["namehere"],
+                label: "namehere",
                 type: "input",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
@@ -251,22 +355,28 @@ export const tulevatTapahtumatForms:ilmoittautumislomake[] = [
         fields: [
                     {
                 order: 0,
-                label: ["Nimi"],
+                label: "Nimi",
                 type: "name",
+                groupNumber: null,
+                groupedTo: [],
                 validators: ["required"], 
                 subFields: []
             },
             {
                 order: 1,
-                label: ["Sahkopostiosoite@sahkoposti.sahko"],
+                label: "Sahkopostiosoite",
                 type: "email",
-                validators: ["required"], 
+                groupNumber: null,
+                groupedTo: [],
+                validators: ["email"], 
                 subFields: []
             },
             {
                 order: 2,
-                label: ["namehere"],
+                label: "namehere",
                 type: "input",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
@@ -274,7 +384,7 @@ export const tulevatTapahtumatForms:ilmoittautumislomake[] = [
     },
 ]
 
-export const menneetTapahtumatForms:ilmoittautumislomake[] = [
+export const menneetTapahtumatForms:Ilmoittautumislomake[] = [
     {
         id: "10101010",
         eventId: "10101010",
@@ -282,22 +392,28 @@ export const menneetTapahtumatForms:ilmoittautumislomake[] = [
         fields: [
                     {
                 order: 0,
-                label: ["Nimi"],
+                label: "Nimi",
                 type: "name",
+                groupNumber: null,
+                groupedTo: [],
                 validators: ["required"], 
                 subFields: []
             },
             {
                 order: 1,
-                label: ["Sahkopostiosoite@sahkoposti.sahko"],
+                label: "Sahkopostiosoite",
                 type: "email",
-                validators: ["required"], 
+                groupNumber: null,
+                groupedTo: [],
+                validators: ["email"], 
                 subFields: []
             },
             {
                 order: 2,
-                label: ["namehere"],
+                label: "namehere",
                 type: "input",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
@@ -310,22 +426,28 @@ export const menneetTapahtumatForms:ilmoittautumislomake[] = [
         fields: [
                     {
                 order: 0,
-                label: ["Nimi"],
+                label: "Nimi",
                 type: "name",
+                groupNumber: null,
+                groupedTo: [],
                 validators: ["required"], 
                 subFields: []
             },
             {
                 order: 1,
-                label: ["Sahkopostiosoite@sahkoposti.sahko"],
+                label: "Sahkopostiosoite",
                 type: "email",
-                validators: ["required"], 
+                groupNumber: null,
+                groupedTo: [],
+                validators: ["email"], 
                 subFields: []
             },
             {
                 order: 2,
-                label: ["namehere"],
+                label: "namehere",
                 type: "input",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },
@@ -338,22 +460,28 @@ export const menneetTapahtumatForms:ilmoittautumislomake[] = [
         fields: [
                     {
                 order: 0,
-                label: ["Nimi"],
+                label: "Nimi",
                 type: "name",
+                groupNumber: null,
+                groupedTo: [],
                 validators: ["required"], 
                 subFields: []
             },
             {
                 order: 1,
-                label: ["Sahkopostiosoite@sahkoposti.sahko"],
+                label: ["Sahkopostiosoite"],
                 type: "email",
-                validators: ["required"], 
+                groupNumber: null,
+                groupedTo: [],
+                validators: ["email"], 
                 subFields: []
             },
             {
                 order: 2,
-                label: ["namehere"],
+                label: "namehere",
                 type: "input",
+                groupNumber: null,
+                groupedTo: [],
                 validators: [], 
                 subFields: []
             },

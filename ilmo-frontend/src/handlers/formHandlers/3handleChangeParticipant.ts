@@ -1,10 +1,10 @@
 
-import { osallistuja } from "src/types/participant-types";
+import { Osallistuja } from "src/types/participant-types";
 
 type HandleChangeParticipant = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-    state: osallistuja,
-    setState: React.Dispatch<React.SetStateAction<osallistuja>>,
+    state: Osallistuja,
+    setState: React.Dispatch<React.SetStateAction<Osallistuja>>,
     statePath: string,
     index?: string, //For radio buttons
 ) => void;
@@ -29,7 +29,7 @@ const handleChangeParticipant: HandleChangeParticipant = (
         clone = clone[keys[i]];
     }
 
-    clone[keys[keys.length - 1]] = [value];
+    clone[keys[keys.length - 1]] = value;
 
     setState(tempstate);
 }

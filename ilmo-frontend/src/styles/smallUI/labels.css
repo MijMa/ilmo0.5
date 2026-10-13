@@ -4,6 +4,9 @@ For dedicated label tags and labels of inputs
 Some label stylings are written in their component's respective css files
 */
 
+.form-label-container {
+    display: flex;
+}
 .form-label {
     all: initial;
     font-size: medium;

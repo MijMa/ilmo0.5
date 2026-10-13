@@ -1,12 +1,12 @@
 import minusIcon from "assets/images/minus.png";
 import 'src/styles/smallUI/formbutton.css'
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 
 interface buttonproptypes {
     order: number;
     index: string;
-    state: ilmoittautumislomake;
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>;
+    state: Ilmoittautumislomake;
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>;
 }
 
 const handleRemoveFromState = ({order, index, state, setState}: buttonproptypes) => {

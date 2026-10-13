@@ -1,19 +1,21 @@
 import "src/styles/smallUI/formdateinput.css"
 
-import { tapahtuma } from "src/types/event-types";
+import { Tapahtuma } from "src/types/event-types";
 import { useEffect, useRef, useState } from "react";
-import { handleDateKeyDown } from "../../handlers/formHandlers/handleDateKeyDown";
-import { handleDatePaste } from "../../handlers/formHandlers/handleDatePaste";
+import { handleDateKeyDown } from "../../../handlers/formHandlers/handleDateKeyDown";
+import { handleDatePaste } from "../../../handlers/formHandlers/handleDatePaste";
 import { 
     handleDayChange,
     handleMonthChange,
     handleYearChange,
+    handleHourChange,
     handleMinuteChange,
     handleSecondsChange
-} from "../../handlers/formHandlers/dateChangers";
+} from "../../../handlers/formHandlers/dateChangers";
 import { checkIfDateFull, checkIfTimeFull } from "src/utils/checkIfFull";
 import { applyDatePartsToInputs } from "src/utils/applyDatePartsToInputs";
-import { fillMissingZero } from "src/utils/dateInputNormalization/fillMissingZero";
+import { fillMissingZero } from "src/utils/inputNormalization/dateInputNormalization/fillMissingZero";
+import { InfoButton } from "../../smallUI/infoButton";
 
 
 interface inputproptypes {
@@ -21,11 +23,12 @@ interface inputproptypes {
     label: string,
     className: string,
     labelClassName?: string,
-    value: string | number,
-    state: tapahtuma,
-    setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
+    value: string | undefined,
+    state: Tapahtuma,
+    setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
+    infoButton?: boolean,
     validator?: string, 
     disabled?: boolean,
 };
@@ -40,6 +43,7 @@ const FormDateInput: React.FC<inputproptypes> = ({
     setState,
     errorState,
     setErrorState,
+    infoButton = false,
     validator, //TODO unused
     disabled,
 }) => {
@@ -71,6 +75,8 @@ const FormDateInput: React.FC<inputproptypes> = ({
             <div className="date-container">
                 <div className="date-input-container" ref={dateContainerRef}>
                     <input
+                        title="Päivä"
+                        aria-label="Päivä"
                         name={"0"}
                         type="text"
                         className={disabled ? className + " dateinput-readmode" : className}
@@ -90,6 +96,8 @@ const FormDateInput: React.FC<inputproptypes> = ({
                     />
                     <div className={disabled ? "separator dateinput-readmode" : "separator"}>/</div>
                     <input
+                        title="Kuukausi"
+                        aria-label="Kuukausi"
                         name={"1"}
                         type="text"
                         className={disabled ? className + " dateinput-readmode" : className}
@@ -109,6 +117,8 @@ const FormDateInput: React.FC<inputproptypes> = ({
                     />
                     <div className={disabled ? "separator dateinput-readmode" : "separator"}>/</div>
                     <input
+                        title="Vuosi"
+                        aria-label="Vuosi"
                         name={"2"}
                         type="text"
                         className={disabled ? className + " dateinput-readmode" : className}
@@ -130,6 +140,8 @@ const FormDateInput: React.FC<inputproptypes> = ({
                 <div className="dateinput-space-separator"></div>
                 <div className="time-input-container" ref={timeContainerRef}>
                     <input
+                        title="Tunti"
+                        aria-label="Tunti"
                         name={"3"}
                         type="text"
                         className={disabled ? className + " dateinput-readmode" : className}
@@ -140,7 +152,7 @@ const FormDateInput: React.FC<inputproptypes> = ({
                         // value={dateArray[3]}
                         onKeyDown={handleDateKeyDown}
                         onPaste={(e) => handleDatePaste(e, name, setState, refs)}
-                        onChange={() => handleMinuteChange(name, setState, refs, refs[3], refs[4])}
+                        onChange={() => handleHourChange(name, setState, refs, refs[3], refs[4])}
                         onBlur={() => {
                             fillMissingZero(name, 2, refs[3], refs, setState);
                             checkIfTimeFull(refs, timeContainerRef);
@@ -149,6 +161,8 @@ const FormDateInput: React.FC<inputproptypes> = ({
                     />
                     <div className={disabled ? "separator dateinput-readmode" : "separator"}>/</div>
                     <input
+                        title="Minuutti"
+                        aria-label="Minuutti"
                         name={"4"}
                         type="text"
                         className={disabled ? className + " dateinput-readmode" : className}
@@ -159,7 +173,7 @@ const FormDateInput: React.FC<inputproptypes> = ({
                         // value={dateArray[4]}
                         onKeyDown={handleDateKeyDown}
                         onPaste={(e) => handleDatePaste(e, name, setState, refs)}
-                        onChange={() => handleSecondsChange(name, setState, refs, refs[4])}
+                        onChange={() => handleMinuteChange(name, setState, refs, refs[4])}
                         onBlur={() => {
                             fillMissingZero(name, 2, refs[4], refs, setState);
                             checkIfTimeFull(refs, timeContainerRef);
@@ -167,6 +181,10 @@ const FormDateInput: React.FC<inputproptypes> = ({
                         disabled={disabled}
                     />
                 </div>
+
+                {infoButton && <InfoButton
+                    infoText="Päivän päätös merkitään 00:00 tulevalle päivälle (24:00 ei ole olemassa)"
+                />}
             </div>
         </div>
     )

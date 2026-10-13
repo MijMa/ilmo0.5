@@ -2,7 +2,8 @@
 import { getZodSync } from "./getZodSync";
 
 export async function getSchemas() {
-	const { z } = getZodSync();
+	const z = getZodSync();
+	if (!z) return; // ←↑ stuff required for zod to be lazily loaded at runtime
 
 	return {
 		usernameSchema: z.string()

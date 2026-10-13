@@ -1,7 +1,7 @@
-import { tapahtuma } from "src/types/event-types";
+import { Tapahtuma } from "src/types/event-types";
 
 //Used as a default empty placeholder event object
-const emptyEvent: tapahtuma = {
+const emptyEvent: Tapahtuma = {
     id: "",
     name: "",
     owner: "",
@@ -9,7 +9,6 @@ const emptyEvent: tapahtuma = {
     place: "",
     startDate: "",
     endDate: "",
-    minParticipants: 0,
     maxParticipants: 0,
     signupStarts: "",
     signupEnds: "",
@@ -17,6 +16,8 @@ const emptyEvent: tapahtuma = {
     // metaData: {},
     createdAt: "",
     updatedAt: "",
+    bannerImgURL: "",
+    hideParticipantNames: false,
     forms: [],
     //Not to be implemented in V1
     // quotas: [

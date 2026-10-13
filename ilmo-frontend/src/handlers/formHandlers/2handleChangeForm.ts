@@ -11,8 +11,8 @@ const handleChangeForm: handleChangeStateType = (path, e, setState, index) => {
     setState((prev: any) => {
         const clone = structuredClone(prev);
         const keys = path.split(".").concat("label");
-        if (index) keys.push(index); //Index (of a radio button label input) is added when needed
-
+        if (index) keys.push(index); //Index of a radio button label input is added when given
+        
         let obj = clone;
 
         //Loop runs if there are more than 1 key. Loop makes obj a subobject in object tree

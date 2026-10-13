@@ -1,6 +1,6 @@
-import "src/styles/smallUI/admininput.css"
-import { ilmoittautumislomake } from "src/types/form-types";
-import GenerateAdminInput from "./inputGeneration/form/GenerateAdminInput";
+import "src/styles/smallUI/admininput.css";
+import { Ilmoittautumislomake } from "src/types/form-types";
+import GenerateFormInput from "./inputGeneration/form/GenerateFormInput";
 import GenerateNameMail from "./inputGeneration/form/GenerateName&Mail";
 import GenerateCheckbox from "./inputGeneration/form/GenerateCheckbox";
 import GenerateTextArea from "./inputGeneration/form/GenerateTextArea";
@@ -9,8 +9,8 @@ import GenerateDiv from "./inputGeneration/form/GenerateDiv";
 import GenerateRadio from "./inputGeneration/form/GenerateRadio";
 
 interface editablefieldstypes {
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     errorState: Record<string, any>;
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>
     noControls?: boolean,
@@ -18,7 +18,7 @@ interface editablefieldstypes {
     setZindex?: React.Dispatch<React.SetStateAction<number>>;
     setPointerEvents?: React.Dispatch<React.SetStateAction<React.CSSProperties["pointerEvents"]>>,
     setDraggedIndex?: React.Dispatch<React.SetStateAction<number | undefined>>,
-    handleBlur?: (event: FocusEvent) => void;
+    handleBlur?: (event: FocusEvent) => void; //used to hide orderingbounds
 }
 
 /*    
@@ -41,11 +41,11 @@ const CreateEditableFields: React.FC<editablefieldstypes> = ({
     let labelnum = 0;
     const kentatLista = state.fields;
     
-    console.log("state: ", state);
+    console.log("CreateEditableFields state: ", state);
     
     return (
         <>
-            {kentatLista.map((listObj: ilmoittautumislomake["fields"][0], key: number) => {
+            {kentatLista.map((listObj: Ilmoittautumislomake["fields"][0], key: number) => {
                 labelnum = labelnum +1;
                 if (listObj.type === "email" || listObj.type === "name") return(
                     <GenerateNameMail
@@ -66,7 +66,7 @@ const CreateEditableFields: React.FC<editablefieldstypes> = ({
                     />
                 )
                 else if (listObj.type === "input") return(
-                    <GenerateAdminInput
+                    <GenerateFormInput
                         key={key}
                         state={state} 
                         setState={setState}

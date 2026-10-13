@@ -24,7 +24,7 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.ILMOFRONTTI_ACTIONS_DEPLOY_PRIV }}
 
-      - name: Pull via SSH
+      - name: Go to server and Pull via SSH
         run: |
           ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST_ASTERISKI_MEMBERS }} '
             cd ${{ secrets.PROJECTPATH }} &&
@@ -37,5 +37,5 @@ jobs:
             cd ${{ secrets.PROJECTPATH }} &&
             docker compose run --rm --build riski_ilmo_frontend_build &&
             docker image prune -f &&
-            docker builder prune -f
+            docker builder prune --filter "until=336h" -f
           '

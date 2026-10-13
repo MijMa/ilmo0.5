@@ -3,8 +3,8 @@ import { create } from 'zustand'
 
  interface ToggleAddSubfieldsState {
     enabled: boolean;
-    fieldorder: number | null;
     toggle: () => void;
+    fieldorder: number | null; //Describes the currently selected component where to add subfield
     setOrder: (n: number) => void;
 }
 

@@ -3,19 +3,19 @@ import "src/styles/smallUI/formradio.css"
 import 'src/styles/smallUI/formbutton.css'
 import plusIconURL from "assets/images/plus.png";
 
-import RemoveRadioOption from "../eventcreation/RemoveRadioOption";
-import addRadioButton from "../eventcreation/AddRadioButton";
-import { ilmoittautumislomake } from "src/types/form-types";
+import RemoveRadioOption from "../../RemoveRadioOption";
+import addRadioButton from "../../AddRadioButton";
+import { Ilmoittautumislomake } from "src/types/form-types";
 import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";
-import { formValidate } from "src/tests&data/validation/validators";
+import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
 
 interface inputproptypes {
     order: number,
     className: string,
     label: string[],
     statePath: string,
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
     disabled?: boolean,
@@ -64,7 +64,7 @@ const FormRadio: React.FC<inputproptypes> = ({
                                 value={label[indexSublabel]}
                                 onChange={(e) => {
                                     handleChangeForm( statePath, e, setState, indexSublabel.toString() )
-                                    formValidate(
+                                    formValidatorMap(
                                         e.target.value,
                                         ["formRequired"],
                                         statePath + indexSublabel.toString(),

@@ -1,8 +1,8 @@
 import { handleChangeEvent } from "src/handlers/formHandlers/1handleChangeEvent";
 import "src/styles/smallUI/admininput.css"
-import { tapahtuma } from "src/types/event-types";
+import { Tapahtuma } from "src/types/event-types";
 import { useState } from "react";
-import { formValidate } from "src/tests&data/validation/validators";
+import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
 
 
 interface textareaproptypes {
@@ -11,7 +11,7 @@ interface textareaproptypes {
     className: string,
     labelClassName?: string,
     value: string,
-    setState: React.Dispatch<React.SetStateAction<tapahtuma>>,
+    setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
     errorState: Record<string, any>;
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>
     validator?: string,
@@ -42,9 +42,9 @@ const FormTextarea: React.FC<textareaproptypes> = ({
                 value={value}
                 onChange={(e) => {
                     handleChangeEvent( e, setState ),
-                    validator && formValidate(e.target.value, [validator], name, setErrorState)
+                    validator && formValidatorMap(e.target.value, [validator], name, setErrorState)
                 }}
-                onBlur={(e) => validator && formValidate(e.target.value, [validator], name, setErrorState)}
+                onBlur={(e) => validator && formValidatorMap(e.target.value, [validator], name, setErrorState)}
                 rows={3}
                 cols={50}
                 disabled={disabled}

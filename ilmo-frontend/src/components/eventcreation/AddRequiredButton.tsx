@@ -3,12 +3,13 @@ import requirediconURL from "assets/images/requiredicon.png"
 
 interface buttonproptypes {
     onClick: React.MouseEventHandler<HTMLButtonElement>,
+    disableinputs: boolean | undefined,
 }
 
 const AddRequiredButton: React.FC<buttonproptypes> = ({...props}) => {
 
     return (
-        <button className="requiredbutton" role="button" onClick={props.onClick}>
+        <button className="labelbutton" role="button" onClick={props.onClick} disabled={props.disableinputs}>
             <img src={requirediconURL} className="fieldicon"></img>
         </button>
     )
