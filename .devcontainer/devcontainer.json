@@ -10,8 +10,8 @@
   // "workspaceMount": "source=C:/users/illusive/webworkspace/ilmo0.5/,target=/workspace,type=bind",
 
   "mounts": [
-    "source=${localEnv:HOME}/webworkspace/ilmo0.5/ilmo-frontend,target=/workspace/ilmo-frontend,type=bind",
-    "source=${localEnv:HOME}/webworkspace/ilmo0.5/riski-ilmo-backend,target=/workspace/riski-ilmo-backend,type=bind"
+    "source=${localEnv:USERPROFILE}/workspace/ilmo0.5/ilmo-frontend,target=/workspace/ilmo-frontend,type=bind",
+    "source=${localEnv:USERPROFILE}/webworkspace/ilmo0.5/riski-ilmo-backend,target=/workspace/riski-ilmo-backend,type=bind"
   ],
 
   "customizations": {
