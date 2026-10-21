@@ -9,10 +9,13 @@
     flex-wrap: wrap;
     gap: clamp(0px, calc(-13.4px + 3.7vw), 58px);
     margin: 0vh 0vw 0vh 0vw;
+    background-color: #93b1a6;
+    border-radius: 20px 20px 0px 0px;
+    box-shadow: 0px 2px 1px 3px rgba(0, 0, 0, 0.3), 0px 6px 10px 0px rgba(0, 0, 0, 0.3);
 }
 .form-construction-paddings {
     padding-left: clamp(5px, 1.8px + 0.9vw, 19px);
-    padding-right: clamp(15px, 14px + 0.26vw, 19px);
+    padding-right: clamp(5px, 1.8px + 0.9vw, 19px);
 }
 
 .formconstruction-1 {
@@ -51,10 +54,11 @@
 
 .divider {
     padding: 0vh 1vw 0vh 1vw;
-    margin: 2vh 0vw 5vh 0vw;
+    margin: 2vh clamp(5px, 1.8px + 0.9vw, 19px) 5vh clamp(15px, 14px + 0.26vw, 19px);
     border-radius: 25px;
     box-shadow: 0px 4px 4px 4px rgba(0, 0, 0, 0.3),
                 0px 6px 20px 0px rgba(0, 0, 0, 0.3);
+    clip-path: inset(0 0 -40px 0);
 }
 
 .confirmcreation-container {

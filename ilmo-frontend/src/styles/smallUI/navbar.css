@@ -76,12 +76,17 @@
     width: 35.2px;
     height: 35.2px;
     margin: 0;
+    box-shadow: 0px 2px 1px 0px rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
 }
 .navbar-oval {
     display: flex;
     align-self: center;
     width: clamp(54px, 42.0923px + 3.30769vw, 105.6px);
+    height: 35.2px;
     margin: 0;
+    box-shadow: 0px 2px 1px 0px rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
 }
 @media (max-width: 600px) {
     .navbar-oval {
@@ -100,12 +105,12 @@
     width: clamp(50px, 97px + 5vw, 192px);
     max-height: fit-content;
     min-height: 5.5vh;
-    border: 1px solid #fcfafa;
     box-sizing: border-box;
     border-radius: 10px;
     background-color: #78e68f;
     cursor: pointer;
-    box-shadow: none;
+    box-shadow: 0px 2px 1px 0px rgba(0, 0, 0, 0.3);
+    line-height: 1;
 }
 .navbarnappi:hover {
     background: #27ae60;
@@ -119,4 +124,7 @@
 }
 .navbarnappi.pikkunappi {
     width: clamp(70px, calc(64.9231px + 1.4103vw), 92px);
+    /* width: clamp(50px, 97px + 5vw, 192px); */
+    max-height: fit-content;
+    min-height: 5.5vh;
 }

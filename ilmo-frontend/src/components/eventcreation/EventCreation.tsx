@@ -54,12 +54,15 @@ const EventCreation = () => {
                     />
                 </>
             case 2:
-                return <FormLayoutCreation
-                    state={initFormState}
-                    setState={setFormState}
-                    errorState={errorState}
-                    setErrorState={setErrorState}
-                />;
+                return <>
+                    <header className="form-header">Lisää tapahtumakyselyn kentät (vaihe 2/2)</header>
+                    <FormLayoutCreation
+                        state={initFormState}
+                        setState={setFormState}
+                        errorState={errorState}
+                        setErrorState={setErrorState}
+                    />
+                </>;
             case 3:
                 return <ConfirmCreation formlink={formLink}></ConfirmCreation>
             default:

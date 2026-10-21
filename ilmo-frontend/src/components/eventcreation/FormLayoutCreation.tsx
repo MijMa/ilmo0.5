@@ -12,8 +12,7 @@ interface LayoutCreationprops {
 const FormLayoutCreation: React.FC<LayoutCreationprops> = ({state, setState, errorState, setErrorState}) => {
     return(
         <div>
-            <header className="form-header">Lisää tapahtumakyselyn kentät (vaihe 2/2)</header>
-            <div className="form-construction-container">
+            <div className="form-construction-container form-construction-paddings">
                 <div className="formconstruction-1">
                     <AddFields 
                         state={state}
