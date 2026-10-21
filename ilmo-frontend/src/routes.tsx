@@ -1,84 +1,47 @@
 import { lazy, Suspense } from 'react';
+import { createBrowserRouter, RouteObject } from "react-router-dom";
 import Ilmoittautuminen from './pages/Ilmoittautuminen.tsx';
+import NotFound from './pages/404.tsx';
+import { AdminEntry } from './AdminEntry.tsx';
+import { RequireSession } from './auth/RequireSession.tsx';
 const Kirjautuminen = lazy(() => import('./pages/Kirjautuminen.tsx'));
 const Koti = lazy(() => import('./pages/Koti.tsx'));
 const AllEvents = lazy(() => import('src/pages/AllEvents.tsx'));
 const AddAdmin = lazy(() => import('./pages/AddAdmin.tsx'));
 const UserManagement = lazy(() => import('./pages/UserManagement.tsx'));
-import { SessionAuth } from 'supertokens-auth-react/recipe/session/index';
-import NotFound from './pages/404.tsx';
-import { createBrowserRouter } from "react-router-dom";
-import AdminEntry from './AdminEntry.tsx';
-const isLocalDev = import.meta.env.VITE_ENVIRONMENT === "localdev";
 
-
-const adminroutes = [
-    {
-        path: "kirjaudu",
-        element: <Kirjautuminen/>,
-    },
-    {
-        path: "",
+const protectedAdminRoutes: RouteObject[] = [
+    { 
+        index: true,
         element: 
             <Suspense fallback={<div className='LoadingHome'>loading</div>}>
-                {isLocalDev ? (
-                    <Koti />
-                ) : (
-                    <SessionAuth>
-                        <Koti />
-                    </SessionAuth>
-                )}
+                <Koti />
             </Suspense>,
     },
+    { path: "kayttajienhallinta", element: <UserManagement/> },
+    { path: "lisaa-kayttaja", element: <AddAdmin/> },
+    { path: "allevents", element: <AllEvents/> },
+];
+
+const adminRoutes: RouteObject[] = [
     {
-        path: "kayttajienhallinta",
-        element: 
-            <SessionAuth>
-                <UserManagement/>
-            </SessionAuth>
+        path: "kirjaudu",
+        element: <Kirjautuminen/>
     },
     {
-        path: "lisaa-kayttaja",
-        element: 
-            <SessionAuth>
-                <AddAdmin/>
-            </SessionAuth>
-    },
-    {
-        path: "allevents",
-        element: 
-            <SessionAuth>
-                <AllEvents/>
-            </SessionAuth>,
+        element: <RequireSession/>, //RequireSession is the SessionAuth wrapped outlet
+        children: protectedAdminRoutes,
     },
 ];
 
-const openroutes = [
-    {
-        path: "admin",
-        element: <AdminEntry/>,
-        children: adminroutes,
-    },
-    {
-        path: "ilmoittautuminen/:formId",
-        element: <Ilmoittautuminen/>,
-    },
-    {
-        path: "*",
-        element: <NotFound/>,
-    },
-    {
-        index: true,
-        element: <NotFound/>,
-    },
+const openRoutes: RouteObject[] = [
+    { path: "admin", element: <AdminEntry/>, children: adminRoutes }, //Adminentry is the SuperTokensWrapper wrapped outlet
+    { path: "ilmoittautuminen/:formId", element: <Ilmoittautuminen/> },
+    { index: true, element: <NotFound/> },
+    { path: "*", element: <NotFound/> },
 ];
 
-const routerEntry = createBrowserRouter(
-    [
-        {
-            path: "/",
-            children: openroutes,
-        }
-    ]
-);
+const routerEntry = createBrowserRouter([
+    { path: "/", children: openRoutes },
+]);
 export default routerEntry;
