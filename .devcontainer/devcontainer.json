@@ -1,18 +1,9 @@
 {
   "name": "Claude Code Sandbox",
+  "dockerComposeFile": "./docker-compose.yml",
 
-  "build": {
-    "dockerfile": "Dockerfile"
-  },
-
-  // For now I jsut want to expose the individual projects to expose minimum info
-  "workspaceMount": "source=empty-dev-workspace,target=/workspace,type=volume",
-  "workspaceFolder": "/workspace",
-
-  "mounts": [
-    "source=${localEnv:USERPROFILE}/webworkspace/ilmo0.5/ilmo-frontend,target=/workspace/ilmo-frontend,type=bind",
-    "source=${localEnv:USERPROFILE}/webworkspace/ilmo0.5/riski-ilmo-backend,target=/workspace/riski-ilmo-backend,type=bind"
-  ],
+  // For now I just want to expose the individual projects to expose minimum info, mounts in composefile
+  "workspaceFolder": "/workspace", //workspace for the container vscode (workspace/backend + frontend)
 
   "customizations": {
     "vscode": {
@@ -21,9 +12,8 @@
       ]
     }
   },
-
-  //RUN npm install -g @anthropic-ai/claude-code //tää dockerfileen
-  //Tai set installataan jotain muuta extensiona ja sit testataan sillä
-
+  
+  "service": "devcontainer",
+  "shutdownAction": "stopCompose",
   "remoteUser": "node"
 }
