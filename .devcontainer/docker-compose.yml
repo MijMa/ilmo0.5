@@ -6,16 +6,6 @@ services:
       context: .
       dockerfile: Dockerfile
 
-    #Note, no gateway outside
-    networks:
-      isolated:
-        internal: true
-        driver: bridge
-        ipam:
-          driver: default
-          config:
-            - subnet: 192.168.5.0/24
-
     volumes:
       - empty-dev-workspace:/workspace
 
@@ -28,3 +18,19 @@ services:
         source: ${USERPROFILE}/webworkspace/ilmo0.5/riski-ilmo-backend
         target: /workspace/riski-ilmo-backend
         read_only: false
+
+    # networks:
+    #   - isolated
+
+#Note, no gateway outside
+# networks:
+#   isolated:
+#     internal: true
+#     driver: bridge
+#     ipam:
+#       driver: default
+#       config:
+#         - subnet: 192.168.5.0/24
+
+volumes:
+  empty-dev-workspace:
