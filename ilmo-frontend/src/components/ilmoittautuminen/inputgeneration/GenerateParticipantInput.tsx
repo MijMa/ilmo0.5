@@ -62,7 +62,7 @@ export const GenerateParticipantInput: React.FC<GenerateParticipantInputProps> =
 
         formFieldObj.validators && //validation is also ran after submit, affects cases where submission is done without touching inputs
         participantValidatorMap(
-            getValueByStatePath(participantState, statePath)[0],
+            getValueByStatePath(participantState, statePath),
             formFieldObj.validators,
             statePath,
             setErrorState

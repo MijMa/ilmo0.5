@@ -60,7 +60,7 @@ export const GenerateParticipantCheckbox: React.FC<GenerateParticipantCheckboxPr
 
         formFieldObj.validators && 
         participantValidatorMap(
-            getValueByStatePath(participantState, statePath)[0],
+            getValueByStatePath(participantState, statePath),
             formFieldObj.validators,
             statePath,
             setErrorState

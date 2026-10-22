@@ -131,7 +131,6 @@ body{
 .mainitem-otsikko {
     text-align: start;
     overflow: visible;
-    height: 0.5vw;
     padding: 1vh 0vw 0.5vh 0vw;
     font-family: "Inter";
     font-size: larger;
