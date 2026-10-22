@@ -4,7 +4,7 @@ import fastifyCors from '@fastify/cors';
 import { InitSupertokens } from './auth/InitSupertokens.js';
 import SuperTokens from 'supertokens-node';
 import supertokensFastify from "supertokens-node/framework/fastify";
-import { errorHandler } from "./util/errorHandler.js";
+import { errorHandler } from "./util/errorHandler/errorHandler.js";
 import dotenv from 'dotenv';
 import { ensureAdminUserExists } from './auth/ensureAdminUserExists.js';
 import { registerRoutes } from './routes/registerRoutes.js';

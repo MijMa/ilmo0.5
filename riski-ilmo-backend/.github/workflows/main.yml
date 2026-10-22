@@ -1,9 +1,9 @@
 name: ilmo-backend-cd-flow
 run-name: ${{ github.actor }} is updating backend code
 
-# on:
-#   push:
-#     branches: [ master ] # REQUIRED — chooses the trigger
+on:
+  push:
+    branches: [ master ] # REQUIRED — chooses the trigger
 
 jobs:
   deploy:

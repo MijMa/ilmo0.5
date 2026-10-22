@@ -2,7 +2,7 @@ import { broadcastParticipantCount } from "../../util/broadCastParticipantCount.
 import { streamClients } from "../routeBarrel.js";
 import { ParticipantCreateTypes } from "../../validation/participant.schema.js";
 import { prisma } from "../../lib/initprisma.js"
-import { AppError } from "../../util/errors.js";
+import { AppError } from "../../util/errorHandler/errors.js";
 
 export const signupParticipant = async (
   formId: string,

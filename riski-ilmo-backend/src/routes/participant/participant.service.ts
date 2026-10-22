@@ -1,5 +1,5 @@
 import { prisma } from "../../lib/initprisma.js"
-import { AppError } from "../../util/errors.js";
+import { AppError } from "../../util/errorHandler/errors.js";
 import { ParticipantBase, ParticipantUpdateManyTypes} from "../../validation/participant.schema.js";
 
 export const getParticipantsByFormId = async (id: string) => {
@@ -13,10 +13,8 @@ export const getParticipantNamesByFormId = async (formId: string) => {
     where: { formId },
     select: { name: true }, // only fetch the name field
   });
-  if (!participants || participants.length === 0) {
-    throw new AppError(204, 'No participants found for this form');
-  }
-  return participants;
+
+  return participants.map((p) => p.name); //Returns [] if none
 };
 
 export const getFormsParticipantCount = async (formId: string) => {

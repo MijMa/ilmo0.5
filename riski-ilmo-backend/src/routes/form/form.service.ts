@@ -1,6 +1,6 @@
 import { prisma } from "../../lib/initprisma.js"
 import { FormUpdateTypes } from "../../validation/form.schema.js";
-import { AppError } from '../../util/errors.js';
+import { AppError } from '../../util/errorHandler/errors.js';
 
 
 export const getFormById = async (id: string) => {

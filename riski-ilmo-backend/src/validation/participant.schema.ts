@@ -4,21 +4,21 @@ export const ParticipantBase = z.object({
   id: z.string(),
   formId: z.string(), //uuid?
   name: z.string().min(1),
-  userEmail: z.string().email(),
+  userEmail: z.email(),
   hasAttended: z.boolean(),
   answers: z.array(
     z.object({
       order: z.number(),
-      value: z.array(z.string()), //Values can come as empty strings [""] = truthy
+      value: z.string(), //Values can come as empty strings [""] = truthy
       subFields: z.array(
         z.object({
           order: z.number(),
-          value: z.array(z.string()),
+          value: z.string(),
         })
       )
     })
   )
-}).strict();
+}).strip();
 export type ParticipantTypes = z.infer<typeof ParticipantBase>;
 
 export const ParticipantCreate = ParticipantBase.pick({
