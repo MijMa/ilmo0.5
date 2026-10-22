@@ -7,7 +7,7 @@ export const FormBase = z.object({
   fields: z.array(
     z.object({
       order: z.number(),
-      label: z.array(z.string()),
+      label: z.union([z.string(), z.array(z.string())]),
       type: z.string(),
       groupNumber: z.number().nullable(),
       groupedTo: z.array(z.string()),
@@ -15,7 +15,7 @@ export const FormBase = z.object({
       subFields: z.array(
         z.object({
           order: z.number(),
-          label: z.array(z.string()),
+          label: z.union([z.string(), z.array(z.string())]),
           type: z.string(),
           groupNumber: z.number().nullable(),
           groupedTo: z.array(z.string()),
@@ -26,7 +26,7 @@ export const FormBase = z.object({
     })
   ),
   participants: z.array(z.lazy(() => ParticipantBase)),
-}).strict();
+}).strip();
 export type FormBaseTypes = z.infer<typeof FormBase>;
 
 
