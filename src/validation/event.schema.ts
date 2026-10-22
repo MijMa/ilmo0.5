@@ -36,7 +36,7 @@ export const EventBase = z.object({
   updatedAt: z.coerce.date(),
 
   forms: z.array(z.lazy(() => FormBase)),
-}).strict();
+}).strip();
 export type EventBaseTypes = z.infer<typeof EventBase>;
 
 //Optionals and other traits are inherited, no need to redeclare

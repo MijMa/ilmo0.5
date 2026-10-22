@@ -1,8 +1,8 @@
 import type { FastifyError, FastifyReply, FastifyRequest } from 'fastify';
 import { ZodError } from 'zod';
-import { Prisma } from '../generated/prisma/client.js';
 import supertokensFastify from 'supertokens-node/framework/fastify';
 import { AppError } from './errors.js';
+import { ilmoittautuminenErrors } from './ilmoittautuminenErrors.js';
 
 export function errorHandler() {
   //Fastify default error handler+supertokens
@@ -23,17 +23,9 @@ export function errorHandler() {
       });
     }
 
-    if (error instanceof Prisma.PrismaClientKnownRequestError) {
-      if (error.code === 'P2025') {
-        return reply.status(404).send({ error: 'Resource not found' });
-      }
-      if (error.code === 'P2034') {
-        // Serializable transaction conflict: the client can retry
-        return reply.status(409).send({ error: 'Please try again' });
-      }
-    }
+    if (ilmoittautuminenErrors(error, request, reply)) return;
 
-    //if not hit by the handler above first, continue to general handler
+    //if not hit by the handlers above, continue to general handler
     return superTokensErrorHandler(error, request, reply);
   };
 }
