@@ -159,4 +159,5 @@
     width: auto;
     flex-grow: inherit;
     align-items: center;
+    padding: 6px 0;
 }

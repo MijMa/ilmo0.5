@@ -24,8 +24,8 @@ export const handleCreateSignup: handleCreateSignupType = async (
     const namefield = tempFormObj.fields.find(field => field.type === "name");
     const mailFieldNum = emailfield!.order;
     const namefieldNum = namefield!.order;
-    tempParticipantObj.userEmail = tempParticipantObj.answers[mailFieldNum].value[0] as string;
-    tempParticipantObj.name = tempParticipantObj.answers[namefieldNum].value[0] as string;
+    tempParticipantObj.userEmail = tempParticipantObj.answers[mailFieldNum].value as string;
+    tempParticipantObj.name = tempParticipantObj.answers[namefieldNum].value as string;
     
     tempParticipantObj.formId = form.id;
     

@@ -67,7 +67,7 @@ const GenerateCheckbox: React.FC<GenerateCheckboxProps> = ({
                     <input
                         name={String(listObj.order)}
                         type="checkbox"
-                        className={"form-input-checkbox"}
+                        className={"form-input-checkbox form-checkbox-white checkbox-size-big clear-checkbox"}
                         value={""}
                         checked={listObj.label === "true"}
                         //onChange={(e) => handleChangeState( statePath, e, setState )}

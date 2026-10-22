@@ -70,7 +70,8 @@ const AddFields: React.FC<addfieldsprops> = ({state, setState}) => {
             <div className="form-input-container">
                 <div className="fieldsadd-container">
                     <label className="form-label">Checkbox element</label>
-                    <input type="checkbox" name="checboxhere" className="form-input-checkbox"/>
+                    <input type="checkbox" name="checboxhere"
+                        className="form-input-checkbox form-checkbox-white checkbox-size-big clear-checkbox"/>
                     <p className="nappi-ikonicredit">icon credit: klivir art @flaticon.com</p>
                     <AddFieldButton onClick={() => 
                         addField(subField, "checkbox", "Valintaruudun teksti")

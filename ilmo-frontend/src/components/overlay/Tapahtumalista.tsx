@@ -1,6 +1,7 @@
 import { Tapahtuma } from "src/types/event-types";
 
 interface tapahtumalistaprops {
+    headerText?: string;
     tapahtumat: Tapahtuma[] | null;
     setOverlay: React.Dispatch<React.SetStateAction<boolean>>;
     setClickedEvent: React.Dispatch<React.SetStateAction<string | undefined>>,
@@ -11,6 +12,7 @@ interface tapahtumalistaprops {
 //esim menneiden tapahtumien viisi tapahtumaa formia ja niihin liittyvät osallistujat 
 //Palautustyyppi tulee suoraan React.FC:ltä
 export const TapahtumaLista: React.FC<tapahtumalistaprops> = ({
+    headerText,
     tapahtumat,
     setOverlay,
     setClickedEvent,
@@ -70,7 +72,7 @@ export const TapahtumaLista: React.FC<tapahtumalistaprops> = ({
         <>
             <div className="tapahtumaikonit">
                 <div className="tapahtumanimi">
-                    ☣Tapahtuman nimi
+                    <div className="mainitem-otsikko">{headerText}</div>
                 </div>
                 <div className="tapahtumaosallistujat">
                     👤

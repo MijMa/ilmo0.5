@@ -93,9 +93,6 @@ const Koti = () => {
 						</div>
 					}
 
-					{showCreation && <div className="mainitem">
-						<EventCreation/>
-					</div>}
 					{searchItem && 
 						<div className="mainitem">
 							<div className="mainitem-otsikko" style={{height: "fit-content"}}>
@@ -110,33 +107,34 @@ const Koti = () => {
 							/>
 						</div>
 					}
+					{showCreation && <EventCreation/>}
 
 					<div className="mainitem">
-						<div className="mainitem-otsikko">Uusimmat luodut tapahtumat:</div>
-							<TapahtumaLista 
-								tapahtumat={tapahtumaListat?.newEvents ?? null} 
-								setOverlay={setOverlayVisible}
-								setClickedEvent={setClickedEvent}
-								setClickedEvents={setClickedEvents}
-							/>
+						<TapahtumaLista
+							headerText="Uusimmat luodut tapahtumat:"
+							tapahtumat={tapahtumaListat?.newEvents ?? null} 
+							setOverlay={setOverlayVisible}
+							setClickedEvent={setClickedEvent}
+							setClickedEvents={setClickedEvents}
+						/>
 					</div>
 					<div className="mainitem">
-						<div className="mainitem-otsikko">Tulevat tapahtumat:</div>
-							<TapahtumaLista 
-								tapahtumat={tapahtumaListat?.upcomingEvents ?? null} 
-								setOverlay={setOverlayVisible}
-								setClickedEvent={setClickedEvent}
-								setClickedEvents={setClickedEvents}
-							/>
+						<TapahtumaLista 
+							headerText="Tulevat tapahtumat:"
+							tapahtumat={tapahtumaListat?.upcomingEvents ?? null} 
+							setOverlay={setOverlayVisible}
+							setClickedEvent={setClickedEvent}
+							setClickedEvents={setClickedEvents}
+						/>
 					</div>
 					<div className="mainitem">
-						<div className="mainitem-otsikko">Menneet tapahtumat:</div>
-							<TapahtumaLista 
-								tapahtumat={tapahtumaListat?.pastEvents ?? null}
-								setOverlay={setOverlayVisible}
-								setClickedEvent={setClickedEvent}
-								setClickedEvents={setClickedEvents}
-							/>
+						<TapahtumaLista 
+							headerText="Menneet tapahtumat:"
+							tapahtumat={tapahtumaListat?.pastEvents ?? null}
+							setOverlay={setOverlayVisible}
+							setClickedEvent={setClickedEvent}
+							setClickedEvents={setClickedEvents}
+						/>
 					</div>
 				</div>
 				<div className="rightarea" />

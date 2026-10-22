@@ -162,10 +162,14 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                     />
                     <FormCheckbox
                         size="big"
-                        labelClasses="form-label"
+                        labelClasses={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
                         className=""
                         label="Piilota osallistujien nimet"
                         value={state.hideParticipantNames}
+                        setValue={(checked: boolean) =>
+                            setState(prev => ({ ...prev, hideParticipantNames: checked }))
+                        }
+                        disabled={disableToggle}
                     />
                     {/* <FormInput
                         name="owner"
