@@ -6,8 +6,8 @@ export const EventBase = z.object({
   id: z.string(), //uuid?
   name: z.string().min(1),
   owner: z.string().min(1),
-  description: z.string().optional(),
-  place: z.string().optional(),
+  description: emptyStringToStringNull().optional(),
+  place: emptyStringToStringNull().optional(),
   startDate: z.coerce.date(), // parse strings into Date objects upon receiving
   endDate: z.coerce.date(),
   // startDate: z.string().refine(val => !isNaN(Date.parse(val)), {
@@ -20,7 +20,8 @@ export const EventBase = z.object({
   signupStarts: makeOptionalDateSchema(),
   signupEnds: makeOptionalDateSchema(),
   price: z.preprocess(
-    value => value === "" ? null : Number(value),
+    //Number(null) would be 0, so nulls are kept as nulls
+    value => (value === "" || value === null) ? null : Number(value),
     z.number()
       .nonnegative()
       .refine((value) => Number.isInteger(value * 100), {

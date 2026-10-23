@@ -4,7 +4,7 @@ export const ParticipantBase = z.object({
   id: z.string(),
   formId: z.string(), //uuid?
   name: z.string().min(1),
-  userEmail: z.email(),
+  userEmail: z.email({ pattern: z.regexes.unicodeEmail }),
   hasAttended: z.boolean(),
   answers: z.array(
     z.object({
