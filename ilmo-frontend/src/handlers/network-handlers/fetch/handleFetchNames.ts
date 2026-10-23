@@ -1,6 +1,6 @@
 import axios from "axios";
 
-type fPResult = Promise<{ name: string }[] | null>;
+type fPResult = Promise<string[] | null>;
 
 const backendURI = import.meta.env.VITE_BACKEND_URL;
 

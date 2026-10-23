@@ -74,7 +74,8 @@ export const SignUpHero: React.FC<SignUpHeroProps> = ({
                                     <dd className="description-definition definition-grey">{event?.place}</dd>
                                 </div>
                             </div>
-
+                            
+                            {(event?.price !== null) &&
                             <div className="term&description-container">   
                                 <img className="description-icon" src={priceiconURL} alt="Tapahtuman hinta"/>
                                 <div className="term&description-subcontainer">
@@ -84,7 +85,7 @@ export const SignUpHero: React.FC<SignUpHeroProps> = ({
                                     </dt>}
                                     <dd className="description-definition definition-grey">{event?.price + " "}€</dd>
                                 </div>
-                            </div>
+                            </div>}
 
                             <div className="description-ilmoittautumisaika-container">
                                 <div className="description-ilmoittautumisaika">

@@ -10,17 +10,17 @@ const exampleParticipant1: Osallistuja = {
     answers: [
         {
             order: 0,
-            value: ["Seppo Sähkömies"],
+            value: "Seppo Sähkömies",
             subFields: [],
         },
         {
             order: 1,
-            value: ["Sahkopostiosoite@sahkoposti.sahko"],
+            value: "Sahkopostiosoite@sahkoposti.sahko",
             subFields: [],
         },
         {
             order: 2,
-            value: ["Säpsin ja sähkötän"],
+            value: "Säpsin ja sähkötän",
             subFields: [],
         },
     ],
@@ -35,17 +35,17 @@ const exampleParticipant2: Osallistuja = {
     answers: [
         {
             order: 0,
-            value: ["Seppo Sihimies"],
+            value: "Seppo Sihimies",
             subFields: [],
         },
         {
             order: 1,
-            value: ["Sahkopostiosoite@sihiposti.sihi"],
+            value: "Sahkopostiosoite@sihiposti.sihi",
             subFields: [],
         },
         {
             order: 2,
-            value: ["Sumplin ja sihisen"],
+            value: "Sumplin ja sihisen",
             subFields: [],
         },
     ],
@@ -60,17 +60,17 @@ const exampleParticipant3: Osallistuja = {
     answers: [
         {
             order: 0,
-            value: ["Seppo Suhimies"],
+            value: "Seppo Suhimies",
             subFields: [],
         },
         {
             order: 1,
-            value: ["Sahkopostiosoite@suhiposti.suhi"],
+            value: "Sahkopostiosoite@suhiposti.suhi",
             subFields: [],
         },
         {
             order: 2,
-            value: ["Suhmuroin ja suhisen"],
+            value: "Suhmuroin ja suhisen",
             subFields: [],
         },
     ],
@@ -85,32 +85,32 @@ const exampleParticipant4: Osallistuja = {
     answers: [
         {
             order: 0,
-            value: ["Seppo Sähkömies"],
+            value: "Seppo Sähkömies",
             subFields: [],
         },
         {
             order: 1,
-            value: ["Sahkopostiosoite@sahkoposti.sahko"],
+            value: "Sahkopostiosoite@sahkoposti.sahko",
             subFields: [],
         },
         {
             order: 2,
-            value: ["Säpsin ja sähkötän"],
+            value: "Säpsin ja sähkötän",
             subFields: [],
         },
         {
             order: 3,
-            value: ["paljon tekstiä plah plah plah plah plah lorem ipsum jne"],
+            value: "paljon tekstiä plah plah plah plah plah lorem ipsum jne",
             subFields: [],
         },
         {
             order: 4,
-            value: ["Tiedän mikä on lomake"],
+            value: "Tiedän mikä on lomake",
             subFields: [],
         },
         {
             order: 5,
-            value: [""],
+            value: "",
             subFields: [],
         },
     ],

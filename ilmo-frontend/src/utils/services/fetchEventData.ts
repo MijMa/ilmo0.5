@@ -14,7 +14,7 @@ export type FetchEventDataReturn = {
 	eventData: Tapahtuma | null,
 	formData: Ilmoittautumislomake | null,
 	participantCount: (number | null)[],
-	participantNames: { name: string }[] | null,
+	participantNames: string[] | null,
 };
 
 //Gets all the data associated with a event and by extension, signup form
