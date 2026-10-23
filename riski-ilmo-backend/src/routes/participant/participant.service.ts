@@ -8,12 +8,20 @@ export const getParticipantsByFormId = async (id: string) => {
   });
 }
 
+// Return placeholder names when the event hides participant names.
 export const getParticipantNamesByFormId = async (formId: string) => {
   const participants = await prisma.participant.findMany({
     where: { formId },
-    select: { name: true }, // only fetch the name field
+    select: {
+      name: true, // only fetch the name field
+      form: { select: { event: { select: { hideParticipantNames: true } } } },
+    },
   });
 
+  //Every participant shares the same event, so the first one's flag applies to all
+  if (participants[0]?.form.event.hideParticipantNames) {
+    return participants.map((_, index) => `Piilotettu nimi ${index + 1}`);
+  }
   return participants.map((p) => p.name); //Returns [] if none
 };
 

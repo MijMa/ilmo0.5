@@ -7,14 +7,14 @@ export function makeOptionalDateSchema() {
     .transform((val) => {
       // Normalize empty or placeholder values
       if (!val || val.trim() === "" || val.startsWith("--T")) {
-        return undefined;
+        return undefined; //Note, prisma turns undefined into null
       }
 
       const d = new Date(val);
 
       // Invalid date → treat as undefined
       if (isNaN(d.getTime())) {
-        return undefined;
+        return undefined; //Note, prisma turns undefined into null
       }
 
       return d;
