@@ -19,6 +19,7 @@ export const uusimmatTapahtumat :Tapahtuma[] = [
 		signupEnds: addToCurrentDate(0,0,23,0,0,0),
 		createdAt: addToCurrentDate(0,0,0,0,0,0),
 		updatedAt: addToCurrentDate(0,0,0,0,0,0),
+		hideParticipantNames: false,
 		forms: []
 		// metaData: {},
 	},
@@ -36,6 +37,7 @@ export const uusimmatTapahtumat :Tapahtuma[] = [
 		signupEnds: addToCurrentDate(0,0,25,0,0,0),
 		createdAt: addToCurrentDate(0,0,0,1,0,0),
 		updatedAt: addToCurrentDate(0,0,0,1,0,0),
+		hideParticipantNames: false,
 		forms: []
 		// metaData: {},
 	},	
@@ -53,6 +55,7 @@ export const uusimmatTapahtumat :Tapahtuma[] = [
 		signupEnds: addToCurrentDate(0,0,30,0,0,0),
 		createdAt: addToCurrentDate(0,0,0,2,0,0),
 		updatedAt: addToCurrentDate(0,0,0,2,0,0),
+		hideParticipantNames: false,
 		forms: []
 		// metaData: {},
   	},
@@ -73,6 +76,7 @@ export const tulevatTapahtumat :Tapahtuma[] = [
 		signupEnds: addToCurrentDate(0,2,0,0,0,0),
 		createdAt: addToCurrentDate(0,-2,0,0,0,0),
 		updatedAt: addToCurrentDate(0,-2,0,0,0,0),
+		hideParticipantNames: false,
 		forms: []
 		// metaData: {},
 	},
@@ -91,6 +95,7 @@ export const tulevatTapahtumat :Tapahtuma[] = [
         signupEnds: addToCurrentDate(0,2,15,0,0,0),
         createdAt: addToCurrentDate(0,-2,0,0,0,0),
         updatedAt: addToCurrentDate(0,-2,0,0,0,0),
+        hideParticipantNames: false,
         forms: []
 		// metaData: {},
 	},
@@ -108,6 +113,7 @@ export const tulevatTapahtumat :Tapahtuma[] = [
         signupEnds: addToCurrentDate(0,2,45,0,0,0),
         createdAt: addToCurrentDate(0,-2,0,0,0,0),
         updatedAt: addToCurrentDate(0,-2,0,0,0,0),
+        hideParticipantNames: false,
         forms: []
 		// metaData: {},
   	},
@@ -125,6 +131,7 @@ export const tulevatTapahtumat :Tapahtuma[] = [
         signupEnds: addToCurrentDate(0,3,25,0,0,0),
         createdAt: addToCurrentDate(0,-2,0,0,0,0),
         updatedAt: addToCurrentDate(0,-2,0,0,0,0),
+        hideParticipantNames: false,
         forms: []
 		// metaData: {},
 	},
@@ -145,6 +152,7 @@ export const menneetTapahtumat :Tapahtuma[] = [
 		signupEnds: addToCurrentDate(0, -1, -1, 2, 0, 0),
 		createdAt: addToCurrentDate(0, -2, -10, 0, 0, 0),
 		updatedAt: addToCurrentDate(0, -2, -10, 0, 0, 0),
+		hideParticipantNames: false,
 		forms: [],
 		// metaData: {},
   	},
@@ -162,6 +170,7 @@ export const menneetTapahtumat :Tapahtuma[] = [
 		signupEnds: addToCurrentDate(0, -2, -5, 0, 0, 0),
 		createdAt: addToCurrentDate(0, -3, -12, 0, 0, 0),
 		updatedAt: addToCurrentDate(0, -3, -12, 0, 0, 0),
+		hideParticipantNames: false,
 		forms: [],
 		// metaData: {},
   	},
@@ -179,6 +188,7 @@ export const menneetTapahtumat :Tapahtuma[] = [
 		signupEnds: addToCurrentDate(0, -3, -3, 0, 0, 0),
 		createdAt: addToCurrentDate(0, -3, -11, 0, 0, 0),
 		updatedAt: addToCurrentDate(0, -3, -11, 0, 0, 0),
+		hideParticipantNames: false,
 		forms: []
 		// metaData: {},
   	}

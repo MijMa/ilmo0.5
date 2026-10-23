@@ -1,7 +1,7 @@
 import aurinkoURL from "assets/images/mun_aurinko.png"
 
 type checkBannerImgType = (
-    imgURL: string | undefined,
+    imgURL: string | undefined | null,
 ) => string | undefined;
 
 export const checkBannerImg: checkBannerImgType = (imgURL) => {

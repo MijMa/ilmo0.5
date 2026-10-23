@@ -11,7 +11,7 @@ export async function getSchemas() {
 			.max(100, "Käyttäjänimi ei voi olla 100 merkkiä pidempi")
 			.regex(/^[a-zA-Z0-9_]+$/, "Username can only contain letters, numbers, and underscores"),
 
-		emailSchema: z.email(),
+		emailSchema: z.email({ pattern: z.regexes.unicodeEmail }),
 
 		passwordSchema: z.string()
 			.min(8, "Password must be at least 8 characters long")
