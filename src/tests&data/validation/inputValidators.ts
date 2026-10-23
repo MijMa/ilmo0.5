@@ -32,6 +32,6 @@ export const inputValidators = {
     email: (value: string) => {
       const z = getZodSync();
       if (!z) return;
-      return z.email("Syötteen tulee olla sähköpostiosoite").safeParse(value);
+      return z.email({ pattern: z.regexes.unicodeEmail, error: "Syötteen tulee olla sähköpostiosoite" }).safeParse(value);
     }
 };

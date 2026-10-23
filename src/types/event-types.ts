@@ -3,27 +3,29 @@
 import { Ilmoittautumislomake } from "./form-types";
 export type Tapahtuma = components['eventDto'];
 
-//Huom, lähettäessä tapahtumia, ID kentät voivat olla nulla, backendissa eivät
+//Huom, lähettäessä tapahtumia, ID kentät voivat olla null/tyhjiä
 export interface components {
     eventDto: {
         id: string;
         name: string;
         owner: string;
-        description: string;
-        place: string;
+        //Fields left empty on the form come back as null from the backend
+        //Most optional values should most likely be just nullable
+        description?: string | null;
+        place?: string | null;
         /** Format: date-time */
         startDate: string;
         endDate: string;
-        maxParticipants: number;
-        signupStarts?: string;
-        signupEnds?: string;
-        price: number;
+        maxParticipants: number | null;
+        signupStarts?: string | null;
+        signupEnds?: string | null;
+        price?: number | null;
         // metaData?: {
         //     [key: string]: Record<string, never>;
         // };
         createdAt: string;
         updatedAt: string;
-        bannerImgURL?: string;
+        bannerImgURL?: string | null;
         hideParticipantNames: boolean;
         forms?: Ilmoittautumislomake[];
         //quotas?: components["schemas"]["quota"][];
