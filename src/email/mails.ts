@@ -1,11 +1,12 @@
 import { EventBaseTypes } from "../validation/event.schema.js";
 import { mailConfig } from "./mailConfig.js";
+import type { Event } from "../generated/prisma/client.js";
 
 const senderName = mailConfig.senderName;
 const senderAddress = mailConfig.senderAddress;
 
 export const mails = {
-    signedUp(name: string, email: string, tapahtuma: EventBaseTypes) {
+    signedUp(name: string, email: string, tapahtuma: Pick<Event, "name" | "startDate" | "endDate" | "place" | "price">) {
         return {
             from: senderAddress,
             to: email,
@@ -25,7 +26,7 @@ export const mails = {
                 senderName + " eikä siihen voi vastata",
         };
     },  
-    signUpCancelled(name: string, email: string, tapahtuma: EventBaseTypes) {
+    signUpCancelled(name: string, email: string, tapahtuma: Pick<Event, "name" | "startDate" | "place">) {
         return {
             from: senderAddress,
             to: email,
@@ -44,8 +45,7 @@ export const mails = {
                 senderName + " eikä siihen voi vastata",
         };
     },
-
-    signedUpFormDeleted(name: string, email: string, tapahtuma: EventBaseTypes) {
+    signedUpFormDeleted(name: string, email: string, tapahtuma: Pick<Event, "name" | "startDate" | "place">) {
         return {
             from: senderAddress,
             to: email,
@@ -65,15 +65,31 @@ export const mails = {
                 senderName + " eikä siihen voi vastata",
         };
     },
-    accountAddedFor(username: string, email: string) {
+    accountAddedFor(email: string) {
         return {
             from: senderAddress,
             to: email,
             subject: "Sinulle on luotu käyttäjätili",
             text: "Sinulle on luotu käyttäjätili.\n\n" +
 
-                "Käyttäjätunnus: " + username + "\n" +
+                "Käyttäjätunnus: " + email + "\n" +
                 "Kirjaudu sisään osoitteessa: " + mailConfig.loginURL + "\n\n" +
+
+                "Tämä on automaattinen viesti lähettäjältä " +
+                senderName + " eikä siihen voi vastata",
+        };
+    },
+    accountDeletedFor(email: string) {
+        return {
+            from: senderAddress,
+            to: email,
+            subject: "Käyttäjätilisi on poistettu",
+            text: "Käyttäjätilisi on poistettu.\n\n" +
+
+                "Poistettu käyttäjätunnus: " + email + "\n\n" +
+
+                "Jos et pyytänyt käyttäjätilisi poistamista, ota yhteyttä " +
+                senderName + ".\n\n" +
 
                 "Tämä on automaattinen viesti lähettäjältä " +
                 senderName + " eikä siihen voi vastata",

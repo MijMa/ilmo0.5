@@ -1,3 +1,5 @@
+import { mails } from "../../email/mails.js";
+import { transporter } from "../../email/transporters.js";
 import { prisma } from "../../lib/initprisma.js"
 import { AppError } from "../../util/errorHandler/errors.js";
 import { ParticipantBase, ParticipantUpdateManyTypes} from "../../validation/participant.schema.js";
@@ -77,9 +79,13 @@ export const setParticipantAttendance = (id: string, hasAttended: boolean) => {
 
 //delete participant and return the rest that still remain on the same form
 export const deleteParticipant = async (id: string) => {
-  const deleted = await prisma.participant.delete({ where: { id } });
+  const deleted = await prisma.participant.delete({ 
+    where: { id },
+    include: { form: { include: { event: true } } },
+  });
+  await transporter.sendMail(mails.signUpCancelled(deleted.name, deleted.userEmail, deleted.form.event));
   //get the rest of the participants after deletion using deleted obj's form id
-    //might break if architecture changes to multi form model
+  //might break if architecture changes to multi form model
   const participants = await getParticipantsByFormId(deleted.formId);
 
   return {
