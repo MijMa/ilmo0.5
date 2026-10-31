@@ -11,13 +11,13 @@ export const clearParticipantValues: ClearParticipantValuesType = (obj) => {
 
     for (const [key, value] of Object.entries(obj)) {
 
-        // Found a value array → replace its contents
-        if (key === "value" && Array.isArray(value)) {
+        // Found a value → replace its contents
+        if (key === "value") {
             if (result === obj) {
                 result = { ...obj } as FlatOsallistuja;
             }
 
-            result[key] = value.map(() => "");
+            result[key] = "";
             continue;
         }
 
