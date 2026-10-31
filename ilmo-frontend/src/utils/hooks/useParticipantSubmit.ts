@@ -10,6 +10,7 @@ type useParticipantSubmit = (
     setParticipantState: React.Dispatch<React.SetStateAction<Osallistuja>>,
     formData: Ilmoittautumislomake | null | undefined,
     errorState: Record<string, any>,
+    refetch?: () => void,
 ) => {
     requestError: IlmoittautumisError,
     hasSignedUp: boolean,
@@ -20,7 +21,7 @@ type useParticipantSubmit = (
 };
 
 export const useParticipantSubmit: useParticipantSubmit = (
-    participantState, setParticipantState, formData, errorState
+    participantState, setParticipantState, formData, errorState, refetch
 ) => {
     const [requestError, setRequestError] = useState({status: 0, message: ""});
     //Has the user successfully signed up?
@@ -43,10 +44,13 @@ export const useParticipantSubmit: useParticipantSubmit = (
                 participantState,
             );
             setHasSignedUp(true);
+            refetch?.(); //Refresh page data after success
             setHasSubmitted(undefined);
             setSubmitAttempts(0);
             //clear participant values from form after successful request
-            setParticipantState && setParticipantState(prev => clearParticipantValues(prev));
+            setParticipantState && setParticipantState(prev => {
+                return clearParticipantValues(prev);
+            });
 
         } catch (error: any) {
             console.log("error is: ", error);

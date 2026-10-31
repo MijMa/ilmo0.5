@@ -33,7 +33,7 @@ const OverlayActionsHeader: React.FC<OverlayActionsType> = ({
     return (
         <div className="overlay-actionsheader-container">
             <ConfirmationPopup
-                popupText="Haluatko todella poistaa osallistujan tapahtumasta?"
+                popupText="Haluatko todella poistaa tapahtuman?"
                 isVisible={popupVisible}
                 setPopupVisible={setPopupVisible}
                 hasButtons={true}
