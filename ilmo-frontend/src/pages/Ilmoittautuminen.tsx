@@ -27,7 +27,8 @@ const Ilmoittautuminen = () => {
     }
     const devmode = import.meta.env.VITE_ENVIRONMENT;
 
-    const {data, participantState, setParticipantState, loading} = useFetchEventData(formId, devmode);
+    const {data, participantState, setParticipantState, loading, refetch
+    } = useFetchEventData(formId, devmode);
     const {
         requestError,
         hasSignedUp,
@@ -35,7 +36,7 @@ const Ilmoittautuminen = () => {
         hasSubmitted,
         submitAttempts,
         handleSubmit
-    } = useParticipantSubmit(participantState, setParticipantState, data?.formData, errorState);
+    } = useParticipantSubmit(participantState, setParticipantState, data?.formData, errorState, refetch);
 
     if (!data?.formData) {
         return <NotFound/>

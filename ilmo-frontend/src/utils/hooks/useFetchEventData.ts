@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { fetchEventData, FetchEventDataReturn } from "../services/fetchEventData";
 
 import initialEventState from "src/tests&data/initialEventState";
@@ -17,6 +17,7 @@ type FetchEventDataArgs = (
     participantState: Osallistuja,
     setParticipantState: React.Dispatch<React.SetStateAction<Osallistuja>>,
     loading: boolean,
+    refetch: () => void,
     // error: any //For displaying errors, likely won't be used, removed from return
 };
 
@@ -28,11 +29,15 @@ export const useFetchEventData: FetchEventDataArgs = (formId, devmode) => {
     const [data, setData] = useState<FetchEventDataReturn>();
     const [participantState, setParticipantState] = useState<Osallistuja>(emptyParticipant);
     const [error, setError] = useState<Error|null>(null);
+    //Bumping this re-runs the fetch effect
+    const [reloadKey, setReloadKey] = useState(0);
+    const refetch = useCallback(() => setReloadKey(k => k + 1), []);
     const baseparticipant = window.structuredClone(emptyParticipant);
 
     useEffect(() => {
 
         const ac = new AbortController();
+        let closeStream: (() => void) | undefined;
         setLoading(true);
         setError(null);
 
@@ -54,7 +59,9 @@ export const useFetchEventData: FetchEventDataArgs = (formId, devmode) => {
                 const eventdata = await fetchEventData(formId, ac.signal);
                 setData(eventdata);
 
-                (eventdata.formData && eventdata.formData.id) && establishpantCountStream(eventdata.formData.id, setData);
+                if (eventdata.formData && eventdata.formData.id) {
+                    closeStream = establishpantCountStream(eventdata.formData.id, setData);
+                }
                 //Adding answer cells to baseparticipant that match form input fields into the answers object
                 //we're basically constructing participantstate from nothing(using formstate's structure)
                 if (eventdata.formData) {
@@ -78,6 +85,11 @@ export const useFetchEventData: FetchEventDataArgs = (formId, devmode) => {
                 setParticipantState(baseparticipant);
                 setLoading(false);
 
+                if (devmode === "development") {
+                    baseparticipant.answers[0].value = "asdar",
+                    baseparticipant.answers[1].value = "asdar@asdarmail.asd"
+                };
+
             } catch (err: any) { //error can be typed as unknown and then checked like if error instanceof Error ...
                 if (err.name === "AbortError") {
                     console.log("Fetch aborted");
@@ -89,9 +101,13 @@ export const useFetchEventData: FetchEventDataArgs = (formId, devmode) => {
 
         dataFetchFunction();
 
-        return () => ac.abort(); //Cancel the hook on unmount or changing formId
-    }, [formId]);
+        //Cancel the fetch and close the stream on unmount or changing formId
+        return () => {
+            ac.abort();
+            closeStream?.();
+        };
+    }, [formId, reloadKey]);
 
 
-    return { data, participantState, setParticipantState, loading };
+    return { data, participantState, setParticipantState, loading, refetch };
 };

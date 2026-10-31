@@ -11,7 +11,7 @@ export interface components {
         eventId: string;
         fields: {
             order: number;
-            label: string | string[];
+            label: string | string[]; //String[] is for sigular radio elements (so each of them does not have +)
             type: string;
             groupNumber: number | null;
             groupedTo: string[];

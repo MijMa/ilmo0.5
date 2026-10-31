@@ -6,7 +6,7 @@ export type Tapahtuma = components['eventDto'];
 //Huom, lähettäessä tapahtumia, ID kentät voivat olla null/tyhjiä
 export interface components {
     eventDto: {
-        id: string;
+        id: string; //stripped by backend zod validator on creation
         name: string;
         owner: string;
         //Fields left empty on the form come back as null from the backend
