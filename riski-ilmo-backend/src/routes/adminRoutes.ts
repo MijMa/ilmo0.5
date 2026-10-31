@@ -6,6 +6,8 @@ import UserRoles from "supertokens-node/recipe/userroles";
 import { FastifyInstance } from "fastify";
 import { SessionRequest } from "supertokens-node/framework/fastify";
 import EmailPassword from "supertokens-node/recipe/emailpassword";
+import { transporter } from "../email/transporters.js";
+import { mails } from "../email/mails.js";
 
 
 type signupRequestBody = {tenantId: string, email: string, password: string}
@@ -35,6 +37,7 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
         try {
             const response = await EmailPassword.signUp(signupBody.tenantId, signupBody.email, signupBody.password);
             if (response.status === "OK") {
+                await transporter.sendMail(mails.accountAddedFor(signupBody.email));
                 return {
                     status: "OK",
                     user: response.user,
@@ -62,7 +65,7 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
         const userId = session.getUserId();
         const user = await supertokens.getUser(userId);
         if (!user) {
-            reply.status(404).send({ error: "User not found" });
+            reply.status(404).send({ error: "Admin user not found" });
             return;
         }
         reply.send({ email: user.emails[0] });
@@ -97,10 +100,11 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
 
         try {
             const usersResponse = await deleteUser(id);
+            await transporter.sendMail(mails.accountDeletedFor(email));
             return(usersResponse);
         } catch (err) {
             console.error(err);
-            return reply.status(500).send({error: "Failed to remove user"});
+            return reply.status(500).send({error: "Failed to remove admin user"});
         }
     });
 

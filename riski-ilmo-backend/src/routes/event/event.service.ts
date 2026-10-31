@@ -1,3 +1,5 @@
+import { mails } from "../../email/mails.js";
+import { transporter } from "../../email/transporters.js";
 import { prisma } from "../../lib/initprisma.js"
 import { EventBase, EventBaseTypes, EventCreate,
    EventCreateTypes, EventUpdate, EventUpdateTypes,
@@ -24,32 +26,31 @@ export const updateEvent = async (event: EventUpdateTypes) => {
 }
 
 export const deleteEvent = async (id: string) => {
-  const deleted = await prisma.event.delete({
-    where: { id: id }
+  const participants = await prisma.participant.findMany({
+    where: { form: { eventId: id } },
+    select: { name: true, userEmail: true },
   });
-  return { success: true, deletedID: deleted.id };
-}
+  const event = await prisma.event.delete({ where: { id } });
+  for (const participant of participants) {
+    await transporter.sendMail(
+      mails.signedUpFormDeleted(participant.name, participant.userEmail, event
+    ));
+  }
+  return { success: true, deletedID: event.id };
+};
 
 //For fetching a event associated with a formid and stripping 
 export const getEventByFormId = async (id: string) => {
-  try {
-    const form = await prisma.form.findUnique({
-      where: { id: id },
-    });
-
-    if (!form || !form.eventId) {
-      throw new Error("Form not found or missing eventId");
-    }
-
-    const event = await prisma.event.findUnique({
-      where: { id: form.eventId },
-    });
-    return event;
-
-  } catch (error) {
-    console.error('Error fetching event with formId:', error);
-    return null; // or throw error if you want upstream handling
+  const form = await prisma.form.findUnique({
+    where: { id: id },
+  });
+  if (!form || !form.eventId) {
+    throw new Error("Form not found or missing eventId");
   }
+  const event = await prisma.event.findUnique({
+    where: { id: form.eventId },
+  });
+  return event;
 }
 
 export const getEventsByUserId = async (id: string) => {
