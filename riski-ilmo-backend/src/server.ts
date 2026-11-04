@@ -34,13 +34,15 @@ fastify.decorate('prisma', prisma); //or use fastify-plugin
 // Registering routes
 await registerRoutes(fastify);
 
-await fastify.listen({ port: Number(process.env.HOSTURL ?? 3000), host: "0.0.0.0"}, (err, address) => {
-  if (err) { //server error check for fastify, different from route error handler
-    fastify.log.error(err);
-    process.exit(1);
-  }
-  console.log("Server running on" + process.env.HOSTURL);
-  //Check if mail is enabled and workink, pass in the fastify logger, fastify logger not in unified use
-  verifyMail(fastify.log);
-  ensureAdminUserExists();
-});
+if (!process.env.VITEST) { //If not testing, start the server, env flag auto-set by vitest
+  await fastify.listen({ port: Number(process.env.HOSTURL ?? 3000), host: "0.0.0.0"}, (err, address) => {
+    if (err) { //server error check for fastify, different from route error handler
+      fastify.log.error(err);
+      process.exit(1);
+    }
+    console.log("Server running on" + process.env.HOSTURL);
+    //Check if mail is enabled and workink, pass in the fastify logger, fastify logger not in unified use
+    verifyMail(fastify.log);
+    ensureAdminUserExists();
+  });
+}

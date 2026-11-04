@@ -22,7 +22,7 @@ const gmailtransporter = nodemailer.createTransport({
   },
 });
 
-// Create a transporter using SMTP
+// Create a transporter using SMTP (Twilio SendGrid supports SMTP, get pass from them)
 const nodetransporter = nodemailer.createTransport({
   host: "smtp.example.com",
   port: 587,
