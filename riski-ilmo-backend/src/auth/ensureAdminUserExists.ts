@@ -14,8 +14,6 @@ export async function ensureAdminUserExists() {
   await UserRoles.createNewRoleOrAddPermissions("admin", []);
   const result = await EmailPassword.signUp("public", email, password);
   if (result.status !== "OK") throw new Error(result.status);
-  await UserRoles.addRoleToUser("public", result.user.id, "admin"); // initial admin
-  // await UserRoles.createNewRoleOrAddPermissions("admin", []); #TODO
-  // await UserRoles.addRoleToUser("public", result.id, "admin"); // my first admin role'd user
+  await UserRoles.addRoleToUser("public", result.user.id, "admin"); // initial super admin role
   console.log("Admin user creation says:", result);
 }
