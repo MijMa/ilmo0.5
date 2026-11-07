@@ -43,6 +43,10 @@ The server setup likely needs additional configuration on a non-cloudfare namese
 Run command for the entire project:
 docker compose up -d --build && docker image prune -f
 
+# Testing
+
+docker compose run --rm playwright
+
 # Certificate Management
 
 We use Certbot on the host machine to manage TLS certificates.

@@ -1,6 +1,6 @@
 services:
 
-  # Can't have my own nginx on the current server so nginx has to be managed seperately
+  # Can't have my own nginx on the current server so nginx has to be managed seperately, I think outside network
   # nginx:
   #   image: nginx:latest
   #   container_name: miion_nginx
@@ -81,6 +81,19 @@ services:
     networks:
       - miion-asteriski-net
     restart: no
+
+  # playwright:
+  #   build: ./playwright
+  #   depends_on:
+  #     - riski_ilmo_frontend_build
+  #     - riski_ilmo_backend
+  #   environment:
+  #     BASE_URL: http://riski_ilmo_frontend:5173
+  #     API_URL: http://riski_ilmo_backend:3000
+  #   volumes:
+  #     - ./playwright/test-results:/app/test-results
+  #     - ./playwright/playwright-report:/app/playwright-report
+  #   command: npx playwright test
 
 volumes:
   postgres_data:
