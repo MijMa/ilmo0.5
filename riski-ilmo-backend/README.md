@@ -64,3 +64,8 @@ docker run -d --name riski_ilmo_backend --network miion-asteriski-net -e SUPERTO
 # CONTAINERIZED setup on the SERVER:
 
 Instructions on how to run the full system are in the readme of the production repository
+
+# Local Testing:
+
+for non-continous testing run:
+vitest:run
