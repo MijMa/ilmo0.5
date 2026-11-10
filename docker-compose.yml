@@ -18,7 +18,7 @@ services:
     image: 'postgres:18.4'
     env_file:
       - .env.postgres
-    volumes:
+    volumes: # Runs the sql scripts at this address (create supertokens DB table)
       - ./riski-ilmo-backend/scripts/create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql
     expose:
       - "5432"
@@ -50,6 +50,7 @@ services:
     restart: no
 
   riski_ilmo_backend:
+     #Runs every time from backend containers working directory, creates databases and applies changes
     entrypoint: ["sh", "entrypoint.sh"]
     command: ["pnpm", "start"]
     build: 
