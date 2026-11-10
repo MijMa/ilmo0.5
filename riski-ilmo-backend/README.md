@@ -28,6 +28,8 @@ docker run -d --name supertokens --network miion-asteriski-net -p 3567:3567 -e E
 4. To create and update existing prisma migrations - needs to be connected to db
 
 npx prisma migrate dev --name init
+(or npx prisma migrate deploy) to not create new migrations and only apply database changes
+
 than run the following for ts types based on prisma schema
 npx prisma generate
 
@@ -51,6 +53,9 @@ docker network create -d bridge miion-asteriski-net
 2. DB: initial run on project root (Includes supertokens DB creation, run in anything but not git bash)
 
 docker run -d --name miionpostgres --network miion-asteriski-net --env-file .env.postgres -p 5432:5432 -v .\scripts\create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql postgres:latest
+
+To apply migrations to database(create tables apply table changes) run:
+npx prisma migrate deploy
 
 3. Supertokens initial run: Run the following command in the project root
 
