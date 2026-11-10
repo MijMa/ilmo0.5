@@ -96,6 +96,43 @@ services:
   #     - ./playwright/playwright-report:/app/playwright-report
   #   command: npx playwright test
 
+  riski_ilmo_tests:
+    profiles: ["test"]                  # only starts when targeted directly or with --profile test
+    build:
+      # Build context: the folder whose files are sent to the image build.
+      # Dockerfile.test copies them in and installs the frontend deps + Firefox,
+      # so the test code is baked into the image
+      context: ./ilmo-frontend
+      dockerfile: Dockerfile.test
+    depends_on:
+      - riski_ilmo_backend
+      - riski_ilmo_frontend_build
+    env_file:
+      - .env.test
+    volumes:
+      # Only needed when RUN_VITEST=true: backend source and tests, which aren't in the image.
+      - ./riski-ilmo-backend:/backend
+      # DUNNO if needed
+      - /backend/node_modules
+    command:
+      - sh                              # run the script below with sh
+      - -ec                             # -e: stop at the first failing command, -c: script follows
+      - |
+        # Backend tests only run when the flag is set (in .env.test or via -e)
+        if [ "$$RUN_VITEST" = "true" ]; then
+          # Move to the mounted backend folder
+          cd /backend
+          # Install the backend deps from the lockfile into the anonymous volume
+          pnpm install --frozen-lockfile
+          # Run Vitest once (no watch mode) against TEST_API_URL
+          pnpm test:run
+        # End of the optional backend step
+        fi
+        # Move to the frontend code baked into the image
+        cd /app
+        # Run the Playwright E2E tests headless (exit code = test result)
+        pnpm exec playwright test
+
 volumes:
   postgres_data:
 
