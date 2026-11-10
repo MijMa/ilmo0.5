@@ -2,13 +2,31 @@ import { FastifyInstance } from "fastify";
 import { getFormsParticipantCount } from "./participant.service.js";
 import { IncomingMessage, ServerResponse } from "http";
 
-export const streamClients: Set<ServerResponse<IncomingMessage>> = new Set();
-export const participantStreamRoutes = async (fastify: FastifyInstance) => {  
+type StreamClient = ServerResponse<IncomingMessage>;
 
+//Open participant count streams, grouped by the form they are watching
+export const streamClients: Map<string, Set<StreamClient>> = new Map();
+let connectionCount = 0;
+
+const addStreamClient = (formId: string, client: StreamClient) => {
+  const clients = streamClients.get(formId) ?? new Set<StreamClient>();
+  clients.add(client);
+  streamClients.set(formId, clients);
+  connectionCount++;
+};
+
+const removeStreamClient = (formId: string, client: StreamClient) => {
+  const clients = streamClients.get(formId);
+  if (!clients?.delete(client)) return;
+  connectionCount--;
+  if (clients.size === 0) streamClients.delete(formId); //don't keep empty sets around
+};
+
+export const participantStreamRoutes = async (fastify: FastifyInstance) => {  
   //Subscribe a user to a participant count stream
   fastify.get('/participantcountstream/:id', async (request, reply) => {
     const MAX_CONNECTIONS = process.env.VITE_MAX_STREAM_CONNECTIONS ?? 200;
-    if (streamClients.size >= +MAX_CONNECTIONS) {
+    if (connectionCount >= +MAX_CONNECTIONS) {
       reply.code(429).send('Too many connections');
       return;
     }
@@ -24,14 +42,15 @@ export const participantStreamRoutes = async (fastify: FastifyInstance) => {
     reply.raw.setHeader('Connection', 'keep-alive');
     // reply.raw.flushHeaders();
 
-    streamClients.add(reply.raw);
-
     const count = await getFormsParticipantCount(id);
     // reply.raw.write(JSON.stringify(count))
     reply.raw.write(`data: ${JSON.stringify(count)}\n\n`); //Every message must end with 2 newlines
 
+    //Registered after the first message, so a broadcast can't arrive before the initial count
+    addStreamClient(id, reply.raw);
+
     request.raw.on("close", () => {
-      streamClients.delete(reply.raw);
+      removeStreamClient(id, reply.raw);
       reply.raw.end();
     })
   })
