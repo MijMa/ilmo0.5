@@ -11,27 +11,27 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc -b --noEmit",
-    "test": "",
+    "test": "set \"PLAYWRIGHT_BROWSERS_PATH=./.playwright-browsers\" && pnpm exec playwright test --ui",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/inter": "^5.2.8",
     "@types/node": "^24.0.3",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
-    "typescript": "~5.7.2",
-    "vite": "^6.2.3",
     "@vitejs/plugin-react": "^4.3.4",
-
-    "@fontsource/inter": "^5.2.8",
     "axios": "^1.9.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router": "^7.5.0",
     "react-router-dom": "^7.5.0",
     "supertokens-auth-react": "^0.50.0",
+    "typescript": "~5.7.2",
+    "vite": "^6.2.3",
     "zod": "^4.1.12",
     "zustand": "^5.0.9"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.0"
   }
 }

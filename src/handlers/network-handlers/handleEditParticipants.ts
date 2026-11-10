@@ -19,8 +19,8 @@ const handleEditParticipants: HandleEditParticipantsType = async (participantSta
         const namefield = formState.fields.find(field => field.type === "name");
         const mailFieldNum = emailfield!.order;
         const namefieldNum = namefield!.order;
-        tempParticipantObj[key].userEmail = tempParticipantObj[key].answers[mailFieldNum].value[0] as string;
-        tempParticipantObj[key].name = tempParticipantObj[key].answers[namefieldNum].value[0] as string;
+        tempParticipantObj[key].userEmail = tempParticipantObj[key].answers[mailFieldNum].value as string;
+        tempParticipantObj[key].name = tempParticipantObj[key].answers[namefieldNum].value as string;
     })
 
     try {
