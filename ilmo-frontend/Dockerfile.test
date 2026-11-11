@@ -11,4 +11,5 @@ RUN pnpm exec playwright install --with-deps firefox
 
 COPY . .
 
-CMD ["pnpm", "test"]
+# Headless run for the container; "pnpm test" opens the UI and uses Windows syntax
+CMD ["pnpm", "exec", "playwright", "test"]

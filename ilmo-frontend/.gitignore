@@ -6,5 +6,8 @@ dist-ssr
 .env
 .env*
 stats.html
-.playwright-browsers/
-test-results/
+
+# Local Playwright browsers and output
+.playwright-browsers
+test-results
+playwright-report
