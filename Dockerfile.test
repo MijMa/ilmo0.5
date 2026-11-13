@@ -12,4 +12,7 @@ RUN pnpm exec playwright install --with-deps firefox
 COPY . .
 
 # Headless run for the container; "pnpm test" opens the UI and uses Windows syntax
-CMD ["pnpm", "exec", "playwright", "test"]
+# CMD ["pnpm", "exec", "playwright", "test"]
+
+#Starts vite preview server for /dist and starts the playwright headless test runner
+CMD ["sh", "-c", "pnpm exec vite preview --port 5173 --strictPort & pnpm exec playwright test"]
