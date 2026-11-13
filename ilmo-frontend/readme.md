@@ -26,3 +26,20 @@ and than run
 pnpm test
 
 NOTE: Test commands written on git bash
+
+## To run end to end tests in a container:
+
+docker build -f Dockerfile.test -t riski-ilmo-e2e .
+docker run --name riski_ilmo_e2e --rm --network host --env-file .env riski-ilmo-e2e
+
+# THIS SHOULD WORK ON CI/CD
+
+docker build -f Dockerfile.test -t riski-ilmo-e2e .
+docker run --name riski_ilmo_e2e --rm --network host --env-file .env riski-ilmo-e2e
+
+Tai ehk:
+docker run --name riski_ilmo_e2e --rm --network host -v "$PWD/dist:/app/dist" riski-ilmo-e2e
+
+
+On Windows/Mac Docker Desktop, host networking must be turned on first:
+Settings -> Resources -> Network -> Enable host 
