@@ -118,8 +118,8 @@ services:
         condition: service_started
       riski_ilmo_frontend_build:
         condition: service_completed_successfully   # dist is built before the browser opens it
-    env_file:
-      - .env.test
+    # env_file:
+    #   - .env.test
 
 volumes:
   postgres_data:
