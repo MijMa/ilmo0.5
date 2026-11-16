@@ -7,6 +7,8 @@ RUN corepack enable
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 
+#Install playwright browser(firefox) binaries as well as Linux system dependencies for Firefox 
+#Uses the @playwright/test installed above trough the package as its baseline
 RUN pnpm exec playwright install --with-deps firefox
 
 COPY . .
