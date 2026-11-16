@@ -1,7 +1,7 @@
 import { eventPayload, formPayload } from "./testPayloads.js";
 
 //Where the running backend is, and the admin user that ensureAdminUserExists() creates
-export const API_URL = `http://localhost:${process.env.PORT ?? 3000}`;
+export const API_URL = process.env.TEST_API_URL ?? `http://localhost:${process.env.PORT ?? 3000}`;
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
