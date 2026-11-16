@@ -2,7 +2,8 @@
 node_modules
 
 # Build output
-dist
+# NOTE: dist is left out, it is remade on each vite build anyway
+    # Test container needs dist copied from root to the testing container thus dist is not ignored
 build
 
 # Local env files
