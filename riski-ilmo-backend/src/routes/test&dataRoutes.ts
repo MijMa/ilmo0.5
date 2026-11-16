@@ -16,4 +16,7 @@ export const metaRoutes = async (fastify: FastifyInstance) => {
             return reply.status(500).send({ error: "Failed to wipe database" });
         }
   });
+
+  //This is for compose services' healthcheck
+  fastify.get('/health', async () => 'OK');
 }
