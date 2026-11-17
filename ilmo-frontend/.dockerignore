@@ -4,6 +4,7 @@ node_modules
 # Build output
 # NOTE: dist is left out, it is remade on each vite build anyway
     # Test container needs dist copied from root to the testing container thus dist is not ignored
+    # In prod/docker compose this is instead done by mounting the local /dist for e2e
 build
 
 # Local env files
