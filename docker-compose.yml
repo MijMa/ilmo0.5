@@ -128,11 +128,12 @@ services:
         condition: service_healthy
       riski_ilmo_frontend_build:
         condition: service_completed_successfully   # dist is built before the browser opens it
-    network_mode: host
-    # networks:
-    #   - miion-asteriski-net
-    # env_file:
-    #   - .env.test
+      riski_ilmo_backend_test:
+        condition: service_completed_successfully
+    network_mode: "service:riski_ilmo_backend" #share same network domain with backend (supertokens requires this)
+    # ENVS come from dist built by frontend and test envs from injected frontend env using node.process
+    env_file:
+      - .env.frontend
 
 volumes:
   postgres_data:
