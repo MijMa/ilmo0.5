@@ -67,6 +67,13 @@ services:
       - "3000:3000"
     networks:
       - miion-asteriski-net
+    healthcheck:
+      test: ["CMD", "node", "-e",
+        "fetch('http://localhost:3000/meta/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
     restart: no
 
   riski_ilmo_frontend_build:
@@ -103,9 +110,12 @@ services:
       context: ./riski-ilmo-backend     # files sent to the build; test code is baked into the image
       dockerfile: Dockerfile.test
     depends_on:
-      - riski_ilmo_backend              # the API the tests call (TEST_API_URL)
+      riski_ilmo_backend:              # the API the tests call (TEST_API_URL)
+        condition: service_healthy
     env_file:
       - .env.test
+    networks:
+      - miion-asteriski-net
 
   # End-to-end tests (Playwright), owned by the frontend repo
   riski_ilmo_e2e:
@@ -115,9 +125,12 @@ services:
       dockerfile: Dockerfile.test
     depends_on:
       riski_ilmo_backend:
-        condition: service_started
+        condition: service_healthy
       riski_ilmo_frontend_build:
         condition: service_completed_successfully   # dist is built before the browser opens it
+    network_mode: host
+    # networks:
+    #   - miion-asteriski-net
     # env_file:
     #   - .env.test
 
