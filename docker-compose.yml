@@ -123,6 +123,8 @@ services:
     build:
       context: ./ilmo-frontend          # frontend deps + Firefox + test code baked into the image
       dockerfile: Dockerfile.test
+    volumes:
+      - ./ilmo-frontend/dist:/app/dist
     depends_on:
       riski_ilmo_backend:
         condition: service_healthy
