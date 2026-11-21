@@ -17,6 +17,10 @@ jobs:
     - name: Create .envs required by the runner
       run: |
         echo "${{ secrets.ENV_FRONTEND }}" > .env.frontend
+        echo "${{ secrets.ENV_BACKEND }}" > .env.backend
+        echo "${{ secrets.ENV_POSTGRES }}" > .env.postgres
+        echo "${{ secrets.ENV_SUPERTOKENS }}" > .env.supertokens
+        echo "${{ secrets.ENV_TEST }}" > .env.test
 
     - name: Run frontend build container
       run: docker compose run --build --rm riski_ilmo_frontend_build
