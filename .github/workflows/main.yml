@@ -28,7 +28,7 @@ jobs:
   # 2. Run tests before deployment
   test:
     runs-on: ubuntu-22.04
-
+    needs: frontend-build
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -45,7 +45,7 @@ jobs:
   # 3. Deploy the code to the production server
   deploy:
     runs-on: ubuntu-22.04
-
+    needs: test
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
