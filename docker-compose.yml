@@ -104,7 +104,7 @@ services:
   #     - ./playwright/playwright-report:/app/playwright-report
   #   command: npx playwright test
 
-  # Backend integration tests (Vitest), owned by the backend repo
+  # Backend integration tests (Vitest), owned by the backend repo, vitest separate from backend
   riski_ilmo_backend_test:
     profiles: ["test"]                  # only starts when targeted directly
     build:
