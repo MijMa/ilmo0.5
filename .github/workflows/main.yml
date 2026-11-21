@@ -10,7 +10,7 @@ jobs:
   # 1. Build the frontend /dist first so that tests can use --exit-code-from tests
   frontend-build:
     runs-on: ubuntu-22.04
-  steps:
+    steps:
     - name: Checkout repo
       uses: actions/checkout@v4
 
