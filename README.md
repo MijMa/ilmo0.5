@@ -43,6 +43,21 @@ The server setup likely needs additional configuration on a non-cloudfare namese
 Run command for the entire project:
 docker compose up -d --build && docker image prune -f
 
+# Setting up the automated workflow
+
+Need private keys for github actions workflow and their equilevant public keys on the server.
+Need private keys on the server to be able pull from github, github deploy keys used as pub equilevants before.
+## Envs & secrets
+
+I used Github actions secrets to store all environment variables for the workflow with names like ENV_FRONTEND
+Github actions secrets also store the SSH_USER, SSH_HOST and PROJECTPATH
+
+The shortened ssh aliases and github details should be set into the config file inside .ssh/config
+
+for example: git@ilmoback:mijma/riski-ilmo-backend
+ilmoback can be an alias for github.com which points to a ssh private key,
+also update username and reponame if the location is not inside my repo
+
 # Testing
 
 docker compose --profile test up --build

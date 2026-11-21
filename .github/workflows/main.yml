@@ -1,0 +1,73 @@
+name: main-cd-flow
+run-name: ${{ github.actor }} is updating frontend code
+
+on:
+  push:
+    branches: [ master ] # REQUIRED — chooses the trigger
+
+jobs:
+
+  # 1. Build the frontend /dist first so that tests can use --exit-code-from tests
+  frontend-build:
+    runs-on: ubuntu-22.04
+  steps:
+    - name: Checkout repo
+      uses: actions/checkout@v4
+
+    - name: Run frontend build container
+      run: docker compose run --build --rm riski_ilmo_frontend_build
+
+  # 2. Run tests before deployment
+  test:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      # --abort-on-container-exit stops the stack when a container exits
+      # --exit-code-from tests makes GitHub Actions receive the test runner's exit code.
+      - name: Build and run tests
+        run: docker compose --profile test up --build --abort-on-container-exit --exit-code-from tests
+
+      - name: Clean up Docker Compose
+        if: always() # even if runner fails, stop compose
+        run: docker compose down -v
+
+  # 3. Deploy the code to the production server
+  deploy:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      # Keyscan retrieves the server's public key from the address and stores it in .ssh/known-hosts
+      - name: Add server to known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan ${{ secrets.SSH_HOST_ASTERISKI_MEMBERS }} >> ~/.ssh/known_hosts
+
+      # Loading the private key to the ssh agent. This key allows us to connect to server
+      - name: Set up SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.ILMOPROD_ACTIONS_DEPLOY_PRIV }}
+
+      - name: Go to server and Pull via SSH
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST_ASTERISKI_MEMBERS }} '
+            cd ${{ secrets.PROJECTPATH }} &&
+            git subtree pull --prefix=ilmo-frontend git@ilmofront:mijma/ilmo-frontend.git master --squash && 
+            git subtree pull --prefix=riski-ilmo-backend git@ilmoback:mijma/riski-ilmo-backend.git master --squash
+          '        
+
+      - name: Run the build container
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST_ASTERISKI_MEMBERS }} '
+            cd ${{ secrets.PROJECTPATH }} &&
+            docker compose run --rm --build riski_ilmo_frontend_build &&
+            docker compose up -d --build riski_ilmo_backend &&
+            docker image prune -f &&
+            docker builder prune -f
+          '
