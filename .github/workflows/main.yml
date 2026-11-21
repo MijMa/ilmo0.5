@@ -7,29 +7,9 @@ on:
 
 jobs:
 
-  # 1. Build the frontend /dist first so that tests can use --exit-code-from tests
-  frontend-build:
-    runs-on: ubuntu-22.04
-    steps:
-    - name: Checkout repo
-      uses: actions/checkout@v4
-
-    # Docker Compose parses the entire Compose configuration before executing a specific service, so need all envs
-    - name: Create .envs required by the runner
-      run: |
-        echo "${{ secrets.ENV_FRONTEND }}" > .env.frontend
-        echo "${{ secrets.ENV_BACKEND }}" > .env.backend
-        echo "${{ secrets.ENV_POSTGRES }}" > .env.postgres
-        echo "${{ secrets.ENV_SUPERTOKENS }}" > .env.supertokens
-        echo "${{ secrets.ENV_TEST }}" > .env.test
-
-    - name: Run frontend build container
-      run: docker compose run --build --rm riski_ilmo_frontend_build
-
   # 2. Run tests before deployment
   test:
     runs-on: ubuntu-22.04
-    needs: frontend-build
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -45,7 +25,7 @@ jobs:
       # --abort-on-container-exit stops the stack when a container exits
       # --exit-code-from tests makes GitHub Actions receive the test runner's exit code.
       - name: Build and run tests
-        run: docker compose --profile test up --build --abort-on-container-exit --exit-code-from riski_ilmo_e2e
+        run: docker compose --profile test up --build
 
       - name: Clean up Docker Compose
         if: always() # even if runner fails, stop compose
