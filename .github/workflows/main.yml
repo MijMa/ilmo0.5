@@ -14,6 +14,7 @@ jobs:
     - name: Checkout repo
       uses: actions/checkout@v4
 
+    # Docker Compose parses the entire Compose configuration before executing a specific service, so need all envs
     - name: Create .envs required by the runner
       run: |
         echo "${{ secrets.ENV_FRONTEND }}" > .env.frontend
@@ -44,7 +45,7 @@ jobs:
       # --abort-on-container-exit stops the stack when a container exits
       # --exit-code-from tests makes GitHub Actions receive the test runner's exit code.
       - name: Build and run tests
-        run: docker compose --profile test up --build --abort-on-container-exit --exit-code-from tests
+        run: docker compose --profile test up --build --abort-on-container-exit --exit-code-from riski_ilmo_e2e
 
       - name: Clean up Docker Compose
         if: always() # even if runner fails, stop compose
