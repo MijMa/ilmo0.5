@@ -14,6 +14,10 @@ jobs:
     - name: Checkout repo
       uses: actions/checkout@v4
 
+    - name: Create frontend .env
+      run: |
+        echo "${{ secrets.ENV_FRONTEND }}" > ilmo-frontend/.env
+
     - name: Run frontend build container
       run: docker compose run --build --rm riski_ilmo_frontend_build
 
