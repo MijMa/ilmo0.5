@@ -129,8 +129,8 @@ services:
     depends_on:
       riski_ilmo_backend:
         condition: service_healthy
-      riski_ilmo_frontend_build:
-        condition: service_completed_successfully   # dist is built before the browser opens it
+      # riski_ilmo_frontend_build: #NOTE IMPORTANT Test workflow runs this seperately before e2e
+      #   condition: service_completed_successfully   # dist is built before the browser opens it
       riski_ilmo_backend_test:
         condition: service_completed_successfully
     network_mode: "service:riski_ilmo_backend" #share same network domain with backend (supertokens requires this)
