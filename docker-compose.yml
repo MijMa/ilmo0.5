@@ -121,7 +121,7 @@ services:
   riski_ilmo_e2e:
     profiles: ["test"]
     build:
-      context: ./ilmo-frontend          # frontend deps + Firefox + test code baked into the image
+      context: ./ilmo-frontend # frontend deps + Firefox + test code baked into the image
       dockerfile: Dockerfile.test
     volumes:
       - ./ilmo-frontend/dist:/app/dist

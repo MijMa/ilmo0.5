@@ -7,6 +7,23 @@ on:
 
 jobs:
 
+  # 1. Build the frontend /dist first so that tests can use --exit-code-from tests
+  # frontend-build:
+  #   runs-on: ubuntu-22.04
+  #   steps:
+  #   - name: Checkout repo
+  #     uses: actions/checkout@v4
+
+  #   # Docker Compose parses the entire Compose configuration before executing a specific service, so need all envs
+  #   - name: Create .envs required by the runner
+  #     run: |
+  #       echo "${{ secrets.ENV_FRONTEND }}" > .env.frontend
+  #       echo "${{ secrets.ENV_BACKEND }}" > .env.backend
+  #       echo "${{ secrets.ENV_POSTGRES }}" > .env.postgres
+  #       echo "${{ secrets.ENV_SUPERTOKENS }}" > .env.supertokens
+  #       echo "${{ secrets.ENV_TEST }}" > .env.test
+
+
   # 2. Run tests before deployment
   test:
     runs-on: ubuntu-22.04
@@ -21,15 +38,35 @@ jobs:
           echo "${{ secrets.ENV_POSTGRES }}" > .env.postgres
           echo "${{ secrets.ENV_SUPERTOKENS }}" > .env.supertokens
           echo "${{ secrets.ENV_TEST }}" > .env.test
+      
+      - name: Build the test containers
+        run: docker compose --profile test build
 
-      # --abort-on-container-exit stops the stack when a container exits
-      # --exit-code-from tests makes GitHub Actions receive the test runner's exit code.
       - name: Build and run tests
-        run: docker compose --profile test up --build
+        run: docker compose --profile test up -d
+
+      - name: Wait for tests, check results, stop stack
+        run: |
+          # blocks until BOTH test containers have exited (pass or fail)
+          docker compose --profile test wait backend-tests e2e || true
+
+          docker compose --profile test logs backend-tests e2e
+
+          failed=0
+          for svc in backend-tests e2e; do
+            code=$(docker compose --profile test ps -a --format '{{.ExitCode}}' "$svc")
+            echo "$svc exited with $code"
+            [ "$code" -eq 0 ] || failed=1
+          done
+
+          # both are done now, so stop postgres, backend and everything else
+          docker compose --profile test down -v
+
+          exit $failed
 
       - name: Clean up Docker Compose
         if: always() # even if runner fails, stop compose
-        run: docker compose down -v
+        run: docker compose --profile test down -v
 
   # 3. Deploy the code to the production server
   deploy:
