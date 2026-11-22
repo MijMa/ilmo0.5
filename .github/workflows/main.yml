@@ -42,18 +42,18 @@ jobs:
       - name: Build the test containers
         run: docker compose --profile test build
 
-      - name: Build and run tests
+      - name: Run containers and tests
         run: docker compose --profile test up -d
 
       - name: Wait for tests, check results, stop stack
         run: |
           # blocks until BOTH test containers have exited (pass or fail)
-          docker compose --profile test wait backend-tests e2e || true
+          docker compose --profile test wait riski_ilmo_backend_test riski_ilmo_e2e || true
 
-          docker compose --profile test logs backend-tests e2e
+          docker compose --profile test logs riski_ilmo_backend_test riski_ilmo_e2e
 
           failed=0
-          for svc in backend-tests e2e; do
+          for svc in riski_ilmo_backend_test riski_ilmo_e2e; do
             code=$(docker compose --profile test ps -a --format '{{.ExitCode}}' "$svc")
             echo "$svc exited with $code"
             [ "$code" -eq 0 ] || failed=1
