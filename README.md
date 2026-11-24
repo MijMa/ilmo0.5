@@ -51,6 +51,7 @@ Need private keys on the server to be able pull from github, github deploy keys 
 
 I used Github actions secrets to store all environment variables for the workflow with names like ENV_FRONTEND
 Github actions secrets also store the SSH_USER, SSH_HOST, PROJECTPATH and SSH_HOST_ASTERISKI_MEMBERS
+Set up the authorized-keys on the server to have the private key that the workflow has on 'Set up SSH' step
 
 The shortened ssh aliases and github details should be set into the config file inside .ssh/config
 
