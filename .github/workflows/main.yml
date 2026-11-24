@@ -1,9 +1,9 @@
 name: ilmo-backend-cd-flow
 run-name: ${{ github.actor }} is updating backend code
 
-on:
-  push:
-    branches: [ master ] # REQUIRED — chooses the trigger
+# on:
+#   push:
+#     branches: [ master ] # REQUIRED — chooses the trigger
 
 jobs:
   deploy:
@@ -37,5 +37,5 @@ jobs:
             cd ${{ secrets.PROJECTPATH }} &&
             docker compose up -d --build riski_ilmo_backend &&
             docker image prune -f &&
-            docker builder prune --filter "until=168h" -f
+            docker builder prune -f
           '
