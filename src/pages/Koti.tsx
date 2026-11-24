@@ -73,7 +73,10 @@ const Koti = () => {
 				<div className="leftarea" ></div>
 				<div className="mainarea">
 					<KotiNavbar
-						links={["admin/allevents", "admin/lisaa-kayttaja", "admin/kayttajienhallinta"]}
+						links={[
+							import.meta.env.VITE_FRONTEND_PATH_ALLEVENTS,
+							import.meta.env.VITE_FRONTEND_PATH_ADDUSER,
+							import.meta.env.VITE_FRONTEND_PATH_USERMANAGEMENT]}
 						linktexts={["Kaikki tapahtumat", "Lisää käyttäjiä", "Käyttäjienhallinta"]}
 						setShowCreation={setShowCreation}
 						setShowSearchbar={setShowSearchbar}

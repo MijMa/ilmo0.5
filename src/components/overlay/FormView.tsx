@@ -6,6 +6,7 @@ import { handleEditForm } from "src/handlers/network-handlers/handleEditForm";
 import { Ilmoittautumislomake } from "src/types/form-types";
 import { OverlayActionsHeader } from "./OverlayActionsHeader";
 import { handleDeleteEvent } from "src/handlers/network-handlers/handleDeleteEvent";
+import { Osallistuja } from "src/types/participant-types";
 
 interface formpageprops {
     closeOverlay: () => void;
@@ -13,9 +14,11 @@ interface formpageprops {
     updateClickedEvents: () => void;
     currentFormState: Ilmoittautumislomake;
     setCurrentFormState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>;
+    currentParticipantState: Osallistuja[];
     currentErrorState: Record<string, any>;
     setCurrentErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>;
     onUpdate: () => Promise<void>;
+    eventName: string;
 }
 
 const FormView: React.FC<formpageprops> = ({
@@ -24,9 +27,11 @@ const FormView: React.FC<formpageprops> = ({
     updateClickedEvents, //reset clicked events and close
     currentFormState,
     setCurrentFormState,
+    currentParticipantState,
     currentErrorState,
     setCurrentErrorState,
-    onUpdate
+    onUpdate,
+    eventName,
 }) => {
 
     const [editToggle, setEditToggle] = useState(false);
@@ -50,6 +55,9 @@ const FormView: React.FC<formpageprops> = ({
                         if (deleteResponse.success === true) clickedEventDelete();
                     }}
                     link={link}
+                    form={currentFormState}
+                    participants={currentParticipantState}
+                    eventName={eventName}
                 />
                 <div className="form-overlay-middle">
                     <CreateEditableFields
