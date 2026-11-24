@@ -9,6 +9,9 @@ import "src/styles/overlay/overlay_eventview.css"
 import FormButton from "../smallUI/FormButton";
 import { ConfirmationPopup } from "../smallUI/ConfirmationPopup";
 import { useState } from "react";
+import { Osallistuja } from "src/types/participant-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
+import { openParticipantsInExel } from "src/utils/cleanup/openParticipantsInExel";
 
 type OverlayActionsType = {
     closeOverlay: () => void;
@@ -17,6 +20,9 @@ type OverlayActionsType = {
     handleDeleteFunc?: (() => Promise<object>) | (() => Promise<void>) | void;
     link?: string;
     noButtons?: boolean;
+    form?: Ilmoittautumislomake; //Used for the excel column headers
+    participants?: Osallistuja[] | null;
+    eventName?: string; //Used for the excel file name
 }
 
 const OverlayActionsHeader: React.FC<OverlayActionsType> = ({
@@ -25,7 +31,10 @@ const OverlayActionsHeader: React.FC<OverlayActionsType> = ({
     handleEditClick,
     handleDeleteFunc,
     link,
-    noButtons
+    noButtons,
+    participants,
+    form,
+    eventName,
 }) => {
 
     const [popupVisible, setPopupVisible] = useState(false);
@@ -102,7 +111,9 @@ const OverlayActionsHeader: React.FC<OverlayActionsType> = ({
                     className="paddedbutton form-button-grey"
                     ariaLabel="Avaa exelissä"
                     title="Avaa exelissä"
-                    onClick={() => console.log("Implement open in exel")}
+                    onClick={() => (participants && form && eventName) && 
+                        openParticipantsInExel(participants, form, eventName)
+                    }
                 >
                     <img src={exelIconURL} className="buttonicon-overlay"></img>
                 </FormButton>

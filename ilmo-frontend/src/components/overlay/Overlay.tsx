@@ -137,6 +137,8 @@ const Overlay: React.FC<eventoverlayprops> = ({
                             updateClickedEvents={() => updateClickedEvents()}
                             currentEventState={currentEventState}
                             setCurrentEventState={setCurrentEventState}
+                            currentFormState={currentFormState}
+                            currentParticipantState={currentParticipantState}
                             currentErrorState={currentErrorState}
                             setCurrentErrorState={setCurrentErrorState}
                             currentFormID={forms[0].id} //more illegality
@@ -150,9 +152,11 @@ const Overlay: React.FC<eventoverlayprops> = ({
                             updateClickedEvents={() => updateClickedEvents()}
                             currentFormState={currentFormState}
                             setCurrentFormState={setCurrentFormState}
+                            currentParticipantState={currentParticipantState}
                             currentErrorState={currentErrorState}
                             setCurrentErrorState={setCurrentErrorState}
                             onUpdate={onUpdate}
+                            eventName={currentEventState.name}
                         />
                     }{
                     (activeTab === 3) &&

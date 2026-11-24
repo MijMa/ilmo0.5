@@ -6,6 +6,8 @@ import FormButton from "../smallUI/FormButton";
 import { handleEditEvent } from "src/handlers/network-handlers/handleEditEvent";
 import { Tapahtuma } from "src/types/event-types";
 import { handleDeleteEvent } from "src/handlers/network-handlers/handleDeleteEvent";
+import { Osallistuja } from "src/types/participant-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 
 interface eventpageprops {
     closeOverlay: () => void;
@@ -13,6 +15,8 @@ interface eventpageprops {
     updateClickedEvents: () => void;
     currentEventState: Tapahtuma;
     setCurrentEventState: React.Dispatch<React.SetStateAction<Tapahtuma>>;
+    currentFormState: Ilmoittautumislomake;
+    currentParticipantState: Osallistuja[];
     currentErrorState: Record<string, any>;
     setCurrentErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>;
     currentFormID: string;
@@ -26,10 +30,12 @@ const EventView: React.FC<eventpageprops> = ({
     updateClickedEvents, //reset clicked events and close
     currentEventState,
     setCurrentEventState,
+    currentFormState,
+    currentParticipantState,
     currentErrorState,
     setCurrentErrorState,
     currentFormID,
-    onUpdate
+    onUpdate,
 }) => {
 
     const [editToggle, setEditToggle] = useState(false);
@@ -54,6 +60,9 @@ const EventView: React.FC<eventpageprops> = ({
                         if (deleteResponse.success === true) clickedEventDelete();
                     }}
                     link={link}
+                    form={currentFormState}
+                    participants={currentParticipantState}
+                    eventName={currentEventState.name}
                 />
                 <div className="overlay-eventcreation-container">
                     <EventCreationFields

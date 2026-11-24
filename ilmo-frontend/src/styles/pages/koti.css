@@ -125,9 +125,6 @@ body{
     box-shadow: 0px 4px 1px 4px rgba(0, 0, 0, 0.3),
                 0px 6px 10px 0px rgba(0, 0, 0, 0.3);
 }
-.viimeisimmattapahtumat {
-    margin: 0vh 1vw 0vh 1vw;
-}
 .mainitem-otsikko {
     text-align: start;
     overflow: visible;
@@ -176,10 +173,6 @@ body{
 }
 .tapahtuma:hover {
     background-color: #fccb16;
-}
-.tekstikentta {
-    width: 300px;
-    height: 300px;
 }
 
 .tapahtumanimi { grid-area: t-nimi }

@@ -6,7 +6,7 @@ test.use({ browserName: 'firefox' });
 // They accept both English and Finnish labels. Check each TODO against the real page,
 // e.g. with `npx playwright codegen http://localhost:5173`.
 
-const BASE_URL = 'http://localhost:5173';
+const BASE_URL = import.meta.env.VITE_FRONTEND_URL;
 
 test('admin can create an event and the shared link shows a form', async ({ page }) => {
     // 1. Open the admin sign-in page
