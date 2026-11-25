@@ -1,4 +1,4 @@
-import "src/styles/formcreation/eventcreation.css"
+import "src/styles/components/formcreation/eventcreation.css"
 
 interface CCprops {
     formlink: string;

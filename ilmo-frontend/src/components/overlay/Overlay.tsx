@@ -1,4 +1,4 @@
-import "src/styles/overlay/overlay.css";
+import "src/styles/components/overlay/overlay.css";
 import React, { useEffect, useRef, useState } from "react";
 import tabiconevent_inactive from "assets/images/origTabiconE.svg";
 import tabiconevent_active from "assets/images/tabiconevent.svg";

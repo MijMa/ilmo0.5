@@ -1,6 +1,6 @@
-import "src/styles/smallUI/admininput.css"
-import "src/styles/smallUI/formradio.css"
-import 'src/styles/smallUI/formbutton.css'
+import "src/styles/components/smallUI/admininput.css"
+import "src/styles/components/smallUI/formradio.css"
+import 'src/styles/components/smallUI/formbutton.css'
 import plusIconURL from "assets/images/plus.png";
 
 import RemoveRadioOption from "../../RemoveRadioOption";

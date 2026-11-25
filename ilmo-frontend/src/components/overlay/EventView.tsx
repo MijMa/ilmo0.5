@@ -1,7 +1,7 @@
-import "src/styles/overlay/overlay_eventview.css"
+import "src/styles/components/overlay/overlay_eventview.css"
 import { useState } from "react";
 import { OverlayActionsHeader } from "src/components/overlay/OverlayActionsHeader"
-import EventCreationFields from "../eventcreation/EventCreationFields";
+import EventCreationFields from "../eventcreation/eventCreationFields/EventCreationFields";
 import FormButton from "../smallUI/FormButton";
 import { handleEditEvent } from "src/handlers/network-handlers/handleEditEvent";
 import { Tapahtuma } from "src/types/event-types";

@@ -1,5 +1,5 @@
 import asteriskilogo from "assets/images/asteriski-logo.png";
-import "src/styles/smallUI/header.css"
+import "src/styles/components/smallUI/header.css"
 
 interface BaseHeaderTypes {
     type?: string,

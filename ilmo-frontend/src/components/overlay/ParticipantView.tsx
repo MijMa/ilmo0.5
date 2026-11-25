@@ -1,4 +1,4 @@
-import "src/styles/overlay/overlay_participantview.css"
+import "src/styles/components/overlay/overlay_participantview.css"
 import FormButton from "../smallUI/FormButton";
 import { useState } from "react";
 import { handleEditParticipants } from "src/handlers/network-handlers/handleEditParticipants";

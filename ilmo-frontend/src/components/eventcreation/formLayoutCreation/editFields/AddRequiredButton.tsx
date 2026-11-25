@@ -1,4 +1,4 @@
-import 'src/styles/smallUI/formbutton.css'
+import 'src/styles/components/smallUI/formbutton.css'
 import requirediconURL from "assets/images/requiredicon.png"
 
 interface buttonproptypes {

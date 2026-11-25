@@ -1,5 +1,5 @@
 import { MouseEventHandler, ReactNode } from "react";
-import 'src/styles/smallUI/formbutton.css'
+import 'src/styles/components/smallUI/formbutton.css'
 
 interface buttonprops {
     className?: string,

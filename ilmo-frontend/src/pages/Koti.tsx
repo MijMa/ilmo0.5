@@ -1,11 +1,11 @@
-import "src/styles/koti.css";
-import "src/styles/smallUI/admininput.css"
-import "src/styles/smallUI/labels.css"
+import "src/styles/pages/koti.css";
+import "src/styles/components/smallUI/admininput.css"
+import "src/styles/components/smallUI/labels.css"
 import "@fontsource/inter/400.css";
 import asteriskilogoURL from "assets/images/asteriski-logo.png";
 import { emptyEventListObj } from "src/tests&data/eventlistobj";
 import { useEffect, useState } from "react";
-import { TapahtumaLista } from "src/components/overlay/Tapahtumalista";
+import { TapahtumaLista } from "src/components/smallUI/Tapahtumalista";
 import { TapahtumaHaku } from "src/components/smallUI/TapahtumaHaku";
 import EventCreation from "src/components/eventcreation/EventCreation";
 import Overlay from "src/components/overlay/Overlay";
@@ -97,18 +97,13 @@ const Koti = () => {
 					}
 
 					{searchItem && 
-						<div className="mainitem">
-							<div className="mainitem-otsikko" style={{height: "fit-content"}}>
-								Hakutulokset:
-							</div>
-							<TapahtumaHaku
-								hakusana={searchItem}
-								tapahtumat={allEvents}
-								setOverlay={setOverlayVisible}
-								setClickedEvent={setClickedEvent}
-								setClickedEvents={setClickedEvents}
-							/>
-						</div>
+						<TapahtumaHaku
+							hakusana={searchItem}
+							tapahtumat={allEvents}
+							setOverlay={setOverlayVisible}
+							setClickedEvent={setClickedEvent}
+							setClickedEvents={setClickedEvents}
+						/>
 					}
 					{showCreation && <EventCreation/>}
 

@@ -6,8 +6,8 @@ import { CreateSubfieldsParticipant } from "./CreateSubfieldsParticipant";
 import { GenerateParticipantInput } from "./inputgeneration/GenerateParticipantInput";
 import { GeneratePTextArea } from "./inputgeneration/GenerateParticipantTextarea";
 import { GenerateParticipantCheckbox } from "./inputgeneration/GenerateParticipantCheckbox";
-import "src/styles/smallUI/labels.css"
-import "src/styles/formcreation/eventcreation.css" //header, textdiv
+import "src/styles/components/smallUI/labels.css"
+import "src/styles/components/formcreation/eventcreation.css" //header, textdiv
 import { calculateAllowedGroups } from "./calculateAllowedGroups";
 
 interface CreateParticipantFieldsProps {

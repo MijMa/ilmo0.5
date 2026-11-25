@@ -1,4 +1,4 @@
-import "src/styles/smallUI/admininput.css";
+import "src/styles/components/smallUI/admininput.css";
 import { Ilmoittautumislomake } from "src/types/form-types";
 import GenerateFormInput from "./inputGeneration/form/GenerateFormInput";
 import GenerateNameMail from "./inputGeneration/form/GenerateName&Mail";

@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Osallistuja } from "src/types/participant-types";
 import { Ilmoittautumislomake } from "src/types/form-types";
 import { CreateParticipantFields } from "../ilmoittautuminen/CreateParticipantFields";
-import "src/styles/smallUI/formcheckbox.css";
-import "src/styles/overlay/overlay_participantview.css";
-import "src/styles/smallUI/participantslist.css";
+import "src/styles/components/smallUI/formcheckbox.css";
+import "src/styles/components/overlay/overlay_participantview.css";
+import "src/styles/components/smallUI/participantslist.css";
 import { ParticipantListCard } from "./ParticipantListCard";
 
 

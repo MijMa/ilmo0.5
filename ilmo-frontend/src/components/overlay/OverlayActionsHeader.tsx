@@ -5,7 +5,7 @@ import newtabiconURL from "assets/images/NewTabIconVector.svg";
 import exelIconURL from "assets/images/Microsoft_Office_Excel_(2019–2025).svg";
 import deleteIconURL from "assets/images/deleteicon.svg";
 
-import "src/styles/overlay/overlay_eventview.css"
+import "src/styles/components/overlay/overlay_eventview.css"
 import FormButton from "../smallUI/FormButton";
 import { ConfirmationPopup } from "../smallUI/ConfirmationPopup";
 import { useState } from "react";

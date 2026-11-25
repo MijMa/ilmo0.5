@@ -1,0 +1,41 @@
+
+.tapahtumaikonit {
+    display: grid;
+    align-items: flex-end;
+    grid-template-areas:
+    't-nimi t-osallistujat t-aika';
+    grid-template-columns: 50% 25% 25%;
+}
+.tapahtumatkentta{
+    background-color: #93B1A6;
+    overflow: hidden;
+    box-shadow: 0 0px 3px 1px #000, inset 0 0 2px 1px black;
+    border-radius: 10px;
+    margin: 0px 0px 0px 0px;
+}
+.tapahtuma {
+    font-size: large;
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+    grid-template-areas:
+    't-nimi t-osallistujat t-aika'
+    'bottomborder bottomborder bottomborder';
+    grid-template-columns: 50% 25% 25%;
+    cursor: pointer;
+}
+.tapahtuma::after {
+    display: block; /* Display: contents didn't work */
+    background-color: black; 
+    content: '';
+    height: 1px;
+    width: 100%;
+    grid-area: bottomborder;
+}
+.tapahtuma:hover {
+    background-color: #fccb16;
+}
+
+.tapahtumanimi { grid-area: t-nimi }
+.tapahtumaosallistujat { grid-area: t-osallistujat; }
+.tapahtumaaika { grid-area: t-aika; }

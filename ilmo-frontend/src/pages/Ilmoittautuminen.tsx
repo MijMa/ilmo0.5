@@ -1,5 +1,5 @@
-import "src/styles/ilmoittautuminen.css";
-import "src/styles/koti.css";
+import "src/styles/pages/ilmoittautuminen.css";
+import "src/styles/pages/koti.css";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
