@@ -1,9 +1,9 @@
-import "src/styles/formcreation/eventcreation.css"
+import "src/styles/components/formcreation/eventcreation.css"
 
 import { useEffect, useState } from "react"
-import FormLayoutCreation from "./FormLayoutCreation.tsx"
-import "src/styles/formcreation/formcreation.css"
-import ConfirmCreation from "./ConfirmCreation.tsx"
+import FormLayoutCreation from "./formLayoutCreation/FormLayoutCreation.tsx"
+import "src/styles/components/formcreation/formcreation.css"
+import ConfirmCreation from "./confirmCreation/ConfirmCreation.tsx"
 
 import initialEventState from "../../tests&data/initialEventState.ts"
 import initialFormState from "../../tests&data/initialFormState.ts"
@@ -11,7 +11,7 @@ import InfoMessage from "../smallUI/InfoMessage.tsx"
 import ButtonView from "./ButtonView.tsx"
 import { Tapahtuma } from "src/types/event-types.ts"
 import { Ilmoittautumislomake } from "src/types/form-types.ts"
-import EventCreationFields from "./EventCreationFields.tsx"
+import EventCreationFields from "./eventCreationFields/EventCreationFields.tsx"
 
 /* Napista siirtymisen skaalautuvuus pitää olla suhteellinen
     Ensimmäisen elementin kokoon */

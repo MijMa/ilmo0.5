@@ -2,7 +2,7 @@
 
 type CancelUnallowedChar = (
     type: string | undefined,
-    value: string | number | undefined,
+    value: string | number | undefined | null,
 ) => boolean; //returns true if char should be disallowed/cancelled
 
 export const cancelUnallowedChar: CancelUnallowedChar = (type, value) => {

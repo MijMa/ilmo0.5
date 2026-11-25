@@ -1,9 +1,9 @@
-import "src/styles/smallUI/formdateinput.css"
+import "src/styles/components/smallUI/formdateinput.css"
 
 import { Tapahtuma } from "src/types/event-types";
 import { useEffect, useRef, useState } from "react";
-import { handleDateKeyDown } from "../../../handlers/formHandlers/handleDateKeyDown";
-import { handleDatePaste } from "../../../handlers/formHandlers/handleDatePaste";
+import { handleDateKeyDown } from "../../../../handlers/formHandlers/handleDateKeyDown";
+import { handleDatePaste } from "../../../../handlers/formHandlers/handleDatePaste";
 import { 
     handleDayChange,
     handleMonthChange,
@@ -11,11 +11,11 @@ import {
     handleHourChange,
     handleMinuteChange,
     handleSecondsChange
-} from "../../../handlers/formHandlers/dateChangers";
+} from "../../../../handlers/formHandlers/dateChangers";
 import { checkIfDateFull, checkIfTimeFull } from "src/utils/checkIfFull";
 import { applyDatePartsToInputs } from "src/utils/applyDatePartsToInputs";
 import { fillMissingZero } from "src/utils/inputNormalization/dateInputNormalization/fillMissingZero";
-import { InfoButton } from "../../smallUI/infoButton";
+import { InfoButton } from "../../../smallUI/infoButton";
 
 
 interface inputproptypes {
@@ -23,7 +23,7 @@ interface inputproptypes {
     label: string,
     className: string,
     labelClassName?: string,
-    value: string | undefined,
+    value: string | null | undefined,
     state: Tapahtuma,
     setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
     errorState: Record<string, any>,

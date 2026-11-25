@@ -1,4 +1,4 @@
-import "src/styles/smallUI/admininput.css"
+import "src/styles/components/smallUI/admininput.css"
 import { handleChangeEvent } from "src/handlers/formHandlers/1handleChangeEvent"
 import { Tapahtuma } from "src/types/event-types";
 import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
@@ -10,7 +10,7 @@ interface inputproptypes {
     type?: string,
     className: string,
     labelClassName?: string,
-    value: string | number | undefined,
+    value: string | number | undefined | null,
     setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
@@ -41,7 +41,7 @@ const FormInput: React.FC<inputproptypes> = ({
                 name={name}
                 type={type}
                 className={className}
-                value={value}
+                value={value ?? ""}
                 onChange={(e) => {
                     if (cancelUnallowedChar(type, value)) return; //If unallowed keypress, cancel keypress
                     handleChangeEvent( e, setState ),

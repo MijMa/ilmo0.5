@@ -7,7 +7,7 @@ import { CreateSubfieldsParticipant } from "../CreateSubfieldsParticipant";
 import { useEffect, useState } from "react";
 import { getValueByStatePath } from "src/utils/getValueByStatePath";
 
-import "src/styles/smallUI/forminput.css"
+import "src/styles/components/smallUI/forminput.css"
 import { useUnmountInput } from "src/utils/hooks/useUnmountInput";
 
 type generatePTextAreaProps = {

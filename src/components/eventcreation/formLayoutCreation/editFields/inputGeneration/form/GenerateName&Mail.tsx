@@ -1,5 +1,5 @@
 import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";
-import "src/styles/smallUI/admininput.css"
+import "src/styles/components/smallUI/admininput.css"
 import DragFieldButton from "../../DragFieldButton";
 import { Ilmoittautumislomake } from "src/types/form-types";
 import GenerateSubFields from "../GenerateSubFields";

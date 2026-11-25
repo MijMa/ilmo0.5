@@ -2,7 +2,7 @@ import FormButton from "./FormButton";
 import { useEffect, useRef } from "react";
 
 import closenappikuvaURI from "assets/images/closebutton.png"
-import "src/styles/smallUI/confirmationpopup.css"
+import "src/styles/components/smallUI/confirmationpopup.css"
 
 
 type ConfirmationPopupTypes = {

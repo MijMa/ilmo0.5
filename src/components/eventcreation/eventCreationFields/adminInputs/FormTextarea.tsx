@@ -1,5 +1,5 @@
 import { handleChangeEvent } from "src/handlers/formHandlers/1handleChangeEvent";
-import "src/styles/smallUI/admininput.css"
+import "src/styles/components/smallUI/admininput.css"
 import { Tapahtuma } from "src/types/event-types";
 import { useState } from "react";
 import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
@@ -10,7 +10,7 @@ interface textareaproptypes {
     name: string,
     className: string,
     labelClassName?: string,
-    value: string,
+    value: string | null | undefined,
     setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
     errorState: Record<string, any>;
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>
@@ -39,7 +39,7 @@ const FormTextarea: React.FC<textareaproptypes> = ({
             <textarea 
                 name={name}
                 className={className}
-                value={value}
+                value={value ?? ""}
                 onChange={(e) => {
                     handleChangeEvent( e, setState ),
                     validator && formValidatorMap(e.target.value, [validator], name, setErrorState)

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import CreateEditableFields from 'src/components/eventcreation/CreateEditableFields';
-import CreateOrderingBounds from 'src/components/eventcreation/CreateOrderingBounds';
+import CreateEditableFields from 'src/components/eventcreation/formLayoutCreation/CreateEditableFields';
+import CreateOrderingBounds from 'src/components/eventcreation/formLayoutCreation/orderingbounds/CreateOrderingBounds';
 import { Ilmoittautumislomake } from 'src/types/form-types';
 
 
