@@ -1,5 +1,5 @@
 import { Tapahtuma } from "src/types/event-types";
-import { TapahtumaLista } from "../overlay/Tapahtumalista";
+import { TapahtumaLista } from "./Tapahtumalista";
 
 interface TapahtumaHakuProps {
     hakusana: string;
@@ -45,11 +45,16 @@ export const TapahtumaHaku: React.FC<TapahtumaHakuProps> = ({
     }
 
     return(
-        <TapahtumaLista
-            tapahtumat={hakutulosarr}
-            setOverlay={setOverlay}
-            setClickedEvent={setClickedEvent}
-            setClickedEvents={setClickedEvents}
-        />
+        <div className="mainitem">
+            <div className="mainitem-otsikko" style={{height: "fit-content"}}>
+                Hakutulokset:
+            </div>
+            <TapahtumaLista
+                tapahtumat={hakutulosarr}
+                setOverlay={setOverlay}
+                setClickedEvent={setClickedEvent}
+                setClickedEvents={setClickedEvents}
+            />
+        </div>
     )
 }

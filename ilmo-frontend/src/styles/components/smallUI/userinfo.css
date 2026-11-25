@@ -1,0 +1,11 @@
+.userinfo {
+    margin: 0vh 0vw 0vh 30vw;
+    font-size: 0px;
+}
+.koti-infotext {
+    font-size: 1.1vmax;
+    margin: 0px;
+}
+.koti-infotext.h {
+    display: none;
+}

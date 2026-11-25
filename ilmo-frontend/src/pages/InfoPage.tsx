@@ -1,6 +1,6 @@
-import "src/styles/ilmoittautuminen.css";
-import "src/styles/koti.css";
-import "src/styles/infopage.css";
+import "src/styles/pages/ilmoittautuminen.css";
+import "src/styles/pages/koti.css";
+import "src/styles/pages/infopage.css";
 import FormButton from "src/components/smallUI/FormButton";
 import BaseHeader from "src/components/smallUI/Headers";
 

@@ -1,5 +1,5 @@
 
-import "src/styles/smallUI/infobutton.css"
+import "src/styles/components/smallUI/infobutton.css"
 import "@fontsource/inter/400.css";
 import { useEffect, useState } from "react";
 import infoIconURL from "assets/images/Info-ikoni.svg";

@@ -4,7 +4,7 @@ import downwardArrowURL from "assets/images/navbtn-downward.png";
 import upwardArrowURL from "assets/images/navbtn-upward-arrow.png";
 import findIconURL from "assets/images/findIcon.png";
 import plusIconURL from "assets/images/plusicon.png";
-import "src/styles/smallUI/navbar.css";
+import "src/styles/components/smallUI/navbar.css";
 
 import { useState } from "react";
 

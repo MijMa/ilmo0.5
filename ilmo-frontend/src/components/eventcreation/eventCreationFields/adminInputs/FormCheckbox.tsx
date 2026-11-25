@@ -1,4 +1,4 @@
-import "src/styles/smallUI/formcheckbox.css";
+import "src/styles/components/smallUI/formcheckbox.css";
 
 
 interface checkboxprops {

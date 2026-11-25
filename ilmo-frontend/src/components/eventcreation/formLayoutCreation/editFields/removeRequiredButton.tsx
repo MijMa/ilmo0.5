@@ -1,4 +1,4 @@
-import 'src/styles/smallUI/formbutton.css'
+import 'src/styles/components/smallUI/formbutton.css'
 import redrequirediconURL from "assets/images/redrequiredicon.png"
 
 interface buttonproptypes {

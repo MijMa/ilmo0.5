@@ -7,7 +7,7 @@ import { handleChangeCheckbox } from "src/handlers/formHandlers/handleChangeChec
 import { useEffect, useState } from "react";
 import { getValueByStatePath } from "src/utils/getValueByStatePath";
 
-import "src/styles/smallUI/formcheckbox.css";
+import "src/styles/components/smallUI/formcheckbox.css";
 import { useUnmountInput } from "src/utils/hooks/useUnmountInput";
 
 type GenerateParticipantCheckboxProps = {

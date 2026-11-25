@@ -1,5 +1,5 @@
 import plusIconURL from "assets/images/plus.png";
-import 'src/styles/smallUI/formbutton.css'
+import 'src/styles/components/smallUI/formbutton.css'
 import { useToggleAddSubfieldsStore } from "src/utils/stores/ToggleAddSubfields";
 
 interface buttonproptypes {

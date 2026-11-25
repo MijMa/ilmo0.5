@@ -7,8 +7,8 @@ import InfoMessage from 'src/components/smallUI/InfoMessage';
 import { validateEmail, validatePassword } from 'src/tests&data/validation/userValidation';
 import BaseHeader from 'src/components/smallUI/Headers';
 
-import styles from 'src/styles/kirjaudu.module.css';
-import "src/styles/smallUI/admininput.css"
+import styles from 'src/styles/pages/kirjaudu.module.css';
+import "src/styles/components/smallUI/admininput.css"
 import "@fontsource/inter/400.css";
 
 const Kirjautuminen = () => {

@@ -1,4 +1,4 @@
-import "src/styles/smallUI/formradio.css"
+import "src/styles/components/smallUI/formradio.css"
 import { Ilmoittautumislomake } from "src/types/form-types";
 import AddFieldButton from "./AddFieldButton";
 import { useToggleAddSubfieldsStore } from "src/utils/stores/ToggleAddSubfields";

@@ -1,6 +1,6 @@
-import "src/styles/formcreation/eventcreation.css"
-import FormConstruction from "src/components/eventcreation/FormConstruction";
-import AddFields from "./AddFields";
+import "src/styles/components/formcreation/eventcreation.css"
+import FormConstruction from "src/components/eventcreation/formLayoutCreation/editFields/FormConstruction";
+import AddFields from "./addFields/AddFields";
 import { Ilmoittautumislomake } from "src/types/form-types";
 
 interface LayoutCreationprops {

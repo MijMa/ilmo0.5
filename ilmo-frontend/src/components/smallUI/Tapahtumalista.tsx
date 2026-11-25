@@ -1,4 +1,5 @@
 import { Tapahtuma } from "src/types/event-types";
+import "src/styles/components/smallUI/tapahtumalista.css";
 
 interface tapahtumalistaprops {
     headerText?: string;

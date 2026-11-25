@@ -1,5 +1,5 @@
 
-import "src/styles/formcreation/createorderingbounds.css";
+import "src/styles/components/formcreation/createorderingbounds.css";
 import { useEffect, useState } from "react";
 import { Ilmoittautumislomake } from "src/types/form-types";
 import { handleShowDropLocation } from "src/handlers/visual/handleShowDropLocation";

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { handleChangeState } from "src/handlers/formHandlers/handleChangeState";
 import { handleSetAttended } from "src/handlers/network-handlers/handleSetAttended";
-import FormCheckbox from "../eventcreation/adminInputs/FormCheckbox";
+import FormCheckbox from "../eventcreation/eventCreationFields/adminInputs/FormCheckbox";
 import FormButton from "../smallUI/FormButton";
 
 import deleteIconURL from "assets/images/deleteicon.svg";

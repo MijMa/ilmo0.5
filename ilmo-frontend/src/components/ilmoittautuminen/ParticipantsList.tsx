@@ -1,4 +1,4 @@
-import "src/styles/smallUI/participantslist.css"
+import "src/styles/components/smallUI/participantslist.css"
 
 interface participantslistprops {
     participants: string[] | null,

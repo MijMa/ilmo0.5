@@ -1,5 +1,5 @@
 import minusIcon from "assets/images/minus.png";
-import 'src/styles/smallUI/formbutton.css'
+import 'src/styles/components/smallUI/formbutton.css'
 import { Ilmoittautumislomake } from "src/types/form-types";
 
 interface buttonproptypes {

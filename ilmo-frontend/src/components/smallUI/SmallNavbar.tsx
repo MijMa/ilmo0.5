@@ -3,7 +3,7 @@ import headerTippaURL from "assets/images/headertippa.svg";
 import downwardArrowURL from "assets/images/navbtn-downward.png";
 import upwardArrowURL from "assets/images/navbtn-upward-arrow.png";
 import { useState } from "react";
-import "src/styles/smallUI/navbar.css";
+import "src/styles/components/smallUI/navbar.css";
 
 type SmallNavbarProps = {
     links: string[];

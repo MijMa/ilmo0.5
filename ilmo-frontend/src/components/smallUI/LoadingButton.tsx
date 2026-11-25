@@ -1,5 +1,5 @@
 import { MouseEventHandler, useState, useEffect } from "react";
-import 'src/styles/smallUI/formbutton.css'
+import 'src/styles/components/smallUI/formbutton.css'
 
 interface buttonprops {
     buttontext: string,

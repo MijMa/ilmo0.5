@@ -1,5 +1,5 @@
 
-import "src/styles/smallUI/formradio.css"
+import "src/styles/components/smallUI/formradio.css"
 import { Osallistuja } from "src/types/participant-types";
 import { useEffect, useState } from "react";
 import { CreateSubfieldsParticipant } from "../CreateSubfieldsParticipant";

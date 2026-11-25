@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import "src/styles/allusers.css";
+import "src/styles/pages/allusers.css";
 import BaseHeader from "src/components/smallUI/Headers";
 import { handleFetchAdmins } from "src/auth/handlers/handleFetchAdmins";
 import { handleDeleteAdmin } from "src/auth/handlers/handleDeleteAdmin";

@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
-import "src/styles/allevents.css";
+import "src/styles/pages/allevents.css";
 import BaseHeader from "src/components/smallUI/Headers";
 import { handleFetchAllEvents } from "src/handlers/network-handlers/fetch/handleFetchAllEvents";
 import { Tapahtuma } from "src/types/event-types";
 import Overlay from "src/components/overlay/Overlay";
-import { TapahtumaLista } from "src/components/overlay/Tapahtumalista";
+import { TapahtumaLista } from "src/components/smallUI/Tapahtumalista";
 import SmallNavbar from "src/components/smallUI/SmallNavbar";
 
 //komponentti joka renderoi näkymän kaikista käyttäjän tapahtumista
