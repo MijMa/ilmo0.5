@@ -20,8 +20,8 @@ body{
 }
 
 .headerarea { grid-area: header; }
-.leftarea { grid-area: left;}
-.mainarea { grid-area: main;}
+.leftarea { grid-area: left; }
+.mainarea { grid-area: main; }
 .rightarea { grid-area: right; }
 
 @media (max-width: 600px) {
@@ -46,13 +46,6 @@ body{
     }
 }
 
-.headerarea {
-    width: 100vw;
-    height: 15vh;
-    margin-bottom: 0px;
-    background-color: #529962;
-    display: inline-flex;
-}
 .headeritem {
     font-size: 3.2vmax;
     font-family: Georgia, serif;
@@ -96,12 +89,6 @@ body{
     display: flex;
     align-items: center;
     justify-content: center;
-}
-.luo-tapahtuma-buttonicon {
-    max-width: 100%;
-    max-height: 100%;
-    height: clamp(36px, calc(35.4462px + 1.54vw), 38.4px);
-    margin: 0vh 0.25vw 0vh 0vw;
 }
 .searchcontainer {
     display: flex;
