@@ -14,6 +14,7 @@ import { fetchAdminData } from "src/utils/services/fetchAdminData";
 import { Tapahtuma } from "src/types/event-types";
 import { KotiNavbar } from "src/components/smallUI/KotiNavbar";
 import BaseHeader from "src/components/smallUI/Headers";
+import { MainLayout } from "src/components/pageLayout/MainLayout";
 
 
 const Koti = () => {
@@ -51,78 +52,77 @@ const Koti = () => {
 				/>
 				: null
 			}
-			<div className="grid-container-admin">
-				<BaseHeader
-					type="mainpage"
-					props={{isLocalDev, isDev, setTapahtumaListat, setAllEvents}}
-				/>
-				<div className="leftarea" ></div>
-				<div className="mainarea">
-					<KotiNavbar
-						links={[
-							import.meta.env.VITE_FRONTEND_PATH_ALLEVENTS,
-							import.meta.env.VITE_FRONTEND_PATH_ADDUSER,
-							import.meta.env.VITE_FRONTEND_PATH_USERMANAGEMENT]}
-						linktexts={["Kaikki tapahtumat", "Lisää käyttäjiä", "Käyttäjienhallinta"]}
-						setShowCreation={setShowCreation}
-						setShowSearchbar={setShowSearchbar}
-					/>					
-					{showSearchbar &&
-						<div className="tapahtumatoiminnot">
-							<p className="nappi-ikonicredit">icon credit: kliwir art @flaticon.com</p>
-							<div className="searchcontainer" style={{margin: "0vh 0vw 2vh 0vw"}}>
-								<label>Hae tapahtumia</label>
-								<input 
-									id="tapahtumahaku"
-									className="tapahtumahaku"
-									placeholder="Search.."
-									onChange={handleInputChange}
-								/>
-							</div>
+			<MainLayout
+				header={
+					<BaseHeader
+						type="mainpage"
+						props={{isLocalDev, isDev, setTapahtumaListat, setAllEvents}}
+					/>}
+				mainAreaClasses="mainarea-koti"
+			>
+				<KotiNavbar
+					links={[
+						import.meta.env.VITE_FRONTEND_PATH_ALLEVENTS,
+						import.meta.env.VITE_FRONTEND_PATH_ADDUSER,
+						import.meta.env.VITE_FRONTEND_PATH_USERMANAGEMENT]}
+					linktexts={["Kaikki tapahtumat", "Lisää käyttäjiä", "Käyttäjienhallinta"]}
+					setShowCreation={setShowCreation}
+					setShowSearchbar={setShowSearchbar}
+				/>					
+				{showSearchbar &&
+					<div className="tapahtumatoiminnot">
+						<p className="nappi-ikonicredit">icon credit: kliwir art @flaticon.com</p>
+						<div className="searchcontainer" style={{margin: "0vh 0vw 2vh 0vw"}}>
+							<label>Hae tapahtumia</label>
+							<input 
+								id="tapahtumahaku"
+								className="tapahtumahaku"
+								placeholder="Search.."
+								onChange={handleInputChange}
+							/>
 						</div>
-					}
+					</div>
+				}
 
-					{searchItem && 
-						<TapahtumaHaku
-							hakusana={searchItem}
-							tapahtumat={allEvents}
-							setOverlay={setOverlayVisible}
-							setClickedEvent={setClickedEvent}
-							setClickedEvents={setClickedEvents}
-						/>
-					}
-					{showCreation && <EventCreation/>}
+				{searchItem && 
+					<TapahtumaHaku
+						hakusana={searchItem}
+						tapahtumat={allEvents}
+						setOverlay={setOverlayVisible}
+						setClickedEvent={setClickedEvent}
+						setClickedEvents={setClickedEvents}
+					/>
+				}
+				{showCreation && <EventCreation/>}
 
-					<div className="mainitem">
-						<TapahtumaLista
-							headerText="Uusimmat luodut tapahtumat:"
-							tapahtumat={tapahtumaListat?.newEvents ?? null} 
-							setOverlay={setOverlayVisible}
-							setClickedEvent={setClickedEvent}
-							setClickedEvents={setClickedEvents}
-						/>
-					</div>
-					<div className="mainitem">
-						<TapahtumaLista 
-							headerText="Tulevat tapahtumat:"
-							tapahtumat={tapahtumaListat?.upcomingEvents ?? null} 
-							setOverlay={setOverlayVisible}
-							setClickedEvent={setClickedEvent}
-							setClickedEvents={setClickedEvents}
-						/>
-					</div>
-					<div className="mainitem">
-						<TapahtumaLista 
-							headerText="Menneet tapahtumat:"
-							tapahtumat={tapahtumaListat?.pastEvents ?? null}
-							setOverlay={setOverlayVisible}
-							setClickedEvent={setClickedEvent}
-							setClickedEvents={setClickedEvents}
-						/>
-					</div>
+				<div className="mainitem">
+					<TapahtumaLista
+						headerText="Uusimmat luodut tapahtumat:"
+						tapahtumat={tapahtumaListat?.newEvents ?? null} 
+						setOverlay={setOverlayVisible}
+						setClickedEvent={setClickedEvent}
+						setClickedEvents={setClickedEvents}
+					/>
 				</div>
-				<div className="rightarea" />
-			</div>
+				<div className="mainitem">
+					<TapahtumaLista 
+						headerText="Tulevat tapahtumat:"
+						tapahtumat={tapahtumaListat?.upcomingEvents ?? null} 
+						setOverlay={setOverlayVisible}
+						setClickedEvent={setClickedEvent}
+						setClickedEvents={setClickedEvents}
+					/>
+				</div>
+				<div className="mainitem">
+					<TapahtumaLista 
+						headerText="Menneet tapahtumat:"
+						tapahtumat={tapahtumaListat?.pastEvents ?? null}
+						setOverlay={setOverlayVisible}
+						setClickedEvent={setClickedEvent}
+						setClickedEvents={setClickedEvents}
+					/>
+				</div>
+			</MainLayout>
 		</main>
 	)
 }

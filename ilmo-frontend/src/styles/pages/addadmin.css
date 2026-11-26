@@ -3,39 +3,6 @@ body {
 }
 
 
-.signup-grid-container {
-    display: grid;
-    align-items:flex-end;
-    grid-template-areas:
-    'header header header'
-    'left main right'
-    'left form right';
-    grid-template-columns: 15% 70% 15%;
-    /* This is for chrome (overflow-x) */
-    overflow-x:hidden;
-}
-.headerarea-baseheader { grid-area: header }
-.leftarea { grid-area: left;}
-.signup-middle-container { background-color: #fcfafa; grid-area: main;}
-.rightarea { grid-area: right; }
-@media (max-width: 600px) {
-    .signup-grid-container {
-        grid-template-areas:
-        'header header header'
-        'main main main'
-        'form form form';
-    }
-}
-@media (min-width: 600px) {
-    .signup-grid-container {
-        grid-template-columns: calc(30% - 180px) calc(40% + 360px) calc(30% - 180px);
-    }
-}
-@media (min-width: 1200px) { 
-    .signup-grid-container {
-        grid-template-columns: 15% 70% 15%;
-    }
-}
 .signup-mainarea {
     background-color: #5C8374;
     border-radius: 25px;

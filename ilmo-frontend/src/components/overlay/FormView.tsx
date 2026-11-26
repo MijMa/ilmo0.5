@@ -5,12 +5,10 @@ import FormButton from "../smallUI/FormButton";
 import { handleEditForm } from "src/handlers/network-handlers/handleEditForm";
 import { Ilmoittautumislomake } from "src/types/form-types";
 import { OverlayActionsHeader } from "./OverlayActionsHeader";
-import { handleDeleteEvent } from "src/handlers/network-handlers/handleDeleteEvent";
 import { Osallistuja } from "src/types/participant-types";
 
 interface formpageprops {
     closeOverlay: () => void;
-    clickedEventDelete: () => void;
     updateClickedEvents: () => void;
     currentFormState: Ilmoittautumislomake;
     setCurrentFormState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>;
@@ -23,7 +21,6 @@ interface formpageprops {
 
 const FormView: React.FC<formpageprops> = ({
     closeOverlay, //update event state to clicked events and close overlay
-    clickedEventDelete, //delete event from clicked events and close overlay
     updateClickedEvents, //reset clicked events and close
     currentFormState,
     setCurrentFormState,
@@ -49,11 +46,6 @@ const FormView: React.FC<formpageprops> = ({
                     closeOverlay={() => closeOverlay()}
                     editToggle={editToggle}
                     handleEditClick={handleEditClick}
-                    handleDeleteFunc={async () => {
-                        const deleteResponse = await handleDeleteEvent(currentFormState.eventId);
-                        //on successful delete, close entire overlay
-                        if (deleteResponse.success === true) clickedEventDelete();
-                    }}
                     link={link}
                     form={currentFormState}
                     participants={currentParticipantState}

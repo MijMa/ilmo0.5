@@ -12,6 +12,9 @@
     background-color: #529962;
     display: inline-flex;
 }
+.baseheader-fading {
+    opacity: 50%;
+}
 .logolink {
     display: inline-flex;
     align-items: center;

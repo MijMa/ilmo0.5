@@ -17,7 +17,7 @@ type OverlayActionsType = {
     closeOverlay: () => void;
     editToggle: boolean;
     handleEditClick: () => void;
-    handleDeleteFunc?: (() => Promise<object>) | (() => Promise<void>) | void;
+    handleDeleteFunc?: () => Promise<unknown>; //Delete button is only shown when this is given
     link?: string;
     noButtons?: boolean;
     form?: Ilmoittautumislomake; //Used for the excel column headers
@@ -41,15 +41,15 @@ const OverlayActionsHeader: React.FC<OverlayActionsType> = ({
     
     return (
         <div className="overlay-actionsheader-container">
-            <ConfirmationPopup
+            {handleDeleteFunc && <ConfirmationPopup
                 popupText="Haluatko todella poistaa tapahtuman?"
                 isVisible={popupVisible}
                 setPopupVisible={setPopupVisible}
                 hasButtons={true}
                 yesOnclick={async () => {
-                    handleDeleteFunc && (await handleDeleteFunc());
+                    await handleDeleteFunc();
                 }}
-            />
+            />}
             <div className="overlay-header-div">
                 <div className="editnappi-container">
                     <p className="nappi-ikonicredit">icon credit: Phoenix Group @flaticon.com</p>
@@ -117,7 +117,7 @@ const OverlayActionsHeader: React.FC<OverlayActionsType> = ({
                 >
                     <img src={exelIconURL} className="buttonicon-overlay"></img>
                 </FormButton>
-                <FormButton
+                {handleDeleteFunc && <FormButton
                     className={"paddedbutton form-button-red" + (!editToggle ? " button-disabled" : "")}
                     ariaLabel="Poista tapahtuma lomakkeineen"
                     title="Poista tapahtuma lomakkeineen"
@@ -125,7 +125,7 @@ const OverlayActionsHeader: React.FC<OverlayActionsType> = ({
                     disabled={!editToggle} //Opposite of 'are we able to edit right now?'
                 >
                     <img src={deleteIconURL} className="buttonicon-overlay"></img>
-                </FormButton>
+                </FormButton>}
 
             </div>}
         </div>
