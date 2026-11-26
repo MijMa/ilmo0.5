@@ -6,6 +6,7 @@ import { handleSignUp } from 'src/auth/handlers/handleSignUp';
 import { validateEmail, validatePassword } from 'src/tests&data/validation/userValidation';
 import BaseHeader from 'src/components/smallUI/Headers';
 import SmallNavbar from 'src/components/smallUI/SmallNavbar';
+import { MainLayout } from 'src/components/pageLayout/MainLayout';
 
 
 const AddAdmin = () => {
@@ -33,16 +34,14 @@ const AddAdmin = () => {
     
 
     return(
-        <div className='signup-grid-container'>
-            <BaseHeader type="big"/>
+        <>
             {submitSuccess && 
                 <InfoMessage message={"New user created, YAY"} color="green"/>
             }
             {submitFailure && 
                 <InfoMessage message={"Error: " + error} color="red"/>
             }
-            <div className='leftarea'/>
-            <div className='signup-mainarea'>
+            <MainLayout header={<BaseHeader type="base" additionalStyles='baseheader-fading'/>}>
                 <SmallNavbar 
                     links={[
                         import.meta.env.VITE_FRONTEND_PATH_ALLEVENTS,
@@ -50,7 +49,6 @@ const AddAdmin = () => {
                     ]}
                     linktexts={["Kaikki tapahtumat", "Käyttäjienhallinta"]}
                 />
-            </div>
                 <div className='signup-title-container'>
                     <div className="signup-title">
                             Luo uusi käyttäjä
@@ -111,8 +109,8 @@ const AddAdmin = () => {
                         </form>
                     </div>
                 </div>
-            <div className='rightarea'/>
-        </div>
+            </MainLayout>
+        </>
     );
 }
 

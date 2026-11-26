@@ -1,1 +1,7 @@
-/* maybe delete if there's no custom styling specific to the page itself */
+
+/* maybe delete if there's no more custom styling specific to the page itself */
+.mainitem-header-allevents {
+    font-size: larger;
+    font-weight: bold;
+    margin: 3.5vw auto 5vh 3.5vw;
+}
