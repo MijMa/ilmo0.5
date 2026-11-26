@@ -148,7 +148,6 @@ const Overlay: React.FC<eventoverlayprops> = ({
                     (activeTab === 2) &&
                         <FormView
                             closeOverlay={() => closeOverlayFunction()}
-                            clickedEventDelete={() => clickedEventDelete(currentEventState.id)}
                             updateClickedEvents={() => updateClickedEvents()}
                             currentFormState={currentFormState}
                             setCurrentFormState={setCurrentFormState}
@@ -169,6 +168,7 @@ const Overlay: React.FC<eventoverlayprops> = ({
                             currentErrorState={currentErrorState}
                             setCurrentErrorState={setCurrentErrorState}
                             onUpdate={onUpdate}
+                            eventName={currentEventState.name}
                         />
                     }
                 </div>

@@ -18,6 +18,7 @@ interface participantviewprops {
     currentErrorState: Record<string, any>;
     setCurrentErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>;
     onUpdate: () => Promise<void>;
+    eventName: string;
 }
 
 const ParticipantView: React.FC<participantviewprops> = ({ 
@@ -29,6 +30,7 @@ const ParticipantView: React.FC<participantviewprops> = ({
         currentErrorState,
         setCurrentErrorState,
         onUpdate,
+        eventName,
     }) => {
 
     const [editToggle, setEditToggle] = useState(false);
@@ -40,6 +42,7 @@ const ParticipantView: React.FC<participantviewprops> = ({
     //Practically unused as ilmoittautuminen needs this for showing errors, overlay does not, might need in the future TODO
     const [hasSubmitted, setHasSubmitted] = useState<boolean | undefined>(undefined);
     const [selectedParticipantID, setSelectedParticipantID] = useState<string>();
+    const link = import.meta.env.VITE_FRONTEND_PATH_EVENT_SIGNUP + "/" + currentFormState.id;
     
     return (
         <>
@@ -48,7 +51,10 @@ const ParticipantView: React.FC<participantviewprops> = ({
                     closeOverlay={() => closeOverlay()}
                     editToggle={editToggle}
                     handleEditClick={handleEditClick}
-                    noButtons={true}
+                    link={link}
+                    form={currentFormState}
+                    participants={currentParticipantState}
+                    eventName={eventName}
                 />
                 <ConfirmationPopup
                     popupText="Haluatko todella poistaa osallistujan tapahtumasta?"
