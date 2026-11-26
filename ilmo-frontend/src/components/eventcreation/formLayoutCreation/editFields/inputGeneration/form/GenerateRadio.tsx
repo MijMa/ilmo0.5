@@ -2,7 +2,7 @@
 import { Ilmoittautumislomake } from "src/types/form-types";
 import DragFieldButton from "../../DragFieldButton";
 import RemoveFieldButton from "../../RemoveFieldButton";
-import FormRadio from "src/components/eventcreation/inputGeneration/form/FormRadio";
+import FormRadio from "src/components/eventcreation/formLayoutCreation/editFields/inputGeneration/form/FormRadio";
 import GenerateSubFields from "../GenerateSubFields";
 import SubPlusiconURL from "assets/images/SubPlusiconSquish.svg";
 import { useToggleAddSubfieldsStore } from "src/utils/stores/ToggleAddSubfields";

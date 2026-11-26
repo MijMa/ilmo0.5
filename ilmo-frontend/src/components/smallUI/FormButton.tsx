@@ -28,6 +28,7 @@ const FormButton: React.FC<buttonprops> = ({type = undefined, onClick, disabled,
     return(
         <button
             type={type}
+            role="button"
             title={props.title}
             aria-label={props.ariaLabel}
             onClick={(e) => {

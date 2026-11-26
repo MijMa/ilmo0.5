@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "src/styles/components/overlay/overlay_formview.css"
-import CreateEditableFields from "../eventcreation/formLayoutCreation/CreateEditableFields";
+import CreateEditableFields from "../eventcreation/formLayoutCreation/editFields/CreateEditableFields";
 import FormButton from "../smallUI/FormButton";
 import { handleEditForm } from "src/handlers/network-handlers/handleEditForm";
 import { Ilmoittautumislomake } from "src/types/form-types";

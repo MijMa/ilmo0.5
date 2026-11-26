@@ -1,12 +1,15 @@
 import asteriskilogo from "assets/images/asteriski-logo.png";
+
 import "src/styles/components/smallUI/header.css"
+import { UserInfo } from "./UserInfo";
 
 interface BaseHeaderTypes {
     type?: string,
     additionalStyles?: string,
+    props?: Record<string, any>; //Currently only for koti.tsx userinfo
 }
 
-const BaseHeader: React.FC<BaseHeaderTypes> = ({type = "base", additionalStyles}) => {
+const BaseHeader: React.FC<BaseHeaderTypes> = ({type = "base", additionalStyles, props}) => {
     return (
         <>
             {(type === "base") &&
@@ -41,6 +44,26 @@ const BaseHeader: React.FC<BaseHeaderTypes> = ({type = "base", additionalStyles}
                         </div>
                     </div>
                 </header>}
+            {(type === "mainpage") && //Used in koti.tsx
+            	<header className="headerarea">
+					<div className="headeritem">
+						<div className="logodiv">
+							<a className="logolink" href="https://www.asteriski.fi">
+								<img className="headerlogo" src={asteriskilogo}></img>
+							</a>
+						</div>
+						<div className="titletext">Ilmo 0.5</div>
+					</div>
+					<div className="headeritem">
+						<UserInfo
+							isLocalDev={props!.isLocalDev}
+							isDev={props!.isDev}
+							setTapahtumaListat={props!.setTapahtumaListat}
+							setAllEvents={props!.setAllEvents}
+						/>
+					</div>
+				</header>
+            }  
         </>
     )
 }

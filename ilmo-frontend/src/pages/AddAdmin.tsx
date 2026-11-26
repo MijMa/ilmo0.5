@@ -1,4 +1,4 @@
-import 'src/styles/pages/signup.css';
+import 'src/styles/pages/addadmin.css';
 import FormButton from 'src/components/smallUI/FormButton';
 import { useEffect, useState } from 'react';
 import InfoMessage from 'src/components/smallUI/InfoMessage';

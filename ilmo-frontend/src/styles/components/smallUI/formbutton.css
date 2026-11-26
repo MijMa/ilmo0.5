@@ -83,6 +83,47 @@
     cursor: pointer;
 }
 
+.navbarnappi {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: medium;
+    width: clamp(50px, 97px + 5vw, 192px);
+    max-height: fit-content;
+    min-height: 5.5vh;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background-color: #78e68f;
+    cursor: pointer;
+    box-shadow: 0px 2px 1px 0px rgba(0, 0, 0, 0.3);
+    line-height: 1;
+    border: revert; /*These 3 counter the clear-button class' effect*/
+    padding: revert;
+    margin: revert;
+}
+.navbarnappi:hover {
+    background: #27ae60;
+    box-shadow:
+      0 0 0 2px rgba(64, 64, 64, 0.8); /* subtle edge outline */
+    filter: brightness(1.03);
+}
+.navbarnappi:active {
+    background: rgb(26, 113, 62);
+    box-shadow: none;
+}
+.navbarnappi.pikkunappi {
+    width: clamp(70px, calc(64.9231px + 1.4103vw), 92px);
+    /* width: clamp(50px, 97px + 5vw, 192px); */
+    max-height: fit-content;
+    min-height: 5.5vh;
+}
+.luo-tapahtuma-buttonicon {
+    max-width: 100%;
+    max-height: 100%;
+    height: clamp(36px, calc(35.4462px + 1.54vw), 38.4px);
+    margin: 0vh 0.25vw 0vh 0vw;
+}
+
 .draggable {
     cursor: grab;
     margin-right: 0.5vw;
