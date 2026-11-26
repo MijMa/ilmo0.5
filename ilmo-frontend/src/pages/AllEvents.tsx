@@ -6,9 +6,10 @@ import { Tapahtuma } from "src/types/event-types";
 import Overlay from "src/components/overlay/Overlay";
 import { TapahtumaLista } from "src/components/smallUI/Tapahtumalista";
 import SmallNavbar from "src/components/smallUI/SmallNavbar";
+import { MainLayout } from "src/components/pageLayout/MainLayout";
+
 
 //komponentti joka renderoi näkymän kaikista käyttäjän tapahtumista
-
 const AllEvents = () => {
     const [currentUser, setCurrentUser] = useState("");
     // Array of groups on parempi renderöintiin sillä se on helpommin laajennettavissa ja luettavampi
@@ -51,7 +52,7 @@ const AllEvents = () => {
     
 
     return(
-        <div className="allevents-grid-container">
+        <>
             {
 				overlayVisible ?
 				<Overlay
@@ -64,10 +65,7 @@ const AllEvents = () => {
 				/>
 				: null
 			}
-            <BaseHeader type="big" additionalStyles="baseheader-allevents"/>
-
-            <div className="rightarea" />
-            <div className="mainarea">
+            <MainLayout header={<BaseHeader type="base" additionalStyles="baseheader-fading"/>}>
                 <SmallNavbar 
                     links={[
                         import.meta.env.VITE_FRONTEND_PATH_ADDUSER,
@@ -75,7 +73,7 @@ const AllEvents = () => {
                     ]}
                     linktexts={["Lisää käyttäjiä", "Käyttäjienhallinta"]}
                 />
-                <div className="mainarea-header">
+                <div className="mainitem-header-allevents">
                     Kaikki menneet tapahtumat:
                 </div>
 
@@ -94,9 +92,8 @@ const AllEvents = () => {
                         )
                     })
                 }
-            </div>
-            <div className="leftarea" />
-        </div>
+            </MainLayout>
+        </>
     )
 }
 

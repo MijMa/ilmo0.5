@@ -39,14 +39,13 @@
 }
 
 .mainarea {
-    min-height: 92.5vh;
     max-height: fit-content;
     background-color: #5C8374;
     border-radius: 25px;
     border: 4px solid #529962;
     font-size: 1rem;
     padding: 0px 1vw 0px 1vw;
-    min-height: calc(85vh - 8px);
+    min-height: calc(92.5vh - 8px);
 }
 @media (max-width: 600px) {
     .mainarea {
@@ -55,17 +54,7 @@
     }
 }
 
-.mainarea-koti {
-    background-color: #5c8374;
-    border-radius: 25px;
-    border: 4px solid #529962;
-    font-size: 1rem;
-    padding: 0px 1vw 0px 1vw;
+/* Modifiers: only what differs from .mainarea, passed via MainLayout's mainAreaClasses */
+.mainarea.mainarea-koti {
     min-height: calc(87.5vh - 8px);
-}
-@media (max-width: 600px) {
-    .mainarea-koti {
-        padding: 0px;
-        border-radius: 0px;
-    }
 }
