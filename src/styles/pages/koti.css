@@ -8,44 +8,6 @@ body{
     background-color: #fcfafa;
 }
 
-.grid-container-admin {
-    display: grid;
-    align-items:flex-end;
-    grid-template-areas:
-    'header header header'
-    'left main right';
-    grid-template-columns: 15vw 70vw 1fr;
-    /* This is for chrome (overflow-x) */
-    overflow-x:hidden;
-}
-
-.headerarea { grid-area: header; }
-.leftarea { grid-area: left; }
-.mainarea { grid-area: main; }
-.rightarea { grid-area: right; }
-
-@media (max-width: 600px) {
-    .grid-container-admin {
-        grid-template-areas:
-        'header header header'
-        'main main main';
-    }
-}
-/*tämä toka on sulavalle sivun jaolle välillä 600-1200 pikseliä
- niin että sivun vasen ja oikea laita skaalautuvat suhteessa näyttöikkunan kokoon*/
-@media (min-width: 600px) {
-    .grid-container-admin {
-        grid-template-columns: calc(30% - 180px) calc(40% + 360px) calc(30% - 180px);
-    }
-}
-/*En ihan ymmärrä miksi tein tän mut tää on tarpeellinen kun <1200px*/
-/*Ehkä fit-content ei skaalaudu kivan dynaamisesti, suhteessa sisältöön*/
-@media (min-width: 1200px) { 
-    .grid-container-admin {
-        grid-template-columns: 15vw 70vw 1fr;
-    }
-}
-
 .headeritem {
     font-size: 3.2vmax;
     font-family: Georgia, serif;
@@ -71,20 +33,6 @@ body{
     display: none;
 }
 
-.mainarea {
-    background-color: #5c8374;
-    border-radius: 25px;
-    border: 4px solid #529962;
-    font-size: 1rem;
-    padding: 0px 1vw 0px 1vw;
-    min-height: calc(87.5vh - 8px);
-}
-@media (max-width: 600px) {
-    .mainarea {
-        padding: 0px;
-        border-radius: 0px;
-    }
-}
 .tapahtumatoiminnot {
     display: flex;
     align-items: center;
