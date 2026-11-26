@@ -2,7 +2,6 @@ import "src/styles/pages/koti.css";
 import "src/styles/components/smallUI/admininput.css"
 import "src/styles/components/smallUI/labels.css"
 import "@fontsource/inter/400.css";
-import asteriskilogoURL from "assets/images/asteriski-logo.png";
 import { emptyEventListObj } from "src/tests&data/eventlistobj";
 import { useEffect, useState } from "react";
 import { TapahtumaLista } from "src/components/smallUI/Tapahtumalista";
@@ -14,6 +13,7 @@ import { UserInfo } from "src/components/smallUI/UserInfo";
 import { fetchAdminData } from "src/utils/services/fetchAdminData";
 import { Tapahtuma } from "src/types/event-types";
 import { KotiNavbar } from "src/components/smallUI/KotiNavbar";
+import BaseHeader from "src/components/smallUI/Headers";
 
 
 const Koti = () => {
@@ -52,24 +52,10 @@ const Koti = () => {
 				: null
 			}
 			<div className="grid-container-admin">
-				<header className="headerarea">
-					<div className="headeritem">
-						<div className="logodiv">
-							<a className="logolink" href="https://www.asteriski.fi">
-								<img className="headerlogo" src={asteriskilogoURL}></img>
-							</a>
-						</div>
-						<div className="titletext">Ilmo 0.5</div>
-					</div>
-					<div className="headeritem">
-						<UserInfo
-							isLocalDev={isLocalDev}
-							isDev={isDev}
-							setTapahtumaListat={setTapahtumaListat}
-							setAllEvents={setAllEvents}
-						/>
-					</div>
-				</header>
+				<BaseHeader
+					type="mainpage"
+					props={{isLocalDev, isDev, setTapahtumaListat, setAllEvents}}
+				/>
 				<div className="leftarea" ></div>
 				<div className="mainarea">
 					<KotiNavbar
