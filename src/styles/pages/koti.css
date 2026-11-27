@@ -8,31 +8,6 @@ body{
     background-color: #fcfafa;
 }
 
-.headeritem {
-    font-size: 3.2vmax;
-    font-family: Georgia, serif;
-    color: #fcfafa;
-    display: inline-flex;
-    align-items: center;
-    width: 50vw;
-}
-.logolink {
-    display: inline-flex;
-    align-items: center;
-    height: 15vh;
-}
-.userinfo {
-    margin: 0vh 0vw 0vh 30vw;
-    font-size: 0px;
-}
-.koti-infotext {
-    font-size: 1.1vmax;
-    margin: 0px;
-}
-.koti-infotext.h {
-    display: none;
-}
-
 .tapahtumatoiminnot {
     display: flex;
     align-items: center;
