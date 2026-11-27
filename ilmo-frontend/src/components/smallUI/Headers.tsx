@@ -1,5 +1,4 @@
 import asteriskilogo from "assets/images/asteriski-logo.png";
-
 import "src/styles/components/smallUI/header.css"
 import { UserInfo } from "./UserInfo";
 

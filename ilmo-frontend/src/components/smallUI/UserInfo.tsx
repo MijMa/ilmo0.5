@@ -6,6 +6,7 @@ import { Tapahtuma } from "src/types/event-types";
 import { onReset } from "src/utils/onReset";
 import { createTestTableData } from "src/utils/services/createTestTabledata";
 import { fetchAdminData } from "src/utils/services/fetchAdminData";
+import "src/styles/components/smallUI/userinfo.css"
 
 type UserInfoProps = {
     isLocalDev: boolean;

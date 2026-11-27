@@ -12,6 +12,14 @@
     background-color: #529962;
     display: inline-flex;
 }
+.headeritem {
+    font-size: 3.2vmax;
+    font-family: Georgia, serif;
+    color: #fcfafa;
+    display: inline-flex;
+    align-items: center;
+    width: 50vw;
+}
 .baseheader-fading {
     opacity: 50%;
 }
