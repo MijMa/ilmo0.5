@@ -1,6 +1,7 @@
 import "src/styles/pages/koti.css";
 import "src/styles/components/smallUI/admininput.css"
 import "src/styles/components/smallUI/labels.css"
+import "src/styles/components/smallUI/mainitem.css"
 import "@fontsource/inter/400.css";
 import { emptyEventListObj } from "src/tests&data/eventlistobj";
 import { useEffect, useState } from "react";
@@ -9,7 +10,6 @@ import { TapahtumaHaku } from "src/components/smallUI/TapahtumaHaku";
 import EventCreation from "src/components/eventcreation/EventCreation";
 import Overlay from "src/components/overlay/Overlay";
 import { eventAmalgam } from "src/types/amalgamations";
-import { UserInfo } from "src/components/smallUI/UserInfo";
 import { fetchAdminData } from "src/utils/services/fetchAdminData";
 import { Tapahtuma } from "src/types/event-types";
 import { KotiNavbar } from "src/components/smallUI/KotiNavbar";
