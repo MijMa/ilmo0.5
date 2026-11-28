@@ -10,13 +10,13 @@ services:
       - empty-dev-workspace:/workspace
 
       - type: bind
-        source: ${USERPROFILE}/webworkspace/ilmo0.5/ilmo-frontend
-        target: /workspace/ilmo-frontend
+        source: ${USERPROFILE}/webworkspace/ilmo0.5/
+        target: /workspace/ilmo0.5
         read_only: false
 
-      - type: bind
-        source: ${USERPROFILE}/webworkspace/ilmo0.5/riski-ilmo-backend
-        target: /workspace/riski-ilmo-backend
+      - type: volume
+        source: excluded-folder
+        target: /workspace/ilmo0.5/.devcontainer
         read_only: false
 
     # networks:
@@ -34,3 +34,4 @@ services:
 
 volumes:
   empty-dev-workspace:
+  excluded-folder:
