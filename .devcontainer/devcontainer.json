@@ -14,13 +14,12 @@
   },
   "postCreateCommand": {
     // Register the Playwright MCP from the image as Claude's headless Firefox
-    "claude-browser": "claude mcp add --scope user playwright -- playwright-mcp --browser firefox --headless",
+    "claude-mcp": "claude mcp add --scope user playwright -- playwright-mcp --browser firefox --headless",
     // Frontend: locked install, then the Firefox build that matches @playwright/test
     "frontend": "cd /workspace/ilmo0.5/ilmo-frontend && pnpm install --frozen-lockfile && pnpm exec playwright install firefox",
     // Backend: locked install, then generate the Prisma client into src/generated/prisma
     "backend": "cd /workspace/ilmo0.5/riski-ilmo-backend && pnpm install --frozen-lockfile && pnpm exec prisma generate"
-},
-
+  },
   
   "service": "devcontainer",
   "shutdownAction": "stopCompose",
