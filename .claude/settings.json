@@ -17,8 +17,18 @@
       "Bash(docker pull *)",
       "Bash(docker build *)",
       "Bash(curl *)",
-      "Bash(wget *)",
-      "Bash(sudo *)"
+      "Bash(wget *)"
+    ],
+    "deny": [
+      "Read(./.env*)",
+      "Read(**/.env*)",
+      "Edit(./.env*)",
+      "Edit(**/.env*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Bash(sudo *)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)"
     ]
   }
 }
