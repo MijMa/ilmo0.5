@@ -2,11 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.use({ browserName: 'firefox' });
 
-// DRAFT: the selectors below are guesses because the page couldn't be inspected.
-// They accept both English and Finnish labels. Check each TODO against the real page,
-// e.g. with `npx playwright codegen http://localhost:5173`.
-
-const BASE_URL = import.meta.env.VITE_FRONTEND_URL;
+const BASE_URL = import.meta.env.VITE_FRONTEND_URL ?? "http://localhost:5173";
 
 test('admin can create an event and the shared link shows a form', async ({ page }) => {
     // 1. Open the admin sign-in page
