@@ -16,8 +16,7 @@ docker run --name riski_ilmo_frontend --env-file .env -v "./dist:/app/dist" -p 5
 
 # Testing run and install instructions:
 To run e2e tests trough the frontend without using a testing container:
-- Add playwright as a devdependependency, and intall it
-pnpm add -D @playwright/test
+- Install playwright as part of the frontend dependencies
 pnpm install
 - Than run:
 PLAYWRIGHT_BROWSERS_PATH="$PWD/.playwright-browsers" pnpm exec playwright install firefox
