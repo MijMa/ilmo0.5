@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.use({ browserName: 'firefox' });
 
-const BASE_URL = import.meta.env.VITE_FRONTEND_URL ?? "http://localhost:5173";
+const BASE_URL = process.env.VITE_FRONTEND_URL ?? "http://localhost:5173";
 
 test('admin can create an event and the shared link shows a form', async ({ page }) => {
     // 1. Open the admin sign-in page
