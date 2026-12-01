@@ -1,4 +1,4 @@
-import "src/styles/ilmoittautuminen.css";
+import "src/styles/pages/ilmoittautuminen.css";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
@@ -8,15 +8,15 @@ import priceiconURL from "assets/images/priceicon.svg"
 import calendariconURL from "assets/images/calendaricon.svg"
 import alanuoliURL from "assets/images/alanuoliTapahtumaKuvaus.svg"
 import ylanuoliURL from "assets/images/ylanuoliTapahtumaKuvaus.svg"
-import aurinkoURL from "assets/images/mun_aurinko.png"
 
+import { checkBannerImg } from "./checkBannerImg";
 import { useState } from "react"
 import { useIsWide } from "src/utils/hooks/useIsWide";
 import { formatFinnishDate } from "src/utils/formatFinnishDate";
-import { tapahtuma } from "src/types/event-types";
+import { Tapahtuma } from "src/types/event-types";
 
 type SignUpHeroProps = {
-    event: tapahtuma | null,
+    event: Tapahtuma | null,
     participantCount: (number | null)[],
 }
 
@@ -34,7 +34,7 @@ export const SignUpHero: React.FC<SignUpHeroProps> = ({
         <section className="hero-container-signup">
             <meta name="viewport" content="width=device-width, initial-scale=1" />
             <div className="form-image-container">
-               <img src={aurinkoURL} className="ilmokuva"></img>
+               <img src={checkBannerImg(event?.bannerImgURL)} className="ilmokuva"></img>
             </div>
             <div className="event-details-signup">
                 <div className="form-header-container">
@@ -74,7 +74,8 @@ export const SignUpHero: React.FC<SignUpHeroProps> = ({
                                     <dd className="description-definition definition-grey">{event?.place}</dd>
                                 </div>
                             </div>
-
+                            
+                            {(event?.price !== null) &&
                             <div className="term&description-container">   
                                 <img className="description-icon" src={priceiconURL} alt="Tapahtuman hinta"/>
                                 <div className="term&description-subcontainer">
@@ -84,7 +85,7 @@ export const SignUpHero: React.FC<SignUpHeroProps> = ({
                                     </dt>}
                                     <dd className="description-definition definition-grey">{event?.price + " "}€</dd>
                                 </div>
-                            </div>
+                            </div>}
 
                             <div className="description-ilmoittautumisaika-container">
                                 <div className="description-ilmoittautumisaika">

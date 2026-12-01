@@ -1,13 +1,15 @@
-import styles from 'src/styles/kirjaudu.module.css';
 import FormButton from 'src/components/smallUI/FormButton';
 import { useEffect, useState } from 'react';
 import { handleLogin } from 'src/auth/handlers/handleLogin';
 import { doesSessionExist } from "supertokens-auth-react/recipe/session";
 import { useNavigate } from "react-router-dom";
 import InfoMessage from 'src/components/smallUI/InfoMessage';
-import { validateEmail, validatePassword } from 'src/tests&data/validation/validators';
+import { validateEmail, validatePassword } from 'src/tests&data/validation/userValidation';
 import BaseHeader from 'src/components/smallUI/Headers';
 
+import styles from 'src/styles/pages/kirjaudu.module.css';
+import "src/styles/components/smallUI/admininput.css"
+import "@fontsource/inter/400.css";
 
 const Kirjautuminen = () => {
     const navigate = useNavigate();

@@ -1,9 +1,9 @@
-import { osallistuja } from "src/types/participant-types";
+import { Osallistuja } from "src/types/participant-types";
 
 interface handlechangeradioprops {
     e: React.FormEvent<HTMLInputElement | HTMLTextAreaElement>;
-    state: osallistuja;
-    setState: React.Dispatch<React.SetStateAction<osallistuja>>,
+    state: Osallistuja;
+    setState: React.Dispatch<React.SetStateAction<Osallistuja>>,
     radioIndex?: string;
     statePath: string;
 }
@@ -24,11 +24,11 @@ const handleChangeSignupRadio = ({e, state, setState, statePath}: handlechangera
     }
 
     if (e.currentTarget.value === obj[String(keys[keys.length - 1])]) {
-        obj[String(keys[keys.length - 1])] = [""];
+        obj[String(keys[keys.length - 1])] = "";
         setState(tempstate)
         return;
     }
-    obj[String(keys[keys.length - 1])] = [e.currentTarget.value];
+    obj[String(keys[keys.length - 1])] = e.currentTarget.value;
     setState(tempstate)
 }
 

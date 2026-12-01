@@ -1,10 +1,10 @@
 import axios from "axios";
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 
 const backendURI = import.meta.env.VITE_BACKEND_URL;
 
 //Fetching form for signup & admin
-const handleFetchForm = async (formId: string, signal?: AbortSignal): Promise<ilmoittautumislomake | null> => {
+const handleFetchForm = async (formId: string, signal?: AbortSignal): Promise<Ilmoittautumislomake | null> => {
     try {
         const response = await axios.get(backendURI + '/ilmoittautuminen/form/' + formId,
             {

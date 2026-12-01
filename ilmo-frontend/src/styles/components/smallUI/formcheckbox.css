@@ -1,0 +1,107 @@
+
+.label-checkbox-container {
+    display: inline-flex;
+    align-items: center;
+    /* height: 33px; */
+    gap: 8px; /* space between box and text */
+    cursor: pointer;
+    position: relative;
+}
+.checkbox-div {
+    display: flex;
+    align-items: center;
+}
+
+/* Weakened specifity so that the style clearing can be easily overridden by any other css class  */
+:where(.clear-checkbox) {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* Reset native appearance so the input becomes a normal box we can style(border radious editable) */
+.form-input-checkbox {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+
+    box-sizing: border-box;
+    border-radius: 6px;
+
+    /* visual variable and shadow */
+    --shadow-base: inset 0 0 0 1px #BBBBBB;
+    box-shadow: var(--shadow-base);
+
+    margin: 4px 4px 4px 10px;
+    position: relative;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: background-color .18s ease, box-shadow .18s ease, transform .12s ease;
+    display: inline-block;
+}
+/* keyboard focus ring */
+.form-input-checkbox:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0,96,223,0.12), var(--shadow-base);
+}
+/* checked state: update variable, background, png and reveal check */
+.form-input-checkbox:checked {
+    --shadow-base: inset 0 0 0 2px #5FA66F;
+    /* background-color: rgba(240, 248, 244, 1); */
+
+    background-image: url("assets/images/checkmark.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 60% 60%;        /* tune size */
+    transform: scale(.9);
+    transition: opacity .18s, transform .18s;
+}
+.form-checkbox-readmode {
+    box-sizing: border-box;
+    color: black;
+    height: clamp(32.5px, calc(40.5px - 0.7vw), 43px);
+    padding: 2px 0px 2px 0px;
+    /* margin: 0px; */
+    border: none;
+}
+
+.form-checkbox-tietosuojaseloste {
+    all: revert;
+    box-sizing: border-box;
+    width: 25px;
+    height: 25px;
+    border: solid 1px rgb(187, 187, 187);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: medium;
+}
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    margin: 0px 0px 0px 5px;
+}
+
+.checkbox-size-default {
+    width: 33px;
+    height: 33px;
+}
+.checkbox-size-big {
+    width: 44px;
+    height: 44px;
+}
+.checkbox-size-small {
+    width: 20px;
+    height: 20px;
+}
+
+
+.form-checkbox-white {
+    background-color: #fff;
+}
+.form-checkbox-yellow {
+    background-color: #ff8f26;
+}
+.form-checkbox-red {
+    background-color: #b30c0c;
+}

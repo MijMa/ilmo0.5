@@ -1,14 +1,14 @@
 import { handleCreateEnF } from "src/handlers/network-handlers/handleCreateEnF";
 import LoadingButton from "../smallUI/LoadingButton";
 import { useState } from "react";
-import { ilmoittautumislomake } from "src/types/form-types";
-import { tapahtuma } from "src/types/event-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
+import { Tapahtuma } from "src/types/event-types";
 
 interface ButtonViewProps {
     formCreationView: number;
     setFCView: React.Dispatch<React.SetStateAction<number>>;
-    eventState: tapahtuma;
-    formState: ilmoittautumislomake;
+    eventState: Tapahtuma;
+    formState: Ilmoittautumislomake;
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>
     setSubmitSuccess: React.Dispatch<React.SetStateAction<boolean>>
@@ -66,7 +66,7 @@ const ButtonView: React.FC<ButtonViewProps> = ({
         case 1:
             return (
                 <div className="form-button-container">
-                    <button className="form-button" onClick={handleNextView}>
+                    <button className="form-button form-button-green" onClick={handleNextView}>
                         Seuraava →
                     </button>
                 </div>
@@ -74,13 +74,13 @@ const ButtonView: React.FC<ButtonViewProps> = ({
         case 2:
             return (
                 <div className="form-button-container">
-                    <button className="form-button" onClick={handlePreviusView}>
+                    <button className="form-button form-button-green" onClick={handlePreviusView}>
                     Edellinen ←
                     </button>
                     <div className="form-button-separator"></div>                  
                     <LoadingButton
                         buttontext="Luo tapahtuma ✨"
-                        className="form-button"
+                        className="form-button form-button-green"
                         onClick={handleSubmit}
                         loading={loading}
                     />
@@ -91,7 +91,7 @@ const ButtonView: React.FC<ButtonViewProps> = ({
                 <div className="form-button-container">
                     <div className="form-button-separator"></div>
                     <div className="form-button-separator"></div>
-                    <button className="form-button" onClick={handleReturn}>
+                    <button className="form-button form-button-green" onClick={handleReturn}>
                         Palaa alkuun
                     </button>
                 </div>

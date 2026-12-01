@@ -1,7 +1,7 @@
-import { tapahtuma } from "src/types/event-types";
+import { Tapahtuma } from "src/types/event-types";
 
 export type eventAmalgam = {
-    newEvents: tapahtuma[],
-    upcomingEvents: tapahtuma[],
-    pastEvents: tapahtuma[],
+    newEvents: Tapahtuma[],
+    upcomingEvents: Tapahtuma[],
+    pastEvents: Tapahtuma[],
 }

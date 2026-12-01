@@ -1,6 +1,6 @@
-import "src/styles/ilmoittautuminen.css";
-import "src/styles/koti.css";
-import "src/styles/infopage.css";
+import "src/styles/pages/ilmoittautuminen.css";
+import "src/styles/pages/koti.css";
+import "src/styles/pages/infopage.css";
 import FormButton from "src/components/smallUI/FormButton";
 import BaseHeader from "src/components/smallUI/Headers";
 
@@ -22,14 +22,16 @@ const IlmoPage: React.FC<infoPage> = ({headerMessage, text1, text2, buttontext, 
     		<BaseHeader/>
 
             <div className="form-container-infopage">
-                <meta name="viewport" content="width=device-width, initial-scale=1" />
                 <header className="infopage-header">{headerMessage}</header>
                 <p className="infopage-infotext">{text1}</p>
                 <p className="infopage-infotext">{text2}</p>
                 {buttontext ?
                     <FormButton 
-                        buttontext={buttontext} className="form-button form-button-centered"
-                        onClick={() => buttonOnClick()}>
+                        className="form-button form-button-green form-button-centered paddedbutton"
+                        buttontext={buttontext}
+                        onClick={() => buttonOnClick()}
+                        size="stretch"
+                    >
                     </FormButton>
                  : <></>}
             </div>

@@ -1,6 +1,6 @@
 
 
 
-const initParticipantNameData = [{name: "Seppo Sähkömies"}, {name: "Seppo Sihimies"}, {name: "Seppo Suhimies"}]
+const initParticipantNameData = ["Seppo Sähkömies", "Seppo Sihimies", "Seppo Suhimies"]
 
 export { initParticipantNameData }

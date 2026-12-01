@@ -1,11 +1,11 @@
 import axios from "axios";
-import { tapahtuma } from "src/types/event-types";
+import { Tapahtuma } from "src/types/event-types";
 
 const backendURI = import.meta.env.VITE_BACKEND_URL;
 
 
 //A handler for fetching an event without exposing metadata or data that should not be shown to the user
-export const handleFetchSignupEvent = async (formid: string, signal?: AbortSignal): Promise<tapahtuma | null> => {
+export const handleFetchSignupEvent = async (formid: string, signal?: AbortSignal): Promise<Tapahtuma | null> => {
     try {
         const response = await axios.get(
             backendURI + "/event/" + formid,

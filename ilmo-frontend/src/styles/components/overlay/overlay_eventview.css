@@ -1,0 +1,128 @@
+
+.overlay-header-div {
+    display: grid;
+    flex-basis: 100%;
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 0.5fr;
+}
+.editnappi-container {
+    display: flex;
+    align-items: center;
+    margin-left: 38px;
+    margin-top: 3vh;
+    margin-bottom: 3vh;
+}
+@media (max-width: 600px) {
+    .editnappi-container {
+        margin-left: 7.5vw;
+    }
+}
+.editnappi {
+    width: 54px;
+    height: 54px;
+    padding: 4px;
+    aspect-ratio: 1/1;
+    box-sizing: border-box;
+    border: 2px solid black;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: rgb(255, 255, 255);
+}
+.event-overlay-instruct {
+    margin-left: 10px;
+    color: #fcfafa;
+}
+.editnappi-toggled {
+    background-color: #2e2e2e7e;
+}
+.editnappi:hover {
+    box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.5)
+}
+.buttonicon-overlay {
+    width: 100%;
+    height: 100%;
+    margin: auto;
+}
+.closebutton-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3vh;
+    margin-bottom: 3vh;
+}
+@media (max-width: 600px) {
+    .closebutton-container {
+        margin-right: 7.5vw;
+    }
+}
+.close-button {
+    width: 50px;
+    height: 50px;
+    aspect-ratio: 1/1;
+    margin: 1.8vh 1vw 0vh 0vw;
+    margin-left: auto;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    align-self: start;
+}
+.close-button:hover {
+    background: #00000059;
+}
+
+.overlay-actionsheader-container {
+    display: block;
+}
+.overlay-actionsbar-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+.overlay-formlink {
+    overflow: hidden;
+    white-space: nowrap;
+    text-wrap-mode: nowrap;
+    text-overflow: ellipsis;
+    background-color: rgb(0, 0, 0);
+    border-radius: 10px;
+    padding: 0px 4px 0px 4px;
+    width: fit-content;
+}
+
+.event-overlay-container-inner {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+
+    box-sizing: border-box;
+    background-color: #3D8A57;
+    font-size: large;
+    border-radius: 25px;
+    height: fit-content;
+    width: 100%;
+    padding: 0px 2.5vw 13px 2.5vw;
+}
+.overlay-eventcreation-container {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    width: 100%;
+}
+.event-overlay-left {
+    flex: 1;
+    margin-right: clamp(0px, -9px + 2.4vw, 38px);
+    height: fit-content;
+}
+.event-overlay-right {
+    flex: 1;
+    height: fit-content;
+}
+
+.overlay-button-spacer {
+    align-self: end;
+    margin-top: clamp(8px, 6.6px + 0.38vw, 14px);;
+    margin-right: 3vw;
+    margin-bottom: 0.5vw;
+}

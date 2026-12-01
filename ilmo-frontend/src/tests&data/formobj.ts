@@ -1,7 +1,7 @@
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 
 //Used as a default empty placeholder form object
-const emptyForm: ilmoittautumislomake = {
+const emptyForm: Ilmoittautumislomake = {
     id: "",
     eventId: "",
     fields: [],

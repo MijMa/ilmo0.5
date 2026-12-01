@@ -1,15 +1,16 @@
-import { tapahtuma } from "src/types/event-types";
+import { Tapahtuma } from "src/types/event-types";
 import { addToCurrentDate } from "./testDateFunctions";
 
 //Huomaa export const kaikkitapahtumat
-export const uusimmatTapahtumat :tapahtuma[] = [
+//Kaikkitapahtumat käytetään createTestTableDatassa jota kutsutaan
+//Kun testidataa seedataan backendiin/tietokantaan (Myös kaikkiLomakkeet, kaikkiosallistujat)
+export const uusimmatTapahtumat :Tapahtuma[] = [
 	{
 		id: "00000001",
 		name: "Tapahtuma",
 		owner: "admin",
 		description: "mennään yhdessä Tapahtumapaikalle",
 		place: "Tapahtumapaikka",
-		minParticipants: 9,
 		maxParticipants: 20,
 		price: 0,
 		startDate: addToCurrentDate(0,0,24,0,0,0),
@@ -18,6 +19,7 @@ export const uusimmatTapahtumat :tapahtuma[] = [
 		signupEnds: addToCurrentDate(0,0,23,0,0,0),
 		createdAt: addToCurrentDate(0,0,0,0,0,0),
 		updatedAt: addToCurrentDate(0,0,0,0,0,0),
+		hideParticipantNames: false,
 		forms: []
 		// metaData: {},
 	},
@@ -27,7 +29,6 @@ export const uusimmatTapahtumat :tapahtuma[] = [
 		owner: "admin",
 		description: "Mennään yhdessä Tapahtumapaikka2",
 		place: "Tapahtuma2",
-		minParticipants: 10,
 		maxParticipants: 15,
 		price: 0,
 		startDate: addToCurrentDate(0,0,26,0,0,0),
@@ -36,16 +37,16 @@ export const uusimmatTapahtumat :tapahtuma[] = [
 		signupEnds: addToCurrentDate(0,0,25,0,0,0),
 		createdAt: addToCurrentDate(0,0,0,1,0,0),
 		updatedAt: addToCurrentDate(0,0,0,1,0,0),
+		hideParticipantNames: false,
 		forms: []
 		// metaData: {},
 	},	
 	{
 		id: "00000003",
-		name: "ATK-YTP",
+		name: "Groups&OpensTesti",
 		owner: "admin",
-		description: "yhteistoimintaa yhdessä",
-		place: "joku kiva kaupunki",
-		minParticipants: 100,
+		description: "Avautuvia kenttiä, ryhmittelyjä",
+		place: "Ilmo0.8",
 		maxParticipants: 100,
 		price: 0,
 		startDate: addToCurrentDate(0,0,30,0,0,0),
@@ -54,19 +55,19 @@ export const uusimmatTapahtumat :tapahtuma[] = [
 		signupEnds: addToCurrentDate(0,0,30,0,0,0),
 		createdAt: addToCurrentDate(0,0,0,2,0,0),
 		updatedAt: addToCurrentDate(0,0,0,2,0,0),
+		hideParticipantNames: false,
 		forms: []
 		// metaData: {},
   	},
 ]
 
-export const tulevatTapahtumat :tapahtuma[] = [
+export const tulevatTapahtumat :Tapahtuma[] = [
 	{
 		id: "00000001",
 		name: "Tapahtuma",
 		owner: "admin",
 		description: "mennään yhdessä Tapahtumapaikalle",
 		place: "Tapahtumapaikka",
-		minParticipants: 9,
 		maxParticipants: 20,
 		price: 0,
 		startDate: addToCurrentDate(0,2,0,0,0,0),
@@ -75,6 +76,7 @@ export const tulevatTapahtumat :tapahtuma[] = [
 		signupEnds: addToCurrentDate(0,2,0,0,0,0),
 		createdAt: addToCurrentDate(0,-2,0,0,0,0),
 		updatedAt: addToCurrentDate(0,-2,0,0,0,0),
+		hideParticipantNames: false,
 		forms: []
 		// metaData: {},
 	},
@@ -85,7 +87,6 @@ export const tulevatTapahtumat :tapahtuma[] = [
 		owner: "admin",
 		description: "Mennään yhdessä Tapahtumapaikka2",
 		place: "Tapahtuma2",
-        minParticipants: 14,
         maxParticipants: 15,
         price: 0,
         startDate: addToCurrentDate(0,2,15,0,0,0),
@@ -94,6 +95,7 @@ export const tulevatTapahtumat :tapahtuma[] = [
         signupEnds: addToCurrentDate(0,2,15,0,0,0),
         createdAt: addToCurrentDate(0,-2,0,0,0,0),
         updatedAt: addToCurrentDate(0,-2,0,0,0,0),
+        hideParticipantNames: false,
         forms: []
 		// metaData: {},
 	},
@@ -103,7 +105,6 @@ export const tulevatTapahtumat :tapahtuma[] = [
 		owner: "admin",
 		description: "yhteistoimintaa yhdessä",
 		place: "joku kiva kaupunki",
-        minParticipants: 69,
         maxParticipants: 69,
         price: 0,
         startDate: addToCurrentDate(0,2,45,0,0,0),
@@ -112,6 +113,7 @@ export const tulevatTapahtumat :tapahtuma[] = [
         signupEnds: addToCurrentDate(0,2,45,0,0,0),
         createdAt: addToCurrentDate(0,-2,0,0,0,0),
         updatedAt: addToCurrentDate(0,-2,0,0,0,0),
+        hideParticipantNames: false,
         forms: []
 		// metaData: {},
   	},
@@ -121,7 +123,6 @@ export const tulevatTapahtumat :tapahtuma[] = [
 		owner: "admin",
 		description: "Mennään yhdessä Tupahtumapaikka2",
 		place: "Tupahtuma2",
-        minParticipants: 0,
         maxParticipants: 100,
         price: 0,
         startDate: addToCurrentDate(0,3,30,0,0,0),
@@ -130,19 +131,19 @@ export const tulevatTapahtumat :tapahtuma[] = [
         signupEnds: addToCurrentDate(0,3,25,0,0,0),
         createdAt: addToCurrentDate(0,-2,0,0,0,0),
         updatedAt: addToCurrentDate(0,-2,0,0,0,0),
+        hideParticipantNames: false,
         forms: []
 		// metaData: {},
 	},
 ]
 
-export const menneetTapahtumat :tapahtuma[] = [
+export const menneetTapahtumat :Tapahtuma[] = [
 	{
 		id: "10101010",
 		name: "Kesäafterit",
 		owner: "admin",
 		description: "mennään yhdessä kesään",
 		place: "kesänummet",
-		minParticipants: 14,
 		maxParticipants: 15,
 		price: 0,
 		startDate: addToCurrentDate(0, -1, -1, 0, 0, 0),
@@ -151,6 +152,7 @@ export const menneetTapahtumat :tapahtuma[] = [
 		signupEnds: addToCurrentDate(0, -1, -1, 2, 0, 0),
 		createdAt: addToCurrentDate(0, -2, -10, 0, 0, 0),
 		updatedAt: addToCurrentDate(0, -2, -10, 0, 0, 0),
+		hideParticipantNames: false,
 		forms: [],
 		// metaData: {},
   	},
@@ -160,7 +162,6 @@ export const menneetTapahtumat :tapahtuma[] = [
 		owner: "admin",
 		description: "Rannalle, jee jee",
 		place: "Bali",
-		minParticipants: 69,
 		maxParticipants: 69,
 		price: 0,
 		startDate: addToCurrentDate(0, -2, 0, 0, 0, 0),
@@ -169,6 +170,7 @@ export const menneetTapahtumat :tapahtuma[] = [
 		signupEnds: addToCurrentDate(0, -2, -5, 0, 0, 0),
 		createdAt: addToCurrentDate(0, -3, -12, 0, 0, 0),
 		updatedAt: addToCurrentDate(0, -3, -12, 0, 0, 0),
+		hideParticipantNames: false,
 		forms: [],
 		// metaData: {},
   	},
@@ -178,7 +180,6 @@ export const menneetTapahtumat :tapahtuma[] = [
 		owner: "admin",
 		description: "ulkopiirin ja sisäpiirin virkistäytymistoiminta",
 		place: "joku kiva paikka",
-		minParticipants: 0,
 		maxParticipants: 100,
 		price: 0,
 		startDate: addToCurrentDate(0, -3, 0, 0, 0, 4),
@@ -187,6 +188,7 @@ export const menneetTapahtumat :tapahtuma[] = [
 		signupEnds: addToCurrentDate(0, -3, -3, 0, 0, 0),
 		createdAt: addToCurrentDate(0, -3, -11, 0, 0, 0),
 		updatedAt: addToCurrentDate(0, -3, -11, 0, 0, 0),
+		hideParticipantNames: false,
 		forms: []
 		// metaData: {},
   	}
