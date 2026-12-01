@@ -1,0 +1,107 @@
+name: main-cd-flow
+run-name: ${{ github.actor }} is updating frontend code
+
+on:
+  push:
+    branches: [ master ] # REQUIRED — chooses the trigger
+
+jobs:
+
+  # 1. Build the frontend /dist first so that tests can use --exit-code-from tests
+  # frontend-build:
+  #   runs-on: ubuntu-22.04
+  #   steps:
+  #   - name: Checkout repo
+  #     uses: actions/checkout@v4
+
+  #   # Docker Compose parses the entire Compose configuration before executing a specific service, so need all envs
+  #   - name: Create .envs required by the runner
+  #     run: |
+  #       echo "${{ secrets.ENV_FRONTEND }}" > .env.frontend
+  #       echo "${{ secrets.ENV_BACKEND }}" > .env.backend
+  #       echo "${{ secrets.ENV_POSTGRES }}" > .env.postgres
+  #       echo "${{ secrets.ENV_SUPERTOKENS }}" > .env.supertokens
+  #       echo "${{ secrets.ENV_TEST }}" > .env.test
+
+
+  # 2. Run tests before deployment
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Create .envs required by the runner
+        run: |
+          echo "${{ secrets.ENV_FRONTEND }}" > .env.frontend
+          echo "${{ secrets.ENV_BACKEND }}" > .env.backend
+          echo "${{ secrets.ENV_POSTGRES }}" > .env.postgres
+          echo "${{ secrets.ENV_SUPERTOKENS }}" > .env.supertokens
+          echo "${{ secrets.ENV_TEST }}" > .env.test
+      
+      - name: Build the test containers
+        run: docker compose --profile test build
+
+      - name: Run containers and tests
+        run: docker compose --profile test up -d
+
+      - name: Wait for tests, check results, stop stack
+        run: |
+          # blocks until BOTH test containers have exited (pass or fail)
+          docker compose --profile test wait riski_ilmo_backend_test riski_ilmo_e2e || true
+
+          docker compose --profile test logs riski_ilmo_backend_test riski_ilmo_e2e
+
+          failed=0
+          for svc in riski_ilmo_backend_test riski_ilmo_e2e; do
+            code=$(docker compose --profile test ps -a --format '{{.ExitCode}}' "$svc")
+            echo "$svc exited with $code"
+            [ "$code" -eq 0 ] || failed=1
+          done
+
+          # both are done now, so stop postgres, backend and everything else
+          docker compose --profile test down -v
+
+          exit $failed
+
+      - name: Clean up Docker Compose
+        if: always() # even if runner fails, stop compose
+        run: docker compose --profile test down -v
+
+  # 3. Deploy the code to the production server
+  deploy:
+    runs-on: ubuntu-22.04
+    needs: test
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      # Keyscan retrieves the server's public key from the address and stores it in .ssh/known-hosts
+      - name: Add server to known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan ${{ secrets.SSH_HOST_ASTERISKI_MEMBERS }} >> ~/.ssh/known_hosts
+
+      # Loading the private key to the ssh agent. This key allows us to connect to server
+      - name: Set up SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.ILMOPROD_ACTIONS_DEPLOY_PRIV }}
+
+      - name: Go to server and Pull via SSH
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST_ASTERISKI_MEMBERS }} '
+            cd ${{ secrets.PROJECTPATH }} &&
+            git subtree pull --prefix=ilmo-frontend git@ilmofront:mijma/ilmo-frontend.git master --squash && 
+            git subtree pull --prefix=riski-ilmo-backend git@ilmoback:mijma/riski-ilmo-backend.git master --squash
+          '        
+
+      - name: Run the build container
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST_ASTERISKI_MEMBERS }} '
+            cd ${{ secrets.PROJECTPATH }} &&
+            docker compose run --rm --build riski_ilmo_frontend_build &&
+            docker compose up -d --build riski_ilmo_backend &&
+            docker image prune -f &&
+            docker builder prune -f
+          '

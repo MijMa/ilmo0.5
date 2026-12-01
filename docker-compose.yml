@@ -1,6 +1,6 @@
 services:
 
-  # Can't have my own nginx on the current server so nginx has to be managed seperately
+  # Can't have my own nginx on the current server so nginx has to be managed seperately, I think outside network
   # nginx:
   #   image: nginx:latest
   #   container_name: miion_nginx
@@ -15,10 +15,10 @@ services:
   #     - riski_ilmo_backend
 
   miionpostgres:
-    image: 'postgres:latest'
+    image: 'postgres:18.4'
     env_file:
       - .env.postgres
-    volumes:
+    volumes: # Runs the sql scripts at this address (create supertokens DB table)
       - ./riski-ilmo-backend/scripts/create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql
     expose:
       - "5432"
@@ -48,8 +48,23 @@ services:
       timeout: 5s
       retries: 5
     restart: no
+    
+  riski_ilmo_frontend_build:
+    build:
+      context: ./ilmo-frontend
+      dockerfile: Dockerfile
+    volumes:
+      - ./ilmo-frontend/dist:/app/dist
+    env_file:
+      - .env.frontend
+    depends_on:
+      - riski_ilmo_backend
+    networks:
+      - miion-asteriski-net
+    restart: no
 
   riski_ilmo_backend:
+     #Runs every time from backend containers working directory, creates databases and applies changes
     entrypoint: ["sh", "entrypoint.sh"]
     command: ["pnpm", "start"]
     build: 
@@ -66,21 +81,61 @@ services:
       - "3000:3000"
     networks:
       - miion-asteriski-net
+    healthcheck:
+      test: ["CMD", "node", "-e",
+        "fetch('http://localhost:3000/meta/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
     restart: no
 
-  riski_ilmo_frontend_build:
+  # playwright:
+  #   build: ./playwright
+  #   depends_on:
+  #     - riski_ilmo_frontend_build
+  #     - riski_ilmo_backend
+  #   environment:
+  #     BASE_URL: http://riski_ilmo_frontend:5173
+  #     API_URL: http://riski_ilmo_backend:3000
+  #   volumes:
+  #     - ./playwright/test-results:/app/test-results
+  #     - ./playwright/playwright-report:/app/playwright-report
+  #   command: npx playwright test
+
+  # Backend integration tests (Vitest), owned by the backend repo, vitest separate from backend
+  riski_ilmo_backend_test:
+    profiles: ["test"]                  # only starts when targeted directly
     build:
-      context: ./ilmo-frontend
-      dockerfile: Dockerfile
-    volumes:
-      - ./ilmo-frontend/dist:/app/dist
-    env_file:
-      - .env.frontend
+      context: ./riski-ilmo-backend     # files sent to the build; test code is baked into the image
+      dockerfile: Dockerfile.test
     depends_on:
-      - riski_ilmo_backend
+      riski_ilmo_backend:              # the API the tests call (TEST_API_URL)
+        condition: service_healthy
+    env_file:
+      - .env.test
     networks:
       - miion-asteriski-net
-    restart: no
+
+  # End-to-end tests (Playwright), owned by the frontend repo
+  riski_ilmo_e2e:
+    profiles: ["test"]
+    build:
+      context: ./ilmo-frontend # frontend deps + Firefox + test code baked into the image
+      dockerfile: Dockerfile.test
+    volumes:
+      - ./ilmo-frontend/dist:/app/dist
+    depends_on:
+      riski_ilmo_backend:
+        condition: service_healthy
+      riski_ilmo_frontend_build:
+        condition: service_completed_successfully   # dist is built before the browser opens it
+      riski_ilmo_backend_test:
+        condition: service_completed_successfully
+    network_mode: "service:riski_ilmo_backend" #share same network domain with backend (supertokens requires this)
+    # ENVS come from dist built by frontend and test envs from injected frontend env using node.process
+    env_file:
+      - .env.frontend
 
 volumes:
   postgres_data:

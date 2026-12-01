@@ -4,6 +4,9 @@ dist-ssr
 *.local
 stats.html
 
+# Keeps track of shared modules of backend and frontend modules and reuses them
+.pnpm-store/
+
 .env
 .env.*
 nginx.conf
