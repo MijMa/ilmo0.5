@@ -8,7 +8,7 @@ const form: Ilmoittautumislomake = {
     fields: [
         {
             order: 0,
-            label: ["Nimi"],
+            label: "Nimi",
             type: "name",
             groupNumber: null,
             groupedTo: [],
@@ -19,7 +19,7 @@ const form: Ilmoittautumislomake = {
         },
         {
             order: 1,
-            label: ["Sähköpostiosoite"],
+            label: "Sähköpostiosoite",
             type: "email",
             groupNumber: null,
             groupedTo: [],
@@ -30,14 +30,14 @@ const form: Ilmoittautumislomake = {
         },
         {
             order: 2,
-            label: ["input1"],
+            label: "input1",
             type: "input",
             groupNumber: null,
             groupedTo: [],
             validators: [],
             subFields: [{
                 order: 0,
-                label: ["subinput1"],
+                label: "subinput1",
                 type: "input",
                 opens: true,
                 groupNumber: null,
@@ -47,7 +47,7 @@ const form: Ilmoittautumislomake = {
         },
         {
             order: 3,
-            label: ["Ison syötekentän otsikko"],
+            label: "Ison syötekentän otsikko",
             type: "textarea",
             groupNumber: null,
             groupedTo: [],
@@ -58,7 +58,7 @@ const form: Ilmoittautumislomake = {
         },
         {
             order: 4,
-            label: ["Templatearvo jotta header näkyy"],
+            label: "Templatearvo jotta header näkyy",
             type: "header",
             groupNumber: null,
             groupedTo: [],
@@ -69,7 +69,7 @@ const form: Ilmoittautumislomake = {
         },
         {
             order: 5,
-            label: ["Templatearvo jotta div näkyy"],
+            label: "Templatearvo jotta div näkyy",
             type: "div",
             groupNumber: null,
             groupedTo: [],
@@ -80,7 +80,7 @@ const form: Ilmoittautumislomake = {
         },
         {
             order: 6,
-            label: ["Tiedän mikä on lomake"],
+            label: "Tiedän mikä on lomake",
             type: "checkbox",
             groupNumber: null,
             groupedTo: [],

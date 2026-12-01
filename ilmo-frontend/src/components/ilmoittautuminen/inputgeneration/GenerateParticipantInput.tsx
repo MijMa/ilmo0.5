@@ -82,7 +82,7 @@ export const GenerateParticipantInput: React.FC<GenerateParticipantInputProps> =
     return (
         <div className={"form-input-container" + containerClasses} key={formFieldObj.order}> 
             <label className="form-label">
-                {formFieldObj.label[0] + ((formFieldObj.validators?.length !== 0) ? "*" : "")}
+                {formFieldObj.label + ((formFieldObj.validators?.length !== 0) ? "*" : "")}
             </label>
             <div>
                 <input
