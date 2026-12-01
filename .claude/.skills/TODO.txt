@@ -1,0 +1,13 @@
+Don't load this into model context as it's an example file:
+
+Reusable workflows loaded when needed
+
+For example: when updating the database schema, follow this process for a successful change.
+contains the trigger for the skill and the specific instructions for the associated task
+The agent can also be manually invoked to use a certain skill file
+
+for example:
+       ├── code-review/
+       ├── database-migrations/
+       ├── deployment/
+       └── pushing-to-production/
