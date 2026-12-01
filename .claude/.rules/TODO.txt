@@ -1,0 +1,12 @@
+Don't load this into model context as it's an example file:
+
+Instructions relevant to particular files or areas,
+they can be loaded similar to claude.md but for the area itself,
+focusing model context on the task more efficiently,
+also keeping clutter off the main claude.md file
+
+for example:
+      ├── backend.md
+      ├── frontend.md
+      ├── database.md
+      └── testing.md
