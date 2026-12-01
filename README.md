@@ -34,7 +34,7 @@ git subtree pull --prefix=riski-ilmo-backend https://github.com/mijma/riski-ilmo
 And on the server:
 git subtree pull --prefix=riski-ilmo-backend git@ilmoback:mijma/riski-ilmo-backend.git master --squash
 
-Make sure .env variables have server's domain URLS
+Make sure .env variables have server's domain URLS, uncomment SUPERTOKENS_CORE_URI in .env.backend
 
 Note! The nginx instance on the server requires folders like /dist to be readable without admin priviledges, folder path might need to be modified
 Note! Current setup uses cloudfare proxy, which has a multitude of fallbacks.
@@ -42,6 +42,27 @@ The server setup likely needs additional configuration on a non-cloudfare namese
 
 Run command for the entire project:
 docker compose up -d --build && docker image prune -f
+
+# Setting up the automated workflow
+
+Need private keys for github actions workflow and their equilevant public keys on the server.
+Need private keys on the server to be able pull from github, github deploy keys used as pub equilevants before.
+## Envs & secrets
+
+I used Github actions secrets to store all environment variables for the workflow with names like ENV_FRONTEND
+Github actions secrets also store the SSH_USER, SSH_HOST, PROJECTPATH and SSH_HOST_ASTERISKI_MEMBERS
+Set up the authorized-keys on the server to have the private key that the workflow has on 'Set up SSH' step
+
+The shortened ssh aliases and github details should be set into the config file inside .ssh/config
+
+for example: git@ilmoback:mijma/riski-ilmo-backend
+ilmoback can be an alias for github.com which points to a ssh private key,
+also update username and reponame if the location is not inside my repo
+
+# Testing
+
+docker compose --profile test up --build
+--build tells docker to rebuild the associated images
 
 # Certificate Management
 
