@@ -3,7 +3,7 @@
 type GetValueByStatePath = (
     state: Record<string, any>,
     statePath: string,
-) => string[];
+) => string;
 
 const getValueByStatePath: GetValueByStatePath = (state, statePath) => {
     const tempstate = window.structuredClone(state);

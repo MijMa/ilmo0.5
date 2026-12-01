@@ -1,3 +1,5 @@
+// This is for the actual browser version in /dist, other for vite dev runtime
+
 {
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",

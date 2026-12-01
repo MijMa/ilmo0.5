@@ -1,9 +1,9 @@
-import { tapahtuma } from "src/types/event-types";
+import { Tapahtuma } from "src/types/event-types";
 
 
 type HandleChangeEvent = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-    setState: React.Dispatch<React.SetStateAction<tapahtuma>> 
+    setState: React.Dispatch<React.SetStateAction<Tapahtuma>> 
 ) => void;
 
 //Event ajaa kun frontin kenttää muutetaan, browser hoitaa arvon muutoksen
@@ -23,7 +23,7 @@ const handleChangeEvent: HandleChangeEvent = (e, setState) => {
     //In case the value is coming from a number field, make the value a number
     // Also handle the case of a empty value "" getting replaced by a annoying 0
     const parsedvalue = (type === "number" && value !== "") ? Number(value) : value; 
-    
+
     setState(prev => ({
         ...prev,
         [name]: parsedvalue

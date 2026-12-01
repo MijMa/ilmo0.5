@@ -1,5 +1,5 @@
 import { MouseEventHandler, useState, useEffect } from "react";
-import 'src/styles/smallUI/formbutton.css'
+import 'src/styles/components/smallUI/formbutton.css'
 
 interface buttonprops {
     buttontext: string,
@@ -8,7 +8,7 @@ interface buttonprops {
     loading: boolean;
 }
 
-const FormButton: React.FC<buttonprops> = ({loading, ...props}) => {
+const LoadingButton: React.FC<buttonprops> = ({loading, ...props}) => {
     const [dots, setDots] = useState("");
     useEffect(() => {
         if (!loading) {
@@ -33,4 +33,4 @@ const FormButton: React.FC<buttonprops> = ({loading, ...props}) => {
     )
 }
 
-export default FormButton;
+export default LoadingButton;

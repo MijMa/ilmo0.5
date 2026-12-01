@@ -1,12 +1,13 @@
-import "src/styles/smallUI/participantslist.css"
+import "src/styles/components/smallUI/participantslist.css"
 
 interface participantslistprops {
-    participants: { name: string }[] | null,
+    participants: string[] | null,
     participantCount: (number | null)[],
 }
 
 /* Tän täytyy näyttää pehmeemmältä, ystävällisemmältä */
 const ParticipantsList: React.FC<participantslistprops> = ({ participants, participantCount }) => {
+
     return(
         <section className="enrollment-participants-main">
             <header className="enrollment-main-header">Osallistujat</header>
@@ -19,8 +20,8 @@ const ParticipantsList: React.FC<participantslistprops> = ({ participants, parti
                         participants.map((item, i) => {
                             return(
                                 <div className="enrolledblock" key={i}>
-                                    <p className="enrolledname">{item.name}</p>
-                                    <p className="enrolledporg">Asteriksi</p>
+                                    <p className="enrolledname">{item}</p>
+                                    <p className="enrolledporg">Asteriski ry</p>
                                 </div>
                             )
                         })

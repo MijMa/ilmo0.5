@@ -1,10 +1,10 @@
-import { validatorMap } from "src/tests&data/validation/validatorMap";
-import { ilmoittautumislomake } from "src/types/form-types";
+import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
+import { Ilmoittautumislomake } from "src/types/form-types";
 
 export const handleChangeRequired = (
     statePath: string,
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     validator: string
 ): void => {
 
@@ -12,7 +12,7 @@ export const handleChangeRequired = (
 
     let validatorTarget = tempstate as Record<string, any>;
     const keys = statePath.split(".");
-    const validators: string[] = Object.keys(validatorMap);
+    const validators: string[] = Object.keys(formValidatorMap);
 
     for (let i = 1; i < (keys.length); i++) {
         validatorTarget = validatorTarget[keys[i]];

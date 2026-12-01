@@ -1,27 +1,29 @@
-import { ilmoittautumislomake } from "src/types/form-types";
-import { osallistuja } from "src/types/participant-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
+import { Osallistuja } from "src/types/participant-types";
 
-import { participantValidate } from "src/tests&data/validation/validators";
+import { participantValidatorMap } from "src/tests&data/validation/participantValidatorMap";
 import { CreateSubfieldsParticipant } from "../CreateSubfieldsParticipant";
 import { handleChangeCheckbox } from "src/handlers/formHandlers/handleChangeCheckbox";
 import { useEffect, useState } from "react";
 import { getValueByStatePath } from "src/utils/getValueByStatePath";
 
+import "src/styles/components/smallUI/formcheckbox.css";
+import { useUnmountInput } from "src/utils/hooks/useUnmountInput";
+
 type GenerateParticipantCheckboxProps = {
-    formState: ilmoittautumislomake,
-    formFieldObj: Omit<ilmoittautumislomake["fields"][0], "subFields"> & Partial<Pick<ilmoittautumislomake["fields"][0], "subFields">>,
-    participantState: osallistuja,
-    setParticipantState: React.Dispatch<React.SetStateAction<osallistuja>>,
-    participantFieldObj: Omit<osallistuja["answers"][0], "subFields"> & Partial<Pick<osallistuja["answers"][0], "subFields">>,
+    formState: Ilmoittautumislomake,
+    formFieldObj: Ilmoittautumislomake["fields"][0] | Ilmoittautumislomake["fields"][0]["subFields"][0],
+    participantState: Osallistuja,
+    setParticipantState: React.Dispatch<React.SetStateAction<Osallistuja>>,
+    participantFieldObj: Osallistuja["answers"][0] | Osallistuja["answers"][0]["subFields"][0],
     statePath: string,
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
-    hasSubmitted: boolean | undefined,
-    setHasSubmitted: React.Dispatch<React.SetStateAction<boolean | undefined>>,
-    disabled?: boolean,
-    subFields?: boolean,
+    submitAttempts: number,
+    parentVal?: string | boolean | number,
+    groupBoolMap?: Map<object, boolean>,
     subFieldIndex?: number,
-    validators?: string[],
+    disabled?: boolean,
 };
 
 export const GenerateParticipantCheckbox: React.FC<GenerateParticipantCheckboxProps> = ({
@@ -33,13 +35,15 @@ export const GenerateParticipantCheckbox: React.FC<GenerateParticipantCheckboxPr
     statePath,
     errorState,
     setErrorState,
-    hasSubmitted,
-    setHasSubmitted,
-    validators,
+    submitAttempts,
+    parentVal,
+    groupBoolMap,
+    subFieldIndex,
     disabled,
-    subFields,
-    subFieldIndex
 }) => {
+    
+    useUnmountInput(setErrorState, statePath)
+    const groupFilled = groupBoolMap?.get(formFieldObj);
 
     //The following error and class logic could be hidden behind a hook that provides classes
     const hasError = (Object.keys(errorState).includes(statePath));
@@ -47,27 +51,30 @@ export const GenerateParticipantCheckbox: React.FC<GenerateParticipantCheckboxPr
     const [hasEmptiedAfterTyping, setHasEmptied] = useState(false);
 
     //Logiikka: on painanut submit n errori on errorstatessa n kenttää ei ole tyhjätty errorin jälkeen
-    const showErrorBorder = (hasSubmitted != null) && hasError && !hasEmptiedAfterTyping;
-    const showErrorText = (hasSubmitted != null) && hasError && !hasEmptiedAfterTyping;
+    const showErrorBorder = (submitAttempts != 0) && hasError && !hasEmptiedAfterTyping;
+    const showErrorText = (submitAttempts != 0) && hasError && !hasEmptiedAfterTyping;
 
     useEffect(() => {
         setHasTyped(false);
         setHasEmptied(false);
 
-        validators && 
-        participantValidate(
-            getValueByStatePath(participantState, statePath)[0],
+        formFieldObj.validators && 
+        participantValidatorMap(
+            getValueByStatePath(participantState, statePath),
             formFieldObj.validators,
             statePath,
             setErrorState
         )
-    }, [hasSubmitted]);
+    }, [submitAttempts]);
 
     const classes = " " + [
         (showErrorBorder && hasTyped) && "error-border-yellow",
         (showErrorBorder && !hasTyped) && "error-border-red",
+        (disabled === true || groupFilled) && "form-checkbox-readmode"
     ].filter(Boolean).join(" ");
-    const containerClasses = (subFields === false) ? " subfield" : "";
+    const containerClasses = ("opens" in formFieldObj && formFieldObj.opens !== undefined) 
+        ? " subfield"
+        : "";
 
     return (
         <div className={"form-input-container" + containerClasses} key={formFieldObj.order}>
@@ -76,38 +83,42 @@ export const GenerateParticipantCheckbox: React.FC<GenerateParticipantCheckboxPr
                     <input
                         name={formFieldObj.order.toString()}
                         type="checkbox"
-                        className={"form-input-checkbox" + classes}
+                        className={"form-input-checkbox form-checkbox-white checkbox-size-big" + classes}
                         value={(subFieldIndex === undefined) ? //If undefined, assume no subfields. Better syntax blocked by tsx comp
-                            participantState.answers[participantFieldObj.order].value[0] :
-                            participantState.answers[participantFieldObj.order].subFields[subFieldIndex].value[0]
+                            participantState.answers[participantFieldObj.order].value :
+                            participantState.answers[participantFieldObj.order].subFields[subFieldIndex].value
                         }
-                        checked={participantState.answers[participantFieldObj.order].value[0] === "true"}
-                        onChange={(e) => {
-                            handleChangeCheckbox(
+                        checked={participantState.answers[participantFieldObj.order].value === "true"}
+                        onChange={(e) => { //Called natively by browser on user click which invokes: click, input, change
+                            handleChangeCheckbox( //Handles change between true/false to state
                                 e,
                                 participantState,
                                 setParticipantState,
                                 statePath
                             );
-                            validators && 
-                                participantValidate(
-                                    JSON.stringify(e.target.checked), //Huom e.target.value & participantState.answers[participantFieldObj.order]
+                            formFieldObj.validators && 
+                                participantValidatorMap(
+                                    //Huom e.target.value & participantState.answers[participantFieldObj.order]
+                                    JSON.stringify(e.target.checked),
                                     formFieldObj.validators,
                                     statePath,
                                     setErrorState
                                 )
                             setHasTyped(true)
-                            e.target.checked === false && setHasEmptied(true) //Olettaa implisiittisesti että käyttäjä kirjoittanut ja sitten tyhjännyt koska onchangessa
+                            //Olettaa implisiittisesti että käyttäjä kirjoittanut ja sitten tyhjännyt koska onchangessa
+                            e.target.checked === false && setHasEmptied(true)
                         }}
-                        disabled={disabled}
+                        disabled={disabled || groupFilled}
                     />
-                    <span className="form-label">{formFieldObj.label[0] + ((validators?.length !== 0) ? "*" : "")}</span>
+                    <span className="form-label">
+                        {formFieldObj.label[0] + ((formFieldObj.validators?.length !== 0) ? "*" : "")}
+                    </span>
                 </label>
             </div>
             {(showErrorText) &&
                 <div className='validation-error'>{errorState[statePath]}</div>
             }
-            {(subFields && (formFieldObj.subFields !== undefined) && participantFieldObj.subFields !== undefined) &&
+            {(!!parentVal && ("subFields" in formFieldObj) && "subFields" in participantFieldObj) &&
                 <CreateSubfieldsParticipant
                     formState={formState}
                     formFieldArr={formFieldObj.subFields}
@@ -116,10 +127,9 @@ export const GenerateParticipantCheckbox: React.FC<GenerateParticipantCheckboxPr
                     participantFieldArr={participantFieldObj.subFields}
                     errorState={errorState}
                     setErrorState={setErrorState}
-                    hasSubmitted={hasSubmitted}
-                    setHasSubmitted={setHasSubmitted}
+                    submitAttempts={submitAttempts}
                     statePath={statePath}
-                    subFields={false}
+                    parentVal={parentVal}
                 />
             }
         </div>

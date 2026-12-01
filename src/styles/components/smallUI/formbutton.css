@@ -1,0 +1,222 @@
+
+.form-button {
+    width: 160px;
+    height: 5vh;
+    border: none;
+    border-radius: 5px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    align-content: center;
+}
+.form-button-centered {
+    margin-left: auto;
+    margin-right: auto;
+}
+.form-button:active {
+    background: rgb(87, 180, 126);
+    cursor: pointer;
+    transform: translateY(4px);
+}
+.form-button-kirjaudu {
+    width: clamp(90px, calc(85.6px + 1.2vw), 109px);
+    height: 35px;
+    border: none;
+    border-radius: 5px;
+    background-image: linear-gradient(to top, rgb(120, 230, 144) 16%, rgb(120, 200, 144) 79%);
+    font-family: "Inter";
+    cursor: pointer;
+    align-content: center;
+}
+.form-button-kirjaudu:hover {
+    background: rgb(39, 174, 96);
+    box-shadow:
+      0 0 0 2px rgba(64, 64, 64, 0.8); /* subtle edge outline */
+    filter: brightness(1.03);
+}
+.form-button-kirjaudu:active {
+    background: rgb(87, 180, 126);
+    cursor: pointer; 
+    transform: translateY(4px);
+}
+/* Weakened specifity so that the style clearing can be easily overridden by any other css class  */
+:where(.clear-button) {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.fieldbutton {
+    width: 25px;
+    height: 25px;
+    margin: 0 0 0 10px;
+    padding: 0px 0px 0px 0px;
+    background-color: rgba(255, 255, 255, 4);
+    border: solid 1px rgba(255, 255, 255, 0.575);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.fieldbutton.nopointer {
+    cursor: default;
+    background-color: #bebebe;
+}
+.fieldicon {
+    margin: auto;
+    text-align: center;
+    max-height: 100%;
+    pointer-events: none;
+}
+.labelbutton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+    padding: 0px 0px 0px 0px;
+    background-color: rgba(255, 255, 255, 4);
+    padding: 1px;
+    border: none;
+    box-shadow: inset 0 0 0 1px #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.navbarnappi {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: medium;
+    width: clamp(50px, 97px + 5vw, 192px);
+    max-height: fit-content;
+    min-height: 5.5vh;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background-color: #78e68f;
+    cursor: pointer;
+    box-shadow: 0px 2px 1px 0px rgba(0, 0, 0, 0.3);
+    line-height: 1;
+    border: revert; /*These 3 counter the clear-button class' effect*/
+    padding: revert;
+    margin: revert;
+}
+.navbarnappi:hover {
+    background: #27ae60;
+    box-shadow:
+      0 0 0 2px rgba(64, 64, 64, 0.8); /* subtle edge outline */
+    filter: brightness(1.03);
+}
+.navbarnappi:active {
+    background: rgb(26, 113, 62);
+    box-shadow: none;
+}
+.navbarnappi.pikkunappi {
+    width: clamp(70px, calc(64.9231px + 1.4103vw), 92px);
+    /* width: clamp(50px, 97px + 5vw, 192px); */
+    max-height: fit-content;
+    min-height: 5.5vh;
+}
+.luo-tapahtuma-buttonicon {
+    max-width: 100%;
+    max-height: 100%;
+    height: clamp(36px, calc(35.4462px + 1.54vw), 38.4px);
+    margin: 0vh 0.25vw 0vh 0vw;
+}
+
+.draggable {
+    cursor: grab;
+    margin-right: 0.5vw;
+}
+.dragbutton {
+    height: 4vh;
+    /* margin-left: 10px; */
+    padding: 0px 0px 0px 0px;
+    border: solid 1px transparent;
+    border-radius: 4px;
+    cursor: grab;
+    touch-action: none;
+}
+.dragbutton.nograb {
+    cursor: default;
+    background-color: #bebebe;
+}
+
+.paddedbutton {
+    width: 100px;
+    height: 45px;
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    align-content: center;
+}
+.small-paddedbutton {
+    box-sizing: border-box;
+    width: 78px;
+    height: 43px;
+    padding: 5px;
+    margin: 2px;
+    border: none;
+    border-radius: 5px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    align-content: center;
+}
+.form-button-size-stretch {
+    width: fit-content;
+}
+
+.form-button-brighthover:hover {
+    filter: brightness(1.10);
+}
+
+.form-button-disabled {
+    background-image: linear-gradient(to top, rgb(180, 180, 180) 16%, rgb(165, 165, 165) 79%);
+    box-shadow:
+        inset 0 0 0 2px #fcfafa;
+    filter: brightness(0.50);
+}
+.form-button-green {
+    background-image: linear-gradient(to top, rgb(120, 230, 144) 16%, rgb(120, 200, 144) 79%);
+}
+.form-button-green:hover {
+    background: rgb(39, 174, 96);
+}
+.form-button-red {
+    background-image: linear-gradient(to top, rgb(161, 0, 62) 33%, rgb(68, 12, 50) 95%);
+    box-shadow:
+        inset 0 0 0 2px #8b8b8b;
+}
+.form-button-red:hover {
+    background: rgb(196, 0, 33);
+    box-shadow:
+      0 0 0 2px rgba(64, 64, 64, 0.8); /* subtle edge outline */
+    filter: brightness(1.03);
+}
+.form-button-grey {
+    background-image: linear-gradient(to top, rgb(180, 180, 180) 16%, rgb(165, 165, 165) 79%);
+    box-shadow:
+        inset 0 0 0 2px #fcfafa;
+}
+.form-button-grey:hover {
+    background: rgb(136, 136, 136);
+    box-shadow:
+      0 0 0 2px rgba(64, 64, 64, 0.8); /* subtle edge outline */
+    filter: brightness(1.03);
+}
+.form-button-pink {
+    background-image: linear-gradient(to top, rgb(231, 105, 215) 16%, rgb(209, 0, 122) 79%);
+}
+.form-button-pink2 {
+    background-image: linear-gradient(
+        to top,
+        rgb(209, 8, 182),
+        rgb(231, 105, 215),
+        rgb(209, 0, 122)
+    );
+}
+.form-button-pink3 {
+    background-image: linear-gradient(to top, rgb(109, 2, 95) 16%, rgb(209, 0, 122) 79%);
+}

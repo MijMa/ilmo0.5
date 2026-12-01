@@ -1,22 +1,25 @@
 import axios from "axios";
-import { tapahtuma } from "src/types/event-types";
+import { Tapahtuma } from "src/types/event-types";
 
 const backendURL = import.meta.env.VITE_BACKEND_URL;
 
-const handleEditEvent = async (eventState: tapahtuma) => {
+//Updates existing event, strips forms, createdAt and updatedAt from the data
+const handleEditEvent = async (eventState: Tapahtuma) => {
     try {
         const response = await axios.put(backendURL + "/event/update", 
-        {...eventState},
-        {
-            timeout: 800 ,
-            headers: { 
-                'Content-Type': 'application/json', 
+            {...eventState},
+            {
+                timeout: 800 ,
+                headers: { 
+                    'Content-Type': 'application/json', 
+                }
             }
-        }
-    );
+        );
         console.log("Event changes succesful:", response.data);
+        return {success: true, data: response.data}
     } catch (error) {
         console.error("Event changes failed",  error);
+        return {success: false}
     }
 };
 

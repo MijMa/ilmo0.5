@@ -1,9 +1,17 @@
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
+
+
+type RemoveFormTitles = (
+    form: Ilmoittautumislomake,
+) => Ilmoittautumislomake
+
 
 //Pöllitty crateParticipantObj, poistaa otsikot ja pikkutekstit mutta jättää orderin ja tyypin
 //Käytetään CreateViewParticipant
-//TODO DELETE unused after data structure overhaul that separated form into lables and participant into values
-const removeFormTitles = (form: ilmoittautumislomake): ilmoittautumislomake => {
+// Ajatus, miksi tätä ei tällä hetkellä käytetä, on se että editoija katsoo vastauksia 
+// kuin katsoisi itse kyselylomaketta
+//  Otsikkojen poisto tekee lomakerakenteesta epävakaamman luettavan ja voi johtaa editointivirheisiin
+const removeFormTitles: RemoveFormTitles = (form) => {
         //if form = falsy value, return empty participant object
         if (!form) return form;
         const tempform = window.structuredClone(form);

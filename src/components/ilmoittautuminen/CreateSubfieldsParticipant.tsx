@@ -1,22 +1,22 @@
-import { ilmoittautumislomake } from "src/types/form-types";
-import { osallistuja } from "src/types/participant-types";
-import SignupRadio from "../smallUI/SignupRadio";
+import { Ilmoittautumislomake } from "src/types/form-types";
+import { Osallistuja } from "src/types/participant-types";
+import SignupRadio from "./inputgeneration/GenerateSignupRadio";
 import { GenerateParticipantInput } from "./inputgeneration/GenerateParticipantInput";
 import { GeneratePTextArea } from "./inputgeneration/GenerateParticipantTextarea";
 import { GenerateParticipantCheckbox } from "./inputgeneration/GenerateParticipantCheckbox";
 
 interface CreateSubfieldsParticipantProps {
-    formState: ilmoittautumislomake,
-    formFieldArr: ilmoittautumislomake["fields"][0]["subFields"],
-    participantState: osallistuja,
-    setParticipantState: React.Dispatch<React.SetStateAction<osallistuja>>,
-    participantFieldArr: osallistuja["answers"][0]["subFields"],
+    formState: Ilmoittautumislomake,
+    formFieldArr: Ilmoittautumislomake["fields"][0]["subFields"],
+    participantState: Osallistuja,
+    setParticipantState: React.Dispatch<React.SetStateAction<Osallistuja>>,
+    participantFieldArr: Osallistuja["answers"][0]["subFields"],
     statePath: string,
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
-    hasSubmitted: boolean | undefined,
-    setHasSubmitted: React.Dispatch<React.SetStateAction<boolean | undefined>>,
-    subFields: boolean,
+    submitAttempts: number,
+    parentVal?: string | boolean | number,
+    groupBoolMap?: Map<object, boolean>,
     disabled?: boolean,
     titleless?: boolean,
 }
@@ -30,35 +30,38 @@ const CreateSubfieldsParticipant: React.FC<CreateSubfieldsParticipantProps> = ({
     statePath,
     errorState,
     setErrorState,
-    hasSubmitted,
-    setHasSubmitted,
-    subFields = false, //will the field have subfields? (false since we're just allowing 1st level)
+    submitAttempts,
+    parentVal = false, //will the field have subfields? (false since we're just allowing 1st level)
+    groupBoolMap,
     disabled = false,
     titleless = false,
 }) => {
+
     if (formFieldArr.length > 0) {
-        return formFieldArr.map((subfieldFormObj: ilmoittautumislomake["fields"][0]["subFields"][0], subFieldIndex) => {
+        return formFieldArr.map((subfieldFormObj: Ilmoittautumislomake["fields"][0]["subFields"][0], subFieldIndex) => {
             if (
                 subfieldFormObj.type === "input"
             ) {
-                return(
-                    <GenerateParticipantInput
-                        key={subFieldIndex}
-                        formState={formState}
-                        formFieldObj={subfieldFormObj}
-                        participantState={participantState}
-                        setParticipantState={setParticipantState}
-                        participantFieldObj={participantFieldArr[subFieldIndex]}
-                        statePath={statePath + ".subFields." + subFieldIndex}
-                        errorState={errorState}
-                        setErrorState={setErrorState}
-                        hasSubmitted={hasSubmitted}
-                        setHasSubmitted={setHasSubmitted}
-                        disabled={disabled}
-                        subFields={subFields}
-                        validators={subfieldFormObj.validators}
-                    />
-                )
+                //do not render if opens = true and parentvalue does not exist
+                if (!(subfieldFormObj.opens && !parentVal)) {
+                    return(
+                        <GenerateParticipantInput
+                            key={subFieldIndex}
+                            formState={formState}
+                            formFieldObj={subfieldFormObj}
+                            participantState={participantState}
+                            setParticipantState={setParticipantState}
+                            participantFieldObj={participantFieldArr[subFieldIndex]}
+                            statePath={statePath + ".subFields." + subFieldIndex}
+                            errorState={errorState}
+                            setErrorState={setErrorState}
+                            submitAttempts={submitAttempts}
+                            parentVal={parentVal}
+                            groupBoolMap={groupBoolMap}
+                            disabled={disabled}
+                        />
+                    )
+                } else return;
             }
             else if (subfieldFormObj.type === "header" && !titleless) return(
                 <div key={subFieldIndex}>
@@ -85,12 +88,10 @@ const CreateSubfieldsParticipant: React.FC<CreateSubfieldsParticipantProps> = ({
                     statePath={statePath + ".subFields." + subFieldIndex}
                     errorState={errorState}
                     setErrorState={setErrorState}
-                    hasSubmitted={hasSubmitted}
-                    setHasSubmitted={setHasSubmitted}
+                    submitAttempts={submitAttempts}
                     placeholder=""
+                    parentVal={parentVal}
                     disabled={disabled}
-                    subFields={subFields}
-                    validators={subfieldFormObj.validators}
                 />
             )
             else if (subfieldFormObj.type === "checkbox") return(
@@ -104,11 +105,9 @@ const CreateSubfieldsParticipant: React.FC<CreateSubfieldsParticipantProps> = ({
                     statePath={statePath + ".subFields." + subFieldIndex}
                     errorState={errorState}
                     setErrorState={setErrorState}
-                    hasSubmitted={hasSubmitted}
-                    setHasSubmitted={setHasSubmitted}
+                    submitAttempts={submitAttempts}
+                    parentVal={parentVal}
                     disabled={disabled}
-                    subFields={subFields}
-                    validators={subfieldFormObj.validators}
                 />            )
             else if (subfieldFormObj.type === "radio") return(
                     <SignupRadio
@@ -121,11 +120,9 @@ const CreateSubfieldsParticipant: React.FC<CreateSubfieldsParticipantProps> = ({
                         statePath={statePath + ".subFields." + subFieldIndex}
                         errorState={errorState}
                         setErrorState={setErrorState}
-                        hasSubmitted={hasSubmitted}
-                        setHasSubmitted={setHasSubmitted}
+                        submitAttempts={submitAttempts}
+                        parentVal={parentVal}
                         disabled={disabled}
-                        subFields={subFields}
-                        validators={subfieldFormObj.validators}
                     />
             );
             return ( //Fallback

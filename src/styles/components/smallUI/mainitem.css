@@ -1,0 +1,23 @@
+.mainitem {
+    background-color: #529962;
+    margin-bottom: 30px;
+    padding: 0vh 1.5vw 2vh 1.5vw;
+    text-align: center;
+    border-radius: 25px;
+    border-color: #04cfdd;
+    box-shadow: 0px 4px 1px 4px rgba(0, 0, 0, 0.3),
+                0px 6px 10px 0px rgba(0, 0, 0, 0.3);
+}
+.mainitem-otsikko {
+    text-align: start;
+    overflow: visible;
+    padding: 1vh 0vw 0.5vh 0vw;
+    font-family: "Inter";
+    font-size: larger;
+}
+@media (max-width: 1200px) { 
+    .mainitem-otsikko {
+        height: auto;
+        padding: 0.3vh 1.2vw 0vh 1.2vw
+    }
+}

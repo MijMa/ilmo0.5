@@ -1,28 +1,30 @@
-import { ilmoittautumislomake } from "src/types/form-types";
-import { osallistuja } from "src/types/participant-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
+import { Osallistuja } from "src/types/participant-types";
 
 import { handleChangeParticipant } from "src/handlers/formHandlers/3handleChangeParticipant";
-import { participantValidate } from "src/tests&data/validation/validators";
+import { participantValidatorMap } from "src/tests&data/validation/participantValidatorMap";
 import { CreateSubfieldsParticipant } from "../CreateSubfieldsParticipant";
 import { useEffect, useState } from "react";
 import { getValueByStatePath } from "src/utils/getValueByStatePath";
 
+import "src/styles/components/smallUI/forminput.css"
+import { useUnmountInput } from "src/utils/hooks/useUnmountInput";
+
 type generatePTextAreaProps = {
-    formState: ilmoittautumislomake,
-    formFieldObj: Omit<ilmoittautumislomake["fields"][0], "subFields"> & Partial<Pick<ilmoittautumislomake["fields"][0], "subFields">>,
-    participantState: osallistuja,
-    setParticipantState: React.Dispatch<React.SetStateAction<osallistuja>>,
-    participantFieldObj: Omit<osallistuja["answers"][0], "subFields"> & Partial<Pick<osallistuja["answers"][0], "subFields">>,
+    formState: Ilmoittautumislomake,
+    formFieldObj: Ilmoittautumislomake["fields"][0] | Ilmoittautumislomake["fields"][0]["subFields"][0],
+    participantState: Osallistuja,
+    setParticipantState: React.Dispatch<React.SetStateAction<Osallistuja>>,
+    participantFieldObj: Osallistuja["answers"][0] | Osallistuja["answers"][0]["subFields"][0],
     statePath: string,
     errorState: Record<string, any>,
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
-    hasSubmitted: boolean | undefined,
-    setHasSubmitted: React.Dispatch<React.SetStateAction<boolean | undefined>>,
+    submitAttempts: number,
     placeholder?: string,
-    disabled?: boolean,
-    subFields?: boolean,
+    parentVal?: string | boolean | number,
+    groupBoolMap?: Map<object, boolean>,
     subFieldIndex?: number,
-    validators?: string[],
+    disabled?: boolean,
 };
 
 export const GeneratePTextArea: React.FC<generatePTextAreaProps> = ({
@@ -34,47 +36,52 @@ export const GeneratePTextArea: React.FC<generatePTextAreaProps> = ({
     statePath,
     errorState,
     setErrorState,
-    hasSubmitted,
-    setHasSubmitted,
-    validators,
+    submitAttempts,
     placeholder,
+    parentVal,
+    groupBoolMap,
+    subFieldIndex,
     disabled,
-    subFields,
-    subFieldIndex
 }) => {
+    
+    useUnmountInput(setErrorState, statePath)
+    const groupFilled = groupBoolMap?.get(formFieldObj);
 
-        //The following error and class logic could be hidden behind a hook that provides classes
-        const hasError = (Object.keys(errorState).includes(statePath));
-        const [hasTyped, setHasTyped] = useState(false);
-        const [hasEmptiedAfterTyping, setHasEmptied] = useState(false);
-    
-        //Logiikka: on painanut submit n errori on errorstatessa n kenttää ei ole tyhjätty errorin jälkeen
-        const showErrorBorder = (hasSubmitted != null) && hasError && !hasEmptiedAfterTyping;
-        const showErrorText = (hasSubmitted != null) && hasError && !hasEmptiedAfterTyping;
-    
-        useEffect(() => {
-            setHasTyped(false);
-            setHasEmptied(false);
+    //The following error and class logic could be hidden behind a hook that provides classes
+    const hasError = (Object.keys(errorState).includes(statePath));
+    const [hasTyped, setHasTyped] = useState(false);
+    const [hasEmptiedAfterTyping, setHasEmptied] = useState(false);
 
-            validators && 
-                participantValidate(
-                    getValueByStatePath(participantState, statePath)[0],
-                    formFieldObj.validators,
-                    statePath,
-                    setErrorState
-                )
-        }, [hasSubmitted]);
-    
-        const classes = " " + [
-            (participantFieldObj.value[0] === "") && "form-textarea-base",
-            (showErrorBorder && hasTyped) && "error-border-yellow",
-            (showErrorBorder && !hasTyped) && "error-border-red",
-        ].filter(Boolean).join(" ");
-        const containerClasses = (subFields === false) ? " subfield" : "";
+    //Logiikka: on painanut submit n errori on errorstatessa n kenttää ei ole tyhjätty errorin jälkeen
+    const showErrorBorder = (submitAttempts != 0) && hasError && !hasEmptiedAfterTyping;
+    const showErrorText = (submitAttempts != 0) && hasError && !hasEmptiedAfterTyping;
+
+    useEffect(() => {
+        setHasTyped(false);
+        setHasEmptied(false);
+
+        formFieldObj.validators && 
+            participantValidatorMap(
+                getValueByStatePath(participantState, statePath),
+                formFieldObj.validators,
+                statePath,
+                setErrorState
+            )
+    }, [submitAttempts]);
+
+    const classes = " " + [
+        (participantFieldObj.value[0] === "") && "form-textarea-base",
+        (showErrorBorder && hasTyped) && "error-border-yellow",
+        (showErrorBorder && !hasTyped) && "error-border-red",
+        (disabled === true || groupFilled) && "admin-input-readmode"
+    ].filter(Boolean).join(" ");
+    const containerClasses = ("opens" in formFieldObj && formFieldObj.opens !== undefined) 
+        ? " subfield"
+        : "";
 
     return (
         <div className={"form-input-container" + containerClasses} key={formFieldObj.order}>
-            <label className="form-label">{formFieldObj.label[0] + ((validators?.length !== 0) ? "*" : "")}</label>
+            <label className="form-label">{formFieldObj.label[0] + ((formFieldObj.validators?.length !== 0) ? "*" : "")}</label>
                 <textarea 
                     name={formFieldObj.order.toString()}
                     className={"form-textarea" + classes}
@@ -90,8 +97,8 @@ export const GeneratePTextArea: React.FC<generatePTextAreaProps> = ({
                             setParticipantState,
                             statePath,
                         )
-                        validators && 
-                        participantValidate(
+                        formFieldObj.validators && 
+                        participantValidatorMap(
                             e.target.value,
                             formFieldObj.validators,
                             statePath,
@@ -102,13 +109,13 @@ export const GeneratePTextArea: React.FC<generatePTextAreaProps> = ({
                     }}
                     rows={3}
                     cols={50}
-                    onBlur={(e) => validators && participantValidate(e.target.value, validators, statePath, setErrorState)}
-                    disabled={disabled}
+                    onBlur={(e) => formFieldObj.validators && participantValidatorMap(e.target.value, formFieldObj.validators, statePath, setErrorState)}
+                    disabled={disabled || groupFilled}
                 />
             {showErrorText && (Object.keys(errorState).includes(statePath)) && 
                 <div className={hasTyped ? 'validation-error yellowerror' : 'validation-error'}>{errorState[statePath]}</div>
             }
-            {(subFields && (formFieldObj.subFields !== undefined) && participantFieldObj.subFields !== undefined) &&
+            {(!!parentVal && ("subFields" in formFieldObj) && "subFields" in participantFieldObj) &&
                 <CreateSubfieldsParticipant 
                     formState={formState}
                     formFieldArr={formFieldObj.subFields}
@@ -117,10 +124,9 @@ export const GeneratePTextArea: React.FC<generatePTextAreaProps> = ({
                     participantFieldArr={participantFieldObj.subFields}
                     errorState={errorState}
                     setErrorState={setErrorState}
-                    hasSubmitted={hasSubmitted}
-                    setHasSubmitted={setHasSubmitted}
+                    submitAttempts={submitAttempts}
                     statePath={statePath}
-                    subFields={false}
+                    parentVal={parentVal}
                 />
             }
         </div>

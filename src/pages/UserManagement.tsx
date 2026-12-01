@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
-import "src/styles/allusers.css";
+import "src/styles/pages/allusers.css";
 import BaseHeader from "src/components/smallUI/Headers";
 import { handleFetchAdmins } from "src/auth/handlers/handleFetchAdmins";
 import { handleDeleteAdmin } from "src/auth/handlers/handleDeleteAdmin";
 import SmallNavbar from "src/components/smallUI/SmallNavbar";
+import { MainLayout } from "src/components/pageLayout/MainLayout";
+
 
 //sivu jonka kautta voi tarkastella ja poistaa admintason käyttäjiä
 const UserManagement = () => {
@@ -23,11 +25,7 @@ const UserManagement = () => {
     
 
     return(
-        <div className="allusers-grid-container">
-            <BaseHeader type="big"/>
-
-            <div className="rightarea" />
-            <div className="mainarea">
+        <MainLayout header={<BaseHeader type="base" additionalStyles="baseheader-fading"/>}>
                 <SmallNavbar 
                     links={[
                         import.meta.env.VITE_FRONTEND_PATH_ALLEVENTS,
@@ -35,7 +33,7 @@ const UserManagement = () => {
                     ]}
                     linktexts={["Kaikki tapahtumat", "Lisää käyttäjiä"]}
                 />
-                <div className="mainarea-header">
+                <div className="mainitem-header-allusers">
                     Kaikki alustan käyttäjät:
                 </div>
                 {
@@ -69,9 +67,7 @@ const UserManagement = () => {
                         )
                     })
                 }
-            </div>
-            <div className="leftarea" />
-        </div>
+        </MainLayout>
     )
 }
 

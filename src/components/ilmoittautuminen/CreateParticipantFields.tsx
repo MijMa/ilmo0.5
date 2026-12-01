@@ -1,20 +1,22 @@
-import SignupRadio from "src/components/smallUI/SignupRadio";
-import { ilmoittautumislomake } from "src/types/form-types";
-import { osallistuja } from "src/types/participant-types";
+import SignupRadio from "src/components/ilmoittautuminen/inputgeneration/GenerateSignupRadio";
+import { Ilmoittautumislomake } from "src/types/form-types";
+import { Osallistuja } from "src/types/participant-types";
 import { removeFormTitles } from "src/utils/removeFormTitles";
 import { CreateSubfieldsParticipant } from "./CreateSubfieldsParticipant";
 import { GenerateParticipantInput } from "./inputgeneration/GenerateParticipantInput";
 import { GeneratePTextArea } from "./inputgeneration/GenerateParticipantTextarea";
 import { GenerateParticipantCheckbox } from "./inputgeneration/GenerateParticipantCheckbox";
+import "src/styles/components/smallUI/labels.css"
+import "src/styles/components/formcreation/eventcreation.css" //header, textdiv
+import { calculateAllowedGroups } from "./calculateAllowedGroups";
 
 interface CreateParticipantFieldsProps {
-    formState: ilmoittautumislomake,
-    participantState: osallistuja,
-    setState: React.Dispatch<React.SetStateAction<osallistuja>>,
+    formState: Ilmoittautumislomake,
+    participantState: Osallistuja,
+    setState: React.Dispatch<React.SetStateAction<Osallistuja>>,
     errorState: Record<string, any>;
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
-    hasSubmitted: boolean | undefined,
-    setHasSubmitted: React.Dispatch<React.SetStateAction<boolean | undefined>>,
+    submitAttempts: number,
     disabled?: boolean,
     titleless?: boolean
 }
@@ -37,22 +39,26 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
     setState,
     errorState,
     setErrorState,
-    hasSubmitted,
-    setHasSubmitted,
+    submitAttempts,
     disabled = false,
     titleless = false,
 }) => {
 
     //Did we wish the form structure to not have titles? - this is for admin overlay participant view
-    var kentatArr: ilmoittautumislomake["fields"] = [];
+    var kentatArr: Ilmoittautumislomake["fields"] = [];
+    const titlelessFormFields = removeFormTitles(formState).fields;
     let answersObjIndexIterable = -1; //starting at -1 because of upcoming increment at the start of the loop(at start for code clarity)
     if (titleless) {
-        kentatArr = Object.values<ilmoittautumislomake["fields"][0]>(removeFormTitles(formState).fields)
-    } else kentatArr = Object.values<ilmoittautumislomake["fields"][0]>(formState.fields);
+        kentatArr = Object.values<Ilmoittautumislomake["fields"][0]>(titlelessFormFields)
+    } else kentatArr = Object.values<Ilmoittautumislomake["fields"][0]>(formState.fields);
+
+    const groupBoolMap: Map<object, boolean> = new Map();
+    //Modifies the given groupBoolMap for disabling/enabling grouped inputs upon input.
+    calculateAllowedGroups(groupBoolMap, participantState, kentatArr, "state.answers."); //TODO OPTIMIZE?, memoization etc. now reruns on every input keypress
 
     console.log("pstate:", participantState);
     console.log("fstate:", formState);
-    // console.log("errorstatep:", errorState);
+    console.log("errorstatep:", errorState);
 
     return(
         <>
@@ -74,12 +80,10 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
                         statePath={"state.answers." + answersIndex}
                         errorState={errorState}
                         setErrorState={setErrorState}
-                        hasSubmitted={hasSubmitted}
-                        setHasSubmitted={setHasSubmitted}
+                        submitAttempts={submitAttempts}
                         placeholder="Etunimi Sukunimi"
+                        parentVal={participantState.answers[answersIndex].value}
                         disabled={disabled}
-                        subFields={true}
-                        validators={formState.fields[formIndex].validators}
                     />
                 )
                 else if (FieldObj.type === "email") return (
@@ -93,12 +97,10 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
                         statePath={"state.answers." + answersIndex}
                         errorState={errorState}
                         setErrorState={setErrorState}
-                        hasSubmitted={hasSubmitted}
-                        setHasSubmitted={setHasSubmitted}
+                        submitAttempts={submitAttempts}
                         placeholder="postilaatikko@sahkoosoite.os"
+                        parentVal={participantState.answers[answersIndex].value}
                         disabled={disabled}
-                        subFields={true}
-                        validators={formState.fields[formIndex].validators}
                     />
                 )
                 else if (FieldObj.type === "input") return (
@@ -112,12 +114,11 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
                         statePath={"state.answers." + answersIndex}
                         errorState={errorState}
                         setErrorState={setErrorState}
-                        hasSubmitted={hasSubmitted}
-                        setHasSubmitted={setHasSubmitted}
+                        submitAttempts={submitAttempts}
                         placeholder=""
+                        parentVal={participantState.answers[answersIndex].value}
+                        groupBoolMap={groupBoolMap}
                         disabled={disabled}
-                        subFields={true}
-                        validators={formState.fields[formIndex].validators}
                     />
                 )
                 else if (FieldObj.type === "header" && !titleless) {
@@ -138,9 +139,9 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
                                 statePath={"state.answers." + answersIndex + ".subFields"}
                                 errorState={errorState}
                                 setErrorState={setErrorState}
-                                hasSubmitted={hasSubmitted}
-                                setHasSubmitted={setHasSubmitted}
-                                subFields={false}
+                                submitAttempts={submitAttempts}
+                                parentVal={participantState.answers[answersIndex].value}
+                                groupBoolMap={groupBoolMap}
                                 titleless={titleless}
                             />
                         </div>
@@ -159,9 +160,9 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
                                 statePath={"state.answers." + answersIndex + ".subFields"}
                                 errorState={errorState}
                                 setErrorState={setErrorState}
-                                hasSubmitted={hasSubmitted}
-                                setHasSubmitted={setHasSubmitted}
-                                subFields={false}
+                                submitAttempts={submitAttempts}
+                                parentVal={participantState.answers[answersIndex].value}
+                                groupBoolMap={groupBoolMap}
                                 titleless={titleless}
                             />
                         </div>
@@ -177,12 +178,11 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
                         statePath={"state.answers." + answersIndex}
                         errorState={errorState}
                         setErrorState={setErrorState}
-                        hasSubmitted={hasSubmitted}
-                        setHasSubmitted={setHasSubmitted}
+                        submitAttempts={submitAttempts}
                         placeholder=""
+                        parentVal={participantState.answers[answersIndex].value}
+                        groupBoolMap={groupBoolMap}
                         disabled={disabled}
-                        subFields={true}
-                        validators={formState.fields[formIndex].validators}
                     />
                 )
                 else if (FieldObj.type === "checkbox") return(
@@ -196,11 +196,10 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
                         statePath={"state.answers." + answersIndex}
                         errorState={errorState}
                         setErrorState={setErrorState}
-                        hasSubmitted={hasSubmitted}
-                        setHasSubmitted={setHasSubmitted}
+                        submitAttempts={submitAttempts}
+                        parentVal={participantState.answers[answersIndex].value}
+                        groupBoolMap={groupBoolMap}
                         disabled={disabled}
-                        subFields={true}
-                        validators={formState.fields[formIndex].validators}
                     />
                 )
                 else if (FieldObj.type === "radio") return(
@@ -214,11 +213,10 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
                         statePath={"state.answers." + answersIndex}
                         errorState={errorState}
                         setErrorState={setErrorState}
-                        hasSubmitted={hasSubmitted}
-                        setHasSubmitted={setHasSubmitted}
+                        submitAttempts={submitAttempts}
+                        parentVal={participantState.answers[answersIndex].value}
+                        groupBoolMap={groupBoolMap}
                         disabled={disabled}
-                        subFields={true}
-                        validators={formState.fields[formIndex].validators}
                     />
                 );
                 return ( //Fallback

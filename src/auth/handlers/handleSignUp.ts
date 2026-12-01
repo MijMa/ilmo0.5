@@ -1,5 +1,5 @@
 import Session from "supertokens-auth-react/recipe/session";
-import { getSchemas } from "src/tests&data/validation/schema";
+import { getSchemas } from "src/tests&data/validation/userSchema";
 import axios from "axios";
 
 const backendURI = import.meta.env.VITE_BACKEND_URL;

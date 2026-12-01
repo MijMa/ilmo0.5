@@ -1,0 +1,108 @@
+.participant-overlay-container-inner {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    background-color: #5C8374;
+    font-size: large;
+    border-radius: 25px;
+    min-height: 553px; /*height of eventview durin writing this*/
+    height: fit-content;
+    width: 100%;
+    padding: 0px 2.5vw 13px 2.5vw;
+}
+.participant-overlay-middle {
+    grid-area: middle;
+    width: 100%;
+    height: fit-content;
+}
+
+.createparticipantslist-container {
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: clamp(20px, 16px + 1.15vw, 38px) auto;
+}
+.participant-index {
+    display: flex;
+    width: clamp(20px, 16px + 1.15vw, 38px);
+    justify-content: center; /* middle horizontally */
+    padding-top: 5px;
+    align-items: start;
+    color: black;
+}
+.form-input-container-participants {
+    background-color: transparent;
+    display: flex;
+    height: 60px;
+    width: 100%;
+    margin: 6px 0px 6px 0px;
+    overflow: hidden;
+    cursor: pointer;
+    font-size: smaller;
+
+    background-image: url('assets/images/participantContainerPlain.svg'); /* custom pixel border SVG */
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 4px;
+}
+.form-input-container-participants:hover {
+  filter: brightness(105%);
+}
+.form-input-container-participants:active {
+  filter: brightness(0.9);
+}
+
+.participant-item-container {
+    display: flex;
+    width: 100%;
+    flex-grow: 1;
+
+    align-items: center;
+    justify-content: center;
+}
+.leftborder {
+    box-shadow: -4px 0 8px rgba(0, 0, 0, 0.2);
+}
+
+.arrow {
+    display: inline-block;
+    transform-origin: center center;
+    transition: transform 0.3s ease;
+}
+.arrow.down { 
+    transform-origin: center center;
+    transform: rotate(90deg); }
+
+.participantinfo-div {
+    display: flex;
+    text-wrap: wrap;
+    height: 100%;
+    margin-left: 1vw;
+    margin-right: 1vw;
+    align-items: center;
+    gap: 15px;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.participantinfo-arrow-container {
+    width: 30px;
+    max-width: 30px;
+}
+.participantinfo-name-container {
+    width: clamp(150px, 124px + 6.5vw, 250px);
+}
+.participantinfo-email-container {
+    width: clamp(0px, -59px + 15vw, 230px);
+}
+.participantinfo-buttons-container {
+    display: flex;
+    width: 150px;
+}
+
+.participant-signupfields-container {
+    grid-area: participantinfo;
+}
