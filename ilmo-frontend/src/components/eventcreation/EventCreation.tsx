@@ -1,23 +1,23 @@
-import "src/styles/formcreation/eventcreation.css"
+import "src/styles/components/formcreation/eventcreation.css"
 
 import { useEffect, useState } from "react"
-import FormLayoutCreation from "./FormLayoutCreation.tsx"
-import "src/styles/formcreation/formcreation.css"
-import ConfirmCreation from "./ConfirmCreation.tsx"
+import FormLayoutCreation from "./formLayoutCreation/FormLayoutCreation.tsx"
+import "src/styles/components/formcreation/formcreation.css"
+import ConfirmCreation from "./confirmCreation/ConfirmCreation.tsx"
 
 import initialEventState from "../../tests&data/initialEventState.ts"
 import initialFormState from "../../tests&data/initialFormState.ts"
 import InfoMessage from "../smallUI/InfoMessage.tsx"
 import ButtonView from "./ButtonView.tsx"
-import { tapahtuma } from "src/types/event-types.ts"
-import { ilmoittautumislomake } from "src/types/form-types.ts"
-import EventCreationFields from "./EventCreationFields.tsx"
+import { Tapahtuma } from "src/types/event-types.ts"
+import { Ilmoittautumislomake } from "src/types/form-types.ts"
+import EventCreationFields from "./eventCreationFields/EventCreationFields.tsx"
 
 /* Napista siirtymisen skaalautuvuus pitää olla suhteellinen
     Ensimmäisen elementin kokoon */
 const EventCreation = () => {
-    const [initEventState, setEventState] = useState<tapahtuma>(initialEventState);
-    const [initFormState, setFormState] = useState<ilmoittautumislomake>(initialFormState);
+    const [initEventState, setEventState] = useState<Tapahtuma>(initialEventState);
+    const [initFormState, setFormState] = useState<Ilmoittautumislomake>(initialFormState);
     const [errorState, setErrorState] = useState<Record<string, any>>({});
     const [formCreationView, setFCView] = useState(1);
     const [formLink, setFormLink] = useState("");
@@ -30,73 +30,62 @@ const EventCreation = () => {
         const localFormState = localStorage.getItem("formCreationState");
         const localErrorState = localStorage.getItem("errorState");
         if (localEventState !== null && localFormState !== null && localErrorState !== null) {
-            const savedEventState = localStorage.getItem("eventCreationState")!;
-            const savedFormState = localStorage.getItem("formCreationState")!;
-            const savedErrorState = localStorage.getItem("errorState")!;
-            setFormState(JSON.parse(savedFormState));
-            setEventState(JSON.parse(savedEventState));
-            setErrorState(JSON.parse(savedErrorState)); //Remnant, not tested, usable
+            setFormState(JSON.parse(localFormState));
+            setEventState(JSON.parse(localEventState));
+            setErrorState(JSON.parse(localErrorState)); //Remnant, not tested, usable
         }
     }, [])
     
-    const renderCreationView = () => {
-        switch (formCreationView) {
-            case 1:
-                return <> 
-                    <header className="form-header">Lisää tapahtuma (vaihe 1/2)</header>
-                    <EventCreationFields 
-                        state={initEventState}
-                        setState={setEventState}
-                        errorState={errorState}
-                        setErrorState={setErrorState}
-                        editToggle={true}
-                        disableToggle={false}
-                    />
-                </>
-            case 2:
-                return <FormLayoutCreation
-                    state={initFormState}
-                    setState={setFormState}
-                    errorState={errorState}
-                    setErrorState={setErrorState}
-                />;
-            case 3:
-                return <ConfirmCreation formlink={formLink}></ConfirmCreation>
-            default:
-                return null
-        }
-    }
-
-    const renderButtonView = () => {
-        return(
-            <ButtonView 
-                formCreationView={formCreationView}
-                setFCView={setFCView}
-                eventState={initEventState}
-                formState={initFormState}
-                errorState={errorState}
-                setErrorState={setErrorState}
-                setSubmitSuccess={setSubmitSuccess}
-                setSubmitFailure={setSubmitFailure}
-                setFormLink={setFormLink}
-            />
-        )
-    }
-    
     return(
-        <div className="formcreation-container">
-            {submitSuccess && 
-                <InfoMessage message={"Form created, YAY"} color="green"/>
-            }
-            {submitFailure && 
-                <InfoMessage message={"Error, couldn't send request"} color="red"/>
-            }
-            {renderCreationView()}
-            <div className="form-controls-container">
-                <div className="divider"/>
-                    {renderButtonView()}
+        <>
+            <div className="mainitem">
+                {formCreationView === 1 && <header
+                    className="mainitem-otsikko">Lisää tapahtuma (vaihe 1/2)
+                </header>}
+                {formCreationView === 2 && <header
+                    className="mainitem-otsikko">Lisää tapahtumakyselyn kentät (vaihe 2/2)
+                </header>}
+                <div className="formcreation-container">
+                    {submitSuccess && <InfoMessage message={"Form created, YAY"} color="green"/>}
+                    {submitFailure && <InfoMessage message={"Error, couldn't send request"} color="red"/>}
+
+                    {formCreationView === 1 && <>
+                        <EventCreationFields
+                            state={initEventState}
+                            setState={setEventState}
+                            errorState={errorState}
+                            setErrorState={setErrorState}
+                            editToggle={true}
+                            disableToggle={false}
+                        />
+                    </>}
+                    {formCreationView === 2 && <>
+                        <FormLayoutCreation
+                            state={initFormState}
+                            setState={setFormState}
+                            errorState={errorState}
+                            setErrorState={setErrorState}
+                        />
+                    </>}
+                    {formCreationView === 3 && <ConfirmCreation formlink={formLink}/>}
+
+                    <div className="form-controls-container">
+                        <div className="divider"/>
+                        <ButtonView 
+                            formCreationView={formCreationView}
+                            setFCView={setFCView}
+                            eventState={initEventState}
+                            formState={initFormState}
+                            errorState={errorState}
+                            setErrorState={setErrorState}
+                            setSubmitSuccess={setSubmitSuccess}
+                            setSubmitFailure={setSubmitFailure}
+                            setFormLink={setFormLink}
+                        />
+                    </div>
+                </div>
             </div>
-        </div>
+        </>
     )
 }
 

@@ -4,12 +4,12 @@ import { kaikkiLomakkeet } from "src/tests&data/testData/formdata";
 import { kaikkiosallistujat } from "src/tests&data/testData/participantdata";
 import { handleCreateSignup } from "src/handlers/network-handlers/handleCreateSignup";
 import { eventAmalgam } from "src/types/amalgamations";
-import { tapahtuma } from "src/types/event-types";
+import { Tapahtuma } from "src/types/event-types";
 import { fetchAdminData } from "./fetchAdminData";
 
 type onresetTypes = (
     e: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
-    setAllEvents: React.Dispatch<React.SetStateAction<tapahtuma[]>>,
+    setAllEvents: React.Dispatch<React.SetStateAction<Tapahtuma[]>>,
     setTapahtumaListat: React.Dispatch<React.SetStateAction<eventAmalgam | null>>,
 ) => Promise<void>;
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import "src/styles/smallUI/infomessage.css";
+import "src/styles/components/smallUI/infomessage.css";
 
 interface infoMessageTypes {
     message: string;

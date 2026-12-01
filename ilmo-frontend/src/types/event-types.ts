@@ -1,41 +1,37 @@
 //Tää event-types paketti pitää joskus ladata tähän(package.json ja sieltä eventsignup_backend-types)
 
-import { ilmoittautumislomake } from "./form-types";
-export type tapahtuma = components['eventDto'];
+import { Ilmoittautumislomake } from "./form-types";
+export type Tapahtuma = components['eventDto'];
 
-//Huom, lähettäessä tapahtumia, ID kentät voivat olla nulla, backendissa eivät
+//Huom, lähettäessä tapahtumia, ID kentät voivat olla null/tyhjiä
 export interface components {
     eventDto: {
-        id: string | null;
+        id: string; //stripped by backend zod validator on creation
         name: string;
         owner: string;
-        description: string;
-        place: string;
+        //Fields left empty on the form come back as null from the backend
+        //Most optional values should most likely be just nullable
+        description?: string | null;
+        place?: string | null;
         /** Format: date-time */
         startDate: string;
-        /** Format: date-time */
         endDate: string;
-        /** Format: int32 */
-        minParticipants: number;
-        /** Format: int32 */
-        maxParticipants: number;
-        /** Format: date-time */
-        signupStarts: string;
-        /** Format: date-time */
-        signupEnds: string;
-        price: number;
+        maxParticipants: number | null;
+        signupStarts?: string | null;
+        signupEnds?: string | null;
+        price?: number | null;
         // metaData?: {
         //     [key: string]: Record<string, never>;
         // };
         createdAt: string;
         updatedAt: string;
-        forms: ilmoittautumislomake[];
-        //bannerImg?: string;
+        bannerImgURL?: string | null;
+        hideParticipantNames: boolean;
+        forms?: Ilmoittautumislomake[];
         //quotas?: components["schemas"]["quota"][];
-        /** Format: double */
     };
-    quota: {
-        group?: string;
-        quota?: string;
-    };
+    // quota: {
+    //     group?: string;
+    //     quota?: string;
+    // };
 }

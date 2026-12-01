@@ -8,7 +8,7 @@ type ClickHandlerArgs = (
 //Sanoisin et label on se onclick ja input on se checked arvon/propin omistaja
 // Eli e saadaan implisiittisesti tästä eventistä eli meil on jo label ref
 
-täytyy tän kautta kutsua onradiochange?
+//täytyy tän kautta kutsua onradiochange? UNUSED TODO
 export const handleRadioClick: ClickHandlerArgs = (e, inputRef) => {
 
   	console.log("asd", inputRef)

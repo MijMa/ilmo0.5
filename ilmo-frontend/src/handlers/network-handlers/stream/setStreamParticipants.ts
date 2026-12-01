@@ -8,6 +8,9 @@ type FetchEventDataArgs = (
 ) => any;
 
 // TODO fix, not receiving anything
+
+//Masiinamielen teknisyyksiä: underlying transport is TCP connection, 
+// but the stream itself is HTTP chunked response streaming 
 const establishpantCountStream: FetchEventDataArgs = (id, setParticipantCount) => {
     const eventSource = new EventSource(backendURI + "/participantcountstream/" + id );
 
@@ -19,7 +22,8 @@ const establishpantCountStream: FetchEventDataArgs = (id, setParticipantCount) =
             }
         })
     };
-    eventSource.onerror = () => {
+    eventSource.onerror = (error) => {
+        console.log("something went wrong with participant count stream:", error);
         eventSource.close();
     };
 

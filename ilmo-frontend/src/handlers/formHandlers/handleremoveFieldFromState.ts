@@ -1,10 +1,10 @@
-import { ilmoittautumislomake } from "src/types/form-types";
+import { Ilmoittautumislomake } from "src/types/form-types";
 import { reorderFields } from "../../utils/reorderFields";
 import { useToggleAddSubfieldsStore } from "../../utils/stores/ToggleAddSubfields";
 
 type RemoveSubfieldFromStateTypes = (
-    state: ilmoittautumislomake,
-    setState: React.Dispatch<React.SetStateAction<ilmoittautumislomake>>,
+    state: Ilmoittautumislomake,
+    setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     statePath: string,
 ) => void;
 
@@ -28,7 +28,7 @@ export const handleRemoveFieldFromState: RemoveSubfieldFromStateTypes = (
     //Take field index from path array, remove the field at that index
     tempobj.splice(pathArr.slice(-1), 1);
     reorderFields(deepcopy.fields);
-    useToggleAddSubfieldsStore.getState().enabled && useToggleAddSubfieldsStore.getState().toggle
+    useToggleAddSubfieldsStore.getState().enabled && useToggleAddSubfieldsStore.getState().toggle();
 
     setState(deepcopy);
 }
