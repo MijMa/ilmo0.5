@@ -7,28 +7,31 @@ export const FormBase = z.object({
   fields: z.array(
     z.object({
       order: z.number(),
-      label: z.array(z.string()),
+      label: z.union([z.string(), z.array(z.string())]),
       type: z.string(),
+      groupNumber: z.number().nullable(),
+      groupedTo: z.array(z.string()),
       validators: z.array(z.string()),
       subFields: z.array(
         z.object({
           order: z.number(),
-          label: z.array(z.string()),
+          label: z.union([z.string(), z.array(z.string())]),
           type: z.string(),
+          groupNumber: z.number().nullable(),
+          groupedTo: z.array(z.string()),
+          opens: z.boolean(),
           validators: z.array(z.string()),
         })
       )
     })
   ),
   participants: z.array(z.lazy(() => ParticipantBase)),
-}).strict();
+}).strip();
 export type FormBaseTypes = z.infer<typeof FormBase>;
 
 
 export const FormCreate = FormBase.pick({
-  //eventId: true,
   fields: true,
-  eventId: true,
 });
 export type FormCreateTypes = z.infer<typeof FormCreate>;
 
@@ -37,5 +40,3 @@ export const FormUpdate = FormBase.omit({
   eventId: true,
 }).strip();
 export type FormUpdateTypes = z.infer<typeof FormUpdate>;
-
-export const FormResponse = FormBase.extend({ id: z.string().uuid(), createdAt: z.date() });

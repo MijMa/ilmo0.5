@@ -2,14 +2,18 @@
 import Session from "supertokens-node/recipe/session";
 import UserMetadata from "supertokens-node/recipe/usermetadata";
 import EmailPassword from "supertokens-node/recipe/emailpassword";
+import UserRoles from "supertokens-node/recipe/userroles";
 
 export const recipes = [
-  Session.init(),
+  Session.init({
+    cookieSecure: process.env.NODE_ENV === "production"
+  }),
   UserMetadata.init(),
+  UserRoles.init(),
   EmailPassword.init({
     signUpFeature: {
       formFields: [
-        // {
+        // { //part of my previous username logic 
         //   id: "emailAddress", // still called "email" internally
         //   validate: async (value) => {
         //     if (typeof value !== "string") {
@@ -49,37 +53,38 @@ export const recipes = [
       ]
     },
 
-  //This override makes it so signing up(adding a user) in actual application logic
-  // does not make the user automatically sign in, enabling the admin to create many users
-  // during one session without being disrupted
-  override: {
-    functions: (originalImplementation) => {
-      return {
-        ...originalImplementation,
-        signUp: async (input) => {
-          // Call the original signUp logic
-          const response = await originalImplementation.signUp(input);
+    //This override makes it so signing up(adding a user) in actual application logic
+    // does not make the user automatically sign in, enabling the admin to create many users
+    // during one session without being disrupted
+    override: {
+      functions: (originalImplementation) => {
+        return {
+          ...originalImplementation,
+          signUp: async (input) => {
+            // Call the original signUp logic
+            const response = await originalImplementation.signUp(input);
 
-          if (response.status === "OK") {
-            // Return only the user, no session, user cannot login right after signup
-            return {
-              status: "OK",
-              user: response.user,
-              recipeUserId: response.recipeUserId,
-              // session: response.session  // keep it
-            };
-          }
-          return response;
-        },
-      };
+            if (response.status === "OK") {
+              // Return only the user, no session, user cannot login right after signup
+              return {
+                status: "OK",
+                user: response.user,
+                recipeUserId: response.recipeUserId,
+                // session: response.session  // keep it
+              };
+            }
+            return response;
+          },
+        };
+      },
+      apis: (originalImplementation) => {
+        return {
+          ...originalImplementation,
+          //makes it so that not any user who reaches backend can create users, (now this method does not exist)
+          signUpPOST: undefined,
+        }
+      },
     },
-    apis: (originalImplementation) => {
-      return {
-        ...originalImplementation,
-        signUpPOST: undefined,
-      }
-    },
-  },
 
     // override: {
     //   functions: (original) => ({

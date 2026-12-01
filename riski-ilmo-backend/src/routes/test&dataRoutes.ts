@@ -1,7 +1,5 @@
 import { FastifyInstance } from "fastify";
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { prisma } from "../lib/initprisma.js"
 
 export const metaRoutes = async (fastify: FastifyInstance) => {
     fastify.post("/wipe-db", async (request, reply) => {
@@ -18,4 +16,7 @@ export const metaRoutes = async (fastify: FastifyInstance) => {
             return reply.status(500).send({ error: "Failed to wipe database" });
         }
   });
+
+  //This is for compose services' healthcheck
+  fastify.get('/health', async () => 'OK');
 }

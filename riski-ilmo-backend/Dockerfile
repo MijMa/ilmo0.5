@@ -1,5 +1,55 @@
-
 #NOTES
+
+#Using 22-slim for both so that prisma generate can run and be used (Slim (glibc) ≠ Alpine (musl))
+FROM node:22-slim AS base
+ENV PNPM_HOME="/pnpm"
+#Prepending /pnpm to the existing PATH, weird linuxstuff
+ENV PATH="$PNPM_HOME:$PATH"
+# Enable Corepack (comes with Node)
+RUN corepack enable
+COPY . /app
+WORKDIR /app
+
+# ---------- BUILDER STAGE ----------
+# 2 stage enables smaller runtime image(smaller node_modules) and less runtime package dependencies
+# Note, database table creation aka running migrations is not part of this container but docker-compose/user
+# Supertokens database table creation is handled by postgres startup command/compose file
+
+FROM base AS prod-deps
+#Install production dependencies, we use this for node_modules during runtime
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --prod --frozen-lockfile
+
+FROM base AS build
+#Install all dependencies, we use this for creating /dist and src/generated prisma code
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
+
+# Experimental/cursed code to trick prisma into letting us past builder stage, later inject real url env
+ARG DATABASE_URL="postgresql://placeholder:placeholder@localhost:5432/placeholder"
+ENV DATABASE_URL=$DATABASE_URL
+
+# Generate Prisma client
+RUN npx prisma generate
+# Build TypeScript → dist/
+RUN pnpm run build
+
+#-----RUNNER-----
+FROM base
+
+# Note: no lockfiles
+
+COPY --from=prod-deps /app/node_modules /app/node_modules
+COPY --from=build /app/dist /app/dist
+
+# Expose port
+EXPOSE 3000
+
+# Start server (node dist/server.js)
+CMD ["pnpm", "start"]
+
+
+
+
+#OLD NON MULTI STAGE DOCKERFILE (TODO DELETE):
 
 #One can bind source code as the volume if developing on the container:
     #Makes code changes affect the container too
@@ -28,45 +78,3 @@
 # EXPOSE 3000
 
 # CMD ["pnpm", "start"]
-
-
-#Using 22-slim for both so that prisma generate can run and be used (Slim (glibc) ≠ Alpine (musl))
-FROM node:22-slim AS base
-ENV PNPM_HOME="/pnpm"
-#Prepending /pnpm to the existing PATH, weird linuxstuff
-ENV PATH="$PNPM_HOME:$PATH"
-# Enable Corepack (comes with Node)
-RUN corepack enable
-COPY . /app
-WORKDIR /app
-
-# ---------- BUILDER STAGE ----------
-FROM base AS AS prod-deps
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --prod --frozen-lockfile
-RUN npx prisma generate
-
-FROM base AS build
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
-# Generate Prisma client
-RUN npx prisma generate
-# Build TypeScript → dist/
-RUN pnpm run build
-
-#-----RUNNER-----
-FROM base
-
-COPY --from=prod-deps /app/node_modules /app/node_modules
-COPY --from=build /app/dist /app/dist
-
-# Copy only production dependencies
-COPY package.json pnpm-lock.yaml entrypoint.sh prisma ./
-RUN pnpm install --prod --ignore-scripts=false
-# COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
-# COPY --from=builder /app/node_modules/@prisma ./node_modules/@prisma
-
-
-# Expose port
-EXPOSE 3000
-
-# Start server (node dist/server.js)
-CMD ["pnpm", "start"]
