@@ -1,10 +1,17 @@
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+
+  // Optional
+  engineType             = "client"
+  runtime                = "nodejs"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "js"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model User {
@@ -21,7 +28,6 @@ model Event {
   owner           String
   description     String?
   place           String?
-  minParticipants Int?
   maxParticipants Int?
   price           Decimal?  @db.Decimal(10, 2)
   createdAt       DateTime  @default(now())
@@ -31,6 +37,8 @@ model Event {
   endDate         DateTime
   signupStarts    DateTime?
   signupEnds      DateTime?
+  bannerImgURL    String?
+  hideParticipantNames  Boolean @default(false)
   forms           Form[]
 
   @@map("events")
@@ -40,7 +48,7 @@ model Form {
   id           String        @id @default(uuid())
   fields       Json
   eventId      String
-  event        Event         @relation(fields: [eventId], references: [id])
+  event        Event         @relation(fields: [eventId], references: [id], onDelete: Cascade)
   participants Participant[]
 
   @@map("forms")
@@ -52,7 +60,8 @@ model Participant {
   answers   Json
   formId    String
   userEmail String
-  form      Form   @relation(fields: [formId], references: [id])
+  hasAttended Boolean
+  form      Form   @relation(fields: [formId], references: [id], onDelete: Cascade)
 
   @@map("participants")
 }

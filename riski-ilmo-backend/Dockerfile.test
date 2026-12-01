@@ -1,0 +1,17 @@
+# Runs the Vitest integration tests against an already running backend (TEST_API_URL).
+# The tests only talk HTTP, so no Prisma generate or build step is needed.
+FROM node:22-slim
+
+WORKDIR /app
+
+RUN corepack enable
+
+# Installs only devdeps
+# Copied first so the layer is cached between builds when only test code changes.
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --dev --frozen-lockfile
+
+COPY . .
+
+# Run once, no watch mode; exit code = test result
+CMD ["pnpm", "test:run"]

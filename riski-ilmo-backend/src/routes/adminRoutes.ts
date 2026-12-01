@@ -1,10 +1,13 @@
 import { verifySession } from "supertokens-node/recipe/session/framework/fastify";
 import { deleteUser, getUsersNewestFirst, getUsersOldestFirst } from "supertokens-node";
 import supertokens from "supertokens-node";
+import UserRoles from "supertokens-node/recipe/userroles";
 
 import { FastifyInstance } from "fastify";
 import { SessionRequest } from "supertokens-node/framework/fastify";
 import EmailPassword from "supertokens-node/recipe/emailpassword";
+import { transporter } from "../email/transporters.js";
+import { mails } from "../email/mails.js";
 
 
 type signupRequestBody = {tenantId: string, email: string, password: string}
@@ -15,7 +18,15 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
     //The purpose of this endpoint is to enable user creation without immediately signing in
     // the user that has been created.
     //Note that there's also an override written into supertokens recipe api.signupPOST
-    fastify.post("/admin/signup", { preHandler: verifySession() }, async (request, response) => {
+    fastify.post("/admin/signup", {
+        preHandler: verifySession({ //only the user with role of "admin" can create new users
+            overrideGlobalClaimValidators: async (globalValidators) => [
+                ...globalValidators,
+                UserRoles.UserRoleClaim.validators.includes("admin"),
+            ],
+        })
+    }, 
+    async (request, response) => {
         const session = (request as SessionRequest).session;
         if (!session) {
             response.status(404).send({ error: "session not found" });
@@ -26,6 +37,7 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
         try {
             const response = await EmailPassword.signUp(signupBody.tenantId, signupBody.email, signupBody.password);
             if (response.status === "OK") {
+                await transporter.sendMail(mails.accountAddedFor(signupBody.email));
                 return {
                     status: "OK",
                     user: response.user,
@@ -53,14 +65,14 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
         const userId = session.getUserId();
         const user = await supertokens.getUser(userId);
         if (!user) {
-            reply.status(404).send({ error: "User not found" });
+            reply.status(404).send({ error: "Admin user not found" });
             return;
         }
         reply.send({ email: user.emails[0] });
     });
 
     //Get all users, or at least the parts of the data we wish to show
-    fastify.get("/admins", async (req, res) => {
+    fastify.get("/admins", { preHandler: verifySession() }, async (req, res) => {
         try {
             const usersResponse = await getUsersOldestFirst({
                 limit: 200,
@@ -76,7 +88,7 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
         }
     });
     //Delete a admin
-    fastify.delete("/delete-admin/:id", async (request, reply) => {
+    fastify.delete("/delete-admin/:id", { preHandler: verifySession() }, async (request, reply) => {
         const { id } = request.params as { id: string };
         const user = await supertokens.getUser(id);
 
@@ -88,10 +100,11 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
 
         try {
             const usersResponse = await deleteUser(id);
+            await transporter.sendMail(mails.accountDeletedFor(email));
             return(usersResponse);
         } catch (err) {
             console.error(err);
-            return reply.status(500).send({error: "Failed to remove user"});
+            return reply.status(500).send({error: "Failed to remove admin user"});
         }
     });
 
