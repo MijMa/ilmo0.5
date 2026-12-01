@@ -111,7 +111,7 @@ export const GenerateParticipantCheckbox: React.FC<GenerateParticipantCheckboxPr
                         disabled={disabled || groupFilled}
                     />
                     <span className="form-label">
-                        {formFieldObj.label[0] + ((formFieldObj.validators?.length !== 0) ? "*" : "")}
+                        {formFieldObj.label + ((formFieldObj.validators?.length !== 0) ? "*" : "")}
                     </span>
                 </label>
             </div>

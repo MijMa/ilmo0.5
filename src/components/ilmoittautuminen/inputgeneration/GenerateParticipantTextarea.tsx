@@ -81,7 +81,7 @@ export const GeneratePTextArea: React.FC<generatePTextAreaProps> = ({
 
     return (
         <div className={"form-input-container" + containerClasses} key={formFieldObj.order}>
-            <label className="form-label">{formFieldObj.label[0] + ((formFieldObj.validators?.length !== 0) ? "*" : "")}</label>
+            <label className="form-label">{formFieldObj.label + ((formFieldObj.validators?.length !== 0) ? "*" : "")}</label>
                 <textarea 
                     name={formFieldObj.order.toString()}
                     className={"form-textarea" + classes}

@@ -469,7 +469,7 @@ export const menneetTapahtumatForms:Ilmoittautumislomake[] = [
             },
             {
                 order: 1,
-                label: ["Sahkopostiosoite"],
+                label: "Sahkopostiosoite",
                 type: "email",
                 groupNumber: null,
                 groupedTo: [],
