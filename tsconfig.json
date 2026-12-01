@@ -1,12 +1,13 @@
 {
   "compilerOptions": {
+    /* Not using aliases, since aliases mess with /dist paths (when there's no bundler like vite) */
     "module": "nodenext",
     "moduleResolution": "nodenext",
-    "target": "ES2020",
+    "strict": true, //Node ESM is STRICT by default but this is here for clarity
+    "target": "ES2022",
     "noEmit": false,
     "rootDir": "src",
     "outDir": "dist",
-    "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
   },
