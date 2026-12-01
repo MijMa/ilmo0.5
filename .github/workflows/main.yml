@@ -1,5 +1,5 @@
 name: main-cd-flow
-run-name: ${{ github.actor }} is updating frontend code
+run-name: ${{ github.actor }} is updating production code
 
 on:
   push:
