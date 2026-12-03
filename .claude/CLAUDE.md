@@ -1,19 +1,17 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-Environment and dependency rules (pnpm only, no Dockerfile/Compose changes without asking, etc.) live in `.claude/CLAUDE.md`.
+Ask before changing any Dockerfile or `docker-compose.yml`.
 
 ## What this repo is
 
-The deployment repository for an event sign-up tool ("ilmo") built for the student union Asteriski ry. It joins two projects that are pulled in as **git subtrees**:
+A monorepo for an event sign-up tool ("ilmo") built for the student union Asteriski ry:
 
-- `ilmo-frontend/`: React 18 + Vite + TypeScript SPA (upstream: `mijma/ilmo-frontend`)
-- `riski-ilmo-backend/`: Fastify 5 + Prisma 7 (Postgres) + SuperTokens API (upstream: `mijma/riski-ilmo-backend`)
+- `ilmo-frontend/`: React 18 + Vite + TypeScript SPA
+- `riski-ilmo-backend/`: Fastify 5 + Prisma 7 (Postgres) + SuperTokens API
 
-The root holds only deployment glue: `docker-compose.yml`, `nginx.conf` (nginx runs on the host, not in compose), the `.env.*` files, and the CI/CD workflow.
+The root holds the deployment files. nginx runs on the host, not in compose.
 
-**The root README says the subtrees are meant to be read-only here and that development belongs in the upstream repositories.** Changes under either subtree folder have to be pushed upstream and then pulled back in with `git subtree pull --prefix=<dir> ... master --squash`. Check with the user before committing subtree changes in this repo.
+
 
 The domain language is Finnish. Use this glossary for file, route and type names: *ilmoittautuminen* = sign-up/registration, *tapahtuma* = event, *lomake* = form, *osallistuja* = participant, *kirjautuminen/kirjaudu* = login, *koti* = home, *käyttäjienhallinta* = user management.
 
@@ -48,7 +46,7 @@ The backend tests are **HTTP integration tests against an already running backen
 - Routing (`src/routes.tsx`): `/ilmoittautuminen/:formId` is the public sign-up page. Everything under `/admin` is wrapped by `AdminEntry` (SuperTokensWrapper). `/admin/kirjaudu` is the login page, and the rest sits behind `RequireSession`. Admin pages are lazy-loaded.
 
 ### CI/CD (`.github/workflows/main.yml`)
-A push to `master` writes the `.env.*` files from GitHub secrets and runs `docker compose --profile test`, which fails if either test container exits non-zero. On success it SSHes to the server, `git subtree pull`s both projects, rebuilds the frontend `dist` and the backend container, and prunes images. Prisma migrations run in the backend container's `entrypoint.sh` on every start. The subtrees' own github workflows are disabled.
+A push to `master` writes the `.env.*` files from GitHub secrets and runs `docker compose --profile test`, which fails if either test container exits non-zero. On success it SSHes to the server, pulls via git fetch, rebuilds the frontend `dist` and the backend container, and prunes images. Prisma migrations run in the backend container's `entrypoint.sh` on every start.
 
 ## Process Lifecycle and Cleanup
 

@@ -72,6 +72,10 @@ jobs:
   deploy:
     runs-on: ubuntu-22.04
     needs: test
+    # Queue deploys so an older run can't finish after a newer one and roll it back
+    concurrency:
+      group: production
+      cancel-in-progress: false
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -88,12 +92,12 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.ILMOPROD_ACTIONS_DEPLOY_PRIV }}
 
-      - name: Go to server and Pull via SSH
+      - name: Go to server and Pull via SSH # resetting to the tested commit
         run: |
           ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST_ASTERISKI_MEMBERS }} '
             cd ${{ secrets.PROJECTPATH }} &&
-            git subtree pull --prefix=ilmo-frontend git@ilmofront:mijma/ilmo-frontend.git master --squash && 
-            git subtree pull --prefix=riski-ilmo-backend git@ilmoback:mijma/riski-ilmo-backend.git master --squash
+            git fetch origin master &&
+            git reset --hard ${{ github.sha }}
           '        
 
       - name: Run the build container
