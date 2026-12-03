@@ -20,19 +20,7 @@ You can skip straight to the docker compose up command below if working locally
 
 On the server:
 Check that .env files are in order in terms of build(production) and addresses
-Configure git so that the project can be pulled (git keys)
-
-To intialize subtrees, run the following commands:
-
-git subtree add --prefix=ilmo-frontend https://github.com/mijma/ilmo-frontend.git master --squash
-git subtree pull --prefix=ilmo-frontend https://github.com/mijma/ilmo-frontend.git master --squash
-And on the server:
-git subtree pull --prefix=ilmo-frontend git@ilmofront:mijma/ilmo-frontend.git master --squash
-
-git subtree add --prefix=riski-ilmo-backend https://github.com/mijma/riski-ilmo-backend.git master --squash
-git subtree pull --prefix=riski-ilmo-backend https://github.com/mijma/riski-ilmo-backend.git master --squash
-And on the server:
-git subtree pull --prefix=riski-ilmo-backend git@ilmoback:mijma/riski-ilmo-backend.git master --squash
+Configure git so that the project can be pulled (git key/config file alias, origin etc)
 
 Make sure .env variables have server's domain URLS, uncomment SUPERTOKENS_CORE_URI in .env.backend
 
