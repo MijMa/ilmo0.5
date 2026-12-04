@@ -8,6 +8,7 @@ import { SessionRequest } from "supertokens-node/framework/fastify";
 import EmailPassword from "supertokens-node/recipe/emailpassword";
 import { transporter } from "../email/transporters.js";
 import { mails } from "../email/mails.js";
+import { ROLES } from "../auth/roles.js";
 
 
 type signupRequestBody = {tenantId: string, email: string, password: string}
@@ -19,10 +20,10 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
     // the user that has been created.
     //Note that there's also an override written into supertokens recipe api.signupPOST
     fastify.post("/admin/signup", {
-        preHandler: verifySession({ //only the user with role of "admin" can create new users
+        preHandler: verifySession({ //only the superadmin can create new users
             overrideGlobalClaimValidators: async (globalValidators) => [
                 ...globalValidators,
-                UserRoles.UserRoleClaim.validators.includes("admin"),
+                UserRoles.UserRoleClaim.validators.includes(ROLES.superadmin),
             ],
         })
     }, 
@@ -37,6 +38,7 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
         try {
             const response = await EmailPassword.signUp(signupBody.tenantId, signupBody.email, signupBody.password);
             if (response.status === "OK") {
+                await UserRoles.addRoleToUser(signupBody.tenantId, response.user.id, ROLES.admin);
                 await transporter.sendMail(mails.accountAddedFor(signupBody.email));
                 return {
                     status: "OK",
@@ -71,16 +73,16 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
         reply.send({ email: user.emails[0] });
     });
 
-    //Get all users, or at least the parts of the data we wish to show
+    //Get the users with the ilmo-admin role, or at least the parts of the data we wish to show
     fastify.get("/admins", { preHandler: verifySession() }, async (req, res) => {
         try {
-            const usersResponse = await getUsersOldestFirst({
-                limit: 200,
-                tenantId: "public"
-            });
-            const destructuredUsers = usersResponse.users.map(({id, tenantIds, emails}) => {
+            const roleResponse = await UserRoles.getUsersThatHaveRole("public", ROLES.admin);
+            if (roleResponse.status !== "OK") return [];
+            const usersResponse = await getUsersOldestFirst({ limit: 200, tenantId: "public" });
+            const admins = usersResponse.users.filter((user) => roleResponse.users.includes(user.id));
+            const destructuredUsers = admins.map(({id, tenantIds, emails}) => {
                 return {id, tenantIds, emails}
-            })
+            });
             return(destructuredUsers);
         } catch (err) {
             console.error(err);
@@ -94,7 +96,8 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
 
         if (!user) throw new Error("User not found"); // Check email
         const email = user.emails?.[0];
-        if (email === "admin@admin.fi") {
+        const { roles } = await UserRoles.getRolesForUser("public", id);
+        if (roles.includes(ROLES.superadmin)) {
             throw new Error("This user cannot be deleted");
         }
 
