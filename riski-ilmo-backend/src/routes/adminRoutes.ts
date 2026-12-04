@@ -38,7 +38,7 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
         try {
             const response = await EmailPassword.signUp(signupBody.tenantId, signupBody.email, signupBody.password);
             if (response.status === "OK") {
-                await UserRoles.addRoleToUser(signupBody.tenantId, response.user.id, ROLES.admin);
+                await UserRoles.addRoleToUser("public", response.user.id, ROLES.admin);
                 await transporter.sendMail(mails.accountAddedFor(signupBody.email));
                 return {
                     status: "OK",
