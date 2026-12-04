@@ -21,5 +21,6 @@ export async function ensureAdminUserExists() {
   const result = await EmailPassword.signUp("public", email, password);
   if (result.status !== "OK") throw new Error(result.status);
   await UserRoles.addRoleToUser("public", result.user.id, ROLES.superadmin);
+  await UserRoles.addRoleToUser("public", result.user.id, ROLES.admin); // so it shows in the list
   console.log("Admin user creation says:", result);
 }
