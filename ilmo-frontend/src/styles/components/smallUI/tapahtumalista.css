@@ -32,6 +32,10 @@
     width: 100%;
     grid-area: bottomborder;
 }
+.tapahtuma-link { /* Keeps link rows looking like the overlay rows */
+    color: inherit;
+    text-decoration: none;
+}
 .tapahtuma:hover {
     background-color: #fccb16;
 }

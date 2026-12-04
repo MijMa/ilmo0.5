@@ -1,12 +1,14 @@
+import { Link } from "react-router-dom";
 import { Tapahtuma } from "src/types/event-types";
 import "src/styles/components/smallUI/tapahtumalista.css";
 
 interface tapahtumalistaprops {
     headerText?: string;
     tapahtumat: Tapahtuma[] | null;
-    setOverlay: React.Dispatch<React.SetStateAction<boolean>>;
-    setClickedEvent: React.Dispatch<React.SetStateAction<string | undefined>>,
-    setClickedEvents: React.Dispatch<React.SetStateAction<Tapahtuma[]>>;
+    linkToForm?: boolean; //Rows link to the event's sign-up form instead of opening overlay
+    setOverlay?: React.Dispatch<React.SetStateAction<boolean>>;
+    setClickedEvent?: React.Dispatch<React.SetStateAction<string | undefined>>,
+    setClickedEvents?: React.Dispatch<React.SetStateAction<Tapahtuma[]>>;
 }
 
 //Ottaa vastaan kuhunkin tapahtumalistaukseen liittyvät tapahtumat, formit, osallistujat
@@ -15,6 +17,7 @@ interface tapahtumalistaprops {
 export const TapahtumaLista: React.FC<tapahtumalistaprops> = ({
     headerText,
     tapahtumat,
+    linkToForm = false,
     setOverlay,
     setClickedEvent,
     setClickedEvents,
@@ -22,6 +25,7 @@ export const TapahtumaLista: React.FC<tapahtumalistaprops> = ({
 
     //kun tapahtumaa klikataan, lisätään tapahtuma overalyn käyttämään clickedevents listaan
     const activateOverlay = (tapahtuma: Tapahtuma) => {
+        if (!setOverlay || !setClickedEvent || !setClickedEvents) return; //No overlay wired
         // setCurrentEvent(tapahtuma);
         setClickedEvents(events => {
             if (events.some(event => {return(event.id === tapahtuma.id)})) {
@@ -52,19 +56,38 @@ export const TapahtumaLista: React.FC<tapahtumalistaprops> = ({
         //My idea of formatting time, not universal, can be customized if seen improper
         const formattedTime = datePart + " - " + timePart.replace(" klo ", " : ").replace(".", ":");
 
-        return(
-            <div className="tapahtuma" key={index} onClick={() => activateOverlay(tapahtuma)}>
+        const rowContent = (
+            <>
                 <div className="tapahtumanimi">
                     {tapahtuma.name}
                 </div>
                 <div className="tapahtumaosallistujat">
                     {
-                        tapahtuma.forms[0].participants?.length}/{tapahtuma.maxParticipants 
+                        tapahtuma.forms[0].participants?.length}/{tapahtuma.maxParticipants
                     }
                 </div>
                 <div className="tapahtumaaika">
                     {formattedTime}
                 </div>
+            </>
+        );
+
+        //Public variant: the whole row is a link to the event's first sign-up form
+        if (linkToForm && tapahtuma.forms[0]) {
+            return(
+                <Link
+                    className="tapahtuma tapahtuma-link"
+                    key={index}
+                    to={`/ilmoittautuminen/${tapahtuma.forms[0].id}`}
+                >
+                    {rowContent}
+                </Link>
+            )
+        }
+
+        return(
+            <div className="tapahtuma" key={index} onClick={() => activateOverlay(tapahtuma)}>
+                {rowContent}
             </div>
         )
     })

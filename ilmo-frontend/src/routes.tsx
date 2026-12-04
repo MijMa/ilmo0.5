@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { createBrowserRouter, RouteObject } from "react-router-dom";
 import Ilmoittautuminen from './pages/Ilmoittautuminen.tsx';
 import NotFound from './pages/404.tsx';
+import PublicSignups from './pages/PublicSignups.tsx';
 import { AdminEntry } from './AdminEntry.tsx';
 import { RequireSession } from './auth/RequireSession.tsx';
 const Kirjautuminen = lazy(() => import('./pages/Kirjautuminen.tsx'));
@@ -37,7 +38,7 @@ const adminRoutes: RouteObject[] = [
 const openRoutes: RouteObject[] = [
     { path: "admin", element: <AdminEntry/>, children: adminRoutes }, //Adminentry is the SuperTokensWrapper wrapped outlet
     { path: "ilmoittautuminen/:formId", element: <Ilmoittautuminen/> },
-    { index: true, element: <NotFound/> },
+    { index: true, element: <PublicSignups/> },
     { path: "*", element: <NotFound/> },
 ];
 
