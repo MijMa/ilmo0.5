@@ -16,6 +16,7 @@ const event: Tapahtuma = {
     createdAt: "",
     updatedAt: "",
     hideParticipantNames: false,
+    reserveEnabled: false,
     forms: [],
 }
 
