@@ -10,6 +10,7 @@ export interface components {
         userEmail: string;
         name: string;
         hasAttended: boolean;
+        createdAt?: string;
         answers: {
             order: number;
             value: string;

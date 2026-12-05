@@ -32,6 +32,7 @@ export const EventBase = z.object({
   ),
   bannerImgURL: emptyStringToStringNull().optional(),
   hideParticipantNames: z.boolean(),
+  reserveEnabled: z.boolean().optional(),
   // metaData: z.record(z.string(), z.any()),
   createdAt: z.coerce.date(),
   updatedAt: z.coerce.date(),
@@ -55,6 +56,7 @@ export const EventCreate = EventBase.pick({
   price: true,
   bannerImgURL: true,
   hideParticipantNames: true,
+  reserveEnabled: true,
   // metaData: true,
 });
 export type EventCreateTypes = z.infer<typeof EventCreate>;
@@ -83,6 +85,7 @@ export const EventPublic = z.object({
   price: z.number().nonnegative().nullable(),
   bannerImgURL: z.string().nullable(),
   hideParticipantNames: boolean(),
+  reserveEnabled: z.boolean(),
   // createdAt: z.coerce.date(),
   // updatedAt: z.coerce.date(),
   // forms: z.array(z.lazy(() => FormBase)),

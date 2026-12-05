@@ -27,6 +27,7 @@ export interface components {
         updatedAt: string;
         bannerImgURL?: string | null;
         hideParticipantNames: boolean;
+        reserveEnabled: boolean;
         forms?: Ilmoittautumislomake[];
         //quotas?: components["schemas"]["quota"][];
     };
