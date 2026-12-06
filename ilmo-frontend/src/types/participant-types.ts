@@ -11,6 +11,7 @@ export interface components {
         name: string;
         hasAttended: boolean;
         createdAt?: string;
+        order?: number; //sign-up order, set by the backend
         answers: {
             order: number;
             value: string;

@@ -5,6 +5,7 @@ import { EventBase, EventBaseTypes, EventCreate,
    EventCreateTypes, EventUpdate, EventUpdateTypes,
    EventPublic, EventPublicTypes } from "../../validation/event.schema.js";
 import { FormBase, FormBaseTypes, FormCreate, FormCreateTypes } from "../../validation/form.schema.js";
+import { monthsFrom } from "../../util/dateFunctions.js";
 
 
 export const createEventWithForm = async (eventData: EventCreateTypes, formData: FormCreateTypes) => {
@@ -69,12 +70,6 @@ export const getEventsByUserId = async (id: string) => {
   });
   return usersEvents;
 }
-
-const monthsFrom = (base: Date, months: number) => {
-  const d = new Date(base);
-  d.setMonth(d.getMonth() + months);
-  return d;
-};
 
 export async function listEventsForUser(userId: string, now = new Date()) {
   const past = monthsFrom(now, -3);
