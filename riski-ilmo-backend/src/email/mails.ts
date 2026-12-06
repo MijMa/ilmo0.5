@@ -26,12 +26,75 @@ export const mails = {
                 senderName + " eikä siihen voi vastata",
         };
     },  
+    signedUpAsReserve(name: string, email: string, tapahtuma: Pick<Event, "name" | "startDate" | "place" | "price">, reservePosition: number) {
+        return {
+            from: senderAddress,
+            to: email,
+            subject: "Olet ilmoittautunut varasijalle tapahtumaan " + tapahtuma.name,
+            text: "Olet ilmoittautunut varasijalle tapahtumaan " + tapahtuma.name + ".\n" +
+                "Olet varasijalla " + reservePosition + ".\n" +
+                "Jos sinulle vapautuu paikka, saat siitä tiedon sähköpostilla.\n\n" +
+
+                "Ilmoittautujan tiedot:\n" +
+                "Nimi: " + name + "\n" +
+                "Sähköposti: " + email + "\n\n" +
+
+                "Tapahtuman tiedot:\n" +
+                "Aika: " + tapahtuma.startDate + "\n" +
+                "Paikka: " + tapahtuma.place + "\n" +
+                "Hinta: " + tapahtuma.price + "\n\n" +
+
+                "Tämä on automaattinen vahvistusviesti lähettäjältä " +
+                senderName + " eikä siihen voi vastata",
+        };
+    },
     signUpCancelled(name: string, email: string, tapahtuma: Pick<Event, "name" | "startDate" | "place">) {
         return {
             from: senderAddress,
             to: email,
             subject: "Ilmoittautumisesi on peruttu tapahtumaan " + tapahtuma.name,
             text: "Ilmoittautumisesi tapahtumaan " + tapahtuma.name + " on peruttu.\n\n" +
+
+                "Ilmoittautujan tiedot:\n" +
+                "Nimi: " + name + "\n" +
+                "Sähköposti: " + email + "\n\n" +
+
+                "Tapahtuman tiedot:\n" +
+                "Aika: " + tapahtuma.startDate + "\n" +
+                "Paikka: " + tapahtuma.place + "\n\n" +
+
+                "Tämä on automaattinen viesti lähettäjältä " +
+                senderName + " eikä siihen voi vastata",
+        };
+    },
+    movedFromReserve(name: string, email: string, tapahtuma: Pick<Event, "name" | "startDate" | "place" | "price">) {
+        return {
+            from: senderAddress,
+            to: email,
+            subject: "Olet saanut paikan tapahtumaan " + tapahtuma.name,
+            text: "Tapahtumaan " + tapahtuma.name + " on vapautunut paikka, " +
+                "Sinut on siirretty varasijalta osallistujaksi.\n\n" +
+
+                "Ilmoittautujan tiedot:\n" +
+                "Nimi: " + name + "\n" +
+                "Sähköposti: " + email + "\n\n" +
+
+                "Tapahtuman tiedot:\n" +
+                "Aika: " + tapahtuma.startDate + "\n" +
+                "Paikka: " + tapahtuma.place + "\n" +
+                "Hinta: " + tapahtuma.price + "\n\n" +
+
+                "Tämä on automaattinen viesti lähettäjältä " +
+                senderName + " eikä siihen voi vastata",
+        };
+    },
+    movedToReserve(name: string, email: string, tapahtuma: Pick<Event, "name" | "startDate" | "place">) {
+        return {
+            from: senderAddress,
+            to: email,
+            subject: "Ilmoittautumisesi on muutettu varasijaksi: " + tapahtuma.name,
+            text: "Tapahtuman " + tapahtuma.name + " osallistujamäärä on muuttunut, " +
+                "ilmoittautumisesi on muutettu varasijaksi.\n\n" +
 
                 "Ilmoittautujan tiedot:\n" +
                 "Nimi: " + name + "\n" +

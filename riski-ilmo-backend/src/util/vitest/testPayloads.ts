@@ -1,6 +1,7 @@
 //Payloads mirroring what the frontend sends, based on
 // ilmo-frontend/src/tests&data/initial*State.ts and the network handlers.
 //Emails use example.com so possible confirmation mails go nowhere.
+import { addToCurrentDate } from "./testDateFunctions.js";
 
 //Tapahtuma, as sent by handleCreateEnF / handleEditEvent
 export const eventPayload = () => ({
@@ -9,11 +10,12 @@ export const eventPayload = () => ({
   owner: "",
   description: "Automaattitestin luoma tapahtuma",
   place: "Paikannimi",
-  startDate: "2026-06-06T16:16:00.000Z",
-  endDate: "2027-07-07T17:17:00.000Z",
+  //Relative dates keep the sign-up window open whenever the tests run
+  startDate: addToCurrentDate(0, 0, 31),
+  endDate: addToCurrentDate(0, 0, 31, 4),
   maxParticipants: 7,
-  signupStarts: "2026-05-05T15:15:00.000Z",
-  signupEnds: "2027-04-04T14:14:00.000Z",
+  signupStarts: addToCurrentDate(0, 0, -1),
+  signupEnds: addToCurrentDate(0, 0, 30),
   price: 4.2,
   createdAt: "",
   updatedAt: "",
