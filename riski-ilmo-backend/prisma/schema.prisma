@@ -62,9 +62,9 @@ model Participant {
   formId    String
   userEmail String
   hasAttended Boolean
-  createdAt DateTime @default(now()) // sign-up order, decides who is on reserve
+  createdAt DateTime @default(now())
+  order     Int    @default(autoincrement()) // sign-up order, numbered by the database
   form      Form   @relation(fields: [formId], references: [id], onDelete: Cascade)
 
-  @@index([formId, createdAt])
   @@map("participants")
 }
