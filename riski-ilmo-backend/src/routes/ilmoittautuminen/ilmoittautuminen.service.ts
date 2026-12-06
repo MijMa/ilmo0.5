@@ -18,7 +18,15 @@ export const signupParticipant = async (
         include: { event: true },
       });
 
-      // TODO: check if the event is still open (closesAt) here
+      // Sign-up window: a missing start or end date means no limit on that side
+      const now = new Date();
+      const { signupStarts, signupEnds } = form.event;
+      if (signupStarts && now < signupStarts) {
+        throw new AppError(400, 'Ilmoittautuminen ei ole vielä alkanut');
+      }
+      if (signupEnds && now > signupEnds) {
+        throw new AppError(400, 'Ilmoittautuminen on päättynyt');
+      }
 
       const max = form.event.maxParticipants;
       if (max != null) {
