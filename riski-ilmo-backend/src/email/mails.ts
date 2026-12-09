@@ -67,6 +67,27 @@ export const mails = {
                 senderName + " eikä siihen voi vastata",
         };
     },
+    // Sent when an admin lowers max participants and the sign-up no longer fits
+    signUpCancelledMaxLowered(name: string, email: string, tapahtuma: Pick<Event, "name" | "startDate" | "place">) {
+        return {
+            from: senderAddress,
+            to: email,
+            subject: "Ilmoittautumisesi on peruttu tapahtumaan " + tapahtuma.name,
+            text: "Tapahtuman " + tapahtuma.name + " osallistujamäärää on pienennetty, " +
+                "joten ilmoittautumisesi on peruttu.\n\n" +
+
+                "Ilmoittautujan tiedot:\n" +
+                "Nimi: " + name + "\n" +
+                "Sähköposti: " + email + "\n\n" +
+
+                "Tapahtuman tiedot:\n" +
+                "Aika: " + tapahtuma.startDate + "\n" +
+                "Paikka: " + tapahtuma.place + "\n\n" +
+
+                "Tämä on automaattinen viesti lähettäjältä " +
+                senderName + " eikä siihen voi vastata",
+        };
+    },
     movedFromReserve(name: string, email: string, tapahtuma: Pick<Event, "name" | "startDate" | "place" | "price">) {
         return {
             from: senderAddress,
