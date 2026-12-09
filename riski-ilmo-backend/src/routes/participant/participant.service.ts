@@ -8,6 +8,7 @@ import { ParticipantBase, ParticipantUpdateManyTypes} from "../../validation/par
 export const getParticipantsByFormId = async (id: string) => {
   return prisma.participant.findMany({
         where: { formId: id },
+        orderBy: { order: "asc" }, // sign-up order: quota first, then reserves
   });
 }
 
@@ -19,6 +20,7 @@ export const getParticipantNamesByFormId = async (formId: string) => {
       name: true, // only fetch the name field
       form: { select: { event: { select: { hideParticipantNames: true } } } },
     },
+    orderBy: { order: "asc" }, // sign-up order: quota first, then reserves
   });
 
   //Every participant shares the same event, so the first one's flag applies to all
@@ -28,13 +30,15 @@ export const getParticipantNamesByFormId = async (formId: string) => {
   return participants.map((p) => p.name); //Returns [] if none
 };
 
+// Public participant count: reserves past the max aren't counted, so a full event shows 24/24
 export const getFormsParticipantCount = async (formId: string) => {
+  const max = await getFormsMaxParticipants(formId);
   const participantcount = await prisma.participant.count({
       where: {
         formId: formId
       }
   })
-  return participantcount
+  return max === null ? participantcount : Math.min(participantcount, max);
 }
 
 export const getFormsMaxParticipants = async (formId: string): Promise<number | null> => {

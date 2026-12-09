@@ -19,11 +19,12 @@ export const createEventWithForm = async (eventData: EventCreateTypes, formData:
   });
 }
 
-// Update the event and mail the participants whose quota/reserve status the new max changed
+// Update the event and mail the participants whose quota/reserve status the new max changed.
+// Lowering the max also removes everyone who no longer fits in the smaller reserve list.
 export const updateEvent = async (event: EventUpdateTypes) => {
   const { id, ...eventRest } = event;
 
-  const { updated, movedIn, movedToReserve } = await prisma.$transaction(
+  const { updated, movedIn, movedToReserve, removed } = await prisma.$transaction(
     async (transactioner) => {
       // Get previous event, Throws P2025 like update() does when the id doesn't exist
       const previous = await transactioner.event.findUniqueOrThrow({
@@ -39,17 +40,34 @@ export const updateEvent = async (event: EventUpdateTypes) => {
       const newMax = updated.maxParticipants;
       // Removing the limit or raising it moves people in, lowering it moves them to reserve
       const raised = newMax === null || (oldMax !== null && newMax > oldMax);
+      const lowered = newMax !== null && (oldMax === null || newMax < oldMax);
 
       const changed = [];
+      const removed = [];
       // Every form keeps its own order 1…N, so the limit is checked per form
       for (const form of previous.forms) {
         changed.push(...await getParticipantsBetweenLimits(transactioner, form.id, oldMax, newMax));
+
+        // Everyone past the new limit is removed; the queue stays 1…N as only the tail goes.
+        // With reserves on, the reserve list (half of max, rounded up) is kept after the max.
+        if (lowered) {
+          const lastKept = updated.reserveEnabled ? newMax + Math.ceil(newMax / 2) : newMax;
+          removed.push(
+            ...await getParticipantsBetweenLimits(transactioner, form.id, lastKept, null)
+          );
+          await transactioner.participant.deleteMany({
+            where: { formId: form.id, order: { gt: lastKept } },
+          });
+        }
       }
 
+      const removedIds = new Set(removed.map((p) => p.id));
       return {
         updated,
+        removed,
         movedIn: raised ? changed : [],
-        movedToReserve: raised ? [] : changed,
+        // Removed participants get the cancellation mail instead
+        movedToReserve: raised ? [] : changed.filter((p) => !removedIds.has(p.id)),
       };
     },
     { isolationLevel: 'Serializable' } // same as sign-up, so its full check sees the new max
@@ -63,8 +81,10 @@ export const updateEvent = async (event: EventUpdateTypes) => {
     ...movedToReserve.map((p) =>
       transporter.sendMail(mails.movedToReserve(p.name, p.userEmail, updated))
     ),
+    ...removed.map((p) =>
+      transporter.sendMail(mails.signUpCancelledMaxLowered(p.name, p.userEmail, updated))
+    ),
   ]);
-
   return updated;
 }
 
