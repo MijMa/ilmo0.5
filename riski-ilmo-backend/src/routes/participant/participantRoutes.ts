@@ -24,8 +24,8 @@ export const participantCrudRoutes = async (fastify: FastifyInstance) => {
   // Delete a participant from form's participants 
   fastify.delete('/participants/delete/:id', { preHandler: verifySession() }, async (request) => {
     const { id } = request.params as { id: string };
-    const { deletedId, participants } = await deleteParticipant(id);
-    return { success: true, deletedID: deletedId, participants };
+    const { deleted, participants } = await deleteParticipant(id);
+    return { success: true, deletedID: deleted.id, participants };
   });
 
 }
