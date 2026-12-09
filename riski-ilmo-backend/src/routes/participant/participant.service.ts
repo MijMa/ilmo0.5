@@ -79,17 +79,52 @@ export const setParticipantAttendance = (id: string, hasAttended: boolean) => {
 
 //delete participant and return the rest that still remain on the same form
 export const deleteParticipant = async (id: string) => {
-  const deleted = await prisma.participant.delete({ 
-    where: { id },
-    include: { form: { include: { event: true } } },
-  });
-  await transporter.sendMail(mails.signUpCancelled(deleted.name, deleted.userEmail, deleted.form.event));
-  //get the rest of the participants after deletion using deleted obj's form id
-  //might break if architecture changes to multi form model
-  const participants = await getParticipantsByFormId(deleted.formId);
+  
+  const {deleted, participants} = await prisma.$transaction(
+    async (transactioner) => {
 
-  return {
-    deletedId: deleted.id,
-    participants: participants.map((p) => ParticipantBase.parse(p)),
-  };
+      const deleted = await transactioner.participant.delete({ 
+        where: { id },
+        include: { form: { include: { event: true } } },
+      });
+      //get the rest of the participants after deletion using deleted obj's form id
+      //might break if architecture changes to multi form model
+      const participants = await getParticipantsByFormId(deleted.formId);
+
+      return {
+        deleted,
+        participants: participants.map((p) => ParticipantBase.parse(p)),
+      };
+    }
+  )
+  //Send mail to the deleted person's address after the transaction is completed
+  await transporter.sendMail(mails.signUpCancelled(deleted.name, deleted.userEmail, deleted.form.event));
+
+  //after this
+  // reorder the order columns of the associated participants of the same form as the deleted participant was in
+  // use a reordering function
+
+  //Than
+  // send mail to the user that got into the event
+  // use a comparison function (participants before and optionally after)
+  //   The comparison function could be named checkEnrollment
+  //   Takes in a list of participants and a deleted participant?, and a event max participants and a previous max participants?
+  //     Depending on the provided values runs a fancy algorithm for determining what changed and who to email
+
+  /*
+    overall other endpoints that need this kind of ordering&mail logic will also be
+
+    *Adding a participant (here no ordering logic is required), just adding +1 to participant order
+    *Editing a form(and its max participants - or +) (here no ordering logic is required)
+    _> ** so I only need ordering logic here! but function still keeps things clean - 1
+    __> ** but its different for calculating WHO gets into the event and receives signup email, 
+              that is needed on add?, maxPedit, delete - 3?
+              I THINK add and delete are super simple, they do not need a registering function, just a participants[] maxP comparison
+              maybe we just write a checkRanges function?
+
+    **must edit add/signup seperately to check for the treshold?
+
+    **Participants should not be able to edit their order property, admin participant data update should not edit it either
+  */
+  return {deleted, participants};
 };
