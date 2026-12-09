@@ -33,6 +33,7 @@ const Ilmoittautuminen = () => {
         requestError,
         hasSignedUp,
         setHasSignedUp,
+        signedUpOrder,
         hasSubmitted,
         submitAttempts,
         handleSubmit
@@ -44,19 +45,42 @@ const Ilmoittautuminen = () => {
     if (loading) {
         return <div>loading</div>
     }
+    const [count, max] = data.participantCount;
+    const reserveEnabled = data.eventData?.reserveEnabled ?? false;
+
     if (hasSignedUp) {
-        return <InfoPage
-                headerMessage="Olet ilmoittautunut tapahtumaan" 
+        // Places past the max are reserves: order 12 with max 10 is reserve 2
+        const reservePosition = max !== null && signedUpOrder !== null && signedUpOrder > max
+            ? signedUpOrder - max
+            : null;
+        return reservePosition === null
+            ? <InfoPage
+                headerMessage="Olet ilmoittautunut tapahtumaan"
+                buttontext="Takaisin ilmoittautumislomakkeelle"
+                buttonOnClick={() => setHasSignedUp(false)}
+            />
+            : <InfoPage
+                headerMessage="Olet ilmoittautunut varasijalle"
+                text1={"Olet varasijalla " + reservePosition + "."}
+                text2="Jos sinulle vapautuu paikka, saat siitä tiedon sähköpostilla."
                 buttontext="Takaisin ilmoittautumislomakkeelle"
                 buttonOnClick={() => setHasSignedUp(false)}
             />
     }
-    if (data.participantCount[0] !== null && data.participantCount[1] !== null  
-        && data.participantCount[0] >= data.participantCount[1]) {
-        return <InfoPage
-            headerMessage="Error: The event is full"
-            text1="Tapahtuma on saavuttanut täyden osallistujamäärän"
-            />
+    // Same rule as the backend: reserves get half of max, rounded up
+    if (count !== null && max !== null && count >= max) {
+        if (!reserveEnabled) {
+            return <InfoPage
+                headerMessage="Error: The event is full"
+                text1="Tapahtuma on saavuttanut täyden osallistujamäärän"
+                />
+        }
+        if (count >= max + Math.ceil(max / 2)) {
+            return <InfoPage
+                headerMessage="Error: The event is full"
+                text1="Pahoitteluni, tapahtuman osallistujapaikat ja varasijat ovat täynnä"
+                />
+        }
     }
     /* I want to also add a infomessage (on submit?) that says network error in case backend is borked */
 
@@ -100,8 +124,9 @@ const Ilmoittautuminen = () => {
                                 </div>
                             </section>
                             {!loading && <ParticipantsList 
-                                participants={data.participantNames} 
+                                participants={data.participantNames}
                                 participantCount={data.participantCount}
+                                reserveEnabled={reserveEnabled}
                                 />
                             }
                         </div>

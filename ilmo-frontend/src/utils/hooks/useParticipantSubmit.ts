@@ -15,6 +15,7 @@ type useParticipantSubmit = (
     requestError: IlmoittautumisError,
     hasSignedUp: boolean,
     setHasSignedUp: React.Dispatch<React.SetStateAction<boolean>>,
+    signedUpOrder: number | null,
     hasSubmitted: boolean | undefined,
     submitAttempts: number,
     handleSubmit: () => Promise<void>,
@@ -26,6 +27,8 @@ export const useParticipantSubmit: useParticipantSubmit = (
     const [requestError, setRequestError] = useState({status: 0, message: ""});
     //Has the user successfully signed up?
     const [hasSignedUp, setHasSignedUp] = useState<boolean>(false);
+    //Queue position (order) of the latest successful sign-up, used to show a reserve position
+    const [signedUpOrder, setSignedUpOrder] = useState<number | null>(null);
     //Has the user tried to submit the form?
     const [hasSubmitted, setHasSubmitted] = useState<boolean | undefined>(undefined);
     const [submitAttempts, setSubmitAttempts] = useState<number>(0);
@@ -39,10 +42,11 @@ export const useParticipantSubmit: useParticipantSubmit = (
             if ((Object.entries(errorState).length === 0) === false) {
                 return; // fast return if errors exist
             }
-            await handleCreateSignup(
+            const response = await handleCreateSignup(
                 formData,
                 participantState,
             );
+            setSignedUpOrder(response.data?.order ?? null); //backend returns the created participant
             setHasSignedUp(true);
             refetch?.(); //Refresh page data after success
             setHasSubmitted(undefined);
@@ -63,6 +67,7 @@ export const useParticipantSubmit: useParticipantSubmit = (
         requestError,
         hasSignedUp,
         setHasSignedUp,
+        signedUpOrder,
         hasSubmitted,
         submitAttempts,
         handleSubmit,
