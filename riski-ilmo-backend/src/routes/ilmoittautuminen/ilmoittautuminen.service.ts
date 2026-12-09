@@ -28,16 +28,16 @@ export const signupParticipant = async (
         throw new AppError(400, 'Ilmoittautuminen on päättynyt');
       }
 
+      // Orders stay 1…N per form (delete closes gaps), so the count is also the last order
+      const count = await tx.participant.count({ where: { formId } });
+
       const max = form.event.maxParticipants;
-      if (max != null) {
-        const count = await tx.participant.count({ where: { formId } });
-        if (count >= max) {
-          throw new AppError(400, 'Tapahtuma on täynnä');
-        }
+      if (max != null && count >= max) {
+        throw new AppError(400, 'Tapahtuma on täynnä');
       }
 
       const participant = await tx.participant.create({
-        data: { ...participantData, formId },
+        data: { ...participantData, formId, order: count + 1 }, // goes last in the queue
       });
       return { participant, event: form.event };
     },
