@@ -1,5 +1,6 @@
 import { mails } from "../../email/mails.js";
 import { transporter } from "../../email/transporters.js";
+import { Prisma } from "../../generated/prisma/client.js";
 import { prisma } from "../../lib/initprisma.js"
 import { AppError } from "../../util/errorHandler/errors.js";
 import { ParticipantBase, ParticipantUpdateManyTypes} from "../../validation/participant.schema.js";
@@ -77,54 +78,76 @@ export const setParticipantAttendance = (id: string, hasAttended: boolean) => {
   });
 };
 
+// Move everyone after a deleted participant up one place, so a form's orders stay 1…N
+const reorderParticipants = (
+  transactioner: Prisma.TransactionClient,
+  formId: string,
+  deletedOrder: number,
+) => {
+  return transactioner.participant.updateMany({
+    where: { formId, order: { gt: deletedOrder } }, // gt: greater than
+    data: { order: { decrement: 1 } },
+  });
+};
+
+// Participants whose quota/reserve status flips when max goes oldLimit -> newLimit (null = no limit):
+// lower < order <= upper, so the upper limit is included: limits 4 and 5 return only order 5.
+export const getParticipantsBetweenLimits = async (
+  transactioner: Prisma.TransactionClient,
+  formId: string,
+  oldLimit: number | null,
+  newLimit: number | null,
+) => {
+  if (oldLimit === newLimit) return []; // quota unchanged, nobody moves
+
+  const lower = oldLimit === null ? newLimit : newLimit === null ? oldLimit : Math.min(oldLimit, newLimit); //take smaller of the 2 when both
+  const upper = oldLimit === null || newLimit === null ? null : Math.max(oldLimit, newLimit); //take hier of the 2 when both are present
+
+  return transactioner.participant.findMany({
+    // lte: undefined is ignored by Prisma, so a null upper limit means "everyone above lower"
+    where: { formId, order: { gt: lower!, lte: upper ?? undefined } }, // aka: order > lower && order <= upper
+    orderBy: { order: "asc" },
+  });
+};
+
 //delete participant and return the rest that still remain on the same form
 export const deleteParticipant = async (id: string) => {
   
-  const {deleted, participants} = await prisma.$transaction(
+  const {deleted, movedIn} = await prisma.$transaction(
     async (transactioner) => {
 
-      const deleted = await transactioner.participant.delete({ 
+      const deleted = await transactioner.participant.delete({
         where: { id },
         include: { form: { include: { event: true } } },
       });
-      //get the rest of the participants after deletion using deleted obj's form id
-      //might break if architecture changes to multi form model
-      const participants = await getParticipantsByFormId(deleted.formId);
+      await reorderParticipants(transactioner, deleted.formId, deleted.order);
 
-      return {
-        deleted,
-        participants: participants.map((p) => ParticipantBase.parse(p)),
-      };
-    }
+      // A freed spot inside the quota pulls the first reserve up to the last spot (order = max).
+      // After the reorder that works like the quota growing from max - 1 to max.
+      const max = deleted.form.event.maxParticipants;
+      const movedIn = max != null && deleted.order <= max
+        ? await getParticipantsBetweenLimits(transactioner, deleted.formId, max - 1, max)
+        : [];
+
+      return { deleted, movedIn };
+    },
+    { isolationLevel: 'Serializable' } // same as sign-up, so its count + 1 can't clash
   )
   //Send mail to the deleted person's address after the transaction is completed
   await transporter.sendMail(mails.signUpCancelled(deleted.name, deleted.userEmail, deleted.form.event));
 
-  //after this
-  // reorder the order columns of the associated participants of the same form as the deleted participant was in
-  // use a reordering function
+  // Tell the participant who moved from the reserve list into the quota that they got in
+  await Promise.all(
+    movedIn.map((p) =>
+      transporter.sendMail(mails.movedFromReserve(p.name, p.userEmail, deleted.form.event))
+    )
+  );
+  
+  //get the rest of the participants after deletion using deleted obj's form id
+  //might break if architecture changes to multi form model
+  const participants = (await getParticipantsByFormId(deleted.formId))
+    .map((p) => ParticipantBase.parse(p));
 
-  //Than
-  // send mail to the user that got into the event
-  // use a comparison function (participants before and optionally after)
-  //   The comparison function could be named checkEnrollment
-  //   Takes in a list of participants and a deleted participant?, and a event max participants and a previous max participants?
-  //     Depending on the provided values runs a fancy algorithm for determining what changed and who to email
-
-  /*
-    overall other endpoints that need this kind of ordering&mail logic will also be
-
-    *Adding a participant (here no ordering logic is required), just adding +1 to participant order
-    *Editing a form(and its max participants - or +) (here no ordering logic is required)
-    _> ** so I only need ordering logic here! but function still keeps things clean - 1
-    __> ** but its different for calculating WHO gets into the event and receives signup email, 
-              that is needed on add?, maxPedit, delete - 3?
-              I THINK add and delete are super simple, they do not need a registering function, just a participants[] maxP comparison
-              maybe we just write a checkRanges function?
-
-    **must edit add/signup seperately to check for the treshold?
-
-    **Participants should not be able to edit their order property, admin participant data update should not edit it either
-  */
   return {deleted, participants};
+
 };
