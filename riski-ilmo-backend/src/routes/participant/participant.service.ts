@@ -30,39 +30,20 @@ export const getParticipantNamesByFormId = async (formId: string) => {
   return participants.map((p) => p.name); //Returns [] if none
 };
 
-// Public participant count: reserves past the max aren't counted, so a full event shows 24/24
+// Public participant count and max in one query. Reserves past the max aren't counted,
+// so a full event shows 24/24. Throws P2025 (-> 404) when the form doesn't exist.
 export const getFormsParticipantCount = async (formId: string) => {
-  const max = await getFormsMaxParticipants(formId);
-  const participantcount = await prisma.participant.count({
-      where: {
-        formId: formId
-      }
-  })
-  return max === null ? participantcount : Math.min(participantcount, max);
+  const form = await prisma.form.findUniqueOrThrow({
+    where: { id: formId },
+    select: {
+      event: { select: { maxParticipants: true } },
+      _count: { select: { participants: true } }, // counted by the database, no rows fetched
+    },
+  });
+  const max = form.event.maxParticipants;
+  const count = form._count.participants;
+  return { count: max === null ? count : Math.min(count, max), max };
 }
-
-export const getFormsMaxParticipants = async (formId: string): Promise<number | null> => {
-    try {
-        const form = await prisma.form.findUnique({
-          where: { id: formId },
-        });
-
-        if (!form || !form.eventId) {
-          throw new Error("Form not found or missing eventId");
-        }
-
-        const event = await prisma.event.findUnique({
-          where: { 
-              id: form.eventId
-          },
-        });
-
-        return event?.maxParticipants ?? null;
-    } catch (error) {
-        console.error('Error fetching maxParticipants:', error);
-        return null; // or throw error if you want upstream handling
-    }
-};
 
 export const updateManyParticipants = async (participants: ParticipantUpdateManyTypes) => {
   return Promise.all(

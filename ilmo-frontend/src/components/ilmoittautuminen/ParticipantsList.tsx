@@ -3,16 +3,19 @@ import "src/styles/components/smallUI/participantslist.css"
 interface participantslistprops {
     participants: string[] | null,
     participantCount: (number | null)[],
-    reserveEnabled: boolean,
+    maxReserveParticipants: number | null,
 }
 
 /* Tän täytyy näyttää pehmeemmältä, ystävällisemmältä */
-const ParticipantsList: React.FC<participantslistprops> = ({ participants, participantCount, reserveEnabled }) => {
+const ParticipantsList: React.FC<participantslistprops> = ({
+    participants,
+    participantCount,
+    maxReserveParticipants
+}) => {
     const max = participantCount[1];
     // Names come in sign-up order, so the first max names are in the quota and the rest are reserves
     const enrolled = max === null ? (participants ?? []) : (participants ?? []).slice(0, max);
     const reserves = max === null ? [] : (participants ?? []).slice(max);
-    const reserveLimit = max === null ? 0 : Math.ceil(max / 2); // same rule as the backend
 
     return(
         <section className="enrollment-participants-main">
@@ -34,9 +37,11 @@ const ParticipantsList: React.FC<participantslistprops> = ({ participants, parti
                     : <div className="enrolledblock"></div>
                     }
                 </div>
-                {reserveEnabled && max !== null &&
+                {maxReserveParticipants !== null && max !== null &&
                     <div className="on-reserve-container">
-                        <div className="on-reserve-header">Varasijalla {reserves.length}/{reserveLimit}</div>
+                        <div className="on-reserve-header">
+                            Varasijalla {reserves.length}/{maxReserveParticipants}
+                        </div>
                         <div className="on-reserve-names">
                             {reserves.map((item, i) => {
                                 return(
