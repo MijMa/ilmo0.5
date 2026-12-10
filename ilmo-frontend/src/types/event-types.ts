@@ -27,7 +27,7 @@ export interface components {
         updatedAt: string;
         bannerImgURL?: string | null;
         hideParticipantNames: boolean;
-        reserveEnabled: boolean;
+        maxReserveParticipants?: number | null; // half of maxParticipants rounded up, null = off
         forms?: Ilmoittautumislomake[];
         //quotas?: components["schemas"]["quota"][];
     };

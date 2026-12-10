@@ -29,9 +29,9 @@ describe("GET /participantcountstream/:id", () => {
     expect(message).toBe("data: 1\n\n");
   });
 
-  it("streams 0 for a form that does not exist", async () => {
-    const { message } = await readFirstMessage(MISSING_ID);
+  it("returns 404 instead of a stream for a form that does not exist", async () => {
+    const res = await fetch(API_URL + "/participantcountstream/" + MISSING_ID);
 
-    expect(message).toBe("data: 0\n\n");
+    expect(res.status).toBe(404);
   });
 });

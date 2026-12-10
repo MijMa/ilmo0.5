@@ -2,7 +2,6 @@ import { FastifyInstance } from "fastify";
 import { ParticipantCreate } from "../../validation/participant.schema.js";
 import { paramsSchema } from "../../validation/params.schema.js";
 import { getFormsParticipantCount, getParticipantNamesByFormId } from "./../participant/participant.service.js";
-import { getFormsMaxParticipants } from "../participant/participant.service.js";
 import { getFormById } from "../form/form.service.js";
 import { signupParticipant } from "./ilmoittautuminen.service.js";
 
@@ -34,9 +33,8 @@ export const ilmoittautuminenRoutes = async (fastify: FastifyInstance) => {
   // and displaying participant count for public users
   fastify.get('/form/:id/participants/count', async (request, reply): Promise<(number | null)[]> => {
     const { id } = request.params as { id: string };
-    const maxparticipants = await getFormsMaxParticipants(id);
-    const currparticipantCount = await getFormsParticipantCount(id);
-    return [currparticipantCount, maxparticipants];
+    const { count, max } = await getFormsParticipantCount(id);
+    return [count, max];
   })
 
 }

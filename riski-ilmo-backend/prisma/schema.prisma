@@ -39,7 +39,7 @@ model Event {
   signupEnds      DateTime?
   bannerImgURL    String?
   hideParticipantNames  Boolean @default(false)
-  reserveEnabled  Boolean   @default(false) // allows signing up as a reserve when full
+  maxReserveParticipants Int? // half of maxParticipants, rounded up; null = no reserve list
   forms           Form[]
 
   @@map("events")

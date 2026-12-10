@@ -31,15 +31,17 @@ export const signupParticipant = async (
       // Orders stay 1…N per form (delete closes gaps), so the count is also the last order
       const count = await tx.participant.count({ where: { formId } });
 
-      // A full event still takes sign-ups as reserves when reserves are enabled
+      // A full event still takes sign-ups as reserves when it has a reserve list
       const max = form.event.maxParticipants;
+      const maxReserve = form.event.maxReserveParticipants;
       const isFull = max != null && count >= max;
-      if (isFull && !form.event.reserveEnabled) {
-        throw new AppError(400, 'Tapahtuma on täynnä');
-      }
-      // The reserve list holds half of max participants, rounded up (max 5 -> 3 reserves)
-      if (isFull && count >= max + Math.ceil(max / 2)) {
-        throw new AppError(400, 'Tapahtuma ja varasijat ovat täynnä');
+      if (isFull) {
+        if (maxReserve === null) {
+          throw new AppError(400, 'Tapahtuma on täynnä');
+        }
+        if (count >= max + maxReserve) {
+          throw new AppError(400, 'Tapahtuma ja varasijat ovat täynnä');
+        }
       }
 
       const participant = await tx.participant.create({

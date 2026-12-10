@@ -9,10 +9,18 @@ import { monthsFrom } from "../../util/dateFunctions.js";
 import { getParticipantsBetweenLimits } from "../participant/participant.service.js";
 
 
+// Reserve spots are half of max participants, rounded up (max 5 -> 3 reserves).
+// null means no reserve list; an event without a max has none either.
+const reserveLimit = (maxParticipants: number | null, reservesOn: boolean) => {
+  return reservesOn && maxParticipants !== null ? Math.ceil(maxParticipants / 2) : null;
+}
+
 export const createEventWithForm = async (eventData: EventCreateTypes, formData: FormCreateTypes) => {
+  const reservesOn = eventData.maxReserveParticipants != null;
   return prisma.event.create({
     data: {
       ...eventData,
+      maxReserveParticipants: reserveLimit(eventData.maxParticipants, reservesOn),
       forms: { create: [formData] },
     },
     include: { forms: true },
@@ -29,11 +37,23 @@ export const updateEvent = async (event: EventUpdateTypes) => {
       // Get previous event, Throws P2025 like update() does when the id doesn't exist
       const previous = await transactioner.event.findUniqueOrThrow({
         where: { id },
-        select: { maxParticipants: true, forms: { select: { id: true } } },
+        select: {
+          maxParticipants: true,
+          maxReserveParticipants: true,
+          forms: { select: { id: true } },
+        },
       });
+      // An omitted maxReserveParticipants keeps reserves as they were; null switches them off
+      const reservesOn = eventRest.maxReserveParticipants === undefined
+        ? previous.maxReserveParticipants !== null
+        : eventRest.maxReserveParticipants !== null;
       const updated = await transactioner.event.update({
         where: { id },
-        data: eventRest, // only provided fields will be updated
+        data: {
+          ...eventRest, // only provided fields will be updated
+          // A new max resizes the reserve list along with it
+          maxReserveParticipants: reserveLimit(eventRest.maxParticipants, reservesOn),
+        },
       });
 
       const oldMax = previous.maxParticipants;
@@ -49,9 +69,9 @@ export const updateEvent = async (event: EventUpdateTypes) => {
         changed.push(...await getParticipantsBetweenLimits(transactioner, form.id, oldMax, newMax));
 
         // Everyone past the new limit is removed; the queue stays 1…N as only the tail goes.
-        // With reserves on, the reserve list (half of max, rounded up) is kept after the max.
+        // With reserves on, the (already resized) reserve list is kept after the max.
         if (lowered) {
-          const lastKept = updated.reserveEnabled ? newMax + Math.ceil(newMax / 2) : newMax;
+          const lastKept = newMax + (updated.maxReserveParticipants ?? 0);
           removed.push(
             ...await getParticipantsBetweenLimits(transactioner, form.id, lastKept, null)
           );

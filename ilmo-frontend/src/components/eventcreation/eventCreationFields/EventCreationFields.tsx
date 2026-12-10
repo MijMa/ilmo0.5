@@ -28,6 +28,12 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
 
     console.log("eventstate: ", state);
     const mainContainerPadding = middlepart === "overlay" ? "" : " form-construction-paddings"
+    // An emptied max field holds "", so only a number counts as a max
+    const hasMax = typeof state.maxParticipants === "number";
+    // The count the backend will store: half of the current max, rounded up
+    const reserveCount = hasMax && state.maxReserveParticipants != null
+        ? Math.ceil(Number(state.maxParticipants) / 2)
+        : null;
 
     return(
         <>
@@ -170,6 +176,20 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                             setState(prev => ({ ...prev, hideParticipantNames: checked }))
                         }
                         disabled={disableToggle}
+                    />
+                    {/* Reserve spots are half of max participants, rounded up.
+                        The backend resizes them whenever max participants changes. */}
+                    <FormCheckbox
+                        size="big"
+                        labelClasses={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
+                        className=""
+                        label={"Varasijat" + (reserveCount !== null ? " (" + reserveCount + ")" : "")}
+                        value={state.maxReserveParticipants != null}
+                        setValue={(checked: boolean) =>
+                            setState(prev => ({ ...prev, maxReserveParticipants: checked
+                                ? Math.ceil(Number(prev.maxParticipants) / 2) : null }))
+                        }
+                        disabled={disableToggle || !hasMax}
                     />
                     {/* <FormInput
                         name="owner"

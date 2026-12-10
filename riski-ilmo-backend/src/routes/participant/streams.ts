@@ -31,6 +31,8 @@ export const participantStreamRoutes = async (fastify: FastifyInstance) => {
       return;
     }
     const { id } = request.params as { id: string };
+    // Fetched before any stream headers, so an unknown form gets a normal 404 reply
+    const { count } = await getFormsParticipantCount(id);
 
     reply.raw.setHeader('Access-Control-Allow-Origin', process.env.ENVIRONMENT === "development"
       ? "http://localhost:5173"
@@ -42,7 +44,6 @@ export const participantStreamRoutes = async (fastify: FastifyInstance) => {
     reply.raw.setHeader('Connection', 'keep-alive');
     // reply.raw.flushHeaders();
 
-    const count = await getFormsParticipantCount(id);
     // reply.raw.write(JSON.stringify(count))
     reply.raw.write(`data: ${JSON.stringify(count)}\n\n`); //Every message must end with 2 newlines
 

@@ -69,9 +69,9 @@ describe("GET /form/:id/participants/count", () => {
     expect(res.body).toEqual([1, 7]);
   });
 
-  it("returns null as max for a form that does not exist", async () => {
+  it("returns 404 for a form that does not exist", async () => {
     const res = await api("GET", `/form/${MISSING_ID}/participants/count`);
 
-    expect(res.body).toEqual([0, null]);
+    expect(res.status).toBe(404);
   });
 });
