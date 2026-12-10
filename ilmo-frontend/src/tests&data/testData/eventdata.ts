@@ -25,10 +25,10 @@ export const uusimmatTapahtumat :Tapahtuma[] = [
 	},
 	{
 		id: "00000002",
-		name: "Tapahtuma2",
+		name: "Iso tapahtuma",
 		owner: "admin",
 		description: "Mennään yhdessä Tapahtumapaikka2",
-		place: "Tapahtuma2",
+		place: "Iso tapahtumapaikka",
 		maxParticipants: 15,
 		price: 0,
 		startDate: addToCurrentDate(0,0,26,0,0,0),
@@ -83,10 +83,10 @@ export const tulevatTapahtumat :Tapahtuma[] = [
 	{
 		id: "00000002",
 
-		name: "Tapahtuma2",
+		name: "Iso tapahtuma",
 		owner: "admin",
 		description: "Mennään yhdessä Tapahtumapaikka2",
-		place: "Tapahtuma2",
+		place: "Iso tapahtumapaikka",
         maxParticipants: 15,
         price: 0,
         startDate: addToCurrentDate(0,2,15,0,0,0),
