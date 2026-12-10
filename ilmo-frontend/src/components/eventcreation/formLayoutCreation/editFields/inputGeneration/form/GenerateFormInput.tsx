@@ -7,7 +7,7 @@ import { Ilmoittautumislomake } from "src/types/form-types";
 import GenerateSubFields from "../GenerateSubFields";
 import SubPlusiconURL from "assets/images/SubPlusiconSquish.svg";
 import { useToggleAddSubfieldsStore } from "src/utils/stores/ToggleAddSubfields";
-import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
+import { formValidatorMap } from "src/validation/formValidatorMap";
 import { RequiredButton } from "../../RequiredButton";
 import { OpensButton } from "../../OpensButton";
 import { ControlGroupButton } from "../../ControlGroupButton";

@@ -4,7 +4,7 @@ import RemoveFieldButton from "../../RemoveFieldButton";
 import DragFieldButton from "../../DragFieldButton";
 import GenerateSubFields from "../GenerateSubFields";
 import { RequiredButton } from "../../RequiredButton";
-import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
+import { formValidatorMap } from "src/validation/formValidatorMap";
 import { ControlGroupButton } from "../../ControlGroupButton";
 import { OpensButton } from "../../OpensButton";
 

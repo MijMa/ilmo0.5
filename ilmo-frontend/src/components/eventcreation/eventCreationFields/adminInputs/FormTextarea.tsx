@@ -2,7 +2,7 @@ import { handleChangeEvent } from "src/handlers/formHandlers/1handleChangeEvent"
 import "src/styles/components/smallUI/admininput.css"
 import { Tapahtuma } from "src/types/event-types";
 import { useState } from "react";
-import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
+import { formValidatorMap } from "src/validation/formValidatorMap";
 
 
 interface textareaproptypes {

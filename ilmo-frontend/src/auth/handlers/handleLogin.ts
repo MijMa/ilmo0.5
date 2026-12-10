@@ -1,5 +1,5 @@
 
-import { getSchemas } from "src/tests&data/validation/userSchema";
+import { getSchemas } from "src/validation/userSchema";
 
 async function handleLogin(
     // username: string,

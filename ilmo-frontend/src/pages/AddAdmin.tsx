@@ -3,7 +3,7 @@ import FormButton from 'src/components/smallUI/FormButton';
 import { useEffect, useState } from 'react';
 import InfoMessage from 'src/components/smallUI/InfoMessage';
 import { handleSignUp } from 'src/auth/handlers/handleSignUp';
-import { validateEmail, validatePassword } from 'src/tests&data/validation/userValidation';
+import { validateEmail, validatePassword } from 'src/validation/userValidation';
 import BaseHeader from 'src/components/smallUI/Headers';
 import SmallNavbar from 'src/components/smallUI/SmallNavbar';
 import { MainLayout } from 'src/components/pageLayout/MainLayout';

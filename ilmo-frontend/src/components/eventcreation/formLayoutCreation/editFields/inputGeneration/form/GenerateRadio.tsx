@@ -7,7 +7,7 @@ import GenerateSubFields from "../GenerateSubFields";
 import SubPlusiconURL from "assets/images/SubPlusiconSquish.svg";
 import { useToggleAddSubfieldsStore } from "src/utils/stores/ToggleAddSubfields";
 import { RequiredButton } from "../../RequiredButton";
-import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
+import { formValidatorMap } from "src/validation/formValidatorMap";
 import { OpensButton } from "../../OpensButton";
 import { ControlGroupButton } from "../../ControlGroupButton";
 import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";

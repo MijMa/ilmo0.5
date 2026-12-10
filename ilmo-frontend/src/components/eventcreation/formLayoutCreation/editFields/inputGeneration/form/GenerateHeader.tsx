@@ -3,7 +3,7 @@ import DragFieldButton from "../../DragFieldButton";
 import RemoveFieldButton from "../../RemoveFieldButton";
 import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";
 import GenerateSubFields from "../GenerateSubFields";
-import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
+import { formValidatorMap } from "src/validation/formValidatorMap";
 
 type GenerateHeaderProps = {
     state: Ilmoittautumislomake,

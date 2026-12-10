@@ -7,7 +7,7 @@ import RemoveRadioOption from "../../RemoveRadioOption";
 import addRadioButton from "../../AddRadioButton";
 import { Ilmoittautumislomake } from "src/types/form-types";
 import { handleChangeForm } from "src/handlers/formHandlers/2handleChangeForm";
-import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
+import { formValidatorMap } from "src/validation/formValidatorMap";
 
 interface inputproptypes {
     order: number,

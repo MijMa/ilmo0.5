@@ -1,4 +1,4 @@
-import { getSchemas } from "src/tests&data/validation/userSchema"
+import { getSchemas } from "src/validation/userSchema"
 
 //Used for adding admins, not part of default validatorMap structure
 export const validateUsername = async (
