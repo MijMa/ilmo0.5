@@ -6,7 +6,7 @@ import { CreateSubfieldsParticipant } from "../CreateSubfieldsParticipant";
 import { Ilmoittautumislomake } from "src/types/form-types";
 import { useUnmountInput } from "src/utils/hooks/useUnmountInput";
 import { SignupRadioOption } from "./SignupRadioOption";
-import { participantValidatorMap } from "src/tests&data/validation/participantValidatorMap";
+import { participantValidatorMap } from "src/validation/participantValidatorMap";
 
 interface SignupRadioProps {
     formState: Ilmoittautumislomake,

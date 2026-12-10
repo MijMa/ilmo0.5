@@ -2,7 +2,7 @@ import { handleChangeRequired } from "src/handlers/formHandlers/handleChangeRequ
 import AddRequiredButton from "./AddRequiredButton"
 import RemoveRequiredButton from "./removeRequiredButton"
 import { Ilmoittautumislomake } from "src/types/form-types"
-import { inputValidators } from "src/tests&data/validation/inputValidators"
+import { inputValidators } from "src/validation/inputValidators"
 
 interface RequiredButtonProps {
     statePath: string,

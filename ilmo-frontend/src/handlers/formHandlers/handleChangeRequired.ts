@@ -1,4 +1,4 @@
-import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
+import { formValidatorMap } from "src/validation/formValidatorMap";
 import { Ilmoittautumislomake } from "src/types/form-types";
 
 export const handleChangeRequired = (

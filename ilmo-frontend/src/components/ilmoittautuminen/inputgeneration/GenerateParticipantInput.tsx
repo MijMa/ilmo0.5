@@ -2,7 +2,7 @@ import { Ilmoittautumislomake } from "src/types/form-types";
 import { Osallistuja } from "src/types/participant-types";
 
 import { handleChangeParticipant } from "src/handlers/formHandlers/3handleChangeParticipant";
-import { participantValidatorMap } from "src/tests&data/validation/participantValidatorMap";
+import { participantValidatorMap } from "src/validation/participantValidatorMap";
 import { CreateSubfieldsParticipant } from "../CreateSubfieldsParticipant";
 import { useEffect, useState } from "react";
 import { getValueByStatePath } from "src/utils/getValueByStatePath";

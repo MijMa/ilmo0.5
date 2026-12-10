@@ -1,7 +1,7 @@
 import "src/styles/components/smallUI/admininput.css"
 import { handleChangeEvent } from "src/handlers/formHandlers/1handleChangeEvent"
 import { Tapahtuma } from "src/types/event-types";
-import { formValidatorMap } from "src/tests&data/validation/formValidatorMap";
+import { formValidatorMap } from "src/validation/formValidatorMap";
 import { cancelUnallowedChar } from "src/utils/cancelUnallowedChar";
 
 interface inputproptypes {
