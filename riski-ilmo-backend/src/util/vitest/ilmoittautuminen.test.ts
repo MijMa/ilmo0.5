@@ -62,11 +62,16 @@ describe("GET /form/:id/participants/names", () => {
 
 //handleFetchParticipantCount (runs after the signup above)
 describe("GET /form/:id/participants/count", () => {
-  it("returns [current count, max participants]", async () => {
+  it("returns participant and reserve counts with their limits", async () => {
     const res = await api("GET", `/form/${formId}/participants/count`);
 
     expect(res.status).toBe(200);
-    expect(res.body).toEqual([1, 7]);
+    expect(res.body).toEqual({
+      participants: 1,
+      maxParticipants: 7,
+      reserveParticipants: 0,
+      maxReserveParticipants: null, // the test event has no reserve list
+    });
   });
 
   it("returns 404 for a form that does not exist", async () => {

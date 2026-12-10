@@ -12,9 +12,9 @@ export async function broadcastParticipantCount(
   // Callers don't await this, so an error here (e.g. the form was just deleted)
   // must be caught: an unhandled rejection would crash the whole server
   try {
-    const { count } = await getFormsParticipantCount(formId); // get latest count
+    const counts = await getFormsParticipantCount(formId); // get latest counts
     for (const client of formClients) {
-      client.write(`data: ${count}\n\n`);
+      client.write(`data: ${JSON.stringify(counts)}\n\n`);
     }
   } catch (error) {
     console.error("Participant count broadcast failed:", error);

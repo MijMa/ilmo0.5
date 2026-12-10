@@ -45,10 +45,18 @@ export const useFetchEventData: FetchEventDataArgs = (formId, devmode) => {
             try {
 
                 if (devmode === "localdev") {
+                    // Same split as the backend: names past the max are reserves
+                    const max = initialEventState.maxParticipants;
+                    const total = initParticipantNameData.length;
                     setData({
                         eventData: initialEventState,
                         formData: initialFormState,
-                        participantCount: [initParticipantNameData.length, initialEventState.maxParticipants],
+                        participantCount: {
+                            participants: max === null ? total : Math.min(total, max),
+                            maxParticipants: max,
+                            reserveParticipants: max === null ? 0 : Math.max(total - max, 0),
+                            maxReserveParticipants: initialEventState.maxReserveParticipants ?? null,
+                        },
                         participantNames: initParticipantNameData
                     });
                     setParticipantState(initParticipant);

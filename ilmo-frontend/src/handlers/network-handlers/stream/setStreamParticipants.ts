@@ -1,4 +1,5 @@
 import { FetchEventDataReturn } from "src/utils/services/fetchEventData";
+import { ParticipantCounts } from "src/types/participant-types";
 
 const backendURI = import.meta.env.VITE_BACKEND_URL;
 
@@ -14,11 +15,12 @@ type FetchEventDataArgs = (
 const establishpantCountStream: FetchEventDataArgs = (id, setParticipantCount) => {
     const eventSource = new EventSource(backendURI + "/participantcountstream/" + id );
 
+    // Each message carries all four counts
     eventSource.onmessage = (event) => {
-        const data = +JSON.parse(event.data);
+        const counts: ParticipantCounts = JSON.parse(event.data);
         setParticipantCount((prev) => {
             if (!prev) { return; } else {
-                return {...prev, participantCount: [data, prev.participantCount[1]]};
+                return {...prev, participantCount: counts};
             }
         })
     };

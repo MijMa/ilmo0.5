@@ -22,3 +22,12 @@ export interface components {
         }[];
     }
 }
+
+// Public counts from /form/:id/participants/count and the count stream.
+// Everyone past maxParticipants is a reserve; a null limit means no limit / no reserve list.
+export type ParticipantCounts = {
+    participants: number;
+    maxParticipants: number | null;
+    reserveParticipants: number;
+    maxReserveParticipants: number | null;
+};
