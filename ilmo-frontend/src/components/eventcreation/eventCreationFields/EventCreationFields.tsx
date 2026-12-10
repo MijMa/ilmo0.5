@@ -35,6 +35,15 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
         ? Math.ceil(Number(state.maxParticipants) / 2)
         : null;
 
+    // setState for the max participants field only: emptying max also unticks reserves,
+    // since reserves need a max. FormInput's change handler is shared, so it's wrapped here.
+    const setStateMaxParticipants: typeof setState = (action) => setState(prev => {
+        const next = typeof action === "function" ? action(prev) : action;
+        return typeof next.maxParticipants === "number"
+            ? next
+            : { ...next, maxReserveParticipants: null };
+    });
+
     return(
         <>
             <div className={"form-construction-container" + mainContainerPadding}>
@@ -59,7 +68,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         className={editToggle ? "admin-input" : "admin-input-readmode"}
                         labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
                         value={state.maxParticipants}
-                        setState={setState}
+                        setState={setStateMaxParticipants}
                         errorState={errorState}
                         setErrorState={setErrorState}
                         disabled={disableToggle}
