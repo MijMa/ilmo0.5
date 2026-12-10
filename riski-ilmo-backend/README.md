@@ -79,7 +79,3 @@ pnpm test:run
 
 docker build -f Dockerfile.test -t riski-ilmo-backend-test .
 docker run --name riski_ilmo_backend_test --env-file .env -e TEST_API_URL=http://host.docker.internal:3000 --rm --add-host=host.docker.internal:host-gateway riski-ilmo-backend-test
-
-## CI testing
-
-TODO

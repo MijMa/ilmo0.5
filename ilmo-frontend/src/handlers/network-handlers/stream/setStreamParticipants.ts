@@ -8,8 +8,6 @@ type FetchEventDataArgs = (
     setParticipantCount: React.Dispatch<React.SetStateAction<FetchEventDataReturn | undefined>>
 ) => any;
 
-// TODO fix, not receiving anything
-
 //Masiinamielen teknisyyksiä: underlying transport is TCP connection, 
 // but the stream itself is HTTP chunked response streaming 
 const establishpantCountStream: FetchEventDataArgs = (id, setParticipantCount) => {
