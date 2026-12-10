@@ -22,11 +22,16 @@ async function readFirstMessage(id: string) {
 
 //establishpantCountStream
 describe("GET /participantcountstream/:id", () => {
-  it("streams the current participant count as an SSE message", async () => {
+  it("streams the current participant counts as an SSE message", async () => {
     const { contentType, message } = await readFirstMessage(formId);
 
     expect(contentType).toBe("text/event-stream");
-    expect(message).toBe("data: 1\n\n");
+    expect(message).toBe("data: " + JSON.stringify({
+      participants: 1,
+      maxParticipants: 7,
+      reserveParticipants: 0,
+      maxReserveParticipants: null,
+    }) + "\n\n");
   });
 
   it("returns 404 instead of a stream for a form that does not exist", async () => {

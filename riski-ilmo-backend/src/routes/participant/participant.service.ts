@@ -30,19 +30,24 @@ export const getParticipantNamesByFormId = async (formId: string) => {
   return participants.map((p) => p.name); //Returns [] if none
 };
 
-// Public participant count and max in one query. Reserves past the max aren't counted,
-// so a full event shows 24/24. Throws P2025 (-> 404) when the form doesn't exist.
+// Public counts for the sign-up page, each next to its limit, in one query.
+// Everyone past the max is a reserve: 27 signed up with max 24 -> 24 participants, 3 reserves.
 export const getFormsParticipantCount = async (formId: string) => {
   const form = await prisma.form.findUniqueOrThrow({
     where: { id: formId },
     select: {
-      event: { select: { maxParticipants: true } },
+      event: { select: { maxParticipants: true, maxReserveParticipants: true } },
       _count: { select: { participants: true } }, // counted by the database, no rows fetched
     },
   });
-  const max = form.event.maxParticipants;
-  const count = form._count.participants;
-  return { count: max === null ? count : Math.min(count, max), max };
+  const { maxParticipants, maxReserveParticipants } = form.event;
+  const total = form._count.participants;
+  return {
+    participants: maxParticipants === null ? total : Math.min(total, maxParticipants),
+    maxParticipants,
+    reserveParticipants: maxParticipants === null ? 0 : Math.max(total - maxParticipants, 0),
+    maxReserveParticipants,
+  };
 }
 
 export const updateManyParticipants = async (participants: ParticipantUpdateManyTypes) => {

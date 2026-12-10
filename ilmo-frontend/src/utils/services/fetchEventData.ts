@@ -4,6 +4,7 @@ import { handleFetchParticipantCount } from "src/handlers/network-handlers/fetch
 import { handleFetchSignupEvent } from "src/handlers/network-handlers/fetch/handleFetchSignupEvent";
 import { Tapahtuma } from "src/types/event-types";
 import { Ilmoittautumislomake } from "src/types/form-types";
+import { ParticipantCounts } from "src/types/participant-types";
 
 type FetchEventData = (
 	formId: string, //This is actually eventid
@@ -13,7 +14,7 @@ type FetchEventData = (
 export type FetchEventDataReturn = {
 	eventData: Tapahtuma | null,
 	formData: Ilmoittautumislomake | null,
-	participantCount: (number | null)[],
+	participantCount: ParticipantCounts | null,
 	participantNames: string[] | null,
 };
 

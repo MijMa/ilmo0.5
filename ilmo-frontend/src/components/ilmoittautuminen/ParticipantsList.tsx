@@ -1,18 +1,15 @@
 import "src/styles/components/smallUI/participantslist.css"
+import { ParticipantCounts } from "src/types/participant-types";
 
 interface participantslistprops {
     participants: string[] | null,
-    participantCount: (number | null)[],
-    maxReserveParticipants: number | null,
+    participantCount: ParticipantCounts | null,
 }
 
 /* Tän täytyy näyttää pehmeemmältä, ystävällisemmältä */
-const ParticipantsList: React.FC<participantslistprops> = ({
-    participants,
-    participantCount,
-    maxReserveParticipants
-}) => {
-    const max = participantCount[1];
+const ParticipantsList: React.FC<participantslistprops> = ({ participants, participantCount }) => {
+    const max = participantCount?.maxParticipants ?? null;
+    const maxReserve = participantCount?.maxReserveParticipants ?? null;
     // Names come in sign-up order, so the first max names are in the quota and the rest are reserves
     const enrolled = max === null ? (participants ?? []) : (participants ?? []).slice(0, max);
     const reserves = max === null ? [] : (participants ?? []).slice(max);
@@ -22,7 +19,9 @@ const ParticipantsList: React.FC<participantslistprops> = ({
             <header className="enrollment-main-header">Osallistujat</header>
             <div className="signup-participants-container">
                 <div className="signed-up-container">
-                    <header className="enrolled-header">Ilmoittautuneet {participantCount[0]}/{participantCount[1]} </header>
+                    <header className="enrolled-header">
+                        Ilmoittautuneet {participantCount?.participants}/{max}
+                    </header>
                     <div className="enrolled-names"></div>
                     {
                     enrolled.length ?
@@ -37,10 +36,11 @@ const ParticipantsList: React.FC<participantslistprops> = ({
                     : <div className="enrolledblock"></div>
                     }
                 </div>
-                {maxReserveParticipants !== null && max !== null &&
+                {maxReserve !== null && max !== null &&
                     <div className="on-reserve-container">
                         <div className="on-reserve-header">
-                            Varasijalla {reserves.length}/{maxReserveParticipants}
+                            {/* The count comes from the stream, so it stays live unlike the names */}
+                            Varasijalla {participantCount?.reserveParticipants}/{maxReserve}
                         </div>
                         <div className="on-reserve-names">
                             {reserves.map((item, i) => {

@@ -1,9 +1,14 @@
 import axios from "axios"
+import { ParticipantCounts } from "src/types/participant-types";
 
 
 const backendURI = import.meta.env.VITE_BACKEND_URL;
 
-export const handleFetchParticipantCount = async (formId: string, signal?: AbortSignal) : Promise<(number | null)[]> => {
+//Returns null when the counts can't be fetched
+export const handleFetchParticipantCount = async (
+    formId: string,
+    signal?: AbortSignal
+): Promise<ParticipantCounts | null> => {
 
     try {
         const response = await axios.get(backendURI + "/form/" + formId + "/participants/count", {
@@ -15,6 +20,6 @@ export const handleFetchParticipantCount = async (formId: string, signal?: Abort
         return response.data;
     } catch (err) {
         console.error("Failed to fetch participant count: ", err);
-        return [null, null];
+        return null;
     }
 }

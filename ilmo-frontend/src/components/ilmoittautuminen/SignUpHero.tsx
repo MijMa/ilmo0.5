@@ -14,10 +14,11 @@ import { useState } from "react"
 import { useIsWide } from "src/utils/hooks/useIsWide";
 import { formatFinnishDate } from "src/utils/formatFinnishDate";
 import { Tapahtuma } from "src/types/event-types";
+import { ParticipantCounts } from "src/types/participant-types";
 
 type SignUpHeroProps = {
     event: Tapahtuma | null,
-    participantCount: (number | null)[],
+    participantCount: ParticipantCounts | null,
 }
 
 export const SignUpHero: React.FC<SignUpHeroProps> = ({
@@ -42,7 +43,9 @@ export const SignUpHero: React.FC<SignUpHeroProps> = ({
                         {event?.name}
                     </header>
                     <span className="participantnumber">
-                            {participantCount ? (participantCount[0] + "/" + participantCount[1]) : ""}
+                            {participantCount
+                                ? participantCount.participants + "/" + participantCount.maxParticipants
+                                : ""}
                     </span>
                 </div>
                 <div className="descriptions-list-container">

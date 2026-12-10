@@ -45,8 +45,8 @@ const Ilmoittautuminen = () => {
     if (loading) {
         return <div>loading</div>
     }
-    const [count, max] = data.participantCount;
-    const maxReserve = data.eventData?.maxReserveParticipants ?? null; // null = no reserve list
+    const counts = data.participantCount; // null if the counts couldn't be fetched
+    const max = counts?.maxParticipants ?? null;
 
     if (hasSignedUp) {
         // Places past the max are reserves: order 12 with max 10 is reserve 2
@@ -67,15 +67,15 @@ const Ilmoittautuminen = () => {
                 buttonOnClick={() => setHasSignedUp(false)}
             />
     }
-    // Same checks as the backend's sign-up
-    if (count !== null && max !== null && count >= max) {
-        if (maxReserve === null) {
+    // Same checks as the backend's sign-up, each count against its own limit
+    if (counts && max !== null && counts.participants >= max) {
+        if (counts.maxReserveParticipants === null) {
             return <InfoPage
                 headerMessage="Error: The event is full"
                 text1="Tapahtuma on saavuttanut täyden osallistujamäärän"
                 />
         }
-        if (count >= max + maxReserve) {
+        if (counts.reserveParticipants >= counts.maxReserveParticipants) {
             return <InfoPage
                 headerMessage="Error: The event is full"
                 text1="Pahoitteluni, tapahtuman osallistujapaikat ja varasijat ovat täynnä"
@@ -126,7 +126,6 @@ const Ilmoittautuminen = () => {
                             {!loading && <ParticipantsList 
                                 participants={data.participantNames}
                                 participantCount={data.participantCount}
-                                maxReserveParticipants={maxReserve}
                                 />
                             }
                         </div>

@@ -29,12 +29,11 @@ export const ilmoittautuminenRoutes = async (fastify: FastifyInstance) => {
     return await getParticipantNamesByFormId(id);
   });
 
-  //Get the amount of users signed up on a form, used for closing a form
+  //Get participant and reserve counts with their limits, used for closing a form
   // and displaying participant count for public users
-  fastify.get('/form/:id/participants/count', async (request, reply): Promise<(number | null)[]> => {
+  fastify.get('/form/:id/participants/count', async (request, reply) => {
     const { id } = request.params as { id: string };
-    const { count, max } = await getFormsParticipantCount(id);
-    return [count, max];
+    return await getFormsParticipantCount(id);
   })
 
 }
