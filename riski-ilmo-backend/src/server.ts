@@ -9,6 +9,7 @@ import dotenv from 'dotenv';
 import { ensureAdminUserExists } from './auth/ensureAdminUserExists.js';
 import { registerRoutes } from './routes/registerRoutes.js';
 import { verifyMail } from './email/transporters.js';
+import { allowedOrigin } from './util/corsOrigins.js';
 
 dotenv.config();
 InitSupertokens();
@@ -18,9 +19,7 @@ const fastify: FastifyInstance = Fastify({
 })
 
 await fastify.register(fastifyCors, {
-  origin: process.env.ENVIRONMENT === "development"
-    ? "http://localhost:5173" // allowed origin(s)
-    : [process.env.WEBSITE_DOMAIN!, "www." + process.env.WEBSITE_DOMAIN!],
+  origin: allowedOrigin(),
   methods: ['GET', 'POST', 'PUT', 'HEAD', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ["content-type", ...SuperTokens.getAllCORSHeaders()],
   credentials: true, // Allow all cookies

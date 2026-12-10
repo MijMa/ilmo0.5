@@ -1,6 +1,7 @@
 import { FastifyInstance } from "fastify";
 import { getFormsParticipantCount } from "./participant.service.js";
 import { IncomingMessage, ServerResponse } from "http";
+import { allowedOrigin } from "../../util/corsOrigins.js";
 
 type StreamClient = ServerResponse<IncomingMessage>;
 
@@ -34,9 +35,7 @@ export const participantStreamRoutes = async (fastify: FastifyInstance) => {
     // Fetched before any stream headers, so an unknown form gets a normal 404 reply
     const counts = await getFormsParticipantCount(id);
 
-    reply.raw.setHeader('Access-Control-Allow-Origin', process.env.ENVIRONMENT === "development"
-      ? "http://localhost:5173"
-      : process.env.WEBSITE_URL!);
+    reply.raw.setHeader('Access-Control-Allow-Origin', allowedOrigin());
     reply.raw.setHeader('Access-Control-Allow-Credentials', 'true');
     reply.raw.setHeader('Access-Control-Allow-Headers', 'Content-Type, Cache-Control, Connection');
     reply.raw.setHeader('Content-Type', 'text/event-stream');
@@ -57,9 +56,7 @@ export const participantStreamRoutes = async (fastify: FastifyInstance) => {
   })
 
   fastify.options('/participantcountstream/:id', (request, reply) => {
-    reply.header('Access-Control-Allow-Origin', process.env.ENVIRONMENT === "development"
-      ? "http://localhost:5173"
-      : process.env.WEBSITE_DOMAIN);
+    reply.header('Access-Control-Allow-Origin', allowedOrigin());
     reply.header('Access-Control-Allow-Credentials', 'true');
     reply.header('Access-Control-Allow-Headers', 'Content-Type, Cache-Control, Connection');
     reply.header('Access-Control-Allow-Methods', 'GET, OPTIONS');
