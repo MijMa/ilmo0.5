@@ -32,14 +32,16 @@ export const getParticipantNamesByFormId = async (formId: string) => {
 
 // Public counts for the sign-up page, each next to its limit, in one query.
 // Everyone past the max is a reserve: 27 signed up with max 24 -> 24 participants, 3 reserves.
+// Throws a 404 AppError when the form doesn't exist.
 export const getFormsParticipantCount = async (formId: string) => {
-  const form = await prisma.form.findUniqueOrThrow({
+  const form = await prisma.form.findUnique({
     where: { id: formId },
     select: {
       event: { select: { maxParticipants: true, maxReserveParticipants: true } },
       _count: { select: { participants: true } }, // counted by the database, no rows fetched
     },
   });
+  if (!form) throw new AppError(404, 'Form not found');
   const { maxParticipants, maxReserveParticipants } = form.event;
   const total = form._count.participants;
   return {
