@@ -21,15 +21,12 @@ const PublicSignups = () => {
 
     return (
         <main className="landing">
-            <MainLayout
-                header={<BaseHeader type="minimal"/>}
-                mainAreaClasses="mainarea-koti"
-            >
-                <h1>Kaikki Asteriskin tapahtumat</h1>
+            <MainLayout header={<BaseHeader type="minimal"/>}>
+                <h1>Kaikki Asteriskin tapahtumat (Under construction)</h1>
 
                 <div className="mainitem">
                     <TapahtumaLista
-                        headerText="Tulevat tapahtumat:"
+                        headerText="Avoimet tapahtumat:"
                         tapahtumat={tapahtumaListat?.upcomingEvents ?? null}
                         linkToForm
                     />

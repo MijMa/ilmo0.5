@@ -1,6 +1,6 @@
 import { kaikkitapahtumat } from "src/tests&data/testData/eventdata";
 import { handleCreateEnF } from "src/handlers/network-handlers/handleCreateEnF";
-import { kaikkiLomakkeet } from "src/tests&data/testData/formdata";
+import { kaikkiLomakkeet, kaikkiTestilomakkeet } from "src/tests&data/testData/formdata";
 import { kaikkiosallistujat } from "src/tests&data/testData/participantdata";
 import { handleCreateSignup } from "src/handlers/network-handlers/handleCreateSignup";
 import { eventAmalgam } from "src/types/amalgamations";
@@ -23,12 +23,12 @@ const createTestTableData: onresetTypes = async (
     for (let i = 0; i < kaikkitapahtumat.length; i++) {
         const createdobjects = await handleCreateEnF(kaikkitapahtumat[i], kaikkiLomakkeet[i])
         const createdform = createdobjects.data?.forms[0];
-        if (createdform && createdform.fields.length < 4) {
-            await handleCreateSignup(createdform, kaikkiosallistujat[0]),
-            await handleCreateSignup(createdform, kaikkiosallistujat[1]),
-            await handleCreateSignup(createdform, kaikkiosallistujat[2])
-        } else if (createdform && createdform.fields.length > 4) {
-            await handleCreateSignup(createdform, kaikkiosallistujat[3])
+        if (!createdform) continue;
+        //Signs up the participants written for this form, found by the form's test id
+        const testFormId = kaikkiTestilomakkeet[i].id;
+        const osallistujat = kaikkiosallistujat.filter(o => o.formId === testFormId);
+        for (const osallistuja of osallistujat) {
+            await handleCreateSignup(createdform, osallistuja);
         }
     }
     await fetchAdminData(setAllEvents, setTapahtumaListat);

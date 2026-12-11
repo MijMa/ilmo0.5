@@ -202,87 +202,8 @@ export const uusimmatTapahtumatForms :Ilmoittautumislomake[] = [
 
 export const tulevatTapahtumatForms:Ilmoittautumislomake[] = [
     {
-        id: "01",
-        eventId: "00000001",
-        participants: [],
-        fields: [
-                    {
-                order: 0,
-                label: "Nimi",
-                type: "name",
-                groupNumber: null,
-                groupedTo: [],
-                validators: ["required"], 
-                subFields: []
-            },
-            {
-                order: 1,
-                label: "Sahkopostiosoite",
-                type: "email",
-                groupNumber: null,
-                groupedTo: [],
-                validators: ["email"], 
-                subFields: []
-            },
-            {
-                order: 2,
-                label: "namehere",
-                type: "input",
-                groupNumber: null,
-                groupedTo: [],
-                validators: [], 
-                subFields: []
-            },
-            {
-                order: 3,
-                label: "",
-                type: "textarea",
-                groupNumber: null,
-                groupedTo: [],
-                validators: [], 
-                subFields: []
-            },
-            {
-                order: 4,
-                label: "Templatearvo jotta header näkyy",
-                type: "header",
-                groupNumber: null,
-                groupedTo: [],
-                validators: [], 
-                subFields: []
-            },
-            {
-                order: 5,
-                label: "Templatearvo jotta div näkyy",
-                type: "div",
-                groupNumber: null,
-                groupedTo: [],
-                validators: [], 
-                subFields: []
-            },
-            {
-                order: 6,
-                label: "",
-                type: "checkbox",
-                groupNumber: null,
-                groupedTo: [],
-                validators: [], 
-                subFields: []
-            },
-            {
-                order: 7,
-                label: ["Valitse vaihtoehtosi", "ykkösvalinta", "Kakkosvalinta", "Kolmosvalinta"],
-                type: "radio",
-                groupNumber: null,
-                groupedTo: [],
-                validators: [], 
-                subFields: []
-            },
-        ],
-    },
-    {
-        id: "02",
-        eventId: "00000002",
+        id: "06",
+        eventId: "00000006",
         participants: [],
         fields: [
                     {
@@ -317,40 +238,6 @@ export const tulevatTapahtumatForms:Ilmoittautumislomake[] = [
     {
         id: "12",
         eventId: "00000012",
-        participants: [],
-        fields: [
-                    {
-                order: 0,
-                label: "Nimi",
-                type: "name",
-                groupNumber: null,
-                groupedTo: [],
-                validators: ["required"], 
-                subFields: []
-            },
-            {
-                order: 1,
-                label: "Sahkopostiosoite",
-                type: "email",
-                groupNumber: null,
-                groupedTo: [],
-                validators: ["email"], 
-                subFields: []
-            },
-            {
-                order: 2,
-                label: "namehere",
-                type: "input",
-                groupNumber: null,
-                groupedTo: [],
-                validators: [], 
-                subFields: []
-            },
-        ]
-    },
-    {
-        id: "03",
-        eventId: "00000003",
         participants: [],
         fields: [
                     {
@@ -491,8 +378,12 @@ export const menneetTapahtumatForms:Ilmoittautumislomake[] = [
 
 
 
-export const kaikkiLomakkeet = uusimmatTapahtumatForms
-  .concat(tulevatTapahtumatForms, menneetTapahtumatForms)
+//Every form in the same order as kaikkitapahtumat, with the test ids kept
+//The seeder uses the ids to find each form's participants in participantdata.ts
+export const kaikkiTestilomakkeet = uusimmatTapahtumatForms
+  .concat(tulevatTapahtumatForms, menneetTapahtumatForms);
+
+export const kaikkiLomakkeet = kaikkiTestilomakkeet
   .map(form => ({
     ...form,
     id: "",
