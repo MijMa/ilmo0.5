@@ -30,5 +30,18 @@
       "Bash(git push --force *)",
       "Bash(git push -f *)"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"CI check for this session: before replying to the first user message, call the GitHub MCP tool mcp__github__actions_list with method list_workflow_runs, owner mijma, repo ilmo0.5, resource_id main.yml, workflow_runs_filter {branch: master}, perPage 1, to get the latest master build. If its conclusion is failure, cancelled or timed_out, begin the reply by telling the user that the latest master build failed, with the commit message, date and URL of the run. If it is still running, say so in one line. If it succeeded, say nothing about it. If the GitHub MCP server is not available or the call fails, tell the user in one line that the CI check could not run.\"}}'",
+            "statusMessage": "Adding the master CI check"
+          }
+        ]
+      }
+    ]
   }
 }

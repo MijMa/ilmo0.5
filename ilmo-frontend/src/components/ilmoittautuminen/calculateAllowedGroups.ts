@@ -1,6 +1,7 @@
 import { Ilmoittautumislomake } from "src/types/form-types";
 import { Osallistuja } from "src/types/participant-types";
 import { processGrouped } from "src/utils/cleanup/processGrouped";
+import { getValueByStatePath } from "src/utils/getValueByStatePath";
 
 type calculateAllowedGroupsType = (
     collectedGroupBools: Map<object, boolean>,
@@ -23,7 +24,7 @@ export const calculateAllowedGroups: calculateAllowedGroupsType = (
 
         //And check all the groupedto references of that object
         const isFieldGroupFull = processGrouped(
-            participantState.answers[formIndex].value[0],
+            getValueByStatePath(participantState, ObjectListPath + formIndex),
             fieldObj.groupedTo,
             participantState,
             ObjectListPath + formIndex,
@@ -31,13 +32,13 @@ export const calculateAllowedGroups: calculateAllowedGroupsType = (
 
         collectedGroupBools.set(fieldObj, isFieldGroupFull);
 
-        //If there are subfields on the field, go againe
+        //If there are subfields on the field, go againe, this function calls itself
         if ("subFields" in fieldObj && fieldObj.subFields.length > 0) {
             calculateAllowedGroups(
                 collectedGroupBools,
                 participantState,
                 fieldObj.subFields,
-                ObjectListPath + formIndex + ".subfields.",
+                ObjectListPath + formIndex + ".subFields.",
             )
         }
 
