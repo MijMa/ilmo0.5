@@ -25,7 +25,7 @@ export const processGrouped: processGroupedType = (value, groupedTo, state, stat
         //Replace the groupedTo path with an equilevant participantstate path
         const osallistujaPath = path.replace(".fields.", ".answers.");
         //all the found participant values get returned into the list
-        if (osallistujaPath !== statePath) return getValueByStatePath(state, osallistujaPath)[0];
+        if (osallistujaPath !== statePath) return getValueByStatePath(state, osallistujaPath);
     })
     //if there's a non empty value in there aka not: null, "", undefined, 0
     if (valuesInGroups.some(item => item)) {

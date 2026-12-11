@@ -144,7 +144,7 @@ export const uusimmatTapahtumatForms :Ilmoittautumislomake[] = [
             label: "Ykköskenttä ryhmässä 1",
             type: "input",
             groupNumber: 1,
-            groupedTo: ["state.fields.2"],
+            groupedTo: ["state.fields.2", "state.fields.3", "state.fields.4"],
             validators: [],
             subFields: [
               {
@@ -152,7 +152,7 @@ export const uusimmatTapahtumatForms :Ilmoittautumislomake[] = [
                 label: "2.1",
                 type: "input",
                 groupNumber: 2,
-                groupedTo: ["state.fields.2.subFields.0"],
+                groupedTo: ["state.fields.2.subFields.0", "state.fields.3.subFields.0", "state.fields.4.subFields.0"],
                 validators: [],
                 opens: false
               }
@@ -163,7 +163,7 @@ export const uusimmatTapahtumatForms :Ilmoittautumislomake[] = [
             label: "Kakkoskenttä ryhmässä 1",
             type: "input",
             groupNumber: 1,
-            groupedTo: ["state.fields.3"],
+            groupedTo: ["state.fields.2", "state.fields.3", "state.fields.4"],
             validators: [],
             subFields: [
               {
@@ -171,7 +171,7 @@ export const uusimmatTapahtumatForms :Ilmoittautumislomake[] = [
                 label: "3.1",
                 type: "input",
                 groupNumber: 2,
-                groupedTo: ["state.fields.3.subFields.0"],
+                groupedTo: ["state.fields.2.subFields.0", "state.fields.3.subFields.0", "state.fields.4.subFields.0"],
                 validators: [],
                 opens: false
               }
@@ -182,7 +182,7 @@ export const uusimmatTapahtumatForms :Ilmoittautumislomake[] = [
             label: "Kolmoskenttä ryhmässä 1",
             type: "input",
             groupNumber: 1,
-            groupedTo: ["state.fields.4"],
+            groupedTo: ["state.fields.2", "state.fields.3", "state.fields.4"],
             validators: [],
             subFields: [
               {
@@ -190,9 +190,9 @@ export const uusimmatTapahtumatForms :Ilmoittautumislomake[] = [
                 label: "4.1",
                 type: "input",
                 groupNumber: 2,
-                groupedTo: ["state.fields.4.subFields.0"],
+                groupedTo: ["state.fields.2.subFields.0", "state.fields.3.subFields.0", "state.fields.4.subFields.0"],
                 validators: [],
-                opens: false
+                opens: true
               }
             ]
           }
