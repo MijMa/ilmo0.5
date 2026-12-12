@@ -1,13 +1,12 @@
 import { Ilmoittautumislomake } from "src/types/form-types";
 
 interface addfieldsprops {
-    state: Ilmoittautumislomake,
     setState: React.Dispatch<React.SetStateAction<Ilmoittautumislomake>>,
     order: number;
 }
 
 //Addfields function for adding individual radio buttons to radio group by adding labels
-const addRadioButton = ({state, setState, order} :addfieldsprops) => {
+const addRadioButton = ({setState, order} :addfieldsprops) => {
     setState(prev => {
         const labels = prev.fields[order].label;
         if (!Array.isArray(labels)) {

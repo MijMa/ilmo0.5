@@ -91,7 +91,7 @@ const FormRadio: React.FC<inputproptypes> = ({
                     <button
                         className={"fieldbutton"}
                         role="button"
-                        onClick={() => addRadioButton({state, setState, order})}
+                        onClick={() => addRadioButton({setState, order})}
                     >
                         <img src={plusIconURL} className="fieldicon"></img>
                     </button>

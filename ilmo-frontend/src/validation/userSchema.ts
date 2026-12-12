@@ -1,9 +1,8 @@
 
-import { getZodSync } from "./getZodSync";
+import { loadZod } from "./getZodSync";
 
 export async function getSchemas() {
-	const z = getZodSync();
-	if (!z) return; // ←↑ stuff required for zod to be lazily loaded at runtime
+	const z = await loadZod(); //zod is lazily loaded; waits for it if index.tsx hasn't loaded it yet
 
 	return {
 		usernameSchema: z.string()
