@@ -4,7 +4,8 @@ import SuperTokens from 'supertokens-node';
 import { ROLES } from "./roles.js";
 
 //Creates the roles and the superadmin user from ADMIN_EMAIL/ADMIN_PASSWORD if they are missing
-export async function ensureAdminUserExists() {
+//Returns the superadmin's SuperTokens user id
+export async function ensureAdminUserExists(): Promise<string> {
   const email = process.env.ADMIN_EMAIL!;
   const password = process.env.ADMIN_PASSWORD!;
 
@@ -16,11 +17,12 @@ export async function ensureAdminUserExists() {
     // Also gives the role to a superadmin created before roles existed (no-op if it has it)
     await UserRoles.addRoleToUser("public", users[0].id, ROLES.superadmin);
     console.log("Admin user already exists:", users[0].id);
-    return;
+    return users[0].id;
   }
   const result = await EmailPassword.signUp("public", email, password);
   if (result.status !== "OK") throw new Error(result.status);
   await UserRoles.addRoleToUser("public", result.user.id, ROLES.superadmin);
   await UserRoles.addRoleToUser("public", result.user.id, ROLES.admin); // so it shows in the list
   console.log("Admin user creation says:", result);
+  return result.user.id;
 }

@@ -1,4 +1,5 @@
 import { Osallistuja } from "src/types/participant-types";
+import { addToCurrentDate } from "./testDateFunctions";
 
 //TEST DATA ONLY. This file is a plain blob of made-up sign-ups for the seed button
 //(createTestTabledata.ts), which is the only thing that uses it. It holds no app logic.
@@ -10,6 +11,8 @@ import { Osallistuja } from "src/types/participant-types";
 //  per sub-field. Checkboxes answer "true"/"false" and radios answer an option's text,
 //  like the sign-up page does.
 //- Free-text answers end in the form id so a seeded answer can be traced back to its form.
+//- Past events' participants have a createdAt inside their event's sign-up window.
+//  The seed button can't send it: the backend sets sign-up times itself.
 export const kaikkiosallistujat: Osallistuja[] = [
 
     // --- Form 01, Iso tapahtuma: name, email, input, textarea, (header, div), checkbox, radio ---
@@ -235,6 +238,8 @@ export const kaikkiosallistujat: Osallistuja[] = [
         ],
     },
 
+    // --- Form 10101011, Bali-excursio: no participants, its sign-up hasn't opened yet ---
+
     // --- Form 10101010, Kesäafterit: name, email, input ---
     {
         id: "",
@@ -242,6 +247,7 @@ export const kaikkiosallistujat: Osallistuja[] = [
         name: "Seppo Sähkömies",
         userEmail: "Sahkopostiosoite@sahkoposti.sahko",
         hasAttended: false,
+        createdAt: addToCurrentDate(0, -2, -2, 0, 0, 0),
         answers: [
             { order: 0, value: "Seppo Sähkömies", subFields: [] },
             { order: 1, value: "Sahkopostiosoite@sahkoposti.sahko", subFields: [] },
@@ -254,6 +260,7 @@ export const kaikkiosallistujat: Osallistuja[] = [
         name: "Seppo Sihimies",
         userEmail: "Sahkopostiosoite@sihiposti.sihi",
         hasAttended: false,
+        createdAt: addToCurrentDate(0, -2, 1, 0, 0, 0),
         answers: [
             { order: 0, value: "Seppo Sihimies", subFields: [] },
             { order: 1, value: "Sahkopostiosoite@sihiposti.sihi", subFields: [] },
@@ -266,14 +273,13 @@ export const kaikkiosallistujat: Osallistuja[] = [
         name: "Seppo Suhimies",
         userEmail: "Sahkopostiosoite@suhiposti.suhi",
         hasAttended: false,
+        createdAt: addToCurrentDate(0, -2, 6, 0, 0, 0),
         answers: [
             { order: 0, value: "Seppo Suhimies", subFields: [] },
             { order: 1, value: "Sahkopostiosoite@suhiposti.suhi", subFields: [] },
             { order: 2, value: "Suhmuroin ja suhisen 10101010", subFields: [] },
         ],
     },
-
-    // --- Form 10101011, Bali-excursio: no participants, its sign-up hasn't opened yet ---
 
     // --- Form 10101012, Virkistäytyminen: name, email, input ---
     {
@@ -282,6 +288,7 @@ export const kaikkiosallistujat: Osallistuja[] = [
         name: "Seppo Sähkömies",
         userEmail: "Sahkopostiosoite@sahkoposti.sahko",
         hasAttended: false,
+        createdAt: addToCurrentDate(0, -2, -17, 0, 0, 0),
         answers: [
             { order: 0, value: "Seppo Sähkömies", subFields: [] },
             { order: 1, value: "Sahkopostiosoite@sahkoposti.sahko", subFields: [] },
@@ -294,6 +301,7 @@ export const kaikkiosallistujat: Osallistuja[] = [
         name: "Seppo Sihimies",
         userEmail: "Sahkopostiosoite@sihiposti.sihi",
         hasAttended: false,
+        createdAt: addToCurrentDate(0, -2, -12, 0, 0, 0),
         answers: [
             { order: 0, value: "Seppo Sihimies", subFields: [] },
             { order: 1, value: "Sahkopostiosoite@sihiposti.sihi", subFields: [] },
@@ -306,6 +314,7 @@ export const kaikkiosallistujat: Osallistuja[] = [
         name: "Seppo Suhimies",
         userEmail: "Sahkopostiosoite@suhiposti.suhi",
         hasAttended: false,
+        createdAt: addToCurrentDate(0, -2, -6, 0, 0, 0),
         answers: [
             { order: 0, value: "Seppo Suhimies", subFields: [] },
             { order: 1, value: "Sahkopostiosoite@suhiposti.suhi", subFields: [] },

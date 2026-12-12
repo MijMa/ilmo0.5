@@ -38,6 +38,7 @@ The backend tests are **HTTP integration tests against an already running backen
 - **Imports:** Node ESM without path aliases. Relative imports need `.js` extensions, including the generated Prisma client (`generated/prisma/client.js`).
 - **Live participant counts (SSE):** `routes/participant/streams.ts` keeps clients in memory, so run only one backend instance. Sign-ups broadcast through `util/broadCastParticipantCount.ts`. The stream writes to `reply.raw`, so it sets its own CORS headers; keep them in sync with the CORS config in `server.ts`.
 - **Email:** `src/email/`, enabled only when `MAIL_ENABLED=true`.
+- **Seed data** exists in two places: `riski-ilmo-backend/src/seed/testData/` and `ilmo-frontend/src/tests&data/testData/`.
 
 ### Data model (`prisma/schema.prisma`)
 `Event` 1→N `Form` 1→N `Participant`, with cascade deletes going down. A form's **`fields` is a JSON document** describing the dynamic sign-up form layout the admin builds, and `Participant.answers` is JSON shaped by that layout. The frontend `src/types/form-types.ts`/`participant-types.ts` and the backend Zod schemas both describe this shape, so keep them in sync when changing it. `Event.owner` is the SuperTokens user id.
