@@ -28,7 +28,7 @@ export const useFetchEventData: FetchEventDataArgs = (formId, devmode) => {
     const [loading, setLoading] = useState(true);
     const [data, setData] = useState<FetchEventDataReturn>();
     const [participantState, setParticipantState] = useState<Osallistuja>(emptyParticipant);
-    const [error, setError] = useState<Error|null>(null);
+    const [, setError] = useState<Error|null>(null); //error isn't returned yet, see the type above
     //Bumping this re-runs the fetch effect
     const [reloadKey, setReloadKey] = useState(0);
     const refetch = useCallback(() => setReloadKey(k => k + 1), []);
