@@ -1,18 +1,17 @@
 import { Osallistuja } from "src/types/participant-types";
 import { addToCurrentDate } from "./testDateFunctions";
 
-//TEST DATA ONLY. This file is a plain blob of made-up sign-ups for the seed button
-//(createTestTabledata.ts), which is the only thing that uses it. It holds no app logic.
+//TEST DATA ONLY. This file is a plain blob of made-up sign-ups for the localdev mock data
+//(eventListsTestData.ts), which is the only thing that uses it. It holds no app logic.
 //
 //- Three participants per form in formdata.ts, except none for Bali-excursio (10101011).
-//  formId is the form's test id there: the seeder uses it to find each form's participants,
-//  and the backend replaces it with the real form id.
+//  formId is the form's test id there: eventListsTestData.ts uses it to find each form's
+//  participants.
 //- Each participant has one answer per field, leaving out headers and divs, plus one answer
 //  per sub-field. Checkboxes answer "true"/"false" and radios answer an option's text,
 //  like the sign-up page does.
-//- Free-text answers end in the form id so a seeded answer can be traced back to its form.
+//- Free-text answers end in the form id so an answer can be traced back to its form.
 //- Past events' participants have a createdAt inside their event's sign-up window.
-//  The seed button can't send it: the backend sets sign-up times itself.
 export const kaikkiosallistujat: Osallistuja[] = [
 
     // --- Form 01, Iso tapahtuma: name, email, input, textarea, (header, div), checkbox, radio ---
