@@ -21,10 +21,10 @@ export const uusimmatTapahtumat :Tapahtuma[] = [
 		price: 0,
 		startDate: addToCurrentDate(0,0,24,0,0,0),
 		endDate: addToCurrentDate(0,0,24,1,0,0),
-		signupStarts: addToCurrentDate(0,0,-1,0,0,0),
+		signupStarts: addToCurrentDate(0,0,0,0,0,0),
 		signupEnds: addToCurrentDate(0,0,23,0,0,0),
-		createdAt: addToCurrentDate(0,0,0,2,0,0),
-		updatedAt: addToCurrentDate(0,0,0,2,0,0),
+		createdAt: addToCurrentDate(0,0,0,0,0,0),
+		updatedAt: addToCurrentDate(0,0,0,0,0,0),
 		hideParticipantNames: false,
 		forms: []
 		// metaData: {},
@@ -40,10 +40,10 @@ export const uusimmatTapahtumat :Tapahtuma[] = [
 		price: 0,
 		startDate: addToCurrentDate(0,0,26,0,0,0),
 		endDate: addToCurrentDate(0,0,26,1,0,0),
-		signupStarts: addToCurrentDate(0,0,-1,0,0,0),
+		signupStarts: addToCurrentDate(0,0,0,0,0,0),
 		signupEnds: addToCurrentDate(0,0,25,0,0,0),
-		createdAt: addToCurrentDate(0,0,0,1,0,0),
-		updatedAt: addToCurrentDate(0,0,0,1,0,0),
+		createdAt: addToCurrentDate(0,0,0,-1,0,0),
+		updatedAt: addToCurrentDate(0,0,0,-1,0,0),
 		hideParticipantNames: false,
 		forms: []
 		// metaData: {},
@@ -59,10 +59,10 @@ export const uusimmatTapahtumat :Tapahtuma[] = [
 		price: 0,
 		startDate: addToCurrentDate(0,0,30,0,0,0),
 		endDate: addToCurrentDate(0,0,30,1,0,0),
-		signupStarts: addToCurrentDate(0,0,-1,0,0,0),
+		signupStarts: addToCurrentDate(0,0,0,0,0,0),
 		signupEnds: addToCurrentDate(0,0,30,0,0,0),
-		createdAt: addToCurrentDate(0,0,0,0,0,0),
-		updatedAt: addToCurrentDate(0,0,0,0,0,0),
+		createdAt: addToCurrentDate(0,0,0,-2,0,0),
+		updatedAt: addToCurrentDate(0,0,0,-2,0,0),
 		hideParticipantNames: false,
 		forms: []
 		// metaData: {},
@@ -92,8 +92,8 @@ export const tulevatTapahtumat :Tapahtuma[] = [
         forms: []
 		// metaData: {},
   	},
-	//Also in "Uusimmat luodut tapahtumat": created 2 months ago, which is within that list's
-	//3 months, and it is among the 5 newest
+	//Shown only in "Uusimmat luodut tapahtumat" (created 2 months and 1 day ago, the 5th newest):
+	//it starts last of the 6 upcoming events, and "Tulevat tapahtumat" shows 5
 	{
 		id: "00000012",
 		name: "Tupahtuma2",
@@ -106,16 +106,36 @@ export const tulevatTapahtumat :Tapahtuma[] = [
         endDate: addToCurrentDate(0,2,0,2,0,0),
         signupStarts: addToCurrentDate(0,0,-1,0,0,0),
         signupEnds: addToCurrentDate(0,1,25,0,0,0),
-        createdAt: addToCurrentDate(0,-2,0,0,0,0),
-        updatedAt: addToCurrentDate(0,-2,0,0,0,0),
+        createdAt: addToCurrentDate(0,-2,-1,0,0,0),
+        updatedAt: addToCurrentDate(0,-2,-1,0,0,0),
         hideParticipantNames: false,
         forms: []
 		// metaData: {},
 	},
+	//Starts in 31 days (after Groups&OpensTesti) and lasts a week. Sign-up opens tomorrow,
+	//so it has no participants in participantdata.ts
+  	{
+		id: "10101011",
+		name: "Bali-excursio",
+		owner: "admin",
+		description: "Rannalle, jee jee",
+		place: "Bali",
+		maxParticipants: 69,
+		price: 0,
+		startDate: addToCurrentDate(0,0,31,0,0,0),
+		endDate: addToCurrentDate(0,0,38,0,0,0),
+		signupStarts: addToCurrentDate(0,0,1,0,0,0),
+		signupEnds: addToCurrentDate(0,0,2,0,0,0),
+		createdAt: addToCurrentDate(0, -3, -12, 0, 0, 0),
+		updatedAt: addToCurrentDate(0, -3, -12, 0, 0, 0),
+		hideParticipantNames: false,
+		forms: [],
+		// metaData: {},
+  	},
 ]
 
-//Past events keep sign-ups open until 1 day after page load so the seeder can add participants
-//(except Bali-excursio, whose sign-up hasn't opened)
+//Past events: sign-up opens 1 week after the event was created and stays open for 2 weeks.
+//Their participants' sign-up times (participantdata.ts) fall inside that window.
 export const menneetTapahtumat :Tapahtuma[] = [
 	{
 		id: "10101010",
@@ -127,29 +147,10 @@ export const menneetTapahtumat :Tapahtuma[] = [
 		price: 0,
 		startDate: addToCurrentDate(0, -1, -1, 0, 0, 0),
 		endDate: addToCurrentDate(0, -1, -1, 2, 0, 0),
-		signupStarts: addToCurrentDate(0, -1, -20, 0, 0, 0), 
-		signupEnds: addToCurrentDate(0,0,1,0,0,0),
+		signupStarts: addToCurrentDate(0, -2, -3, 0, 0, 0),
+		signupEnds: addToCurrentDate(0, -2, 11, 0, 0, 0),
 		createdAt: addToCurrentDate(0, -2, -10, 0, 0, 0),
 		updatedAt: addToCurrentDate(0, -2, -10, 0, 0, 0),
-		hideParticipantNames: false,
-		forms: [],
-		// metaData: {},
-  	},
-	//Sign-up opens tomorrow, so it has no participants in participantdata.ts
-  	{
-		id: "10101011",
-		name: "Bali-excursio",
-		owner: "admin",
-		description: "Rannalle, jee jee",
-		place: "Bali",
-		maxParticipants: 69,
-		price: 0,
-		startDate: addToCurrentDate(0, -2, 0, 0, 0, 0),
-		endDate: addToCurrentDate(0, -2, 0, 0, 0, 0),
-		signupStarts: addToCurrentDate(0,0,1,0,0,0),
-		signupEnds: addToCurrentDate(0,0,2,0,0,0),
-		createdAt: addToCurrentDate(0, -3, -12, 0, 0, 0),
-		updatedAt: addToCurrentDate(0, -3, -12, 0, 0, 0),
 		hideParticipantNames: false,
 		forms: [],
 		// metaData: {},
@@ -162,12 +163,12 @@ export const menneetTapahtumat :Tapahtuma[] = [
 		place: "joku kiva paikka",
 		maxParticipants: 100,
 		price: 0,
-		startDate: addToCurrentDate(0, -3, 0, 0, 0, 4),
-		endDate: addToCurrentDate(0, -3, 0, 0, 0, 7), //Drops out of "Menneet" 7 s after page load
-		signupStarts: addToCurrentDate(0, -3, -4, 0, 0, 0),
-		signupEnds: addToCurrentDate(0,0,1,0,0,0),
-		createdAt: addToCurrentDate(0, -3, -11, 0, 0, 0),
-		updatedAt: addToCurrentDate(0, -3, -11, 0, 0, 0),
+		startDate: addToCurrentDate(0, -2, 0, 0, 0, 0),
+		endDate: addToCurrentDate(0, -2, 0, 4, 0, 0),
+		signupStarts: addToCurrentDate(0, -2, -18, 0, 0, 0),
+		signupEnds: addToCurrentDate(0, -2, -4, 0, 0, 0),
+		createdAt: addToCurrentDate(0, -2, -25, 0, 0, 0),
+		updatedAt: addToCurrentDate(0, -2, -25, 0, 0, 0),
 		hideParticipantNames: false,
 		forms: []
 		// metaData: {},

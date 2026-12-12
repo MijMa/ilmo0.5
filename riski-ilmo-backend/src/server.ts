@@ -10,6 +10,7 @@ import { ensureAdminUserExists } from './auth/ensureAdminUserExists.js';
 import { registerRoutes } from './routes/registerRoutes.js';
 import { verifyMail } from './email/transporters.js';
 import { allowedOrigin } from './util/corsOrigins.js';
+import { seedDatabase } from './seed/seedDatabase.js';
 
 dotenv.config();
 InitSupertokens();
@@ -34,7 +35,7 @@ fastify.decorate('prisma', prisma); //or use fastify-plugin
 await registerRoutes(fastify);
 
 if (!process.env.VITEST) { //If not testing, start the server, env flag auto-set by vitest
-  await fastify.listen({ port: Number(process.env.PORT ?? 3000), host: "0.0.0.0"}, (err, address) => {
+  await fastify.listen({ port: Number(process.env.PORT ?? 3000), host: "0.0.0.0"}, async (err, address) => {
     if (err) { //server error check for fastify, different from route error handler
       fastify.log.error(err);
       process.exit(1);
@@ -42,6 +43,11 @@ if (!process.env.VITEST) { //If not testing, start the server, env flag auto-set
     console.log("Server running on" + process.env.PORT);
     //Check if mail is enabled and workink, pass in the fastify logger, fastify logger not in unified use
     verifyMail(fastify.log);
-    ensureAdminUserExists();
+    const adminId = await ensureAdminUserExists();
+    try { //A failed seed is logged and the server keeps running
+      await seedDatabase(process.env.SEED_MODE, adminId);
+    } catch (seedError) {
+      fastify.log.error(seedError, "Seeding the database failed");
+    }
   });
 }

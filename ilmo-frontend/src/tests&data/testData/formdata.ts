@@ -269,12 +269,9 @@ export const tulevatTapahtumatForms:Ilmoittautumislomake[] = [
             },
         ]
     },
-]
-
-export const menneetTapahtumatForms:Ilmoittautumislomake[] = [
     {
-        id: "10101010",
-        eventId: "10101010",
+        id: "10101011",
+        eventId: "10101011",
         participants: [],
         fields: [
                     {
@@ -306,9 +303,12 @@ export const menneetTapahtumatForms:Ilmoittautumislomake[] = [
             },
         ]
     },
+]
+
+export const menneetTapahtumatForms:Ilmoittautumislomake[] = [
     {
-        id: "10101011",
-        eventId: "10101011",
+        id: "10101010",
+        eventId: "10101010",
         participants: [],
         fields: [
                     {
