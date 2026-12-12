@@ -5,8 +5,8 @@ import { kaikkiTestilomakkeet } from "./formdata";
 import { kaikkiosallistujat } from "./participantdata";
 
 //Localdev mock data for the main pages (fetchAdminData and fetchPublicData).
-//Stitched together from the seed data in eventdata.ts, formdata.ts and participantdata.ts,
-//so localdev shows the same events, forms and sign-ups that the seed button creates.
+//Stitched together from the test data in eventdata.ts, formdata.ts and participantdata.ts.
+//The backend seeder (riski-ilmo-backend/src/seed/) has its own copy of this data.
 
 // Gives an event its forms (matched by eventId), and each form its participants (by formId)
 const yhdistäTapahtuma = (tapahtuma: Tapahtuma): Tapahtuma => ({

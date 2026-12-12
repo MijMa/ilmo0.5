@@ -378,15 +378,7 @@ export const menneetTapahtumatForms:Ilmoittautumislomake[] = [
 
 
 
-//Every form in the same order as kaikkitapahtumat, with the test ids kept
-//The seeder uses the ids to find each form's participants in participantdata.ts
+//Every form, with the test ids kept
+//eventListsTestData.ts uses the ids to find each form's participants in participantdata.ts
 export const kaikkiTestilomakkeet = uusimmatTapahtumatForms
   .concat(tulevatTapahtumatForms, menneetTapahtumatForms);
-
-export const kaikkiLomakkeet = kaikkiTestilomakkeet
-  .map(form => ({
-    ...form,
-    id: "",
-    eventId: "",
-  })
-);

@@ -4,8 +4,6 @@ import { handleLogout } from "src/auth/handlers/logout";
 import { eventAmalgam } from "src/types/amalgamations";
 import { Tapahtuma } from "src/types/event-types";
 import { onReset } from "src/utils/onReset";
-import { createTestTableData } from "src/utils/services/createTestTabledata";
-import { fetchAdminData } from "src/utils/services/fetchAdminData";
 import "src/styles/components/smallUI/userinfo.css"
 
 type UserInfoProps = {
@@ -46,16 +44,6 @@ const UserInfo: React.FC<UserInfoProps> = ({isLocalDev, isDev, setTapahtumaLista
                     onClick={(e) => onReset(e, setTapahtumaListat, setAllEvents)}
                 >
                     Bobby Tables
-                </a>
-                <a
-                    href=""
-                    className="koti-infotext h"
-                    onClick={(e) => {
-                        createTestTableData(e, setAllEvents, setTapahtumaListat);
-                        fetchAdminData(setAllEvents, setTapahtumaListat, isLocalDev);
-                    }}
-                >
-                    Repopulate tables
                 </a>
             </>}
         </div>

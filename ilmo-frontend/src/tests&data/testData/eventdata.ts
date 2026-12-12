@@ -1,13 +1,8 @@
 import { Tapahtuma } from "src/types/event-types";
 import { addToCurrentDate } from "./testDateFunctions";
 
-//Huomaa export const kaikkitapahtumat
-//Kaikkitapahtumat käytetään createTestTableDatassa jota kutsutaan
-//Kun testidataa seedataan backendiin/tietokantaan (Myös kaikkiLomakkeet, kaikkiosallistujat)
-
-//The comments naming Koti.tsx lists follow the createdAt values written here. The seed button
-//can't set createdAt (the backend sets it on creation), so after seeding "Uusimmat luodut"
-//shows the 5 events that the seeder created last.
+//Localdev mock data, put together in eventListsTestData.ts.
+//The comments naming Koti.tsx lists follow the createdAt values written here.
 
 export const uusimmatTapahtumat :Tapahtuma[] = [
 	//Also in "Tulevat tapahtumat": created today and starts in 24 days
@@ -174,10 +169,3 @@ export const menneetTapahtumat :Tapahtuma[] = [
 		// metaData: {},
   	}
  ]
-
-export const kaikkitapahtumat = uusimmatTapahtumat.concat(tulevatTapahtumat, menneetTapahtumat)
-  .map(event => ({
-	...event,
-	id: "",
-  })
-);
