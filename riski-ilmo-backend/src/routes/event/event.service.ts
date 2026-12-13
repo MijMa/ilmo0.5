@@ -181,3 +181,49 @@ export async function listEventsForUser(userId: string, now = new Date()) {
 
   return { newEvents, upcomingEvents, pastEvents };
 }
+
+// Fields the public front page may see: no owner, timestamps, form fields or participants.
+// Only the form ids are sent, for the sign-up link and the participant count endpoint.
+const publicEventSelect = {
+  id: true, name: true, description: true, place: true,
+  startDate: true, endDate: true, signupStarts: true, signupEnds: true,
+  maxParticipants: true, maxReserveParticipants: true,
+  price: true, bannerImgURL: true, hideParticipantNames: true,
+  forms: { select: { id: true } },
+} as const;
+
+// Lists for the public front page, at most 10 each. Events without a form are left out.
+// Null sign-up dates: no signupStarts = open since creation, no signupEnds = open until startDate.
+export async function listPublicEvents(now = new Date()) {
+  const [openEvents, openingSoonEvents] = await Promise.all([
+    //Sign-up open right now, the event happening soonest first
+    prisma.event.findMany({
+      where: {
+        forms: { some: {} },
+        AND: [
+          { OR: [{ signupStarts: null }, { signupStarts: { lte: now } }] },
+          { OR: [{ signupEnds: { gte: now } }, { signupEnds: null, startDate: { gte: now } }] },
+        ],
+      },
+      select: publicEventSelect,
+      orderBy: { startDate: "asc" },
+      take: 10,
+    }),
+    //Sign-up opens later, the soonest opening first
+    prisma.event.findMany({
+      where: { forms: { some: {} }, signupStarts: { gt: now } },
+      select: publicEventSelect,
+      orderBy: { signupStarts: "asc" },
+      take: 10,
+    }),
+  ]);
+
+  //Prisma returns price as a Decimal, the client gets a plain number like in GET /event/:id
+  const withNumberPrice = <T extends { price: { toNumber(): number } | null }>(event: T) =>
+    ({ ...event, price: event.price ? event.price.toNumber() : null });
+
+  return {
+    openEvents: openEvents.map(withNumberPrice),
+    openingSoonEvents: openingSoonEvents.map(withNumberPrice),
+  };
+}

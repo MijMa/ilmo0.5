@@ -1,4 +1,4 @@
-import { eventAmalgam } from "src/types/amalgamations";
+import { eventAmalgam, PublicEventLists } from "src/types/amalgamations";
 
 const emptyEventListObj: eventAmalgam = {
     newEvents: [],
@@ -6,4 +6,9 @@ const emptyEventListObj: eventAmalgam = {
     pastEvents: []
 }
 
-export { emptyEventListObj };
+const emptyPublicEventListObj: PublicEventLists = {
+    openEvents: [],
+    openingSoonEvents: []
+}
+
+export { emptyEventListObj, emptyPublicEventListObj };
