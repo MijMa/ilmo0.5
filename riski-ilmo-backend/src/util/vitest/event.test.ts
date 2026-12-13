@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { api, createTestEvent, deleteTestEvent, login, MISSING_ID } from "./testHelpers.js";
 import { eventPayload, formPayload } from "./testPayloads.js";
+import { addToCurrentDate } from "./testDateFunctions.js";
 
 let event: Awaited<ReturnType<typeof createTestEvent>>;
 beforeAll(async () => { event = await createTestEvent(); });
@@ -118,5 +119,80 @@ describe("GET /event/users-events", () => {
     const res = await api("GET", "/event/users-events");
 
     expect(res.status).toBe(401);
+  });
+});
+
+//handleFetchPublicEvents
+describe("GET /event/public-events", () => {
+  //Times are close to now so these events sort first and fit in the 10 event limits,
+  //even when the database has other events
+  let open: Awaited<ReturnType<typeof createTestEvent>>;
+  let openNoDates: Awaited<ReturnType<typeof createTestEvent>>;
+  let openingSoon: Awaited<ReturnType<typeof createTestEvent>>;
+  let closed: Awaited<ReturnType<typeof createTestEvent>>;
+  const idsOf = (events: { id: string }[]) => events.map((e) => e.id);
+  const timeOf = (iso: string) => new Date(iso).getTime();
+
+  beforeAll(async () => {
+    open = await createTestEvent({
+      startDate: addToCurrentDate(0, 0, 0, 1), endDate: addToCurrentDate(0, 0, 0, 2),
+      signupStarts: addToCurrentDate(0, 0, -1), signupEnds: addToCurrentDate(0, 0, 0, 0, 30),
+    });
+    //No sign-up dates: open from creation until the event starts
+    openNoDates = await createTestEvent({
+      startDate: addToCurrentDate(0, 0, 0, 2), endDate: addToCurrentDate(0, 0, 0, 3),
+      signupStarts: "", signupEnds: "", //Empty like the frontend sends, stored as null
+    });
+    openingSoon = await createTestEvent({ signupStarts: addToCurrentDate(0, 0, 0, 0, 5) });
+    closed = await createTestEvent({
+      startDate: addToCurrentDate(0, 0, 0, 3), endDate: addToCurrentDate(0, 0, 0, 4),
+      signupStarts: addToCurrentDate(0, 0, -2), signupEnds: addToCurrentDate(0, 0, 0, -1),
+    });
+  });
+  afterAll(async () => {
+    await Promise.all([open, openNoDates, openingSoon, closed].map((e) => deleteTestEvent(e.id)));
+  });
+
+  it("works without a session and returns at most 10 events per list", async () => {
+    const res = await api("GET", "/event/public-events");
+
+    expect(res.status).toBe(200);
+    expect(res.body.openEvents.length).toBeLessThanOrEqual(10);
+    expect(res.body.openingSoonEvents.length).toBeLessThanOrEqual(10);
+  });
+
+  it("puts events in the right list, using the null date rules", async () => {
+    const res = await api("GET", "/event/public-events");
+    const openIds = idsOf(res.body.openEvents);
+    const soonIds = idsOf(res.body.openingSoonEvents);
+
+    expect(openIds).toContain(open.id);
+    expect(openIds).toContain(openNoDates.id);
+    expect(openIds).not.toContain(openingSoon.id);
+    expect(soonIds).toContain(openingSoon.id);
+    expect([...openIds, ...soonIds]).not.toContain(closed.id);
+  });
+
+  it("sorts open events by start date and opening soon events by sign-up start", async () => {
+    const res = await api("GET", "/event/public-events");
+    const starts = res.body.openEvents.map((e: { startDate: string }) => timeOf(e.startDate));
+    const opens = res.body.openingSoonEvents.map((e: { signupStarts: string }) => timeOf(e.signupStarts));
+
+    expect(starts).toEqual([...starts].sort((a, b) => a - b));
+    expect(opens).toEqual([...opens].sort((a, b) => a - b));
+  });
+
+  it("sends no owner, timestamps, form fields or participants", async () => {
+    const res = await api("GET", "/event/public-events");
+
+    //Every event of both lists, each form may only carry its id
+    for (const e of [...res.body.openEvents, ...res.body.openingSoonEvents]) {
+      expect(e).not.toHaveProperty("owner");
+      expect(e).not.toHaveProperty("createdAt");
+      expect(e).not.toHaveProperty("updatedAt");
+      for (const form of e.forms) expect(Object.keys(form)).toEqual(["id"]);
+    }
+    const sent = res.body.openEvents.find((e: { id: string }) => e.id === open.id);
+    expect(sent).toMatchObject({ price: 4.2, forms: [{ id: open.forms[0].id }] });
   });
 });

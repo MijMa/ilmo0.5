@@ -1,11 +1,10 @@
 import axios from "axios";
-import { eventAmalgam } from "src/types/amalgamations";
+import { PublicEventLists } from "src/types/amalgamations";
 
 const backend_URL = import.meta.env.VITE_BACKEND_URL;
 
-//Fetches the categorized lists of all public events for the public front page
-//NOTE: the backend endpoint does not exist yet
-const handleFetchPublicEvents = async (): Promise<eventAmalgam | null> => {
+//Fetches the public front page lists: sign-up open now, and opening soon
+const handleFetchPublicEvents = async (): Promise<PublicEventLists | null> => {
     try {
         const response = await axios.get(backend_URL + `/event/public-events`, {
             timeout: 800,

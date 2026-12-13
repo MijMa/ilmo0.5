@@ -5,7 +5,8 @@ import { FormCreate } from "../../validation/form.schema.js";
 import { Prisma } from '../../generated/prisma/client.js';
 import { verifySession } from "supertokens-node/recipe/session/framework/fastify";
 import { SessionRequest } from "supertokens-node/framework/fastify";
-import { createEventWithForm, listEventsForUser, getEventByFormId, updateEvent, deleteEvent, getEventsByUserId } from "./event.service.js";
+import { createEventWithForm, listEventsForUser, getEventByFormId, updateEvent, deleteEvent,
+  getEventsByUserId, listPublicEvents } from "./event.service.js";
 
 //Type definition for the body payload of create event(and form) route
 interface createTypes {
@@ -54,6 +55,12 @@ export const eventCrudRoutes = async (fastify: FastifyInstance) => {
         return;
       }
     }
+  });
+
+  //Public front page lists: sign-up open now, and opening soon. No session needed,
+  //so the service selects only public fields and form ids (no participants)
+  fastify.get("/public-events", async () => {
+    return await listPublicEvents();
   });
 
   //Get an event by formid, strip it to just base data and give to user

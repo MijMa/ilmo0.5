@@ -1,5 +1,5 @@
 import { Tapahtuma } from "src/types/event-types";
-import { eventAmalgam } from "src/types/amalgamations";
+import { eventAmalgam, PublicEventLists, PublicTapahtuma } from "src/types/amalgamations";
 import { uusimmatTapahtumat, tulevatTapahtumat, menneetTapahtumat } from "./eventdata";
 import { kaikkiTestilomakkeet } from "./formdata";
 import { kaikkiosallistujat } from "./participantdata";
@@ -49,4 +49,31 @@ export const TestiListat: eventAmalgam = {
 		.filter(t => aika(t.endDate) >= kolmeKuukauttaSitten.getTime() && aika(t.endDate) <= nyt.getTime())
 		.sort((a, b) => aika(b.startDate) - aika(a.startDate))
 		.slice(0, 5),
+};
+
+//Sign-up open now, by the same null rules as listPublicEvents on the backend:
+//no signupStarts = open since creation, no signupEnds = open until the event starts
+const signupAuki = (t: Tapahtuma) =>
+	(!t.signupStarts || aika(t.signupStarts) <= nyt.getTime()) &&
+	(t.signupEnds ? aika(t.signupEnds) >= nyt.getTime() : aika(t.startDate) >= nyt.getTime());
+
+//Gives the event the public type. Its forms still carry their participants at runtime,
+//which the list rows count in localdev instead of fetching counts
+const julkinen = (t: Tapahtuma): PublicTapahtuma => ({ ...t, forms: t.forms ?? [] });
+
+//Localdev mock data for the public front page (fetchPublicData), 10 events per list
+const lomakkeelliset = kaikkiTapahtumat.filter(t => (t.forms ?? []).length > 0);
+export const TestiJulkisetListat: PublicEventLists = {
+	//Sign-up open now, the event happening soonest first
+	openEvents: lomakkeelliset
+		.filter(signupAuki)
+		.sort((a, b) => aika(a.startDate) - aika(b.startDate))
+		.slice(0, 10)
+		.map(julkinen),
+	//Sign-up opens later, the soonest opening first
+	openingSoonEvents: lomakkeelliset
+		.filter(t => t.signupStarts && aika(t.signupStarts) > nyt.getTime())
+		.sort((a, b) => aika(a.signupStarts ?? "") - aika(b.signupStarts ?? ""))
+		.slice(0, 10)
+		.map(julkinen),
 };

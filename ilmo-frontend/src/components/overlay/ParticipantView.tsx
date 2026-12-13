@@ -39,8 +39,8 @@ const ParticipantView: React.FC<participantviewprops> = ({
         setEditToggle(!editToggle);
         setDisableToggle(!disableToggle);
     }
-    //Practically unused as ilmoittautuminen needs this for showing errors, overlay does not, might need in the future TODO
-    const [hasSubmitted, setHasSubmitted] = useState<boolean | undefined>(undefined);
+    //Times Lähetä was clicked; field errors show only after the first click, like on the sign-up page
+    const [submitAttempts, setSubmitAttempts] = useState<number>(0);
     const [selectedParticipantID, setSelectedParticipantID] = useState<string>();
     const link = import.meta.env.VITE_FRONTEND_PATH_EVENT_SIGNUP + "/" + currentFormState.id;
     
@@ -78,8 +78,7 @@ const ParticipantView: React.FC<participantviewprops> = ({
                         currentErrorState={currentErrorState}
                         setCurrentErrorState={setCurrentErrorState}
                         disableinputs={disableToggle}
-                        hasSubmitted={hasSubmitted}
-                        setHasSubmitted={setHasSubmitted}
+                        submitAttempts={submitAttempts}
                         setSelectedParticipantID={setSelectedParticipantID}
                     />
                 </div>
@@ -88,6 +87,7 @@ const ParticipantView: React.FC<participantviewprops> = ({
                         className="form-button form-button-green"
                         buttontext="Lähetä"
                         onClick={async () => {
+                            setSubmitAttempts(prev => prev + 1);
                             if ((Object.entries(currentErrorState).length === 0) === false) {
                                 return;
                             }
@@ -96,6 +96,8 @@ const ParticipantView: React.FC<participantviewprops> = ({
                             if (editreturn.success) {
                                 try {
                                     setCurrentParticipantState(editreturn.data); //im not sure about this line
+                                    //Saved, so hide field errors until the next click
+                                    setSubmitAttempts(0);
                                     updateClickedEvents();
                                     //Here's a possibility to invoke loading spinners and such
                                     onUpdate(); //this fetches the frontend event lists

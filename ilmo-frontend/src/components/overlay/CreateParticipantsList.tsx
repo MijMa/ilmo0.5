@@ -15,8 +15,7 @@ interface CreateParticipantFieldsProps {
     currentErrorState: Record<string, any>;
     setCurrentErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>;
     disableinputs: boolean;
-    hasSubmitted: boolean | undefined;
-    setHasSubmitted: React.Dispatch<React.SetStateAction<boolean | undefined>>;
+    submitAttempts: number;
     setSelectedParticipantID: React.Dispatch<React.SetStateAction<string | undefined>>
 }
 
@@ -27,8 +26,7 @@ const CreateParticipantsList: React.FC<CreateParticipantFieldsProps> = ({
     currentErrorState,
     setCurrentErrorState,
     disableinputs,
-    hasSubmitted,
-    setHasSubmitted,
+    submitAttempts,
     setSelectedParticipantID,
 }) => {
     const [openItems, setOpenItems] = useState<number[]>([]);
@@ -76,7 +74,7 @@ const CreateParticipantsList: React.FC<CreateParticipantFieldsProps> = ({
                                 }}
                                 errorState={currentErrorState}
                                 setErrorState={setCurrentErrorState}
-                                hasSubmitted={hasSubmitted}
+                                submitAttempts={submitAttempts}
                                 disabled={disableinputs}
                                 titleless={true}
                             />

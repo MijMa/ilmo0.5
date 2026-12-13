@@ -1,31 +1,39 @@
 import { Link } from "react-router-dom";
 import { Tapahtuma } from "src/types/event-types";
+import { PublicTapahtuma } from "src/types/amalgamations";
+import { ParticipantCounts } from "src/types/participant-types";
 import "src/styles/components/smallUI/tapahtumalista.css";
 
 interface tapahtumalistaprops {
     headerText?: string;
-    tapahtumat: Tapahtuma[] | null;
+    //Admin pages pass full events, the public page passes PublicTapahtuma (form ids only)
+    tapahtumat: (Tapahtuma | PublicTapahtuma)[] | null;
     linkToForm?: boolean; //Rows link to the event's sign-up form instead of opening overlay
+    //Fetched counts by form id. Without it, rows count the forms' participants
+    participantCounts?: Record<string, ParticipantCounts | null>;
     setOverlay?: React.Dispatch<React.SetStateAction<boolean>>;
     setClickedEvent?: React.Dispatch<React.SetStateAction<string | undefined>>,
     setClickedEvents?: React.Dispatch<React.SetStateAction<Tapahtuma[]>>;
 }
 
 //Ottaa vastaan kuhunkin tapahtumalistaukseen liittyvät tapahtumat, formit, osallistujat
-//esim menneiden tapahtumien viisi tapahtumaa formia ja niihin liittyvät osallistujat 
+//esim menneiden tapahtumien viisi tapahtumaa formia ja niihin liittyvät osallistujat
 //Palautustyyppi tulee suoraan React.FC:ltä
 export const TapahtumaLista: React.FC<tapahtumalistaprops> = ({
     headerText,
     tapahtumat,
     linkToForm = false,
+    participantCounts,
     setOverlay,
     setClickedEvent,
     setClickedEvents,
 }) => {
 
     //kun tapahtumaa klikataan, lisätään tapahtuma overalyn käyttämään clickedevents listaan
-    const activateOverlay = (tapahtuma: Tapahtuma) => {
+    const activateOverlay = (tapahtuma: Tapahtuma | PublicTapahtuma) => {
         if (!setOverlay || !setClickedEvent || !setClickedEvents) return; //No overlay wired
+        //Public events have no owner and never open the overlay.
+        if (!("owner" in tapahtuma)) return;
         // setCurrentEvent(tapahtuma);
         setClickedEvents(events => {
             if (events.some(event => {return(event.id === tapahtuma.id)})) {
@@ -36,8 +44,6 @@ export const TapahtumaLista: React.FC<tapahtumalistaprops> = ({
                 return [...events, tapahtuma]
             }
         })
-        // tapahtuma.forms && setCurrentForm(tapahtuma.forms[0]);
-        // tapahtuma.forms && setCurrentParticipants(tapahtuma.forms[0].participants ?? []);
         setOverlay(true);
     }
 
@@ -56,15 +62,23 @@ export const TapahtumaLista: React.FC<tapahtumalistaprops> = ({
         //My idea of formatting time, not universal, can be customized if seen improper
         const formattedTime = datePart + " - " + timePart.replace(" klo ", " : ").replace(".", ":");
 
+        const lomake = tapahtuma.forms[0]; //undefined when the event has no form
+        //Public forms have no participants field, so those rows use the fetched counts
+        let osallistujamäärä: number | undefined;
+        if (participantCounts) { //Stays undefined until this form's count is fetched
+            osallistujamäärä = participantCounts[lomake?.id ?? ""]?.participants;
+        } else if (lomake && "participants" in lomake) {
+            osallistujamäärä = lomake.participants?.length;
+        }
+
         const rowContent = (
             <>
                 <div className="tapahtumanimi">
                     {tapahtuma.name}
                 </div>
                 <div className="tapahtumaosallistujat">
-                    {
-                        tapahtuma.forms[0].participants?.length}/{tapahtuma.maxParticipants
-                    }
+                    {osallistujamäärä ?? "-"}
+                    {tapahtuma.maxParticipants != null && "/" + tapahtuma.maxParticipants}
                 </div>
                 <div className="tapahtumaaika">
                     {formattedTime}
@@ -73,12 +87,12 @@ export const TapahtumaLista: React.FC<tapahtumalistaprops> = ({
         );
 
         //Public variant: the whole row is a link to the event's first sign-up form
-        if (linkToForm && tapahtuma.forms[0]) {
+        if (linkToForm && lomake) {
             return(
                 <Link
                     className="tapahtuma tapahtuma-link"
                     key={index}
-                    to={`/ilmoittautuminen/${tapahtuma.forms[0].id}`}
+                    to={`/ilmoittautuminen/${lomake.id}`}
                 >
                     {rowContent}
                 </Link>

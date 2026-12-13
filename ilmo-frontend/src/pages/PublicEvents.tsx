@@ -3,38 +3,43 @@ import "src/styles/components/smallUI/labels.css"
 import "src/styles/components/smallUI/mainitem.css"
 import "@fontsource/inter/400.css";
 import { useEffect, useState } from "react";
-import { emptyEventListObj } from "src/tests&data/eventlistobj";
-import { eventAmalgam } from "src/types/amalgamations";
+import { emptyPublicEventListObj } from "src/tests&data/eventlistobj";
+import { PublicEventLists } from "src/types/amalgamations";
+import { ParticipantCounts } from "src/types/participant-types";
 import { fetchPublicData } from "src/utils/services/fetchPublicData";
 import { TapahtumaLista } from "src/components/smallUI/Tapahtumalista";
 import BaseHeader from "src/components/smallUI/Headers";
 import { MainLayout } from "src/components/pageLayout/MainLayout";
 
 // Public landing page at the site root, listing events that link to their sign-up forms
-const PublicSignups = () => {
+const PublicEvents = () => {
     const isLocalDev = import.meta.env.VITE_ENVIRONMENT === "localdev";
-    const [tapahtumaListat, setTapahtumaListat] = useState<eventAmalgam | null>(emptyEventListObj);
+    const [tapahtumaListat, setTapahtumaListat] = useState<PublicEventLists | null>(emptyPublicEventListObj);
+    //Participant counts by form id, fetched after the lists. Stays undefined in localdev
+    const [participantCounts, setParticipantCounts] = useState<Record<string, ParticipantCounts | null>>();
 
     useEffect(() => {
-        fetchPublicData(setTapahtumaListat, isLocalDev);
+        fetchPublicData(setTapahtumaListat, setParticipantCounts, isLocalDev);
     }, []);
 
     return (
         <main className="landing">
             <MainLayout header={<BaseHeader type="minimal"/>}>
-                <h1>Kaikki Asteriskin tapahtumat (Under construction)</h1>
+                <h1>Kaikki Asteriskin tapahtumat</h1>
 
                 <div className="mainitem">
                     <TapahtumaLista
-                        headerText="Avoimet tapahtumat:"
-                        tapahtumat={tapahtumaListat?.upcomingEvents ?? null}
+                        headerText="Ilmoittautuminen auki:"
+                        tapahtumat={tapahtumaListat?.openEvents ?? null}
+                        participantCounts={participantCounts}
                         linkToForm
                     />
                 </div>
                 <div className="mainitem">
                     <TapahtumaLista
-                        headerText="Menneet tapahtumat:"
-                        tapahtumat={tapahtumaListat?.pastEvents ?? null}
+                        headerText="Ilmoittautuminen avautuu pian:"
+                        tapahtumat={tapahtumaListat?.openingSoonEvents ?? null}
+                        participantCounts={participantCounts}
                         linkToForm
                     />
                 </div>
@@ -43,4 +48,4 @@ const PublicSignups = () => {
     )
 }
 
-export default PublicSignups;
+export default PublicEvents;
