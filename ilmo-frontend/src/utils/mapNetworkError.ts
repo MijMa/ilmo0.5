@@ -14,9 +14,7 @@ export const mapNetworkError: mapNetworkErrorType = (error) => {
     case 404:
         return "The requested resource could not be found.";
 
-    case 400:
-        return "There was a validation error.";
-
+    //400s and 403s fall through: the backend's own text says why, e.g. "Tapahtuma on täynnä"
     default:
         return error.message;
     }

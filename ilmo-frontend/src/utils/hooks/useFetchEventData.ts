@@ -51,6 +51,7 @@ export const useFetchEventData: FetchEventDataArgs = (formId, devmode) => {
                     setData({
                         eventData: initialEventState,
                         formData: initialFormState,
+                        formError: null,
                         participantCount: {
                             participants: max === null ? total : Math.min(total, max),
                             maxParticipants: max,

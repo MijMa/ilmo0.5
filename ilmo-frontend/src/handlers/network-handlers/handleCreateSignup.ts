@@ -41,7 +41,7 @@ export const handleCreateSignup: handleCreateSignupType = async (
             console.error("signup request failed",  error);
             const ilmoittautumisError: IlmoittautumisError = {
                 status: error.response?.status ?? 0,
-                message: error.response?.data?.message ?? error.message,
+                message: error.response?.data?.error ?? error.message, //data.error = backend's AppError text
             }
             throw ilmoittautumisError;
         }
