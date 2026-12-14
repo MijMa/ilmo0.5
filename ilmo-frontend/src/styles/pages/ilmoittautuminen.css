@@ -75,6 +75,11 @@
     background-color: #f5f5f5;
     width: 100%;
 }
+
+.signup-loading {
+    margin: auto;
+    color: grey;
+}
 /*block-elementti (grid) keskittyy margin:autolla*/
 .content-card-signup {
     display: flex;

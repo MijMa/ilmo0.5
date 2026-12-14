@@ -6,6 +6,27 @@ import { AppError } from "../../util/errorHandler/errors.js";
 import { transporter } from "../../email/transporters.js";
 import { mails } from "../../email/mails.js";
 
+// Throws 403 when the sign-up window is closed. A missing start or end date means no limit on that side
+const assertSignupOpen = (event: { signupStarts: Date | null, signupEnds: Date | null }) => {
+  const now = new Date();
+  if (event.signupStarts && now < event.signupStarts) {
+    throw new AppError(403, 'Ilmoittautuminen ei ole vielä alkanut');
+  }
+  if (event.signupEnds && now > event.signupEnds) {
+    throw new AppError(403, 'Ilmoittautuminen on päättynyt');
+  }
+};
+
+// Form for the public sign-up page. Its fields are not sent while the sign-up window is closed
+  // Answers 403 with the reason instead of the form while the sign-up window is closed
+export const getSignupForm = async (id: string) => {
+  const formWithEvent = await prisma.form.findUnique({ where: { id }, include: { event: true } });
+  if (!formWithEvent) throw new AppError(404, 'Form not found');
+  const { event, ...form } = formWithEvent;
+  assertSignupOpen(event);
+  return form;
+};
+
 export const signupParticipant = async (
   formId: string,
   participantData: ParticipantCreateTypes
@@ -18,15 +39,7 @@ export const signupParticipant = async (
         include: { event: true },
       });
 
-      // Sign-up window: a missing start or end date means no limit on that side
-      const now = new Date();
-      const { signupStarts, signupEnds } = form.event;
-      if (signupStarts && now < signupStarts) {
-        throw new AppError(400, 'Ilmoittautuminen ei ole vielä alkanut');
-      }
-      if (signupEnds && now > signupEnds) {
-        throw new AppError(400, 'Ilmoittautuminen on päättynyt');
-      }
+      assertSignupOpen(form.event);
 
       // Orders stay 1…N per form (delete closes gaps), so the count is also the last order
       const count = await tx.participant.count({ where: { formId } });

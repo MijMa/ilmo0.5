@@ -16,6 +16,7 @@ import { SignUpHero } from "src/components/ilmoittautuminen/SignUpHero";
 import { useFetchEventData } from "src/utils/hooks/useFetchEventData";
 import { useParticipantSubmit } from "src/utils/hooks/useParticipantSubmit";
 import { mapNetworkError } from "src/utils/mapNetworkError";
+import { formatFinnishDate } from "src/utils/formatFinnishDate";
 
 
 const Ilmoittautuminen = () => {
@@ -39,11 +40,30 @@ const Ilmoittautuminen = () => {
         handleSubmit
     } = useParticipantSubmit(participantState, setParticipantState, data?.formData, errorState, refetch);
 
+    // Loading view only on the first load; a refetch after signing up keeps the current view
+    if (loading && !data) {
+        return (
+            <main className="main-container-signup">
+                <BaseHeader type="minimal"/>
+                <div className="content-card-signup">
+                    <p className="signup-loading" role="status">Ladataan...</p>
+                </div>
+            </main>
+        )
+    }
+    // The backend didn't send the form, e.g. because sign-up is closed: show its reason
+    if (data?.formError && data.formError.status !== 404) {
+        const event = data.eventData;
+        return <InfoPage
+            headerMessage={mapNetworkError(data.formError) ?? "Lomakkeen lataaminen epäonnistui"}
+            text1={event?.signupStarts && event.signupEnds
+                ? "Ilmoittautumisaika: " + formatFinnishDate(event.signupStarts)
+                    + " - " + formatFinnishDate(event.signupEnds)
+                : undefined}
+        />
+    }
     if (!data?.formData) {
         return <NotFound/>
-    }
-    if (loading) {
-        return <div>loading</div>
     }
     const counts = data.participantCount; // null if the counts couldn't be fetched
     const max = counts?.maxParticipants ?? null;
