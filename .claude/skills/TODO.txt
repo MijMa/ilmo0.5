@@ -7,7 +7,7 @@ contains the trigger for the skill and the specific instructions for the associa
 The agent can also be manually invoked to use a certain skill file
 
 for example:
-       ├── code-review/
-       ├── database-migrations/
-       ├── deployment/
-       └── pushing-to-production/
+       ├── code-review/skillname/skillname.md
+       ├── database-migrations/skillname/skillname.md
+       ├── deployment/skillname/skillname.md
+       └── pushing-to-production/skillname/skillname.md
