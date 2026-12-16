@@ -88,7 +88,7 @@ const AddFields: React.FC<addfieldsprops> = ({state, setState}) => {
             </div>
 
             <div className="fieldsadd-container">
-                <div style={{all: "initial"}}>Pikkuteksti-elementti</div>
+                <div className={"form-text-div"}>Pikkuteksti-elementti</div>
                 <p className="nappi-ikonicredit">icon credit: klivir art @flaticon.com</p>
                 <AddFieldButton onClick={() => 
                     addField(subField, "div", "Irtonaisen tekstielementin teksti")

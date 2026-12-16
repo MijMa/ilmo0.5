@@ -23,6 +23,11 @@ const kaikkiTapahtumat = uusimmatTapahtumat
 	.concat(tulevatTapahtumat, menneetTapahtumat)
 	.map(yhdistäTapahtuma);
 
+//Localdev mock data for the all events page (handleFetchAllEvents). Like getEventsByUserId
+//on the backend it has every event, the latest starting first
+export const TestiKaikkiTapahtumat: Tapahtuma[] = [...kaikkiTapahtumat]
+	.sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime());
+
 //The lists below follow the same rules as listEventsForUser on the backend, so an event
 //can show in several lists, like the comments in eventdata.ts describe
 const nyt = new Date();
