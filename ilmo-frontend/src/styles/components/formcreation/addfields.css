@@ -1,0 +1,60 @@
+/* Box around each template field in AddFields */
+.fieldsadd-container {
+    display: grid;
+    grid-template-columns: 75% 1fr; /* content block, then the plus button */
+    width: auto;
+    align-items: center;
+    gap: 10px; /* minimum space before the plus button */
+    background-color: #1e5631; /* dark green, white text on it passes WCAG AA */
+    box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.35); /* tight shadow on all sides */
+    border-radius: 10px;
+    padding: 14px 12px; /* same inner spacing for every addfield */
+    margin: 10px 4px;
+}
+/* Labels and headers use "all: initial", which makes them black, so they need an explicit color */
+.fieldsadd-container .form-label,
+.fieldsadd-container .form-header,
+.fieldsadd-container .form-text-div {
+    color: #ffffff;
+}
+/* The box's padding alone sets its inner spacing, so its content blocks get none of their own */
+/* :not() also raises specificity above single classes like .form-input-container */
+.fieldsadd-container > :not(.addfield-button) {
+    margin: 0;
+    padding: 0;
+}
+/* Plus button, same look as .fieldbutton (formbutton.css) */
+.addfield-button {
+    flex-shrink: 0;
+    width: 44px; /* same size as the checkbox-size-big checkboxes in CreateEditableFields */
+    height: 44px;
+    margin: 0 clamp(4px, 0.5px + 1vw, 16px) 0 auto; /* auto pushes it to the right edge */
+    padding: 0px 0px 0px 0px;
+    background-color: rgba(255, 255, 255, 4);
+    border: solid 1px rgba(255, 255, 255, 0.575);
+    border-radius: 4px;
+    cursor: pointer;
+}
+/* Hover and press effect copied from .navbarnappi: darker with an outline, darkest without it */
+.addfield-button:hover {
+    box-shadow: 0 0 0 2px rgba(64, 64, 64, 0.8);
+    filter: brightness(0.85);
+}
+.addfield-button:active {
+    box-shadow: none;
+    filter: brightness(0.7);
+}
+/* Keeps the subfield glow (.glow in admininput.css) visible on hover and press */
+.addfield-button.glow:hover {
+    box-shadow:
+        0 0 0 2px rgba(64, 64, 64, 0.8),
+        0 2px 6px rgba(0, 212, 240, 0.80),
+        0 0 10px rgba(0, 212, 240, 0.80),
+        0 0 4px rgba(0, 212, 240, 0.80);
+}
+.addfield-button.glow:active {
+    box-shadow:
+        0 2px 6px rgba(0, 212, 240, 0.80),
+        0 0 10px rgba(0, 212, 240, 0.80),
+        0 0 4px rgba(0, 212, 240, 0.80);
+}

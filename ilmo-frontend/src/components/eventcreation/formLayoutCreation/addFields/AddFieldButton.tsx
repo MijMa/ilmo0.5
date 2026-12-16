@@ -13,8 +13,8 @@ const AddFieldButton: React.FC<buttonproptypes> = ({...props}) => {
     return(
         <button
             className={subfieldToggleEnabled ?
-                "fieldbutton glow"
-                : "fieldbutton"
+                "addfield-button glow"
+                : "addfield-button"
             }
             role="button"
             onClick={props.onClick}

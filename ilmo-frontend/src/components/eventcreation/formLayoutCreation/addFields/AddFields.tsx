@@ -1,4 +1,5 @@
 import "src/styles/components/smallUI/formradio.css"
+import "src/styles/components/formcreation/addfields.css"
 import { Ilmoittautumislomake } from "src/types/form-types";
 import AddFieldButton from "./AddFieldButton";
 import { useToggleAddSubfieldsStore } from "src/utils/stores/ToggleAddSubfields";
@@ -42,47 +43,46 @@ const AddFields: React.FC<addfieldsprops> = ({state, setState}) => {
 
     return(
         <>
-            <div className="form-input-container">
-                <label className="form-label">Input element</label>
-                {/*why does adding a container break input width? TODO learn whatever this meant*/}
-                <div className="fieldsadd-container">
+            <div className="fieldsadd-container">
+                <div className="form-input-container">
+                    <label className="form-label">Input element</label>
                     <input type="text" className="form-input"/>
-                    <p className="nappi-ikonicredit">icon credit: klivir art @flaticon.com</p>
-                    <AddFieldButton onClick={() => 
-                        addField(subField, "input", "Syötekentän otsikkoteksti")
-                        }/>
                 </div>
+                <p className="nappi-ikonicredit">icon credit: klivir art @flaticon.com</p>
+                <AddFieldButton onClick={() =>
+                    addField(subField, "input", "Syötekentän otsikkoteksti")
+                    }/>
             </div>
 
-            <div className="form-input-container">
-                <label className="form-label">Textarea element</label>
-                <div className="fieldsadd-container">
+            <div className="fieldsadd-container">
+                <div className="form-input-container">
+                    <label className="form-label">Textarea element</label>
                     <textarea className="form-textarea"/>
-
-                    <p className="nappi-ikonicredit">icon credit: klivir art @flaticon.com</p>
-                    <AddFieldButton onClick={() => 
-                        addField(subField, "textarea", "Ison syötekentän otsikkoteksti")
-                        }/>
                 </div>
+                <p className="nappi-ikonicredit">icon credit: klivir art @flaticon.com</p>
+                <AddFieldButton onClick={() =>
+                    addField(subField, "textarea", "Ison syötekentän otsikkoteksti")
+                    }/>
             </div>
 
-            {/* The checkbox does not have a title so they can be chained into multiple choise constructs */}
-            <div className="form-input-container">
-                <div className="fieldsadd-container">
-                    <label className="form-label">Checkbox element</label>
-                    <input type="checkbox" name="checboxhere"
-                        className="form-input-checkbox form-checkbox-white checkbox-size-big clear-checkbox"/>
+            <div className="fieldsadd-container">
+                    <div className="checkbox-div">
+                        <label className="label-checkbox-container">
+                            <input type="checkbox" name="checboxhere"
+                                className="form-input-checkbox form-checkbox-white checkbox-size-big clear-checkbox"/>
+                            <span className="form-label">Checkbox element</span>
+                        </label>
+                    </div>
                     <p className="nappi-ikonicredit">icon credit: klivir art @flaticon.com</p>
-                    <AddFieldButton onClick={() => 
+                    <AddFieldButton onClick={() =>
                         addField(subField, "checkbox", "Valintaruudun teksti")
                         }/>
-                </div>
             </div>
 
             <div className="fieldsadd-container">
                 <header className="form-header">Otsikkoelementti</header>
                 <p className="nappi-ikonicredit">icon credit: klivir art @flaticon.com</p>
-                <AddFieldButton onClick={() => 
+                <AddFieldButton onClick={() =>
                     addField(subField, "header", "Irtonaisen otsikon teksti")
                    }/>
             </div>
@@ -90,48 +90,50 @@ const AddFields: React.FC<addfieldsprops> = ({state, setState}) => {
             <div className="fieldsadd-container">
                 <div className={"form-text-div"}>Pikkuteksti-elementti</div>
                 <p className="nappi-ikonicredit">icon credit: klivir art @flaticon.com</p>
-                <AddFieldButton onClick={() => 
+                <AddFieldButton onClick={() =>
                     addField(subField, "div", "Irtonaisen tekstielementin teksti")
                     }/>
             </div>
 
             <div className="fieldsadd-container">
-                <ul className="radio-list">
-                <label className="form-label">Valinta -elementti</label>
-                <li>
-                        <input
-                            name="Addfields-radio"
-                            id="Addfields-radio1"
-                            type={"radio"}
-                            className={""}
-                        />
-                        <label className="form-label" htmlFor="Addfields-radio1">{"Valinta1"}</label>
-                    </li>
-                    <li>
-                        <input
-                            name="Addfields-radio"
-                            id="Addfields-radio2"
-                            type={"radio"}
-                            className={""}
-                        />
-                        <label className="form-label" htmlFor="Addfields-radio2">{"Valinta2"}</label>
-                    </li>
-                    <li>
-                        <input
-                            name="Addfields-radio"
-                            id="Addfields-radio3"
-                            type={"radio"}
-                            className={""}
-                        />
-                        <label className="form-label" htmlFor="Addfields-radio3">{"Valinta3"}</label>
-                    </li>
-                </ul>
+                <div className="form-input-container">
+                    <label className="form-label">Monivalintaelementti</label>
+                    <ul className="radio-list">
+                        <li className="addfields-radio-list">
+                            <input
+                                name="Addfields-radio"
+                                id="Addfields-radio1"
+                                type={"radio"}
+                                className={""}
+                            />
+                            <label className="form-label" htmlFor="Addfields-radio1">{"Valinta1"}</label>
+                        </li>
+                        <li>
+                            <input
+                                name="Addfields-radio"
+                                id="Addfields-radio2"
+                                type={"radio"}
+                                className={""}
+                            />
+                            <label className="form-label" htmlFor="Addfields-radio2">{"Valinta2"}</label>
+                        </li>
+                        <li>
+                            <input
+                                name="Addfields-radio"
+                                id="Addfields-radio3"
+                                type={"radio"}
+                                className={""}
+                            />
+                            <label className="form-label" htmlFor="Addfields-radio3">{"Valinta3"}</label>
+                        </li>
+                    </ul>
+                </div>
                 <p className="nappi-ikonicredit">icon credit: klivir art @flaticon.com</p>
-                <AddFieldButton onClick={() => 
+                <AddFieldButton onClick={() =>
                     addField(
                         subField,
                         "radio",
-                        ["", "", "", ""],                        
+                        ["", "", "", ""],
                     )}
                 />
             </div>
