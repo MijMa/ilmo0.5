@@ -18,8 +18,3 @@ Some label stylings are written in their component's respective css files
     overflow-wrap: anywhere;
     word-break: normal;
 }
-.form-label-overlay {
-    all: initial;
-    font-size: medium;
-    color: #fcfafa;
-}

@@ -7,10 +7,12 @@ import Overlay from "src/components/overlay/Overlay";
 import { TapahtumaLista } from "src/components/smallUI/Tapahtumalista";
 import SmallNavbar from "src/components/smallUI/SmallNavbar";
 import { MainLayout } from "src/components/pageLayout/MainLayout";
+import { TestiKaikkiTapahtumat } from "src/tests&data/testData/eventListsTestData";
 
 
 //komponentti joka renderoi näkymän kaikista käyttäjän tapahtumista
 const AllEvents = () => {
+    const isLocalDev = import.meta.env.VITE_ENVIRONMENT === "localdev";
     const [currentUser, setCurrentUser] = useState("");
     // Array of groups on parempi renderöintiin sillä se on helpommin laajennettavissa ja luettavampi
     // Päätän jääräpäisesti tosin toteuttaa tämän array of arrays koska se tuntuu oikealta
@@ -23,8 +25,8 @@ const AllEvents = () => {
 	const [clickedEvents, setClickedEvents] = useState<Tapahtuma[]>([]);
 
     const fetchData = useCallback(async () => {
-        const newEvents = await handleFetchAllEvents();
-        
+        const newEvents = isLocalDev ? TestiKaikkiTapahtumat : await handleFetchAllEvents();
+
         if (newEvents) {
             //Array.reduce on vähän niin kuin summan laskija, hyvä ryhmittelyyn
             const groupedByYear = newEvents.reduce((accumulator, event: Tapahtuma) => {

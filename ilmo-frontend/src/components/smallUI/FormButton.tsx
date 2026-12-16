@@ -40,8 +40,8 @@ const FormButton: React.FC<buttonprops> = ({type = undefined, onClick, disabled,
             }}
             className={"clear-button" + " " + classes}
         >
-            {props.buttontext}
             {props.children}
+            {props.buttontext}
         </button>
     )
 }

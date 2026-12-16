@@ -53,7 +53,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         label="Tapahtuman nimi *"
                         type="text"
                         className={editToggle ? "admin-input" : "admin-input-readmode"}
-                        labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
+                        labelClassName="form-label"
                         value={state.name}
                         setState={setState}
                         errorState={errorState}
@@ -66,7 +66,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         label="Maksimiosallistujat" 
                         type="number"
                         className={editToggle ? "admin-input" : "admin-input-readmode"}
-                        labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
+                        labelClassName="form-label"
                         value={state.maxParticipants}
                         setState={setStateMaxParticipants}
                         errorState={errorState}
@@ -78,7 +78,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         label="Tapahtumapaikka *"
                         type="text"
                         className={editToggle ? "admin-input" : "admin-input-readmode"}
-                        labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
+                        labelClassName="form-label"
                         value={state.place}
                         setState={setState}
                         errorState={errorState}
@@ -90,7 +90,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         name="description"
                         label="Kuvaus *"
                         className={editToggle ? "form-textarea" : "form-textarea-readmode"} 
-                        labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
+                        labelClassName="form-label"
                         value={state.description}
                         setState={setState}
                         errorState={errorState}
@@ -103,7 +103,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         label="Osallistumisen hinta"
                         type="number"
                         className={editToggle ? "admin-input" : "admin-input-readmode"}
-                        labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
+                        labelClassName="form-label"
                         value={state.price}
                         setState={setState}
                         errorState={errorState}
@@ -115,7 +115,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         label="Kuvan URL lähde"
                         type="text"
                         className={editToggle ? "admin-input" : "admin-input-readmode"}
-                        labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
+                        labelClassName="form-label"
                         value={state.bannerImgURL}
                         setState={setState}
                         errorState={errorState}
@@ -128,7 +128,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         name="startDate"
                         label="Tapahtuma alkaa"
                         className={"admin-input-date"}
-                        labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
+                        labelClassName="form-label"
                         value={state.startDate}
                         state={state}
                         setState={setState}
@@ -142,7 +142,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         name="endDate"
                         label="Tapahtuma loppuu"
                         className={"admin-input-date"}
-                        labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
+                        labelClassName="form-label"
                         value={state.endDate}
                         state={state}
                         setState={setState}
@@ -155,7 +155,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         name="signupStarts"
                         label="Ilmoittautuminen alkaa"
                         className={"admin-input-date"}
-                        labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
+                        labelClassName="form-label"
                         value={state.signupStarts}
                         state={state}
                         setState={setState}
@@ -167,7 +167,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         name="signupEnds"
                         label="Ilmoittautuminen loppuu"
                         className={"admin-input-date"}
-                        labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
+                        labelClassName="form-label"
                         value={state.signupEnds}
                         state={state}
                         setState={setState}
@@ -177,7 +177,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                     />
                     <FormCheckbox
                         size="big"
-                        labelClasses={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
+                        labelClasses="form-label"
                         className=""
                         label="Piilota osallistujien nimet"
                         value={state.hideParticipantNames}
@@ -190,7 +190,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         The backend resizes them whenever max participants changes. */}
                     <FormCheckbox
                         size="big"
-                        labelClasses={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
+                        labelClasses="form-label"
                         className=""
                         label={"Varasijat" + (reserveCount !== null ? " (" + reserveCount + ")" : "")}
                         value={state.maxReserveParticipants != null}
@@ -205,7 +205,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         label="Tapahtuman omistaja *"
                         type="text"
                         className={editToggle ? "admin-input" : "admin-input-readmode"}
-                        labelClassName={middlepart === "overlay" ? "form-label-overlay" : "form-label"}
+                        labelClassName="form-label"
                         value={state.owner}
                         state={state}
                         setState={setState}
