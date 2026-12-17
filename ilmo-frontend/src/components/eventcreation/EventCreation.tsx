@@ -45,6 +45,9 @@ const EventCreation = () => {
                 {formCreationView === 2 && <header
                     className="mainitem-otsikko">Lisää tapahtumakyselyn kentät (vaihe 2/2)
                 </header>}
+                {formCreationView === 3 && <header
+                    className="mainitem-otsikko">Valmista tuli!
+                </header>}
                 <div className="formcreation-container">
                     {submitSuccess && <InfoMessage message={"Form created, YAY"} color="green"/>}
                     {submitFailure && <InfoMessage message={"Error, couldn't send request"} color="red"/>}

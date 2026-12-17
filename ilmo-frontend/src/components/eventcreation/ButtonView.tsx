@@ -47,6 +47,15 @@ const ButtonView: React.FC<ButtonViewProps> = ({
     }
 
     const handleSubmit = async () => {
+        //Localdev has no backend: skip creation, go to the result page with the mock signup page link
+        if (import.meta.env.VITE_ENVIRONMENT === "localdev") {
+            setFormLink(import.meta.env.VITE_FRONTEND_PATH_EVENT_SIGNUP + "/01");
+            setSubmitSuccess(true);
+            setTimeout(() => setSubmitSuccess(false), 2510);
+            localStorage.clear();
+            setFCView(3);
+            return;
+        }
         setLoading(true);
         const requestresultCreation = await handleCreateEnF(eventState, formState);
         setLoading(false);
