@@ -34,7 +34,7 @@ interface inputproptypes {
 };
 
 // This component contains day, month, year, hour, minute fields
-const FormDateInput: React.FC<inputproptypes> = ({
+const AdminDateInput: React.FC<inputproptypes> = ({
     label,
     name,
     className,
@@ -190,4 +190,4 @@ const FormDateInput: React.FC<inputproptypes> = ({
     )
 }
 
-export default FormDateInput;
+export default AdminDateInput;

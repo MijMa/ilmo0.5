@@ -57,7 +57,7 @@ const GenerateNameMail: React.FC<GenerateNameMailProps> = ({
                 <input
                     name={String(listObj.order)}
                     type={listObj.type}
-                    className={disableinputs ? "admin-input-readmode" : "admin-input"}
+                    className={"admin-input"}
                     value={listObj.label}
                     onChange={(e) => handleChangeForm( statePath, e, setState )}
                     disabled={true}

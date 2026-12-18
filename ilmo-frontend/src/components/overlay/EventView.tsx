@@ -70,7 +70,6 @@ const EventView: React.FC<eventpageprops> = ({
                         setState={setCurrentEventState}
                         errorState={currentErrorState}
                         setErrorState={setCurrentErrorState}
-                        editToggle={editToggle}
                         disableToggle={disableToggle}
                         middlepart="overlay"
                     />

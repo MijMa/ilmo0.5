@@ -97,7 +97,7 @@
     flex-direction: column;
 
     box-sizing: border-box;
-    background-color: #3D8A57;
+    background-color: rgb(150, 150, 150);
     font-size: large;
     border-radius: 25px;
     height: fit-content;

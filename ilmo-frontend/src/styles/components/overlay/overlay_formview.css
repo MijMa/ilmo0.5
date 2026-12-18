@@ -18,7 +18,7 @@
     flex-wrap: wrap;
 
     box-sizing: border-box;
-    background-color: rgb(150, 150, 150);
+    background-color: #5C8374;
     font-size: large;
     border-radius: 25px;
     min-height: 553px; /*height of eventview durin writing this*/

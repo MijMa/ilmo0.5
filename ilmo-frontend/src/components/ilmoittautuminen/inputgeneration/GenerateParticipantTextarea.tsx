@@ -73,7 +73,6 @@ export const GeneratePTextArea: React.FC<generatePTextAreaProps> = ({
         (participantFieldObj.value[0] === "") && "form-textarea-base",
         (showErrorBorder && hasTyped) && "error-border-yellow",
         (showErrorBorder && !hasTyped) && "error-border-red",
-        (disabled === true || groupFilled) && "admin-input-readmode"
     ].filter(Boolean).join(" ");
     const containerClasses = ("opens" in formFieldObj && formFieldObj.opens !== undefined) 
         ? " subfield"
@@ -127,6 +126,7 @@ export const GeneratePTextArea: React.FC<generatePTextAreaProps> = ({
                     submitAttempts={submitAttempts}
                     statePath={statePath}
                     parentVal={parentVal}
+                    disabled={disabled}
                 />
             }
         </div>

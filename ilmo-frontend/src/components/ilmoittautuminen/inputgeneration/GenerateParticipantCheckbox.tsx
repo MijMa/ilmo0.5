@@ -130,6 +130,7 @@ export const GenerateParticipantCheckbox: React.FC<GenerateParticipantCheckboxPr
                     submitAttempts={submitAttempts}
                     statePath={statePath}
                     parentVal={parentVal}
+                    disabled={disabled}
                 />
             }
         </div>

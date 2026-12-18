@@ -76,7 +76,7 @@ const GenerateCheckbox: React.FC<GenerateCheckboxProps> = ({
                     <input
                         name={String(listObj.order)}
                         type={"div"}
-                        className={disableinputs ? "admin-input-readmode" : "form-checkbox-label-div"}
+                        className={"form-checkbox-label-div"}
                         value={listObj.label}
                         onChange={(e) => {
                             handleChangeForm(statePath, e, setState)

@@ -94,7 +94,7 @@ const GenerateFormInput: React.FC<GenerateFormInputProps> = ({
                 <input
                     name={String(listObj.order)}
                     type={listObj.type}
-                    className={disableinputs ? "admin-input-readmode" : "admin-input"}
+                    className={"admin-input"}
                     value={listObj.label}
                     onChange={(e) => {
                         handleChangeForm(statePath, e, setState )

@@ -13,7 +13,7 @@ interface checkboxprops {
     disabled?: boolean,
 }
 
-const FormCheckbox: React.FC<checkboxprops> = ({
+const AdminCheckbox: React.FC<checkboxprops> = ({
     label,
     containerClasses,
     labelClasses,
@@ -56,4 +56,4 @@ const FormCheckbox: React.FC<checkboxprops> = ({
     )
 }
 
-export default FormCheckbox;
+export default AdminCheckbox;
