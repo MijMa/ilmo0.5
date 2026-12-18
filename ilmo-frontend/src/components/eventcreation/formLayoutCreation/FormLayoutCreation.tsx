@@ -19,7 +19,7 @@ const FormLayoutCreation: React.FC<LayoutCreationprops> = ({state, setState, err
                         setState={setState}
                     />
                 </div>
-                <div className="formconstruction-2">
+                <div className="formconstruction-2 formconstruction-framed">
                     <FormConstruction
                         state={state}
                         setState={setState}

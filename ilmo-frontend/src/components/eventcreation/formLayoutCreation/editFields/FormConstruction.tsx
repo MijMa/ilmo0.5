@@ -30,7 +30,7 @@ const FormConstruction: React.FC<formconstructionprops> = ({state, setState, err
                 handleBlur={handleBlur}
             />
             <div className="inner-formconstruction-container">
-                <header className="form-header">Rakenne: </header>
+                <header className="form-header">Lomakkeen Rakenne</header>
                 <CreateEditableFields state={state}
                     setState={setState}
                     setZindex={setZindex}
