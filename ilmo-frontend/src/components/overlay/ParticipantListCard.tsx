@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { handleChangeState } from "src/handlers/formHandlers/handleChangeState";
 import { handleSetAttended } from "src/handlers/network-handlers/handleSetAttended";
-import FormCheckbox from "../eventcreation/eventCreationFields/adminInputs/FormCheckbox";
+import AdminCheckbox from "../eventcreation/eventCreationFields/adminInputs/AdminCheckbox";
 import FormButton from "../smallUI/FormButton";
 
 import deleteIconURL from "assets/images/deleteicon.svg";
@@ -71,7 +71,7 @@ const ParticipantListCard: React.FC<ParticipantListCardProps> = ({
                     >
                         <img src={deleteIconURL} className="buttonicon-overlay"></img>
                     </FormButton>
-                    <FormCheckbox
+                    <AdminCheckbox
                         className={"form-input-checkbox"
                             + ((!requestFail && !requestSent) ? " form-checkbox-white" : "")
                             + (requestSent ? " form-checkbox-yellow" : "")
@@ -106,7 +106,7 @@ const ParticipantListCard: React.FC<ParticipantListCardProps> = ({
                             })()
                         }}
                     >
-                    </FormCheckbox>
+                    </AdminCheckbox>
                 </div>
             </div>
         </div>

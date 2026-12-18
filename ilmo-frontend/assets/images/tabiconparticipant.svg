@@ -50,11 +50,11 @@
      id="layer1"
      transform="translate(29.54198,-8.8983912)">
     <path
-       style="opacity:1;fill:#5c8374;fill-opacity:1;stroke:#000000;stroke-width:25.63457415;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+       style="opacity:1;fill:#3d8a57;fill-opacity:1;stroke:#000000;stroke-width:25.63457415;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
        d="M 863.05379,236.77459 C 742.80569,236.42492 497.39235,236.07493 317.6908,235.99681 L -9.0392844,235.85478 81.526337,145.28524 172.09194,54.715691 h 367.15139 367.15139 l 91.53957,91.543419 c 90.62411,90.62797 91.50061,91.54145 87.64601,91.34732 -2.1414,-0.10785 -102.27841,-0.48217 -222.52651,-0.83184 z"
        id="path3" />
     <path
-       style="fill:#5c8374;stroke:#000000;stroke-width:0.973866;fill-opacity:1"
+       style="fill:#3d8a57;stroke:#000000;stroke-width:0.973866;fill-opacity:1"
        d="M 409.02777,149.7319 33.119525,149.48593 96.900921,85.698957 160.68231,21.911985 h 298.4955 298.49548 l 64.26963,64.275157 64.26962,64.275158 -50.63827,-0.24221 c -27.85105,-0.13322 -219.79697,-0.3529 -426.5465,-0.48819 z"
        id="path1"
        transform="matrix(1.2120231,0,0,1.2120231,-17.54198,41.898391)" />

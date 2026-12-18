@@ -73,7 +73,6 @@ export const GenerateParticipantInput: React.FC<GenerateParticipantInputProps> =
         (participantFieldObj.value[0] === "") && "form-input-base",
         (showErrorBorder && hasTyped) && "error-border-yellow",
         (showErrorBorder && !hasTyped) && "error-border-red",
-        (disabled === true || groupFilled) && "admin-input-readmode"
     ].filter(Boolean).join(" ");
     const containerClasses = ("opens" in formFieldObj && formFieldObj.opens !== undefined) 
         ? " subfield"
@@ -130,6 +129,7 @@ export const GenerateParticipantInput: React.FC<GenerateParticipantInputProps> =
                     submitAttempts={submitAttempts}
                     statePath={statePath}
                     parentVal={parentVal}
+                    disabled={disabled}
                     groupBoolMap={groupBoolMap}
                 />
             }

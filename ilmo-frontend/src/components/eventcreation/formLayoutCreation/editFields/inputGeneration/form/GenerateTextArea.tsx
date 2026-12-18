@@ -81,7 +81,7 @@ const GenerateTextArea: React.FC<GenerateTextAreaProps> = ({
                 }
                 <textarea 
                     name={String(listObj.order)}
-                    className={disableinputs ? "form-textarea-readmode" : "form-textarea"} 
+                    className={"admin-textarea"} 
                     value={listObj.label}
                     onChange={(e) => {
                         handleChangeForm(statePath, e, setState )

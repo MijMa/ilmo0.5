@@ -58,7 +58,6 @@ const EventCreation = () => {
                             setState={setEventState}
                             errorState={errorState}
                             setErrorState={setErrorState}
-                            editToggle={true}
                             disableToggle={false}
                         />
                     </>}

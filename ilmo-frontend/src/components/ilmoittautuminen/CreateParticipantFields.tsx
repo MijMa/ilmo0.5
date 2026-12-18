@@ -54,7 +54,8 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
 
     const groupBoolMap: Map<object, boolean> = new Map();
     //Modifies the given groupBoolMap for disabling/enabling grouped inputs upon input.
-    calculateAllowedGroups(groupBoolMap, participantState, kentatArr, "state.answers."); //TODO OPTIMIZE?, memoization etc. now reruns on every input keypress
+    //TODO OPTIMIZE?, memoization etc. now reruns on every input keypress
+    calculateAllowedGroups(groupBoolMap, participantState, kentatArr, "state.answers.", formState.fields);
 
     console.log("pstate:", participantState);
     console.log("fstate:", formState);
@@ -142,6 +143,7 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
                                 submitAttempts={submitAttempts}
                                 parentVal={participantState.answers[answersIndex].value}
                                 groupBoolMap={groupBoolMap}
+                                disabled={disabled}
                                 titleless={titleless}
                             />
                         </div>
@@ -163,6 +165,7 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
                                 submitAttempts={submitAttempts}
                                 parentVal={participantState.answers[answersIndex].value}
                                 groupBoolMap={groupBoolMap}
+                                disabled={disabled}
                                 titleless={titleless}
                             />
                         </div>

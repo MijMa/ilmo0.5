@@ -1,25 +1,29 @@
-import { handleChangeEvent } from "src/handlers/formHandlers/1handleChangeEvent";
 import "src/styles/components/smallUI/admininput.css"
+import { handleChangeEvent } from "src/handlers/formHandlers/1handleChangeEvent"
 import { Tapahtuma } from "src/types/event-types";
 import { formValidatorMap } from "src/validation/formValidatorMap";
+import { cancelUnallowedChar } from "src/utils/cancelUnallowedChar";
 
-
-interface textareaproptypes {
-    label: string,
+interface inputproptypes {
     name: string,
+    label: string,
+    type?: string,
     className: string,
     labelClassName?: string,
-    value: string | null | undefined,
+    value: string | number | undefined | null,
     setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
-    errorState: Record<string, any>;
-    setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>
+    errorState: Record<string, any>,
+    setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>,
     validator?: string,
-    disabled?: boolean;
+    disabled?: boolean,
 };
 
-const FormTextarea: React.FC<textareaproptypes> = ({
+//AdminInput Eventin luontia ja tarkastelua varten, ks initialEventState
+//Käytetään eventview ja EventCreationFields, siksi handleri on kovakoodattu
+const AdminInput: React.FC<inputproptypes> = ({
     label,
     name,
+    type,
     className,
     labelClassName,
     value,
@@ -33,17 +37,17 @@ const FormTextarea: React.FC<textareaproptypes> = ({
     return(
         <div className="event-input-container">
             <label className={labelClassName ? labelClassName : "form-label"}>{label}</label>
-            <textarea 
+            <input
                 name={name}
+                type={type}
                 className={className}
                 value={value ?? ""}
                 onChange={(e) => {
+                    if (cancelUnallowedChar(type, value)) return; //If unallowed keypress, cancel keypress
                     handleChangeEvent( e, setState ),
                     validator && formValidatorMap(e.target.value, [validator], name, setErrorState)
                 }}
                 onBlur={(e) => validator && formValidatorMap(e.target.value, [validator], name, setErrorState)}
-                rows={3}
-                cols={50}
                 disabled={disabled}
             />
             {(Object.keys(errorState).includes(name)) && <div className='validation-error'>{errorState[name]}</div>}
@@ -51,4 +55,4 @@ const FormTextarea: React.FC<textareaproptypes> = ({
     );
 }
 
-export default FormTextarea;
+export default AdminInput;

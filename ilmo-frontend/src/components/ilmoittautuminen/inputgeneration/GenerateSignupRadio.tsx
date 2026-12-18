@@ -76,7 +76,6 @@ const SignupRadio: React.FC<SignupRadioProps> = ({
         (participantFieldObj.value === "") && "form-input-base",
         (showErrorBorder && hasTyped) && "error-border-yellow",
         (showErrorBorder && !hasTyped) && "error-border-red",
-        (disabled === true || groupFilled) && "admin-input-readmode"
     ].filter(Boolean).join(" ");    
     const containerClasses = ("opens" in formFieldObj && formFieldObj.opens !== undefined) 
         ? " subfield"
@@ -132,6 +131,7 @@ const SignupRadio: React.FC<SignupRadioProps> = ({
                     setErrorState={setErrorState}
                     submitAttempts={submitAttempts}
                     parentVal={parentVal}
+                    disabled={disabled}
                 />
         }
         </div>

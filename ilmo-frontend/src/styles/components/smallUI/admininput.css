@@ -1,5 +1,6 @@
 .admin-input {
     all: revert;
+    font-family: "Inter";
     box-sizing: border-box;
     height: clamp(32.5px, calc(40.5px - 0.7vw), 43px);
     flex-grow: 1;
@@ -12,30 +13,13 @@
     background-color: rgba(235, 235, 228, 0.5);
     font-size: medium;
 }
-.admin-input-readmode {
-    box-sizing: border-box;
-    color: black;
-    height: clamp(32.5px, calc(40.5px - 0.7vw), 43px);
-    /* paddin: 2px 0px 2px 0px; */
-    margin: 0px;
-    border: none;
-    width: 100%;
-    min-width: 0px;
-}
-.form-textarea {
+.admin-textarea {
+    font-family: "Inter";
     height: 10vh;
+    padding: 4px;
     white-space: pre-wrap;
     resize: none;
     font-size: medium;
-    box-sizing: border-box;
-    width: 100%;
-}
-.form-textarea-readmode {
-    color: black;
-    height: 10vh;
-    padding: 4px;
-    resize: none;
-    border: none;
     box-sizing: border-box;
     width: 100%;
 }
@@ -110,24 +94,15 @@
     border-radius: 10px;
     flex-grow: 1;
 }
-.form-label-input {
+.radio-label-input {
     all: revert;
     height: 4vh;
     flex-grow: 1;
     border: solid 1px rgb(95, 95, 95);
     border-radius: 5px;
     font-size: medium;
-    width: 22.5vw;
-    margin-left: 4vh;
-}
-.form-label-input-readmode {
-    color: black;
-    height: 4vh;
-    margin: 2px 3px 2px 3px;
-    border: none;
-    flex-grow: 1;
-    width: clamp(203px, 176px + 7.4vw, 319px);
-    margin-left: 4vh;
+    /* .form-input-radio width + 79px (the options' left indent), so right edges line up */
+    width: clamp(239px, 214px + 7vw, 349px);
 }
 .form-input-radio {
     all: revert;

@@ -59,7 +59,7 @@ const GenerateDiv: React.FC<GenerateDivProps> = ({
                 <input
                     name={String(listObj.order)}
                     type={listObj.type}
-                    className={disableinputs ? "admin-input-readmode" : "admin-input-div"}
+                    className={"admin-input-div"}
                     value={listObj.label}
                     onChange={(e) => {
                         handleChangeForm( statePath, e, setState )

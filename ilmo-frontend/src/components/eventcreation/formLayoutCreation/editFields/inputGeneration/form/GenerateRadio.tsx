@@ -83,7 +83,7 @@ const GenerateRadio: React.FC<GenerateRadioProps> = ({
             <input
                 name={String(listObj.order)}
                 type={"input"}
-                className={disableinputs ? "form-label-input" : "form-label-input-readmode"}
+                className={"radio-label-input"}
                 value={listObj.label[0]} // First label of the group sets main label
                 onChange={(e) => {
                     handleChangeForm( statePath, e, setState, "0" )
@@ -114,7 +114,7 @@ const GenerateRadio: React.FC<GenerateRadioProps> = ({
                     setErrorState={setErrorState}
                     order={listObj.order}
                     statePath={statePath}
-                    className={disableinputs ? "form-radio-readmode" : "form-input-radio"}
+                    className={"form-input-radio"}
                     //Labelin(value) täytyy olla lista
                     label={Array.isArray(listObj.label) ? listObj.label : [listObj.label]} 
                     noControls={noControls}

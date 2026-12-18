@@ -59,7 +59,7 @@ const GenerateHeader: React.FC<GenerateHeaderProps> = ({
                 <input
                     name={String(listObj.order)}
                     type={listObj.type}
-                    className={disableinputs ? "admin-input-readmode" : "admin-input-header"}
+                    className={"admin-input-header"}
                     value={listObj.label}
                     onChange={(e) => {
                         handleChangeForm( statePath, e, setState )

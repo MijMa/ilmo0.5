@@ -1,15 +1,14 @@
 import { Tapahtuma } from "src/types/event-types";
-import FormInput from "./adminInputs/FormInput"
-import FormTextarea from "./adminInputs/FormTextarea";
-import FormDateInput from "./adminInputs/FormDateInput";
-import FormCheckbox from "./adminInputs/FormCheckbox";
+import AdminInput from "./adminInputs/AdminInput"
+import AdminTextarea from "./adminInputs/AdminTextarea";
+import AdminDateInput from "./adminInputs/AdminDateInput";
+import AdminCheckbox from "./adminInputs/AdminCheckbox";
 
 interface EventCreationFieldsprops {
     state: Tapahtuma,
     setState: React.Dispatch<React.SetStateAction<Tapahtuma>>,
     errorState: Record<string, any>;
     setErrorState: React.Dispatch<React.SetStateAction<Record<string, any>>>
-    editToggle: boolean,
     disableToggle: boolean,
     middlepart?: string,
 }
@@ -21,7 +20,6 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
     setState,
     errorState,
     setErrorState,
-    editToggle,
     disableToggle,
     middlepart
 }) => {
@@ -36,7 +34,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
         : null;
 
     // setState for the max participants field only: emptying max also unticks reserves,
-    // since reserves need a max. FormInput's change handler is shared, so it's wrapped here.
+    // since reserves need a max. AdminInput's change handler is shared, so it's wrapped here.
     const setStateMaxParticipants: typeof setState = (action) => setState(prev => {
         const next = typeof action === "function" ? action(prev) : action;
         return typeof next.maxParticipants === "number"
@@ -48,11 +46,11 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
         <>
             <div className={"form-construction-container" + mainContainerPadding}>
                 <div className={"formconstruction-1"}>
-                    <FormInput
+                    <AdminInput
                         name="name"
                         label="Tapahtuman nimi *"
                         type="text"
-                        className={editToggle ? "admin-input" : "admin-input-readmode"}
+                        className="admin-input"
                         labelClassName="form-label"
                         value={state.name}
                         setState={setState}
@@ -61,11 +59,11 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         validator={"required"} //Could also pass the function; formValidators.required
                         disabled={disableToggle}
                     />
-                    <FormInput
+                    <AdminInput
                         name="maxParticipants"
                         label="Maksimiosallistujat" 
                         type="number"
-                        className={editToggle ? "admin-input" : "admin-input-readmode"}
+                        className="admin-input"
                         labelClassName="form-label"
                         value={state.maxParticipants}
                         setState={setStateMaxParticipants}
@@ -73,11 +71,11 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         setErrorState={setErrorState}
                         disabled={disableToggle}
                     />
-                    <FormInput
+                    <AdminInput
                         name="place"
                         label="Tapahtumapaikka *"
                         type="text"
-                        className={editToggle ? "admin-input" : "admin-input-readmode"}
+                        className="admin-input"
                         labelClassName="form-label"
                         value={state.place}
                         setState={setState}
@@ -86,10 +84,10 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         validator={"required"}
                         disabled={disableToggle}
                     />
-                    <FormTextarea
+                    <AdminTextarea
                         name="description"
                         label="Kuvaus *"
-                        className={editToggle ? "form-textarea" : "form-textarea-readmode"} 
+                        className="admin-textarea"
                         labelClassName="form-label"
                         value={state.description}
                         setState={setState}
@@ -98,11 +96,11 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         validator={"required"}
                         disabled={disableToggle}
                     />
-                    <FormInput
+                    <AdminInput
                         name="price"
                         label="Osallistumisen hinta"
                         type="number"
-                        className={editToggle ? "admin-input" : "admin-input-readmode"}
+                        className="admin-input"
                         labelClassName="form-label"
                         value={state.price}
                         setState={setState}
@@ -110,11 +108,11 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         setErrorState={setErrorState}
                         disabled={disableToggle}
                     />
-                    <FormInput
+                    <AdminInput
                         name="bannerImgURL"
                         label="Kuvan URL lähde"
                         type="text"
-                        className={editToggle ? "admin-input" : "admin-input-readmode"}
+                        className="admin-input"
                         labelClassName="form-label"
                         value={state.bannerImgURL}
                         setState={setState}
@@ -124,7 +122,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                     />
                 </div>
                 <div className={"formconstruction-2"}>
-                    <FormDateInput
+                    <AdminDateInput
                         name="startDate"
                         label="Tapahtuma alkaa"
                         className={"admin-input-date"}
@@ -138,7 +136,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         validator={"required"} //TODO not used
                         disabled={disableToggle}
                     />
-                    <FormDateInput
+                    <AdminDateInput
                         name="endDate"
                         label="Tapahtuma loppuu"
                         className={"admin-input-date"}
@@ -151,7 +149,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         validator={"required"}
                         disabled={disableToggle}
                     />
-                    <FormDateInput
+                    <AdminDateInput
                         name="signupStarts"
                         label="Ilmoittautuminen alkaa"
                         className={"admin-input-date"}
@@ -163,7 +161,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         setErrorState={setErrorState}
                         disabled={disableToggle}
                     />
-                    <FormDateInput
+                    <AdminDateInput
                         name="signupEnds"
                         label="Ilmoittautuminen loppuu"
                         className={"admin-input-date"}
@@ -175,7 +173,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         setErrorState={setErrorState}
                         disabled={disableToggle}
                     />
-                    <FormCheckbox
+                    <AdminCheckbox
                         size="big"
                         labelClasses="form-label"
                         className=""
@@ -188,7 +186,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                     />
                     {/* Reserve spots are half of max participants, rounded up.
                         The backend resizes them whenever max participants changes. */}
-                    <FormCheckbox
+                    <AdminCheckbox
                         size="big"
                         labelClasses="form-label"
                         className=""
@@ -200,11 +198,11 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         }
                         disabled={disableToggle || !hasMax}
                     />
-                    {/* <FormInput
+                    {/* <AdminInput
                         name="owner"
                         label="Tapahtuman omistaja *"
                         type="text"
-                        className={editToggle ? "admin-input" : "admin-input-readmode"}
+                        className="admin-input"
                         labelClassName="form-label"
                         value={state.owner}
                         state={state}
@@ -212,7 +210,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         disabled={disableToggle}
                     /> */}
                     {/*
-                    <FormInput
+                    <AdminInput
                         name="group"
                         label="Kiintiöryhmä1 nimi"
                         type="text"
@@ -220,7 +218,7 @@ const EventCreationFields: React.FC<EventCreationFieldsprops> = ({
                         value={formState.quotas[0].group}
                         onChange={changeState}
                     />
-                    <FormInput
+                    <AdminInput
                         name="quota"
                         label="Kiintiöryhmä1 osallistujamäärä"
                         type="text"
