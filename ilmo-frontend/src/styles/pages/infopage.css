@@ -20,12 +20,14 @@
     }
 }
 .infopage-header {
+    font-family: Inter;
     font-size: larger;
     margin: 0vh auto 0vh auto;
     padding-top: 10vh;
     padding-bottom: 5vh;
 }
 .infopage-infotext {
+    font-family: Inter;
     font-size: large;
     margin: 0vh auto 0vh auto;
 }

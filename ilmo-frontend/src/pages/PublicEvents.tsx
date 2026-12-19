@@ -25,7 +25,7 @@ const PublicEvents = () => {
     return (
         <main className="landing">
             <MainLayout header={<BaseHeader type="minimal"/>}>
-                <h1>Kaikki Asteriskin tapahtumat</h1>
+                <h1 style={{ fontFamily: "Inter" }}>Kaikki Asteriskin tapahtumat</h1>
 
                 <div className="mainitem">
                     <TapahtumaLista
