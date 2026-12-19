@@ -20,6 +20,7 @@
 .navbar-link {
     font-size: 1em;
     margin: 0px;
+    text-decoration: none; /* link wrapped around a navbar button shows no underline */
 }
 .navbar-dropdown-container {
     margin-top: 2px;

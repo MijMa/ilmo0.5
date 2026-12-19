@@ -86,7 +86,7 @@
 }
 .admin-input-div {
     all: revert;
-    font-family: Georgia, serif;
+    font-family: Inter, Georgia, serif;
     height: 3vh;
     padding: 0.5vh 0vw;
     padding-left: revert;
@@ -96,6 +96,7 @@
 }
 .radio-label-input {
     all: revert;
+    font-family: Inter;
     height: 4vh;
     flex-grow: 1;
     border: solid 1px rgb(95, 95, 95);
@@ -106,7 +107,7 @@
 }
 .form-input-radio {
     all: revert;
-    font-family: Georgia, serif;
+    font-family: Inter, Georgia, serif;
     height: 3vh;
     padding: 0.5vh 0vw;
     padding-left: revert;
@@ -117,7 +118,7 @@
 
 .form-checkbox-label-div {
     all: revert;
-    font-family: Georgia, serif;
+    font-family: Inter, Georgia, serif;
     height: 3vh;
     width: clamp(160px, 131px + 8vw, 285px);
     border-radius: 10px;

@@ -43,7 +43,11 @@ const ParticipantListCard: React.FC<ParticipantListCardProps> = ({
     }, [])
 
     return (
-        <div className="form-input-container-participants" onClick={() => handleToggle(keyindex)}>
+        <div
+            className={"form-input-container-participants"
+                + (openItems.includes(keyindex) ? " participant-card-open" : "")}
+            onClick={() => handleToggle(keyindex)}
+        >
             <div className="participant-index">{keyindex+1}</div>
             <div className="participant-item-container participantinfo-arrow-container">
                 <div className={`arrow`}>

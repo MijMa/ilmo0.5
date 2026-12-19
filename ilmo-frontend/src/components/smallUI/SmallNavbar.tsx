@@ -3,6 +3,7 @@ import headerTippaURL from "assets/images/headertippa.svg";
 import downwardArrowURL from "assets/images/navbtn-downward.png";
 import upwardArrowURL from "assets/images/navbtn-upward-arrow.png";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "src/styles/components/smallUI/navbar.css";
 import FormButton from "./FormButton";
 
@@ -13,6 +14,7 @@ type SmallNavbarProps = {
 
 const SmallNavbar: React.FC<SmallNavbarProps> = ({links, linktexts}) => {
     const [dropdownactive, setDropdownactive] = useState(false);
+    const navigate = useNavigate();
     
     return (
         <div className="navbar-main">
@@ -22,13 +24,20 @@ const SmallNavbar: React.FC<SmallNavbarProps> = ({links, linktexts}) => {
                 </div>
                 <div className="navbar-item">
                     <p className="nappi-ikonicredit">icon credit: Freepik @flaticon.com</p>
-                    <FormButton
-                        className="navbarnappi"
-                        onClick={
-                            () => window.location.href = import.meta.env.VITE_FRONTEND_PATH_ADMIN
-                        }
-                        buttontext="Takaisin alkuun"
-                    />
+                    {/* Link wrapper gives the right-click menu "open in new tab" (as in overlay).
+                        Left click is handled by the button; tabIndex -1 keeps one tab stop. */}
+                    <a
+                        href={import.meta.env.VITE_FRONTEND_PATH_ADMIN}
+                        className="navbar-link"
+                        tabIndex={-1}
+                        onClickCapture={(e) => e.preventDefault()} //button's onClick navigates
+                    >
+                        <FormButton
+                            className="navbarnappi"
+                            onClick={() => navigate(import.meta.env.VITE_FRONTEND_PATH_ADMIN)}
+                            buttontext="Takaisin alkuun"
+                        />
+                    </a>
                 </div>
                 <div className="navbar-item">
                     <img src={headerTippaURL} className="navbar-drop"></img>

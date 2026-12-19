@@ -1,7 +1,8 @@
 
 .mainitem-header-allusers {
+    font-family: Inter;
     font-size: larger;
-    font-weight: bold;
+    font-weight: 600;
     margin: 3.5vw auto 5vh 3.5vw;
 }
 
@@ -38,6 +39,7 @@
 .allusers-item-container {
     display: flex;
     width: 100%;
+    font-family: Inter;
 
     align-items: center;
     justify-content: center;
@@ -47,10 +49,11 @@
     height: 4.5vh;
     margin-left: 1vw;
     align-items: center;
+    font-family: Inter;
 }
 .allusers-index {
     width: 2vw;
-    color: #fcfafa;
+    color: black;
     display: flex;
     justify-content: center;
     align-items: center;
