@@ -41,6 +41,7 @@ body {
 }
 
 .kirjaudu-title {
+    font-family: Inter;
     color: black;
     width: fit-content;
 }
