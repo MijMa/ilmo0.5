@@ -3,7 +3,7 @@ import headerTippaURL from "assets/images/headertippa.svg";
 import downwardArrowURL from "assets/images/navbtn-downward.png";
 import upwardArrowURL from "assets/images/navbtn-upward-arrow.png";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "src/styles/components/smallUI/navbar.css";
 import FormButton from "./FormButton";
 
@@ -56,9 +56,9 @@ const SmallNavbar: React.FC<SmallNavbarProps> = ({links, linktexts}) => {
                         <nav className="navbar-dropdown-container">
                             {links.map((link, key) => {
                                 return (
-                                    <a href={link} className="navbar-dropdown-item-container" key={key}>
+                                    <Link to={link} className="navbar-dropdown-item-container" key={key}>
                                         <div className="navbar-dropdown-item">{linktexts[key]}</div>
-                                    </a>
+                                    </Link>
                                 )
                             })}
                         </nav> : <></>
