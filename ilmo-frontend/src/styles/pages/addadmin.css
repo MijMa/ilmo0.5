@@ -19,6 +19,7 @@ body {
 }
 .signup-title {
     color: black;
+    font-family: Inter;
     font-size: large;
     width: fit-content;
 }

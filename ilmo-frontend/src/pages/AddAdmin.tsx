@@ -1,4 +1,5 @@
 import 'src/styles/pages/addadmin.css';
+import "src/styles/components/smallUI/admininput.css"
 import FormButton from 'src/components/smallUI/FormButton';
 import { useEffect, useState } from 'react';
 import InfoMessage from 'src/components/smallUI/InfoMessage';

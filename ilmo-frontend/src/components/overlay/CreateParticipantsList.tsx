@@ -54,10 +54,9 @@ const CreateParticipantsList: React.FC<CreateParticipantFieldsProps> = ({
                         setSelectedParticipantID={setSelectedParticipantID}
                     ></ParticipantListCard>
 
-                    <div className="participant-signupfields-container">
-                    {
-                        openItems.includes(key) && 
-                            <CreateParticipantFields 
+                    {openItems.includes(key) &&
+                        <div className="participant-signupfields-container">
+                            <CreateParticipantFields
                                 formState={currentFormState} 
                                 participantState={participant}
                                 setState={(update: React.SetStateAction<Osallistuja>) => {
@@ -78,8 +77,8 @@ const CreateParticipantsList: React.FC<CreateParticipantFieldsProps> = ({
                                 disabled={disableinputs}
                                 titleless={true}
                             />
-                        }
-                    </div>
+                        </div>
+                    }
                 </div>
             )
         })

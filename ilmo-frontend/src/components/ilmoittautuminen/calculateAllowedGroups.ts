@@ -8,6 +8,7 @@ type calculateAllowedGroupsType = (
     participantState: Osallistuja,
     kentatArr: Ilmoittautumislomake["fields"] | Ilmoittautumislomake["fields"][0]["subFields"],
     ObjectListPath: string, //Tää annetaan jos pitää check subfieldei
+    formFields: Ilmoittautumislomake["fields"], //groupedTo paths point to these
 ) => void;
 
 //Modifies the given collectedGroupBools map variable for disabling/enabling 
@@ -17,6 +18,7 @@ export const calculateAllowedGroups: calculateAllowedGroupsType = (
     participantState, 
     kentatArr, 
     ObjectListPath,
+    formFields,
 ) => {
     //For each field object that has a group
     for (const [formIndex, fieldObj] of kentatArr.entries()) {
@@ -28,6 +30,7 @@ export const calculateAllowedGroups: calculateAllowedGroupsType = (
             fieldObj.groupedTo,
             participantState,
             ObjectListPath + formIndex,
+            formFields,
         );
 
         collectedGroupBools.set(fieldObj, isFieldGroupFull);
@@ -39,6 +42,7 @@ export const calculateAllowedGroups: calculateAllowedGroupsType = (
                 participantState,
                 fieldObj.subFields,
                 ObjectListPath + formIndex + ".subFields.",
+                formFields,
             )
         }
 

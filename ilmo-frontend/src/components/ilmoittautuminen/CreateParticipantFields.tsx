@@ -74,7 +74,7 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
                     <GenerateParticipantInput
                         key={formIndex}
                         formState={formState}
-                        formFieldObj={formState.fields[formIndex]}
+                        formFieldObj={FieldObj}
                         participantState={participantState}
                         setParticipantState={setState}
                         participantFieldObj={participantState.answers[answersIndex]}
@@ -91,7 +91,7 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
                     <GenerateParticipantInput
                         key={formIndex}
                         formState={formState}
-                        formFieldObj={formState.fields[formIndex]}
+                        formFieldObj={FieldObj}
                         participantState={participantState}
                         setParticipantState={setState}
                         participantFieldObj={participantState.answers[answersIndex]}
@@ -108,7 +108,7 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
                     <GenerateParticipantInput
                         key={formIndex}
                         formState={formState}
-                        formFieldObj={formState.fields[formIndex]}
+                        formFieldObj={FieldObj}
                         participantState={participantState}
                         setParticipantState={setState}
                         participantFieldObj={participantState.answers[answersIndex]}
@@ -174,7 +174,7 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
                     <GeneratePTextArea
                         key={formIndex}
                         formState={formState}
-                        formFieldObj={formState.fields[formIndex]}
+                        formFieldObj={FieldObj}
                         participantState={participantState}
                         setParticipantState={setState}
                         participantFieldObj={participantState.answers[answersIndex]}
@@ -192,7 +192,7 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
                     <GenerateParticipantCheckbox
                         key={formIndex}
                         formState={formState}
-                        formFieldObj={formState.fields[formIndex]}
+                        formFieldObj={FieldObj}
                         participantState={participantState}
                         setParticipantState={setState}
                         participantFieldObj={participantState.answers[answersIndex]}
@@ -209,7 +209,7 @@ const CreateParticipantFields: React.FC<CreateParticipantFieldsProps> = ({
                     <SignupRadio
                         key={formIndex}
                         formState={formState}
-                        formFieldObj={formState.fields[formIndex]}
+                        formFieldObj={FieldObj}
                         participantState={participantState}
                         setParticipantState={setState}
                         participantFieldObj={participantState.answers[answersIndex]}

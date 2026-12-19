@@ -47,6 +47,10 @@
     border: none;
     border-radius: 4px;
 }
+/* No gap between an open card and its answers area below */
+.form-input-container-participants.participant-card-open {
+    margin-bottom: 0px;
+}
 .form-input-container-participants:hover {
   filter: brightness(105%);
 }
@@ -76,6 +80,7 @@
     transform: rotate(90deg); }
 
 .participantinfo-div {
+    font-family: inter;
     display: flex;
     text-wrap: wrap;
     height: 100%;
@@ -103,6 +108,10 @@
     width: 150px;
 }
 
+/* Answers area of an opened participant, rendered below its card */
 .participant-signupfields-container {
     grid-area: participantinfo;
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3); /* offset down so it stays off the card */
+    padding: 0px 4px 0px 4px;
+    margin-bottom: 6px; /* keeps the old spacing to the next card */
 }
