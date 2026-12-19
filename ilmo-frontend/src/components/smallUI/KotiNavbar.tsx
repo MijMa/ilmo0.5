@@ -7,6 +7,7 @@ import plusIconURL from "assets/images/plusicon.png";
 import "src/styles/components/smallUI/navbar.css";
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import FormButton from "./FormButton";
 
 type KotiNavbarProps = {
@@ -63,9 +64,9 @@ export const KotiNavbar: React.FC<KotiNavbarProps> = ({links, linktexts, setShow
                         <nav className="navbar-dropdown-container">
                             {links.map((link, key) => {
                                 return (
-                                    <a href={link} className="navbar-dropdown-item-container" key={key}>
+                                    <Link to={link} className="navbar-dropdown-item-container" key={key}>
                                         <div className="navbar-dropdown-item">{linktexts[key]}</div>
-                                    </a>
+                                    </Link>
                                 )
                             })}
                         </nav> : <></>
