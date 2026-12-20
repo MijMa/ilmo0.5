@@ -17,7 +17,8 @@ const handleFetchNames = async (formId: string, signal?: AbortSignal): fPResult 
         console.log("Successfully fetched participant names:", response.data);
         return response.data;
     } catch (error) {
-        console.error("Failed to fetch participant names", error);
+        // A cancelled request isn't a failure: the page just stopped waiting for it & strictmode cleanup
+        if (!axios.isCancel(error)) console.error("Failed to fetch participant names", error);
         return null;
     }
 };

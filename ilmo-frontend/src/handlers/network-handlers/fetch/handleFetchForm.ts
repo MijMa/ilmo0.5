@@ -26,7 +26,8 @@ const handleFetchForm = async (formId: string, signal?: AbortSignal): Promise<Fe
         console.log("Fetched form for signup:", response.data);
         return { form: response.data, error: null };
     } catch (error) {
-        console.error("Failed fetching form for signup", error);
+        // A cancelled request isn't a failure: the page just stopped waiting for it & strictmode cleanup
+        if (!axios.isCancel(error)) console.error("Failed fetching form for signup", error);
         if (axios.isAxiosError(error)) {
             return {
                 form: null,

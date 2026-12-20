@@ -19,7 +19,8 @@ export const handleFetchParticipantCount = async (
         console.log("Successfully fetched participant count:", response.data);
         return response.data;
     } catch (err) {
-        console.error("Failed to fetch participant count: ", err);
+        // A cancelled request isn't a failure: the page just stopped waiting for it & strictmode cleanup
+        if (!axios.isCancel(err)) console.error("Failed to fetch participant count: ", err);
         return null;
     }
 }

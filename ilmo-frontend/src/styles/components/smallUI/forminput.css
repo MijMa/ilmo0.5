@@ -98,6 +98,7 @@
 .validation-error {
     display: flex;
     width: fit-content;
+    font-family: "Inter";
     font-size: large; /*18px default size of 'large'*/
     border-radius: 8px;
     text-align: left;
