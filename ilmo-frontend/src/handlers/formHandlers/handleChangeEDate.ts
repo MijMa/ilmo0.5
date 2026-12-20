@@ -24,7 +24,7 @@ export function utcToHel(utcISOString: string) {
 //Gets the HEL date from input in the YYYY-MM-DDThh:mm format
 // and changes it to ISO string format according to the given date's offset.
 // Example: 2024-12-11T10:00 -> 2024-12-11T08:00:00.000Z
-function localDateFromInput(value: string) {
+export function localDateFromInput(value: string) {
     if (!value || !value.includes("T")) {
         throw new Error("Invalid time format on changeDate"); // throw, or handle however you want
     }
