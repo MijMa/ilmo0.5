@@ -37,6 +37,7 @@ export const useParticipantSubmit: useParticipantSubmit = (
     const handleSubmit = (async () => {
         try {
             if (formData === null || formData === undefined) return; //mostly ts error guard, better ways needed
+            setRequestError({status: 0, message: ""}); //a new attempt clears the last request's error
             setHasSubmitted(true);
             setSubmitAttempts((prev) => (prev+1));
             if ((Object.entries(errorState).length === 0) === false) {
@@ -60,6 +61,14 @@ export const useParticipantSubmit: useParticipantSubmit = (
             console.log("error is: ", error);
             setHasSignedUp && setHasSignedUp(false);
             setRequestError(error);
+            // 502 = the sign-up was saved but its email failed. The error stays on screen,
+            // the rest resets like after a success so the form isn't sent twice
+            if (error?.status === 502) {
+                refetch?.();
+                setHasSubmitted(undefined);
+                setSubmitAttempts(0);
+                setParticipantState(prev => clearParticipantValues(prev));
+            }
         }
     })
 

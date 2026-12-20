@@ -1,21 +1,22 @@
 import { z } from "zod";
+import { MAX_ANSWER_LENGTH, MAX_EMAIL_LENGTH, MAX_NAME_LENGTH } from "./answer.schema.js";
 
 export const ParticipantBase = z.object({
   id: z.string(),
   formId: z.string(), //uuid?
-  name: z.string().min(1),
-  userEmail: z.email({ pattern: z.regexes.unicodeEmail }),
+  name: z.string().min(1).max(MAX_NAME_LENGTH),
+  userEmail: z.email({ pattern: z.regexes.unicodeEmail }).max(MAX_EMAIL_LENGTH),
   hasAttended: z.boolean(),
   createdAt: z.coerce.date(),
   order: z.number().int(),
   answers: z.array(
     z.object({
       order: z.number(),
-      value: z.string(), //Values can come as empty strings [""] = truthy
+      value: z.string().max(MAX_ANSWER_LENGTH), //Values can come as empty strings [""] = truthy
       subFields: z.array(
         z.object({
           order: z.number(),
-          value: z.string(),
+          value: z.string().max(MAX_ANSWER_LENGTH),
         })
       )
     })
@@ -23,11 +24,11 @@ export const ParticipantBase = z.object({
 }).strip();
 export type ParticipantTypes = z.infer<typeof ParticipantBase>;
 
+//hasAttended is left out (and stripped) so a public sign-up can't mark itself as attended
 export const ParticipantCreate = ParticipantBase.pick({
     formId: true,
     name: true,
     userEmail: true,
-    hasAttended: true,
     answers: true
 }).strip();
 export type ParticipantCreateTypes = z.infer<typeof ParticipantCreate>;

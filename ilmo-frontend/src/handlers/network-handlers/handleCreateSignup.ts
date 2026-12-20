@@ -31,7 +31,7 @@ export const handleCreateSignup: handleCreateSignupType = async (
     
     try {
         const response = await axios.post(backendURI + "/form/" + form.id + "/signup", tempParticipantObj, {
-                timeout: 800,
+                timeout: 10_000, //the backend sends the confirmation email before replying
                 headers: { 'Content-Type': 'application/json' },
         })
         console.log("Submitting answers succesful:", response.data);

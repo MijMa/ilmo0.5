@@ -104,6 +104,11 @@ const Ilmoittautuminen = () => {
     }
     /* I want to also add a infomessage (on submit?) that says network error in case backend is borked */
 
+    // One message under the button: the form's own errors first, otherwise the request's
+    const submitError = (hasSubmitted && Object.keys(errorState).length > 0)
+        ? "Tarkista punaisella merkityt kentät"
+        : mapNetworkError(requestError);
+
     return (
         (data !== null && (data.formData !== null) && (data.eventData !== null)) ?
             <main className="main-container-signup">
@@ -139,8 +144,7 @@ const Ilmoittautuminen = () => {
                                     />
                                 }
                                 <div className="submit-error-container">
-                                    {(hasSubmitted === true && (Object.keys(errorState).length > 0)) && <div style={{color: "red"}}>Sorry fam, errors persist</div>}
-                                    <div style={{color: "red"}}>{mapNetworkError(requestError)}</div>
+                                    {submitError && <div style={{color: "red"}}>{submitError}</div>}
                                 </div>
                             </section>
                             {!loading && <ParticipantsList 

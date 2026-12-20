@@ -48,6 +48,7 @@ export const participantPayload = (formId: string) => ({
   answers: [
     { order: 0, value: "Seppo Sähkömies", subFields: [] },
     { order: 1, value: "seppo@example.com", subFields: [] },
-    { order: 2, value: "Säpsin ja sähkötän", subFields: [{ order: 0, value: "" }] },
+    //input1 is answered, so its required "opens" subfield shows and needs an answer too
+    { order: 2, value: "Säpsin ja sähkötän", subFields: [{ order: 0, value: "Sähköllä" }] },
   ],
 });

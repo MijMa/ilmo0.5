@@ -55,7 +55,8 @@ export const SignupRadioOption: React.FC<SignupRadioOptionProps> = ({
                         + (checked ? "radio-input-selected" : "radio-input-unselected")}
                     checked={checked}
                     type={"radio"}
-                    value={checkedString}
+                    //The option's own text. handleChangeSignupRadio stores this value as the answer
+                    value={shiftedLabels[index]}
                     onChange={(e) => {
                         handleChangeSignupRadio({
                             e,
@@ -94,7 +95,16 @@ export const SignupRadioOption: React.FC<SignupRadioOptionProps> = ({
                                     setState: setParticipantState,
                                     statePath: statePath
                                 });
-                            } else setCheckedString(shiftedLabels[index]);
+                            } else {
+                                setCheckedString(shiftedLabels[index]);
+                                //preventDefault above stops onChange, so store the answer here
+                                handleChangeSignupRadio({
+                                    e,
+                                    state: participantState,
+                                    setState: setParticipantState,
+                                    statePath: statePath
+                                });
+                            }
                         }
                     }}
                     disabled={disabled || groupFilled}
