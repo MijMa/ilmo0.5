@@ -16,7 +16,7 @@ Prereq: install node, pnpm, run pnpm install in the project root
 1. Creating a network, run:
 docker network create -d bridge miion-asteriski-net
 
-2. DB: initial run on project root (Includes supertokens DB creation, run in anything but not git bash)
+2. DB: initial run on project root (Includes supertokens DB creation, run in anything but NOT GIT BASH)
 If ran with git bash, a new folder is created within backend folder and supertokens table isn't created
 
 docker run -d --name miionpostgres --network miion-asteriski-net --env-file .env.postgres -p 5432:5432 -v ./scripts/create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql postgres:latest

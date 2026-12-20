@@ -63,8 +63,8 @@ const AdminDateInput: React.FC<inputproptypes> = ({
     //I'm taking the react state value from the state above (a full date), than spreading it
     useEffect(() => {
         applyDatePartsToInputs(String(value), refs);
-        checkIfDateFull(refs, dateContainerRef);
-        checkIfTimeFull(refs, timeContainerRef);
+        checkIfDateFull(refs, dateContainerRef); //styling related
+        checkIfTimeFull(refs, timeContainerRef); //styling related
     }, [])
 
     return (
