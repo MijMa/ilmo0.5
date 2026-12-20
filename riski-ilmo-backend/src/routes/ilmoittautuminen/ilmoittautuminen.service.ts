@@ -1,11 +1,12 @@
 import { broadcastParticipantCount } from "../../util/broadCastParticipantCount.js";
 import { streamClients } from "../routeBarrel.js";
 import { ParticipantCreateTypes } from "../../validation/participant.schema.js";
-import { FormBase, FormBaseTypes } from "../../validation/form.schema.js";
+import { FormBase } from "../../validation/form.schema.js";
 import { prisma } from "../../lib/initprisma.js"
 import { AppError } from "../../util/errorHandler/errors.js";
 import { transporter } from "../../email/transporters.js";
 import { mails } from "../../email/mails.js";
+import { assertAnswersMatchForm, assertOneAnswerPerGroup } from "./answerChecks.js";
 
 // Form for the public sign-up page. Its fields are not sent while the sign-up window is closed
   // Answers 403 with the reason instead of the form while the sign-up window is closed
@@ -30,29 +31,18 @@ export const signupParticipant = async (
       });
 
       assertSignupOpen(form.event);
-      assertOneAnswerPerGroup(FormBase.shape.fields.parse(form.fields), participantData.answers);
+      const fields = FormBase.shape.fields.parse(form.fields);
+      assertAnswersMatchForm(fields, participantData.answers);
+      assertOneAnswerPerGroup(fields, participantData.answers);
 
       // Orders stay 1…N per form (delete closes gaps), so the count is also the last order
       const count = await tx.participant.count({ where: { formId } });
-
-      // A full event still takes sign-ups as reserves when it has a reserve list
-      const max = form.event.maxParticipants;
-      const maxReserve = form.event.maxReserveParticipants;
-      const isFull = max != null && count >= max;
-      if (isFull) {
-        if (maxReserve === null) {
-          throw new AppError(400, 'Tapahtuma on täynnä');
-        }
-        if (count >= max + maxReserve) {
-          throw new AppError(400, 'Tapahtuma ja varasijat ovat täynnä');
-        }
-      }
+      const reservePosition = getReservePosition(count, form.event);
 
       const participant = await tx.participant.create({
-        data: { ...participantData, formId, order: count + 1 }, // goes last in the queue
+        // goes last in the queue; attendance is only ever set by an admin
+        data: { ...participantData, formId, order: count + 1, hasAttended: false },
       });
-      // 1 = first reserve; null when the participant fits in the quota
-      const reservePosition = isFull ? count + 1 - max : null;
       return { participant, event: form.event, reservePosition };
     },
     { isolationLevel: 'Serializable' }
@@ -60,11 +50,38 @@ export const signupParticipant = async (
   // Broadcast only after the transaction has committed
   broadcastParticipantCount(formId, streamClients);
   const { name, userEmail } = participantData;
-  await transporter.sendMail(reservePosition === null
-    ? mails.signedUp(name, userEmail, event)
-    : mails.signedUpAsReserve(name, userEmail, event, reservePosition)
-  );
+  // The participant is already saved, so a failed email Instead returns an error to the user
+  try {
+    await transporter.sendMail(reservePosition === null
+      ? mails.signedUp(name, userEmail, event)
+      : mails.signedUpAsReserve(name, userEmail, event, reservePosition)
+    );
+  } catch (error) {
+    const EMAIL_FAILED_MESSAGE = "Ilmoittautumisesi onnistui, mutta vahvistussähköpostin lähetys "
+  + "epäonnistui. Ota yhteyttä tapahtuman järjestäjiin.";
+    console.error(`Sign-up email failed, form ${formId}, participant ${participant.id}:`, error);
+    throw new AppError(502, EMAIL_FAILED_MESSAGE);
+  }
   return participant;
+};
+
+// Where the next sign-up goes, given how many have signed up: null when it fits in the quota,
+// otherwise its reserve position (1 = first reserve). A full event still takes sign-ups as
+// reserves when it has a reserve list; throws 400 when there's no room left.
+const getReservePosition = (
+  count: number,
+  event: { maxParticipants: number | null, maxReserveParticipants: number | null },
+) => {
+  const max = event.maxParticipants;
+  const maxReserve = event.maxReserveParticipants;
+  if (max === null || count < max) return null;
+  if (maxReserve === null) {
+    throw new AppError(400, 'Tapahtuma on täynnä');
+  }
+  if (count >= max + maxReserve) {
+    throw new AppError(400, 'Tapahtuma ja varasijat ovat täynnä');
+  }
+  return count + 1 - max;
 };
 
 // Throws 403 when the sign-up window is closed. A missing start or end date means no limit on that side
@@ -75,43 +92,5 @@ const assertSignupOpen = (event: { signupStarts: Date | null, signupEnds: Date |
   }
   if (event.signupEnds && now > event.signupEnds) {
     throw new AppError(403, 'Ilmoittautuminen on päättynyt');
-  }
-};
-
-// Tells if the input a groupedTo path points to has an answer. Paths map like in the frontend's
-// processGrouped: "state.fields.2" -> answers[2], "state.fields.2.subFields.0" -> its subFields[0].
-// Empty values and unchecked checkboxes ("false") are not answers.
-const hasGroupedAnswer = (
-  fields: FormBaseTypes["fields"],
-  answers: ParticipantCreateTypes["answers"],
-  path: string,
-) => {
-  const match = /^state\.fields\.(\d+)(?:\.subFields\.(\d+))?$/.exec(path);
-  if (!match) throw new Error(`Invalid group path: "${path}"`);
-  const fieldIndex = Number(match[1]);
-  const isSubField = match[2] !== undefined;
-  const subFieldIndex = Number(match[2]);
-
-  const field = fields[fieldIndex];
-  const answer = answers[fieldIndex];
-  const input = isSubField ? field?.subFields[subFieldIndex] : field;
-  const value = isSubField ? answer?.subFields[subFieldIndex]?.value : answer?.value;
-
-  if (input?.type === "checkbox" && value === "false") return false;
-  return !!value;
-};
-
-// Throws 400 when more than one input of a group has an answer
-const assertOneAnswerPerGroup = (
-  fields: FormBaseTypes["fields"],
-  answers: ParticipantCreateTypes["answers"],
-) => {
-  // Every grouped field lists its whole group in groupedTo, so checking each field covers them all
-  const allFields = fields.flatMap((field) => [field, ...field.subFields]);
-  for (const { groupedTo } of allFields) {
-    const answered = groupedTo.filter((path) => hasGroupedAnswer(fields, answers, path));
-    if (answered.length > 1) {
-      throw new AppError(400, 'Ryhmitetyistä kentistä voit vastata vain yhteen');
-    }
   }
 };

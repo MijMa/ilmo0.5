@@ -1,4 +1,4 @@
-import { formValidatorMap } from "src/validation/formValidatorMap";
+import { inputValidators } from "src/validation/inputValidators";
 import { Ilmoittautumislomake } from "src/types/form-types";
 
 export const handleChangeRequired = (
@@ -12,7 +12,8 @@ export const handleChangeRequired = (
 
     let validatorTarget = tempstate as Record<string, any>;
     const keys = statePath.split(".");
-    const validators: string[] = Object.keys(formValidatorMap);
+    //Same validator name list RequiredButton uses to decide which button to show
+    const validators: string[] = Object.keys(inputValidators);
 
     for (let i = 1; i < (keys.length); i++) {
         validatorTarget = validatorTarget[keys[i]];
