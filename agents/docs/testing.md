@@ -6,6 +6,7 @@ covers:
   - ilmo-frontend/src/tests&data/tests/**
   - ilmo-frontend/Dockerfile.test
   - ilmo-frontend/playwright.config.ts
+  - .mcp.json
 ---
 
 # Testing
@@ -75,6 +76,7 @@ HTTP tests against an **already running** backend; they don't import the server.
   `VITE_BACKEND_URL=http://mock-api.test`.
 - `localdev` has mock data for the front page, admin home and sign-up page. Mock other requests
   with Playwright's `page.route`.
+- To look at or click through a page, use the `playwright` MCP server (set up in `.mcp.json`).
 - Use the Playwright Firefox in `ilmo-frontend/.playwright-browsers` (set
   `PLAYWRIGHT_BROWSERS_PATH`), not the system browsers.
 - Keep temporary specs and screenshots outside the repo. Run them from `ilmo-frontend/` with
