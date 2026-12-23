@@ -47,3 +47,10 @@ and backend folders are left over from the old separate repositories; GitHub ign
 - [ ] Check that `ENVIRONMENT=production` is set and `SEED_MODE` is unset. With `reset`, every start
   deletes all events. The comment in `riski-ilmo-backend/src/seed/seedDatabase.ts` says production
   refuses it, but no code does.
+- [ ] Remove the admin email and password prefilled in `ilmo-frontend/src/pages/Kirjautuminen.tsx`,
+  and make sure production uses a different password: these are in the public repo and its history.
+  - `ilmo-frontend/src/tests&data/tests/login.setup.ts` falls back to the same values. Remove them
+    there too, and add the CI backend's `ADMIN_EMAIL` and `ADMIN_PASSWORD` to `.env.frontend` in CI
+    (the `ENV_FRONTEND` secret).
+  - If the admin email changes, update `ilmo-frontend/src/pages/UserManagement.tsx` as well: it
+    hides the delete button only for `admin@admin.fi`.

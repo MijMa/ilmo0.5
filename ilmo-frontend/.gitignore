@@ -11,3 +11,5 @@ stats.html
 .playwright-browsers
 test-results
 playwright-report
+# Admin session saved by the Playwright login test
+.playwright-auth

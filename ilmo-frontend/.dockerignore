@@ -22,3 +22,7 @@ yarn-error.log*
 # Git
 .git
 .gitignore
+
+
+# Admin session saved by the Playwright login test
+.playwright-auth

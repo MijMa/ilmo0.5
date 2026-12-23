@@ -1,44 +1,59 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, AUTH_FILE, uniqueName } from './helpers/fixtures';
+import { formInput, openEventOverlay, pickOption, submitSignup } from './helpers/pages';
 
-test.use({ browserName: 'firefox' });
+test.use({ storageState: AUTH_FILE }); // logged in by login.setup.ts
 
-const BASE_URL = process.env.VITE_FRONTEND_URL ?? "http://localhost:5173";
+test('admin creates an event, a participant signs up and shows up in admin', async ({ page, testEvents }) => {
+    const eventName = uniqueName('pääpolku');
 
-test('admin can create an event and the shared link shows a form', async ({ page }) => {
-    // 1. Open the admin sign-in page
-    await page.goto(`${BASE_URL}/admin/kirjaudu`);
+    // 1. Open the admin home page
+    await page.goto('/admin');
 
-    // 2. Press the sign-in button
-    await page.getByRole('button', { name: /sign in|kirjaudu/i }).click();
-
-    // 3. Wait for the redirect away from the sign-in page
-    await page.waitForURL((url) => !url.pathname.includes('/kirjaudu'), { timeout: 10_000 });
-
-    // 4. Press the main "Create event" button to open event creation
+    // 2. Press the main "Create event" button to open event creation
     await page.getByRole('button', { name: /create event|luo tapahtuma/i }).first().click();
 
-    // 5. Edit an input field
-    const nameInput = page.locator('input[name="name"]');
-    await nameInput.fill(`Playwright test event ${Date.now()}`);
+    // 3. Edit an input field
+    await page.locator('input[name="name"]').fill(eventName);
 
-    // 6. Press "Next"
+    // 4. Press "Next"
     await page.getByRole('button', { name: /next|seuraava/i }).first().click();
 
-    // 7. edit the first editable input field's label
+    // 5. Edit the first editable input field's label
     await page.locator('input[name="2"]').fill('My new test label');
 
-    // 8. Press "Create event" again (final confirmation)
+    // 6. Press "Create event" again (final confirmation)
+    const createResponse = page.waitForResponse(
+        (res) => res.url().endsWith('/event/create') && res.request().method() === 'POST'
+    );
     await page.getByRole('button', { name: /create event|luo tapahtuma/i }).last().click();
+    const created = await createResponse;
+    expect(created.status(), 'creating the event').toBe(201); // a failed one has no id to delete
+    testEvents.deleteAfterTest((await created.json()).id);
 
-    // 9. Read the link the page gives back
+    // 7. Read the link the page gives back
     const eventLink = page.locator('.confirm-form-link-active');
     await expect(eventLink).toBeVisible({ timeout: 5_000 });
     const href = await eventLink.getAttribute('href');
     expect(href, 'event link should have an href').toBeTruthy();
 
-    // 10. Go to the given link
-    await page.goto(new URL(href!, BASE_URL).toString());
-
-    // 11. Confirm there is a form on that page
+    // 8. Go to the given link and confirm there is a form on that page
+    await page.goto(href!);
     await expect(page.locator('.form-container-signup')).toBeVisible();
+
+    // 9. Answer every field of the default form
+    await formInput(page, 'Nimi').fill('Pekka Pääpolku');
+    await formInput(page, 'Sähköpostiosoite').fill('e2e@example.com');
+    await formInput(page, 'My new test label').fill('Vastaus');
+    await formInput(page, 'subinput1').fill('Alivastaus'); // shows once its parent is answered
+    await formInput(page, 'Ison syötekentän otsikko').fill('Pitkä vastaus');
+    await formInput(page, 'Tiedän mikä on lomake').check();
+    await pickOption(page, 'Valitse vaihtoehtosi', 'Kakkosvalinta');
+
+    // 10. Sign up
+    await submitSignup(page);
+
+    // 11. The participant is listed in the event's admin view
+    await openEventOverlay(page, eventName);
+    await page.locator('#participanttab').click();
+    await expect(page.locator('.participantinfo-name-container')).toHaveText('Pekka Pääpolku');
 });
