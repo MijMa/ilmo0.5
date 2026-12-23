@@ -10,7 +10,7 @@ export const handleFetchSignupEvent = async (formid: string, signal?: AbortSigna
         const response = await axios.get(
             backendURI + "/event/" + formid,
             {
-                timeout: 500,
+                timeout: 10_000,
                 signal,
                 headers: {"content-type": "application/json"}
             },

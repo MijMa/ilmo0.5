@@ -12,7 +12,7 @@ export const handleFetchParticipantCount = async (
 
     try {
         const response = await axios.get(backendURI + "/form/" + formId + "/participants/count", {
-            timeout: 500,
+            timeout: 10_000,
             signal,
             headers: { 'Content-Type': 'application/json' }
         })

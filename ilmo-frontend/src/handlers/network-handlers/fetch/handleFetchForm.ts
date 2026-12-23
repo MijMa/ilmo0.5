@@ -15,7 +15,7 @@ const handleFetchForm = async (formId: string, signal?: AbortSignal): Promise<Fe
     try {
         const response = await axios.get(backendURI + '/ilmoittautuminen/form/' + formId,
             {
-                timeout: 500,
+                timeout: 10_000,
                 signal,
                 headers: {"content-type": "application/json"}
             },

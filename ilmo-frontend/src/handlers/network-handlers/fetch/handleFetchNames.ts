@@ -9,7 +9,7 @@ const handleFetchNames = async (formId: string, signal?: AbortSignal): fPResult 
     try {
         const response = await axios.get(
             backendURI + "/form/" + formId + '/participants/names', {
-                timeout: 500,
+                timeout: 10_000,
                 signal,
                 headers: { 'Content-Type': 'application/json' }
             }
