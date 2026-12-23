@@ -1,0 +1,49 @@
+---
+covers:
+  - .github/workflows/main.yml
+  - docker-compose.yml
+  - ilmo-frontend/Dockerfile
+  - riski-ilmo-backend/Dockerfile
+  - riski-ilmo-backend/entrypoint.sh
+  - riski-ilmo-backend/src/routes/test&dataRoutes.ts
+---
+
+# Deployment
+
+**A push to `master` deploys to production.** Daily work happens on `dev`.
+
+## What the workflow does (`.github/workflows/main.yml`)
+
+1. Writes the `.env.*` files from GitHub secrets (`ENV_FRONTEND`, `ENV_BACKEND`, `ENV_POSTGRES`,
+   `ENV_SUPERTOKENS`, `ENV_TEST`).
+2. Runs the backend and end-to-end tests with `docker compose --profile test`, and next to them
+   `node agents/scripts/check-docs.mjs`. If a test container or the docs check fails, nothing is
+   deployed. Run the docs check before merging to `master`, with everything committed: the code map
+   also lists uncommitted files, and CI doesn't have those.
+3. Connects to the server over SSH, resets the checkout to the tested commit, rebuilds
+   `ilmo-frontend/dist` and the backend container, and removes old images.
+4. The backend container applies the Prisma migrations every time it starts.
+
+To check runs and logs, use the `github-workflows` skill. The `main.yml` files inside the frontend
+and backend folders are left over from the old separate repositories; GitHub ignores them.
+
+## Server
+
+- nginx runs separately on the production server, in its own container. It isn't in this project's
+  `docker-compose.yml`, and its config isn't in git.
+- Planned: an nginx container in this project's own setup. The commented-out `nginx` service in
+  `docker-compose.yml` is a draft of it.
+- nginx serves `ilmo-frontend/dist` and forwards `/api/` to the backend on :3000 without the `/api`
+  prefix. Backend routes therefore never include `/api`.
+- Certificates and first-time server setup: `README.md`.
+
+## Before the first real production use
+
+- [ ] Remove `POST /meta/wipe-db` in `riski-ilmo-backend/src/routes/test&dataRoutes.ts`, or require
+  a login and block it in production. Anyone can call it now, and it deletes every event. The
+  "Bobby Tables" link in `ilmo-frontend/src/components/smallUI/UserInfo.tsx` uses it.
+- [ ] Attach the `postgres_data` volume to `miionpostgres` in `docker-compose.yml`. It's declared
+  but not used, so `docker compose down` followed by `up` starts with an empty database.
+- [ ] Check that `ENVIRONMENT=production` is set and `SEED_MODE` is unset. With `reset`, every start
+  deletes all events. The comment in `riski-ilmo-backend/src/seed/seedDatabase.ts` says production
+  refuses it, but no code does.
