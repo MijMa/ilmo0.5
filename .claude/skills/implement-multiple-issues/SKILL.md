@@ -57,7 +57,8 @@ Give each agent:
 
 ## 6. Finish once, for all issues together
 1. Run `node agents/scripts/code-map.mjs`, and correct the docs with the `sync-docs` skill.
-2. Run `review-changes` on the whole result and fix its Important findings.
+2. If the whole result is 500+ changed code lines, run `review-changes` on it and fix its Important
+   findings.
 3. Follow `.claude/skills/run-and-verify/SKILL.md`. There is one backend and one test database, so tests
    run once here and never in parallel.
 4. Report per issue: done, partly done or not done, and what was checked.

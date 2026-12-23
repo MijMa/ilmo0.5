@@ -1,6 +1,6 @@
 ---
 name: review-changes
-description: Use after finishing a code change, before reporting it as done, or when the user asks for a review of the current changes. Runs a separate read-only reviewer.
+description: Use only when the user asks for a review of the current changes, or when the finish hook asks for one after a very big change (500+ changed code lines). Runs a separate read-only reviewer.
 argument-hint: "[commit to compare with]"
 context: fork
 agent: code-reviewer
