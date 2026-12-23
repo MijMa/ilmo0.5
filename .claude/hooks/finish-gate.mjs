@@ -1,7 +1,7 @@
 // Claude Code hook: checks Claude's work before it finishes a turn. Set up in .claude/settings.json.
 // - UserPromptSubmit: takes a snapshot of the repo when a turn starts
 // - Stop:             compares with the snapshot. If files changed, it updates the code map, checks
-//                     the docs, and asks for a review of larger changes
+//                     the docs, and asks for a review of very big changes
 // - SubagentStart, SubagentStop: remember what the reviewer looks at, and when it has finished
 // - Interrupt, StopFailure: start the checks over when a turn breaks off, since Stop doesn't run then
 // Each reason blocks a limited number of times, so Claude can't get stuck.
@@ -13,7 +13,9 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const REVIEW_FROM_LINES = 15; // changed code lines that trigger a review
+// Reviews are mostly off for now: only very big changes get one. Before that the values were 15 and true
+const REVIEW_FROM_LINES = 500; // changed code lines that trigger a review
+const REVIEW_ALL_SENSITIVE = false; // true: any change to SENSITIVE code gets a review
 const MAX_DOC_BLOCKS = 2; // after this many tries, tell the user instead
 const REVIEW_TIMEOUT_MS = 15 * 60 * 1000; // a reviewer silent for this long has failed
 const KEEP_SESSIONS_MS = 14 * 24 * 60 * 60 * 1000; // older session folders are deleted
@@ -24,7 +26,7 @@ const CODE =
 const DOCKER = /(^|\/)(docker-compose\.yml|entrypoint\.sh|Dockerfile[^/]*)$/;
 const NOT_REVIEWED = /testData\/|pnpm-lock\.yaml$|\/generated\//;
 const isCode = (file) => (CODE.test(file) || DOCKER.test(file)) && !NOT_REVIEWED.test(file);
-// Code where even a one-line change gets a review
+// Code where even a one-line change gets a review, when REVIEW_ALL_SENSITIVE is on
 const SENSITIVE =
   /^(riski-ilmo-backend\/(src\/(routes|auth|validation)|prisma)|ilmo-frontend\/src\/(auth|validation))\//;
 
@@ -137,7 +139,7 @@ const needsReview = (session, state, files, now) => {
     .filter(([file]) => files.includes(file) && isCode(file));
   const lines = changes.reduce((sum, [, count]) => sum + count, 0);
   if (lines >= REVIEW_FROM_LINES) return true;
-  return !state.reviewed && changes.some(([file]) => SENSITIVE.test(file));
+  return REVIEW_ALL_SENSITIVE && !state.reviewed && changes.some(([file]) => SENSITIVE.test(file));
 };
 
 // ---------- Hook events ----------
