@@ -24,7 +24,7 @@ PLAYWRIGHT_BROWSERS_PATH="$PWD/.playwright-browsers" pnpm exec playwright instal
 and than run
 pnpm test
 
-NOTE: Test commands written on git bash. Without a config Playwright finds the tests from the root folder
+NOTE: Test commands written on git bash. Playwright finds the tests with playwright.config.ts
 
 ## To run end to end tests in a container:
 

@@ -5,6 +5,7 @@ covers:
   - riski-ilmo-backend/Dockerfile.test
   - ilmo-frontend/src/tests&data/tests/**
   - ilmo-frontend/Dockerfile.test
+  - ilmo-frontend/playwright.config.ts
 ---
 
 # Testing
@@ -31,7 +32,11 @@ Type-checking needs no permission. Ask before running tests, and before editing 
 | Admin accounts | `riski-ilmo-backend/src/util/vitest/admin.test.ts` |
 | Participant count stream | `riski-ilmo-backend/src/util/vitest/stream.test.ts` |
 | Schema, validation or error handling | All backend tests |
-| Creating an event, or login | `ilmo-frontend/src/tests&data/tests/mainpath.test.ts` |
+| Login, or creating an event in the UI | `login.setup.ts` and `mainpath.test.ts` in `ilmo-frontend/src/tests&data/tests/` |
+| Radio options, grouped fields | `ilmo-frontend/src/tests&data/tests/groups.test.ts` |
+| Headers and text blocks in forms, CSV export | `ilmo-frontend/src/tests&data/tests/headers.test.ts` |
+| Admin overlay | `ilmo-frontend/src/tests&data/tests/overlay.test.ts` |
+| Public front page, sign-up page | `ilmo-frontend/src/tests&data/tests/publicevents.test.ts` |
 | Styles or layout | Visual check, below |
 
 ## Backend tests (Vitest)
@@ -47,11 +52,21 @@ HTTP tests against an **already running** backend; they don't import the server.
   `createTestEvent`, `deleteTestEvent`) and the payloads in
   `riski-ilmo-backend/src/util/vitest/testPayloads.ts`.
 
-## End-to-end test (Playwright, Firefox)
+## End-to-end tests (Playwright, Firefox)
 
 - Needs the backend and the frontend running. `pnpm test` in `ilmo-frontend/` opens the Playwright
-  UI and works only on Windows.
-- In compose, `docker compose --profile test up --build` runs the backend tests and then this one,
+  UI and works only on Windows. There, run the `setup` project before the other
+  tests, and again when they get a 401: the saved session expires.
+- Without the UI: `PLAYWRIGHT_BROWSERS_PATH=./.playwright-browsers pnpm exec playwright test` in
+  `ilmo-frontend/`. For one file, add its name.
+- `login.setup.ts` runs first and saves the admin session. A test that needs a login adds
+  `test.use({ storageState: AUTH_FILE })`; the others run logged out.
+- The login uses `ADMIN_EMAIL`/`ADMIN_PASSWORD` from the shell, or else the login page's defaults.
+- Tests run in parallel on one database. Create a test's own event with `testEvents` in
+  `ilmo-frontend/src/tests&data/tests/helpers/fixtures.ts`, which deletes it afterwards.
+- `test.fail` marks a known bug. When the bug is fixed the test is reported as failed: change it to
+  `test`.
+- In compose, `docker compose --profile test up --build` runs the backend tests and then these,
   as CI does.
 
 ## Visual check

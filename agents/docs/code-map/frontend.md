@@ -247,7 +247,34 @@ File → exported names: purpose, from the comment above each. Search this, don'
 
 ## src/tests&data/tests
 
+- `groups.test.ts`
+- `headers.test.ts`
+- `login.setup.ts`
 - `mainpath.test.ts`
+- `overlay.test.ts`
+- `publicevents.test.ts`
+
+## src/tests&data/tests/helpers
+
+- `fixtures.ts`
+  - `BACKEND_URL`
+  - `AUTH_FILE`: The admin session saved by login.setup.ts
+  - `NAME_FIELD`
+  - `EMAIL_FIELD`
+  - `buildFields`: Fills in the defaults of a form's fields and numbers them in the given order
+  - `groupedInputs`: Input fields in one group, so only one of them may be answered
+  - `uniqueName`: A name no other test or earlier run uses
+  - `test`: Playwright's test with "testEvents", which deletes the test's events once the test ends
+  - `expect`
+- `pages.ts`
+  - `formField`: The container of one question on a sign-up form, found by its label
+  - `formInput`: The question's own input
+  - `pickOption`: Clicks a radio option by its text, like a user does
+  - `radioOption`: The radio input of an option, for checking if it's selected
+  - `submitSignup`: Sends the sign-up form and waits until the page confirms it
+  - `openEventOverlay`: Opens an event's overlay from the admin home page
+  - `enableEditing`: Turns on editing in the open overlay tab
+  - `saveOverlayTab`: Saves the open overlay tab and waits for the backend to accept it
 
 ## src/types
 
@@ -353,7 +380,7 @@ File → exported names: purpose, from the comment above each. Search this, don'
 
 | Name | Read in |
 |---|---|
-| `VITE_BACKEND_URL` | `auth/handlers/handleDeleteAdmin.ts`, `auth/handlers/handleFetchAdmins.ts`, `auth/handlers/handleFetchUser.ts` and 20 more |
+| `VITE_BACKEND_URL` | `auth/handlers/handleDeleteAdmin.ts`, `auth/handlers/handleFetchAdmins.ts`, `auth/handlers/handleFetchUser.ts` and 21 more |
 | `VITE_ENVIRONMENT` | `auth/RequireSession.tsx`, `components/eventcreation/ButtonView.tsx`, `pages/AllEvents.tsx` and 3 more |
 | `VITE_FRONTEND_PATH_ADDUSER` | `pages/AllEvents.tsx`, `pages/Koti.tsx`, `pages/UserManagement.tsx` |
 | `VITE_FRONTEND_PATH_ADMIN` | `auth/handlers/handleLogin.ts`, `components/smallUI/SmallNavbar.tsx`, `pages/Kirjautuminen.tsx` |
@@ -361,5 +388,5 @@ File → exported names: purpose, from the comment above each. Search this, don'
 | `VITE_FRONTEND_PATH_EVENT_SIGNUP` | `components/eventcreation/ButtonView.tsx`, `components/overlay/EventView.tsx`, `components/overlay/FormView.tsx` and 1 more |
 | `VITE_FRONTEND_PATH_LOGIN` | `auth/handlers/logout.ts`, `auth/supertokens.ts`, `components/smallUI/UserInfo.tsx` |
 | `VITE_FRONTEND_PATH_USERMANAGEMENT` | `pages/AddAdmin.tsx`, `pages/AllEvents.tsx`, `pages/Koti.tsx` |
-| `VITE_FRONTEND_URL` | `auth/supertokens.ts`, `tests&data/tests/mainpath.test.ts` |
+| `VITE_FRONTEND_URL` | `auth/supertokens.ts` |
 | `VITE_SUPERTOKENS_BASE` | `auth/supertokens.ts` |
