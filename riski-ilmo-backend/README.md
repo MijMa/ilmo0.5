@@ -1,8 +1,8 @@
 # riski-ilmo-backend
 Backend project for ilmo 1.0
 
-Once the project is setup, running: pnpm build && pnpm dev will be a great shortcut
-(Or pnpm build | pnpm dev in windows powershell)
+Once the project is setup, running: pnpm build && pnpm start will be a great shortcut
+(Or pnpm build; pnpm start in windows powershell)
 
 There are 3 ways to run the system:
 -Local; with running frontend and backend via host computer command console and local database and supertokens inside docker container instances
@@ -34,7 +34,7 @@ than run the following for ts types based on prisma schema
 npx prisma generate
 
 5. run the following commands in project root:
-pnpm build | pnpm start
+pnpm build && pnpm start (in windows powershell: pnpm build; pnpm start)
 
 After this, the system should be ready to accept requests from the frontend
 
@@ -68,7 +68,7 @@ docker run -d --name riski_ilmo_backend --network miion-asteriski-net -e SUPERTO
 
 # CONTAINERIZED setup on the SERVER:
 
-Instructions on how to run the full system are in the readme of the production repository
+Instructions on how to run the full system are in the README.md in the root of this repository
 
 # Local Testing:
 

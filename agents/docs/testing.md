@@ -1,0 +1,68 @@
+---
+covers:
+  - riski-ilmo-backend/src/util/vitest/**
+  - riski-ilmo-backend/vitest.config.ts
+  - riski-ilmo-backend/Dockerfile.test
+  - ilmo-frontend/src/tests&data/tests/**
+  - ilmo-frontend/Dockerfile.test
+---
+
+# Testing
+
+Type-checking needs no permission. Ask before running tests, and before editing existing ones.
+
+## Type-check
+
+| Side | Command | Expected result |
+|---|---|---|
+| Backend | `pnpm exec tsc --noEmit` in `riski-ilmo-backend/` | No errors |
+| Frontend | `pnpm typecheck` in `ilmo-frontend/` | Only `TS6133` (unused variable) errors, 14 on 2026-12-22 |
+
+- Don't add new errors. Don't remove the unused variables either without asking: some are kept on
+  purpose as reminders.
+- The backend's `pnpm build` also compiles the tests, so a type error in a test breaks the
+  production image.
+
+## Which tests to run
+
+| Changed | Test |
+|---|---|
+| `riski-ilmo-backend/src/routes/<resource>/` | `riski-ilmo-backend/src/util/vitest/<resource>.test.ts` |
+| Admin accounts | `riski-ilmo-backend/src/util/vitest/admin.test.ts` |
+| Participant count stream | `riski-ilmo-backend/src/util/vitest/stream.test.ts` |
+| Schema, validation or error handling | All backend tests |
+| Creating an event, or login | `ilmo-frontend/src/tests&data/tests/mainpath.test.ts` |
+| Styles or layout | Visual check, below |
+
+## Backend tests (Vitest)
+
+HTTP tests against an **already running** backend; they don't import the server.
+
+- Run `pnpm test:run` in `riski-ilmo-backend/`. For one file, add its name: `pnpm test:run event`.
+- They need `TEST_API_URL` (default `http://localhost:$PORT`), and `ADMIN_EMAIL`/`ADMIN_PASSWORD`
+  matching the server's.
+- Files run one at a time, because they share a database.
+- `ALLOW_WIPE_DB=true` turns on a test that deletes all events. Leave it unset outside CI.
+- Use the helpers in `riski-ilmo-backend/src/util/vitest/testHelpers.ts` (`api`,
+  `createTestEvent`, `deleteTestEvent`) and the payloads in
+  `riski-ilmo-backend/src/util/vitest/testPayloads.ts`.
+
+## End-to-end test (Playwright, Firefox)
+
+- Needs the backend and the frontend running. `pnpm test` in `ilmo-frontend/` opens the Playwright
+  UI and works only on Windows.
+- In compose, `docker compose --profile test up --build` runs the backend tests and then this one,
+  as CI does.
+
+## Visual check
+
+- Stay inside `ilmo-frontend/`. Run Vite with `VITE_ENVIRONMENT=localdev` and
+  `VITE_BACKEND_URL=http://mock-api.test`.
+- `localdev` has mock data for the front page, admin home and sign-up page. Mock other requests
+  with Playwright's `page.route`.
+- Use the Playwright Firefox in `ilmo-frontend/.playwright-browsers` (set
+  `PLAYWRIGHT_BROWSERS_PATH`), not the system browsers.
+- Keep temporary specs and screenshots outside the repo. Run them from `ilmo-frontend/` with
+  `--config <path to your config>`, and `NODE_PATH` set to its `node_modules`.
+- Against a real backend, use `VITE_ENVIRONMENT=production`. `development` pre-fills fields, which
+  breaks checks on empty forms.

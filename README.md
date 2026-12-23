@@ -1,6 +1,6 @@
 # ilmo0.5
 
-Deployment repository for the student union Asteriski ry
+Monorepo (frontend, backend and deployment) of the event sign-up tool for the student union Asteriski ry
 
 ## Tavoitetila järjestelmälle:
   
@@ -8,7 +8,7 @@ Nodejs + typescript:
 Fastify (Express backup) - (Oon allerginen Nestjs syntaksille)
 Prisma (Sequelize/node-postgres backup)
 Supertokens autentikaatioon
-Mahd Cypress testit
+Testit: Vitest (backend) ja Playwright (e2e)
 Zod validaatio välillä frontti-b
 Nginx reverse proxyksi servun liikenteen haltijaksi
 Arkkitehtuuriin lisäksi Bastion host, ssh avaimien hallinta
@@ -24,6 +24,7 @@ Configure git so that the project can be pulled (git key/config file alias, orig
 
 Make sure .env variables have server's domain URLS, uncomment SUPERTOKENS_CORE_URI in .env.backend
 
+Note! Nginx currently runs separately on the production server, inside its own container. The plan is to include an nginx container in this project's setup later
 Note! The nginx instance on the server requires folders like /dist to be readable without admin priviledges, folder path might need to be modified
 Note! Current setup uses cloudfare proxy, which has a multitude of fallbacks.
 The server setup likely needs additional configuration on a non-cloudfare nameserver
@@ -84,6 +85,6 @@ than place acquired certificates in nginx https server config
 
 # Additional notes:
 
-Do not dev on the subtrees of this project, they're meant to be readonly, dev on the actual base project repositories
+Develop directly in ilmo-frontend/ and riski-ilmo-backend/, the project no longer uses subtrees or separate base repositories
 
 If the dns server provider blocks traffic outside finland, certbot can't renew ssl keys
