@@ -18,7 +18,7 @@ const problems = [];
 // The files agents read. The generated code map is checked separately.
 const docs = files.filter((file) =>
   ["AGENTS.md", "agents/REVIEW.md", ".claude/CLAUDE.md"].includes(file)
-  || /^agents\/docs\/[^/]+\.md$/.test(file)
+  || /^agents\/docs\/(components\/)?[^/]+\.md$/.test(file)
   || /^\.claude\/(rules|skills|agents)\/.+\.md$/.test(file));
 
 // Turns a path pattern into a regular expression: ** is anything, * and <name> stay in one folder

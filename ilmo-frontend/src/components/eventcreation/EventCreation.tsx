@@ -1,6 +1,6 @@
 import "src/styles/components/formcreation/eventcreation.css"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import FormLayoutCreation from "./formLayoutCreation/FormLayoutCreation.tsx"
 import "src/styles/components/formcreation/formcreation.css"
 import ConfirmCreation from "./confirmCreation/ConfirmCreation.tsx"
@@ -16,26 +16,31 @@ import EventCreationFields from "./eventCreationFields/EventCreationFields.tsx"
 /* Napista siirtymisen skaalautuvuus pitää olla suhteellinen
     Ensimmäisen elementin kokoon */
 const EventCreation = () => {
-    const [initEventState, setEventState] = useState<Tapahtuma>(initialEventState);
-    const [initFormState, setFormState] = useState<Ilmoittautumislomake>(initialFormState);
-    const [errorState, setErrorState] = useState<Record<string, any>>({});
+    //The draft saved by "Seuraava" is read before the first render, because the date inputs
+    // fill their fields only once, on mount. Without a full draft the defaults are used.
+    const [saved] = useState(() => {
+        const localEventState = localStorage.getItem("eventCreationState");
+        const localFormState = localStorage.getItem("formCreationState");
+        const localErrorState = localStorage.getItem("errorState");
+        if (localEventState === null || localFormState === null || localErrorState === null) {
+            return null;
+        }
+        return {
+            event: JSON.parse(localEventState),
+            form: JSON.parse(localFormState),
+            errors: JSON.parse(localErrorState), //Remnant, not tested, usable
+        };
+    });
+
+    const [initEventState, setEventState] = useState<Tapahtuma>(saved?.event ?? initialEventState);
+    const [initFormState, setFormState] = useState<Ilmoittautumislomake>(saved?.form ?? initialFormState);
+    const [errorState, setErrorState] = useState<Record<string, any>>(saved?.errors ?? {});
     const [formCreationView, setFCView] = useState(1);
     const [formLink, setFormLink] = useState("");
 
     const [submitSuccess, setSubmitSuccess] = useState(false);
     const [submitFailure, setSubmitFailure] = useState(false);
 
-    useEffect(() => {
-        const localEventState = localStorage.getItem("eventCreationState");
-        const localFormState = localStorage.getItem("formCreationState");
-        const localErrorState = localStorage.getItem("errorState");
-        if (localEventState !== null && localFormState !== null && localErrorState !== null) {
-            setFormState(JSON.parse(localFormState));
-            setEventState(JSON.parse(localEventState));
-            setErrorState(JSON.parse(localErrorState)); //Remnant, not tested, usable
-        }
-    }, [])
-    
     return(
         <>
             <div className="mainitem">
