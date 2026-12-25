@@ -10,6 +10,7 @@ import BaseHeader from 'src/components/smallUI/Headers';
 import styles from 'src/styles/pages/kirjaudu.module.css';
 import "src/styles/components/smallUI/admininput.css"
 import "@fontsource/inter/400.css";
+import { config } from "src/envconfig";
 
 const Kirjautuminen = () => {
     const navigate = useNavigate();
@@ -28,7 +29,7 @@ const Kirjautuminen = () => {
         async function checkSession() {
             if (await doesSessionExist()) {
                 // Redirect to homepage if logged in
-                window.location.assign(import.meta.env.VITE_FRONTEND_PATH_ADMIN);
+                window.location.assign(config.VITE_FRONTEND_PATH_ADMIN);
             }
         }
         checkSession();

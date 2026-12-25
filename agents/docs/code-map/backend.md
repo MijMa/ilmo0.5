@@ -23,6 +23,11 @@ File → exported names: purpose, from the comment above each. Search this, don'
   - `transporter`
   - `verifyMail`
 
+## src/envconfig
+
+- `config.ts` → `config`: Every environment variable the backend uses: the env's value, or a local default if it isn't set
+- `testConfig.ts` → `testConfig`: The environment variables of the backend tests: the env's value, or a local default if it isn't set
+
 ## src/lib
 
 - `initprisma.ts` → `prisma`
@@ -169,27 +174,28 @@ File → exported names: purpose, from the comment above each. Search this, don'
 
 | Name | Read in |
 |---|---|
-| `ADMIN_EMAIL` | `auth/ensureAdminUserExists.ts`, `util/vitest/testHelpers.ts` |
-| `ADMIN_PASSWORD` | `auth/ensureAdminUserExists.ts`, `util/vitest/testHelpers.ts` |
+| `ADMIN_EMAIL` | `auth/ensureAdminUserExists.ts`, `envconfig/config.ts`, `envconfig/testConfig.ts` |
+| `ADMIN_PASSWORD` | `auth/ensureAdminUserExists.ts`, `envconfig/config.ts`, `envconfig/testConfig.ts` |
 | `ALLOW_WIPE_DB` | `util/vitest/meta.test.ts` |
-| `API_DOMAIN` | `auth/InitSupertokens.ts` |
-| `DATABASE_URL` | `lib/initprisma.ts` |
-| `ENVIRONMENT` | `util/corsOrigins.ts` |
-| `GOOGLE_CLIENT_ID` | `email/transporters.ts` |
-| `GOOGLE_CLIENT_SECRET` | `email/transporters.ts` |
-| `GOOGLE_EMAIL_SENDER` | `email/transporters.ts` |
-| `GOOGLE_REFRESH_TOKEN` | `email/transporters.ts` |
-| `LOGIN_URL` | `email/mailConfig.ts` |
-| `MAILSENDER` | `email/mailConfig.ts` |
-| `MAILSENDERADDRESS` | `email/mailConfig.ts` |
-| `MAIL_ENABLED` | `email/transporters.ts` |
-| `NODE_ENV` | `auth/recipes.ts` |
-| `PORT` | `server.ts`, `util/vitest/testHelpers.ts` |
-| `SEED_MODE` | `server.ts` |
-| `SMTP_PASS` | `email/transporters.ts`, `lib/mailconfig.ts` |
-| `SMTP_USER` | `email/transporters.ts`, `lib/mailconfig.ts` |
-| `SUPERTOKENS_CORE_URI` | `auth/InitSupertokens.ts` |
-| `TEST_API_URL` | `util/vitest/testHelpers.ts` |
+| `API_DOMAIN` | `auth/InitSupertokens.ts`, `envconfig/config.ts` |
+| `APP_NAME` | `auth/InitSupertokens.ts`, `envconfig/config.ts` |
+| `DATABASE_URL` | `envconfig/config.ts`, `lib/initprisma.ts` |
+| `ENVIRONMENT` | `envconfig/config.ts`, `util/corsOrigins.ts` |
+| `GOOGLE_CLIENT_ID` | `email/transporters.ts`, `envconfig/config.ts` |
+| `GOOGLE_CLIENT_SECRET` | `email/transporters.ts`, `envconfig/config.ts` |
+| `GOOGLE_EMAIL_SENDER` | `email/transporters.ts`, `envconfig/config.ts` |
+| `GOOGLE_REFRESH_TOKEN` | `email/transporters.ts`, `envconfig/config.ts` |
+| `LOGIN_URL` | `email/mailConfig.ts`, `envconfig/config.ts` |
+| `MAILSENDER` | `email/mailConfig.ts`, `envconfig/config.ts` |
+| `MAILSENDERADDRESS` | `email/mailConfig.ts`, `envconfig/config.ts` |
+| `MAIL_ENABLED` | `email/transporters.ts`, `envconfig/config.ts` |
+| `MAX_STREAM_CONNECTIONS` | `envconfig/config.ts`, `routes/participant/streams.ts` |
+| `NODE_ENV` | `auth/recipes.ts`, `envconfig/config.ts` |
+| `PORT` | `envconfig/config.ts`, `server.ts` |
+| `SEED_MODE` | `envconfig/config.ts`, `server.ts` |
+| `SMTP_PASS` | `email/transporters.ts`, `envconfig/config.ts`, `lib/mailconfig.ts` |
+| `SMTP_USER` | `email/transporters.ts`, `envconfig/config.ts`, `lib/mailconfig.ts` |
+| `SUPERTOKENS_CORE_URI` | `auth/InitSupertokens.ts`, `envconfig/config.ts` |
+| `TEST_API_URL` | `envconfig/testConfig.ts` |
 | `VITEST` | `server.ts` |
-| `VITE_MAX_STREAM_CONNECTIONS` | `routes/participant/streams.ts` |
-| `WEBSITE_DOMAIN` | `auth/InitSupertokens.ts`, `util/corsOrigins.ts` |
+| `WEBSITE_DOMAIN` | `auth/InitSupertokens.ts`, `envconfig/config.ts`, `util/corsOrigins.ts` |

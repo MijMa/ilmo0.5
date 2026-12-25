@@ -10,10 +10,11 @@ import { fetchPublicData } from "src/utils/services/fetchPublicData";
 import { TapahtumaLista } from "src/components/smallUI/Tapahtumalista";
 import BaseHeader from "src/components/smallUI/Headers";
 import { MainLayout } from "src/components/pageLayout/MainLayout";
+import { config } from "src/envconfig";
 
 // Public landing page at the site root, listing events that link to their sign-up forms
 const PublicEvents = () => {
-    const isLocalDev = import.meta.env.VITE_ENVIRONMENT === "localdev";
+    const isLocalDev = config.VITE_ENVIRONMENT === "localdev";
     const [tapahtumaListat, setTapahtumaListat] = useState<PublicEventLists | null>(emptyPublicEventListObj);
     //Participant counts by form id, fetched after the lists. Stays undefined in localdev
     const [participantCounts, setParticipantCounts] = useState<Record<string, ParticipantCounts | null>>();

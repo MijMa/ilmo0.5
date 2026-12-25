@@ -2,6 +2,7 @@ import axios from "axios";
 import { Tapahtuma } from "src/types/event-types";
 import { Ilmoittautumislomake } from "src/types/form-types";
 import Session from "supertokens-auth-react/recipe/session";
+import { config } from "src/envconfig";
 
 
 type cEResult = Promise<{
@@ -10,7 +11,7 @@ type cEResult = Promise<{
     error?: any
 }>;
 
-const backendURI = import.meta.env.VITE_BACKEND_URL;
+const backendURI = config.VITE_BACKEND_URL;
 
 const handleCreateEnF = async (eventState: Tapahtuma, formState: Ilmoittautumislomake): cEResult => {
     

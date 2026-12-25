@@ -1,4 +1,5 @@
 import axios from "axios";
+import { config } from "src/envconfig";
 
 type SetAttendedTypes = (
     participantID: string,
@@ -11,7 +12,7 @@ type SetAttendedResult = Promise<{
     error?: any
 }>;
 
-const backendURI = import.meta.env.VITE_BACKEND_URL;
+const backendURI = config.VITE_BACKEND_URL;
 
 //network handler for setting attended status
 const handleSetAttended: SetAttendedTypes = async (

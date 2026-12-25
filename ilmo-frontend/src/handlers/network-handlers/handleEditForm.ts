@@ -1,7 +1,8 @@
 import axios from "axios";
 import { Ilmoittautumislomake } from "src/types/form-types";
+import { config } from "src/envconfig";
 
-const backendURI = import.meta.env.VITE_BACKEND_URL;
+const backendURI = config.VITE_BACKEND_URL;
 
 //Updates existing event, strips participants and eventId from the data
 const handleEditForm = async (formState: Ilmoittautumislomake) => {

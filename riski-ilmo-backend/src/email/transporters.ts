@@ -1,6 +1,7 @@
 import { FastifyBaseLogger } from "fastify/types/logger.js";
 import nodemailer, { Transporter } from "nodemailer";
 import SMTPTransport from "nodemailer/lib/smtp-transport";
+import { config } from "../envconfig/config.js";
 
 //disabled mailer
 const noTransporter = nodemailer.createTransport({
@@ -15,10 +16,10 @@ const gmailtransporter = nodemailer.createTransport({
   // secure: false, // use STARTTLS (upgrade connection to TLS after connecting)
   auth: {
     type: "OAuth2",
-    user: process.env.GOOGLE_EMAIL_SENDER,
-    clientId: process.env.GOOGLE_CLIENT_ID,
-    clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-    refreshToken: process.env.GOOGLE_REFRESH_TOKEN,
+    user: config.GOOGLE_EMAIL_SENDER,
+    clientId: config.GOOGLE_CLIENT_ID,
+    clientSecret: config.GOOGLE_CLIENT_SECRET,
+    refreshToken: config.GOOGLE_REFRESH_TOKEN,
   },
 });
 
@@ -28,12 +29,12 @@ const nodetransporter = nodemailer.createTransport({
   port: 587,
   secure: false, // use STARTTLS (upgrade connection to TLS after connecting)
   auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
+    user: config.SMTP_USER,
+    pass: config.SMTP_PASS,
   },
 });
 
-const mailEnabled = process.env.MAIL_ENABLED === "true";
+const mailEnabled = config.MAIL_ENABLED === "true";
 
 //@ts-ignore
 export const transporter: Transporter<SMTPTransport.SentMessageInfo, SMTPTransport.Options> =

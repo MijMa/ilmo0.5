@@ -5,6 +5,7 @@ import { handleFetchAdmins } from "src/auth/handlers/handleFetchAdmins";
 import { handleDeleteAdmin } from "src/auth/handlers/handleDeleteAdmin";
 import SmallNavbar from "src/components/smallUI/SmallNavbar";
 import { MainLayout } from "src/components/pageLayout/MainLayout";
+import { config } from "src/envconfig";
 
 
 //sivu jonka kautta voi tarkastella ja poistaa admintason käyttäjiä
@@ -28,8 +29,8 @@ const UserManagement = () => {
         <MainLayout header={<BaseHeader type="base" additionalStyles="baseheader-fading"/>}>
                 <SmallNavbar 
                     links={[
-                        import.meta.env.VITE_FRONTEND_PATH_ALLEVENTS,
-                        import.meta.env.VITE_FRONTEND_PATH_ADDUSER
+                        config.VITE_FRONTEND_PATH_ALLEVENTS,
+                        config.VITE_FRONTEND_PATH_ADDUSER
                     ]}
                     linktexts={["Kaikki tapahtumat", "Lisää käyttäjiä"]}
                 />

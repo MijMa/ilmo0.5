@@ -1,5 +1,6 @@
 
 import { getSchemas } from "src/validation/userSchema";
+import { config } from "src/envconfig";
 
 async function handleLogin(
     // username: string,
@@ -40,7 +41,7 @@ async function handleLogin(
         if (res.status === "OK") {
             // ✅ Logged in — redirect or update UI
             setSubmitSuccess(true);
-            window.location.href = import.meta.env.VITE_FRONTEND_PATH_ADMIN;
+            window.location.href = config.VITE_FRONTEND_PATH_ADMIN;
         } else if (res.status === "WRONG_CREDENTIALS_ERROR") {
             setSubmitFailure(true);
             setError("Invalid email or password");

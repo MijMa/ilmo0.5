@@ -2,6 +2,8 @@
 covers:
   - .github/workflows/main.yml
   - docker-compose.yml
+  - ilmo-frontend/src/envconfig.ts
+  - riski-ilmo-backend/src/envconfig/**
   - ilmo-frontend/Dockerfile
   - riski-ilmo-backend/Dockerfile
   - riski-ilmo-backend/entrypoint.sh
@@ -37,6 +39,26 @@ and backend folders are left over from the old separate repositories; GitHub ign
   prefix. Backend routes therefore never include `/api`.
 - Certificates and first-time server setup: `README.md`.
 
+## Production envs
+
+Production runs the compose setup in `agents/docs/run-advanced.md`, which reads these files from the
+project root on the server.
+The deploy doesn't update them: the GitHub secrets are only for the tests in CI.
+
+| File | Must have the same entries as |
+|---|---|
+| `.env.frontend` | `ilmo-frontend/src/envconfig.ts` |
+| `.env.backend` | `riski-ilmo-backend/src/envconfig/config.ts` |
+| `.env.postgres` | `riski-ilmo-backend/src/envconfig/postgres.env` |
+| `.env.supertokens` | `riski-ilmo-backend/src/envconfig/supertokens.env` |
+
+- In the two apps, a missing entry silently gets its local default. The dangerous ones are
+  `SEED_MODE` (must be `off`, or every start deletes all events), `ENVIRONMENT` (must be
+  `production`) and `ADMIN_PASSWORD` (the default is public).
+- `DATABASE_URL` and `SUPERTOKENS_CORE_URI` use the container names, not `localhost`.
+- When you add, rename or remove an entry, tell the user which files to change. Agents can't read or
+  edit `.env` files.
+
 ## Before the first real production use
 
 - [ ] Remove `POST /meta/wipe-db` in `riski-ilmo-backend/src/routes/test&dataRoutes.ts`, or require
@@ -44,9 +66,8 @@ and backend folders are left over from the old separate repositories; GitHub ign
   "Bobby Tables" link in `ilmo-frontend/src/components/smallUI/UserInfo.tsx` uses it.
 - [ ] Attach the `postgres_data` volume to `miionpostgres` in `docker-compose.yml`. It's declared
   but not used, so `docker compose down` followed by `up` starts with an empty database.
-- [ ] Check that `ENVIRONMENT=production` is set and `SEED_MODE` is unset. With `reset`, every start
-  deletes all events. The comment in `riski-ilmo-backend/src/seed/seedDatabase.ts` says production
-  refuses it, but no code does.
+- [ ] Check the three dangerous entries in "Production envs" on the server. The comment in
+  `riski-ilmo-backend/src/seed/seedDatabase.ts` says production refuses `reset`, but no code does.
 - [ ] Remove the admin email and password prefilled in `ilmo-frontend/src/pages/Kirjautuminen.tsx`,
   and make sure production uses a different password: these are in the public repo and its history.
   - `ilmo-frontend/src/tests&data/tests/login.setup.ts` falls back to the same values. Remove them

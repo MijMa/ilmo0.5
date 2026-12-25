@@ -262,7 +262,7 @@ export const buildCodeMap = () => {
     "backend.md": [
       ...intro("Backend code map"),
       ...buildFileList(files, BACKEND),
-      ...buildEnvTable(files, BACKEND, /process\.env\.(\w+)/g),
+      ...buildEnvTable(files, BACKEND, /\b(?:process\.env|config)\.([A-Z]\w+)/g),
     ],
     "frontend.md": [
       ...intro("Frontend code map"),

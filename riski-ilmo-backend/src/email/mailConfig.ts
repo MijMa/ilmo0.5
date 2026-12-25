@@ -1,6 +1,7 @@
+import { config } from "../envconfig/config.js";
 
 export const mailConfig = {
-    senderName: process.env.MAILSENDER,
-    senderAddress: process.env.MAILSENDERADDRESS,
-    loginURL: process.env.LOGIN_URL,
+    senderName: config.MAILSENDER,
+    senderAddress: config.MAILSENDERADDRESS,
+    loginURL: config.LOGIN_URL,
 };

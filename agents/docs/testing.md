@@ -1,6 +1,7 @@
 ---
 covers:
   - riski-ilmo-backend/src/util/vitest/**
+  - riski-ilmo-backend/src/envconfig/testConfig.ts
   - riski-ilmo-backend/vitest.config.ts
   - riski-ilmo-backend/Dockerfile.test
   - ilmo-frontend/src/tests&data/tests/**
@@ -45,8 +46,8 @@ Type-checking needs no permission. Ask before running tests, and before editing 
 HTTP tests against an **already running** backend; they don't import the server.
 
 - Run `pnpm test:run` in `riski-ilmo-backend/`. For one file, add its name: `pnpm test:run event`.
-- They need `TEST_API_URL` (default `http://localhost:$PORT`), and `ADMIN_EMAIL`/`ADMIN_PASSWORD`
-  matching the server's.
+- `TEST_API_URL`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` have local defaults in
+  `riski-ilmo-backend/src/envconfig/testConfig.ts`. The admin values must match the server's.
 - Files run one at a time, because they share a database.
 - `ALLOW_WIPE_DB=true` turns on a test that deletes all events. Leave it unset outside CI.
 - Use the helpers in `riski-ilmo-backend/src/util/vitest/testHelpers.ts` (`api`,
@@ -67,8 +68,8 @@ HTTP tests against an **already running** backend; they don't import the server.
   `ilmo-frontend/src/tests&data/tests/helpers/fixtures.ts`, which deletes it afterwards.
 - `test.fail` marks a known bug. When the bug is fixed the test is reported as failed: change it to
   `test`.
-- In compose, `docker compose --profile test up --build` runs the backend tests and then these,
-  as CI does.
+- To run the backend tests and then these in containers, as CI does: "Test containers" in
+  `agents/docs/run-advanced.md`.
 
 ## Visual check
 

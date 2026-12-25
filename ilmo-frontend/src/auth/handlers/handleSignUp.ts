@@ -1,8 +1,9 @@
 import Session from "supertokens-auth-react/recipe/session";
 import { getSchemas } from "src/validation/userSchema";
 import axios from "axios";
+import { config } from "src/envconfig";
 
-const backendURI = import.meta.env.VITE_BACKEND_URL;
+const backendURI = config.VITE_BACKEND_URL;
 
 export async function handleSignUp(
     //comments are remnants of a custom 3 field signUp

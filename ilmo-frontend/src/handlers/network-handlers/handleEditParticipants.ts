@@ -1,6 +1,7 @@
 import axios from "axios";
 import { Ilmoittautumislomake } from "src/types/form-types";
 import { Osallistuja } from "src/types/participant-types";
+import { config } from "src/envconfig";
 
 type HandleEditParticipantsType = (
     participantState: Osallistuja[],
@@ -11,7 +12,7 @@ type HandleEditParticipantsType = (
 }>;
 
 const handleEditParticipants: HandleEditParticipantsType = async (participantState, formState) => {
-    const { VITE_BACKEND_URL } = import.meta.env;
+    const { VITE_BACKEND_URL } = config;
     const tempParticipantObj = window.structuredClone(participantState);
 
     tempParticipantObj.forEach((_, key) => {

@@ -5,6 +5,9 @@
     Run pnpm install on bash to install dependencies
     Run pnpm vite to start the development server. Then open the displayed URL within your browser of choise
 
+.env tiedostoa ei tarvita lokaalisti: src/envconfig.ts sisältää jokaiselle arvolle lokaalin oletuksen.
+.env tiedoston arvot menevät oletusten edelle.
+
 Jos devaat ilman backendia, VITE_ENVIRONMENT env variableen tulee asettaa: localdev
 
 Frontti buildaa /dist kansion käyttäjien jakelua varten. Buildaus tapahtuu prodissa kontin kautta.

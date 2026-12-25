@@ -5,6 +5,7 @@ import { eventAmalgam } from "src/types/amalgamations";
 import { Tapahtuma } from "src/types/event-types";
 import { onReset } from "src/utils/onReset";
 import "src/styles/components/smallUI/userinfo.css"
+import { config } from "src/envconfig";
 
 type UserInfoProps = {
     isLocalDev: boolean;
@@ -30,7 +31,7 @@ const UserInfo: React.FC<UserInfoProps> = ({isLocalDev, isDev, setTapahtumaLista
             <p className="koti-infotext">{user}</p>
             {(isLocalDev || isDev) && <>
                 <a
-                    href={import.meta.env.VITE_FRONTEND_PATH_LOGIN}
+                    href={config.VITE_FRONTEND_PATH_LOGIN}
                     className="koti-infotext"
                     onClick={(e) => handleLogout(e)}
                 >

@@ -1,7 +1,8 @@
 import axios from "axios";
 import { PublicEventLists } from "src/types/amalgamations";
+import { config } from "src/envconfig";
 
-const backend_URL = import.meta.env.VITE_BACKEND_URL;
+const backend_URL = config.VITE_BACKEND_URL;
 
 //Fetches the public front page lists: sign-up open now, and opening soon
 const handleFetchPublicEvents = async (): Promise<PublicEventLists | null> => {

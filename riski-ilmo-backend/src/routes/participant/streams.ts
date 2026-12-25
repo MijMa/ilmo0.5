@@ -2,6 +2,7 @@ import { FastifyInstance } from "fastify";
 import { getFormsParticipantCount } from "./participant.service.js";
 import { IncomingMessage, ServerResponse } from "http";
 import { allowedOrigin } from "../../util/corsOrigins.js";
+import { config } from "../../envconfig/config.js";
 
 type StreamClient = ServerResponse<IncomingMessage>;
 
@@ -26,8 +27,7 @@ const removeStreamClient = (formId: string, client: StreamClient) => {
 export const participantStreamRoutes = async (fastify: FastifyInstance) => {  
   //Subscribe a user to a participant count stream
   fastify.get('/participantcountstream/:id', async (request, reply) => {
-    const MAX_CONNECTIONS = process.env.VITE_MAX_STREAM_CONNECTIONS ?? 200;
-    if (connectionCount >= +MAX_CONNECTIONS) {
+    if (connectionCount >= config.MAX_STREAM_CONNECTIONS) {
       reply.code(429).send('Too many connections');
       return;
     }

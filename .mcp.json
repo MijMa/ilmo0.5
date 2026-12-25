@@ -17,6 +17,15 @@
       "env": {
         "PLAYWRIGHT_BROWSERS_PATH": "./ilmo-frontend/.playwright-browsers"
       }
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_MCP_TOKEN}",
+        "X-MCP-Toolsets": "actions,issues,repos",
+        "X-MCP-Readonly": "true"
+      }
     }
   }
 }
