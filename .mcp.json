@@ -19,12 +19,13 @@
       }
     },
     "github": {
+      "_comment": "A fine-grained GitHub token can limit GITHUB_MCP_TOKEN's access to just this repository and possibly a personal issue repository.",
       "type": "http",
       "url": "https://api.githubcopilot.com/mcp/",
       "headers": {
         "Authorization": "Bearer ${GITHUB_MCP_TOKEN}",
         "X-MCP-Toolsets": "actions,issues,repos",
-        "X-MCP-Readonly": "true"
+        "X-MCP-Readonly": "false"
       }
     }
   }
