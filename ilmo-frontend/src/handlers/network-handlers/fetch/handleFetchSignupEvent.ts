@@ -1,7 +1,8 @@
 import axios from "axios";
 import { Tapahtuma } from "src/types/event-types";
+import { config } from "src/envconfig";
 
-const backendURI = import.meta.env.VITE_BACKEND_URL;
+const backendURI = config.VITE_BACKEND_URL;
 
 
 //A handler for fetching an event without exposing metadata or data that should not be shown to the user

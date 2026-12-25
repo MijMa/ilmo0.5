@@ -1,7 +1,8 @@
 import axios from "axios";
 import { Tapahtuma } from "src/types/event-types";
+import { config } from "src/envconfig";
 
-const backendURL = import.meta.env.VITE_BACKEND_URL;
+const backendURL = config.VITE_BACKEND_URL;
 
 //Updates existing event, strips forms, createdAt and updatedAt from the data
 const handleEditEvent = async (eventState: Tapahtuma) => {

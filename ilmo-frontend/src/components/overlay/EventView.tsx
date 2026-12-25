@@ -8,6 +8,7 @@ import { Tapahtuma } from "src/types/event-types";
 import { handleDeleteEvent } from "src/handlers/network-handlers/handleDeleteEvent";
 import { Osallistuja } from "src/types/participant-types";
 import { Ilmoittautumislomake } from "src/types/form-types";
+import { config } from "src/envconfig";
 
 interface eventpageprops {
     closeOverlay: () => void;
@@ -44,7 +45,7 @@ const EventView: React.FC<eventpageprops> = ({
         setEditToggle(!editToggle);
         setDisableToggle(!disableToggle); //For name clarity (Are inputs disabled?)
     }    
-    const link = import.meta.env.VITE_FRONTEND_PATH_EVENT_SIGNUP + "/" + currentFormID;
+    const link = config.VITE_FRONTEND_PATH_EVENT_SIGNUP + "/" + currentFormID;
 
     return (
         <>

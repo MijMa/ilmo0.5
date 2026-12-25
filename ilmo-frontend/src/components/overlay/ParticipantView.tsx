@@ -8,6 +8,7 @@ import { Ilmoittautumislomake } from "src/types/form-types";
 import { OverlayActionsHeader } from "./OverlayActionsHeader";
 import { ConfirmationPopup } from "../smallUI/ConfirmationPopup";
 import { handleDeleteParticipant } from "src/handlers/network-handlers/handleDeleteParticipant";
+import { config } from "src/envconfig";
 
 interface participantviewprops {
     closeOverlay: () => void;
@@ -42,7 +43,7 @@ const ParticipantView: React.FC<participantviewprops> = ({
     //Times Lähetä was clicked; field errors show only after the first click, like on the sign-up page
     const [submitAttempts, setSubmitAttempts] = useState<number>(0);
     const [selectedParticipantID, setSelectedParticipantID] = useState<string>();
-    const link = import.meta.env.VITE_FRONTEND_PATH_EVENT_SIGNUP + "/" + currentFormState.id;
+    const link = config.VITE_FRONTEND_PATH_EVENT_SIGNUP + "/" + currentFormState.id;
     
     return (
         <>

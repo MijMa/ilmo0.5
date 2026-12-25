@@ -1,6 +1,7 @@
 import axios from "axios";
+import { config } from "src/envconfig";
 
-const backendURI = import.meta.env.VITE_BACKEND_URL;
+const backendURI = config.VITE_BACKEND_URL;
 
 const handleDeleteAdmin = async (id: string): Promise<Record<string, any> | null> => {
     try {

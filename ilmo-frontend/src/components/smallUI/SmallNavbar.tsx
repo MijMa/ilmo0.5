@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "src/styles/components/smallUI/navbar.css";
 import FormButton from "./FormButton";
+import { config } from "src/envconfig";
 
 type SmallNavbarProps = {
     links: string[];
@@ -27,14 +28,14 @@ const SmallNavbar: React.FC<SmallNavbarProps> = ({links, linktexts}) => {
                     {/* Link wrapper gives the right-click menu "open in new tab" (as in overlay).
                         Left click is handled by the button; tabIndex -1 keeps one tab stop. */}
                     <a
-                        href={import.meta.env.VITE_FRONTEND_PATH_ADMIN}
+                        href={config.VITE_FRONTEND_PATH_ADMIN}
                         className="navbar-link"
                         tabIndex={-1}
                         onClickCapture={(e) => e.preventDefault()} //button's onClick navigates
                     >
                         <FormButton
                             className="navbarnappi"
-                            onClick={() => navigate(import.meta.env.VITE_FRONTEND_PATH_ADMIN)}
+                            onClick={() => navigate(config.VITE_FRONTEND_PATH_ADMIN)}
                             buttontext="Takaisin alkuun"
                         />
                     </a>

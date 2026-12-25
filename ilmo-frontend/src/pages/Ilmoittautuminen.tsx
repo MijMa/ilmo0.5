@@ -17,6 +17,7 @@ import { useFetchEventData } from "src/utils/hooks/useFetchEventData";
 import { useParticipantSubmit } from "src/utils/hooks/useParticipantSubmit";
 import { mapNetworkError } from "src/utils/mapNetworkError";
 import { formatFinnishDate } from "src/utils/formatFinnishDate";
+import { config } from "src/envconfig";
 
 
 const Ilmoittautuminen = () => {
@@ -26,7 +27,7 @@ const Ilmoittautuminen = () => {
     if (!formId) {
         return <div>Invalid form ID</div>;
     }
-    const devmode = import.meta.env.VITE_ENVIRONMENT;
+    const devmode = config.VITE_ENVIRONMENT;
 
     const {data, participantState, setParticipantState, loading, refetch
     } = useFetchEventData(formId, devmode);

@@ -1,8 +1,9 @@
 import axios from "axios";
 import { Ilmoittautumislomake } from "src/types/form-types";
 import { IlmoittautumisError } from "src/types/networkErrors/ilmoittautumisError";
+import { config } from "src/envconfig";
 
-const backendURI = import.meta.env.VITE_BACKEND_URL;
+const backendURI = config.VITE_BACKEND_URL;
 
 export type FetchFormResult = {
     form: Ilmoittautumislomake | null,

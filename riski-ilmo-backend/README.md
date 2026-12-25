@@ -13,6 +13,8 @@ There are 3 ways to run the system:
 
 Prereq: install node, pnpm, run pnpm install in the project root
 
+Create .env.postgres and .env.supertokens in this folder, copy the values from postgres.env and supertokens.env in src/envconfig
+
 1. Creating a network, run:
 docker network create -d bridge miion-asteriski-net
 

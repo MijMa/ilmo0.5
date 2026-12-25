@@ -6,8 +6,9 @@ import { kaikkiosallistujat } from "./testData/participantdata.js";
 
 const toDate = (iso?: string | null) => (iso ? new Date(iso) : null); //ISO string or null to Date
 
-//Fills the database with the test data in ./testData. Called on every server start with SEED_MODE:
-//- "off" or unset: does nothing
+//Fills the database with the test data in ./testData. Called on every server start with SEED_MODE
+//(its default is in envconfig/config.ts):
+//- "off": does nothing
 //- "if-empty": seeds only when the database has no events
 //- "reset": deletes every event (their forms and participants go with them) and seeds again.
 //  Refused when ENVIRONMENT is "production".

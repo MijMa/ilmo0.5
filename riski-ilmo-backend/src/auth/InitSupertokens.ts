@@ -1,19 +1,18 @@
 import SuperTokens from "supertokens-node";
 import { recipes } from "./recipes.js";
+import { config } from "../envconfig/config.js";
 
 export const InitSupertokens = () => {
-  const coreURI = process.env.SUPERTOKENS_CORE_URI ?? "http://localhost:3567";
-  
   SuperTokens.init({
     framework: "fastify",
     supertokens: {
-      connectionURI: coreURI, // your self-hosted Core
+      connectionURI: config.SUPERTOKENS_CORE_URI, // your self-hosted Core
       //apiKey: undefined // if Core is configured with an API key provide value
     },
     appInfo: {
-      appName: "riski-ilmo-backend",
-      apiDomain: process.env.API_DOMAIN!,
-      websiteDomain: process.env.WEBSITE_DOMAIN!,
+      appName: config.APP_NAME,
+      apiDomain: config.API_DOMAIN,
+      websiteDomain: config.WEBSITE_DOMAIN,
       apiBasePath: "/auth",
       websiteBasePath: "/"
     },

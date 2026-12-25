@@ -15,11 +15,12 @@ import { Tapahtuma } from "src/types/event-types";
 import { KotiNavbar } from "src/components/smallUI/KotiNavbar";
 import BaseHeader from "src/components/smallUI/Headers";
 import { MainLayout } from "src/components/pageLayout/MainLayout";
+import { config } from "src/envconfig";
 
 
 const Koti = () => {
-	const isLocalDev = import.meta.env.VITE_ENVIRONMENT === "localdev";
-	const isDev = import.meta.env.VITE_ENVIRONMENT === "development";
+	const isLocalDev = config.VITE_ENVIRONMENT === "localdev";
+	const isDev = config.VITE_ENVIRONMENT === "development";
 	const [allEvents, setAllEvents] = useState<Tapahtuma[]>([]);
 	const [tapahtumaListat, setTapahtumaListat] = useState<eventAmalgam | null>(emptyEventListObj);
 	
@@ -62,9 +63,9 @@ const Koti = () => {
 			>
 				<KotiNavbar
 					links={[
-						import.meta.env.VITE_FRONTEND_PATH_ALLEVENTS,
-						import.meta.env.VITE_FRONTEND_PATH_ADDUSER,
-						import.meta.env.VITE_FRONTEND_PATH_USERMANAGEMENT]}
+						config.VITE_FRONTEND_PATH_ALLEVENTS,
+						config.VITE_FRONTEND_PATH_ADDUSER,
+						config.VITE_FRONTEND_PATH_USERMANAGEMENT]}
 					linktexts={["Kaikki tapahtumat", "Lisää käyttäjiä", "Käyttäjienhallinta"]}
 					setShowCreation={setShowCreation}
 					setShowSearchbar={setShowSearchbar}

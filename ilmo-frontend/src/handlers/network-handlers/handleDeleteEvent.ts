@@ -1,4 +1,5 @@
 import axios from "axios";
+import { config } from "src/envconfig";
 
 type DeleteEventResult = Promise<{
     success: boolean;
@@ -6,7 +7,7 @@ type DeleteEventResult = Promise<{
     error?: any
 }>;
 
-const backendURI = import.meta.env.VITE_BACKEND_URL;
+const backendURI = config.VITE_BACKEND_URL;
 
 const handleDeleteEvent = async (eventID: string): DeleteEventResult => {
     

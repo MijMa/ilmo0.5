@@ -3,6 +3,7 @@ import LoadingButton from "../smallUI/LoadingButton";
 import { useState } from "react";
 import { Ilmoittautumislomake } from "src/types/form-types";
 import { Tapahtuma } from "src/types/event-types";
+import { config } from "src/envconfig";
 
 interface ButtonViewProps {
     formCreationView: number;
@@ -48,8 +49,8 @@ const ButtonView: React.FC<ButtonViewProps> = ({
 
     const handleSubmit = async () => {
         //Localdev has no backend: skip creation, go to the result page with the mock signup page link
-        if (import.meta.env.VITE_ENVIRONMENT === "localdev") {
-            setFormLink(import.meta.env.VITE_FRONTEND_PATH_EVENT_SIGNUP + "/01");
+        if (config.VITE_ENVIRONMENT === "localdev") {
+            setFormLink(config.VITE_FRONTEND_PATH_EVENT_SIGNUP + "/01");
             setSubmitSuccess(true);
             setTimeout(() => setSubmitSuccess(false), 2510);
             localStorage.clear();
@@ -60,7 +61,7 @@ const ButtonView: React.FC<ButtonViewProps> = ({
         const requestresultCreation = await handleCreateEnF(eventState, formState);
         setLoading(false);
         if (requestresultCreation.success) {
-            setFormLink(import.meta.env.VITE_FRONTEND_PATH_EVENT_SIGNUP + "/" + requestresultCreation.data?.forms[0].id);
+            setFormLink(config.VITE_FRONTEND_PATH_EVENT_SIGNUP + "/" + requestresultCreation.data?.forms[0].id);
             setSubmitSuccess(true);
             setTimeout(() => setSubmitSuccess(false), 2510);
             localStorage.clear();

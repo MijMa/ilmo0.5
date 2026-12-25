@@ -1,9 +1,9 @@
 import { eventPayload, formPayload } from "./testPayloads.js";
+import { testConfig } from "../../envconfig/testConfig.js";
 
 //Where the running backend is, and the admin user that ensureAdminUserExists() creates
-export const API_URL = process.env.TEST_API_URL ?? `http://localhost:${process.env.PORT ?? 3000}`;
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+export const API_URL = testConfig.TEST_API_URL;
+const { ADMIN_EMAIL, ADMIN_PASSWORD } = testConfig;
 
 export type ApiResponse = { status: number; body: any };
 
@@ -12,10 +12,7 @@ let userId: string | undefined;
 
 //Logs in as the admin once, using supertokens header based sessions instead of cookies
 export async function login() {
-  if (accessToken) return { accessToken, userId: userId!, email: ADMIN_EMAIL! };
-  if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
-    throw new Error("Set ADMIN_EMAIL and ADMIN_PASSWORD (same as the server's) to run the tests");
-  }
+  if (accessToken) return { accessToken, userId: userId!, email: ADMIN_EMAIL };
   const res = await fetch(API_URL + "/auth/signin", {
     method: "POST",
     headers: { "content-type": "application/json", "st-auth-mode": "header", rid: "emailpassword" },

@@ -1,7 +1,8 @@
 import { FetchEventDataReturn } from "src/utils/services/fetchEventData";
 import { ParticipantCounts } from "src/types/participant-types";
+import { config } from "src/envconfig";
 
-const backendURI = import.meta.env.VITE_BACKEND_URL;
+const backendURI = config.VITE_BACKEND_URL;
 
 type FetchEventDataArgs = (
     id: string,

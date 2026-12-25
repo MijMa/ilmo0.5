@@ -8,6 +8,7 @@ import { validateEmail, validatePassword } from 'src/validation/userValidation';
 import BaseHeader from 'src/components/smallUI/Headers';
 import SmallNavbar from 'src/components/smallUI/SmallNavbar';
 import { MainLayout } from 'src/components/pageLayout/MainLayout';
+import { config } from "src/envconfig";
 
 
 const AddAdmin = () => {
@@ -45,8 +46,8 @@ const AddAdmin = () => {
             <MainLayout header={<BaseHeader type="base" additionalStyles='baseheader-fading'/>}>
                 <SmallNavbar 
                     links={[
-                        import.meta.env.VITE_FRONTEND_PATH_ALLEVENTS,
-                        import.meta.env.VITE_FRONTEND_PATH_USERMANAGEMENT
+                        config.VITE_FRONTEND_PATH_ALLEVENTS,
+                        config.VITE_FRONTEND_PATH_USERMANAGEMENT
                     ]}
                     linktexts={["Kaikki tapahtumat", "Käyttäjienhallinta"]}
                 />

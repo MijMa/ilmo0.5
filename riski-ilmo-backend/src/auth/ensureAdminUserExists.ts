@@ -2,12 +2,13 @@ import EmailPassword from "supertokens-node/recipe/emailpassword";
 import UserRoles from "supertokens-node/recipe/userroles";
 import SuperTokens from 'supertokens-node';
 import { ROLES } from "./roles.js";
+import { config } from "../envconfig/config.js";
 
 //Creates the roles and the superadmin user from ADMIN_EMAIL/ADMIN_PASSWORD if they are missing
 //Returns the superadmin's SuperTokens user id
 export async function ensureAdminUserExists(): Promise<string> {
-  const email = process.env.ADMIN_EMAIL!;
-  const password = process.env.ADMIN_PASSWORD!;
+  const email = config.ADMIN_EMAIL;
+  const password = config.ADMIN_PASSWORD;
 
   await UserRoles.createNewRoleOrAddPermissions(ROLES.admin, []);
   await UserRoles.createNewRoleOrAddPermissions(ROLES.superadmin, []);

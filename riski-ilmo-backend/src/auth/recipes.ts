@@ -3,10 +3,11 @@ import Session from "supertokens-node/recipe/session";
 import UserMetadata from "supertokens-node/recipe/usermetadata";
 import EmailPassword from "supertokens-node/recipe/emailpassword";
 import UserRoles from "supertokens-node/recipe/userroles";
+import { config } from "../envconfig/config.js";
 
 export const recipes = [
   Session.init({
-    cookieSecure: process.env.NODE_ENV === "production"
+    cookieSecure: config.NODE_ENV === "production"
   }),
   UserMetadata.init(),
   UserRoles.init(),

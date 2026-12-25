@@ -1,7 +1,8 @@
 import axios from "axios";
 import { eventAmalgam } from "src/types/amalgamations";
+import { config } from "src/envconfig";
 
-const backend_URL = import.meta.env.VITE_BACKEND_URL;
+const backend_URL = config.VITE_BACKEND_URL;
 
 //fetches the three categorized lists of recent events for the home page of the user
 const handleFetchEventLists = async (): Promise<eventAmalgam | null> => {

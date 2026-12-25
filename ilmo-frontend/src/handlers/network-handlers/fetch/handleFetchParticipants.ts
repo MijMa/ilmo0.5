@@ -1,9 +1,10 @@
 import axios from "axios";
 import { Osallistuja } from "src/types/participant-types";
+import { config } from "src/envconfig";
 
 // type fPResult = Promise<{success: boolean, data?: any }>;
 
-const backendURI = import.meta.env.VITE_BACKEND_URL;
+const backendURI = config.VITE_BACKEND_URL;
 
 //By form Id, Get full participant data of all associated participants
 //Returns null since advanced return types are still too far off my understanding

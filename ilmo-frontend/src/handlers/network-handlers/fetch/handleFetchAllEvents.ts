@@ -1,7 +1,8 @@
 import axios from "axios";
 import { Tapahtuma } from "src/types/event-types";
+import { config } from "src/envconfig";
 
-const backendURI = import.meta.env.VITE_BACKEND_URL;
+const backendURI = config.VITE_BACKEND_URL;
 
 //Fetches events and forms that belong to the current user
 const handleFetchAllEvents = async (): Promise<Tapahtuma[] | null> => {

@@ -8,6 +8,7 @@ File → exported names: purpose, from the comment above each. Search this, don'
 
 - `AdminEntry.tsx` → `AdminEntry`: Initializes supertokens context for /admin routes
 - `App.tsx` → `App`
+- `envconfig.ts` → `config`: Every environment variable the frontend uses: the env's value, or a local default if it isn't set
 - `index.tsx`
 - `router.tsx` → `IlmoRouter`
 - `routes.tsx` → `routerEntry`
@@ -380,13 +381,13 @@ File → exported names: purpose, from the comment above each. Search this, don'
 
 | Name | Read in |
 |---|---|
-| `VITE_BACKEND_URL` | `auth/handlers/handleDeleteAdmin.ts`, `auth/handlers/handleFetchAdmins.ts`, `auth/handlers/handleFetchUser.ts` and 21 more |
-| `VITE_ENVIRONMENT` | `auth/RequireSession.tsx`, `components/eventcreation/ButtonView.tsx`, `pages/AllEvents.tsx` and 3 more |
-| `VITE_FRONTEND_PATH_ADDUSER` | `pages/AllEvents.tsx`, `pages/Koti.tsx`, `pages/UserManagement.tsx` |
-| `VITE_FRONTEND_PATH_ADMIN` | `auth/handlers/handleLogin.ts`, `components/smallUI/SmallNavbar.tsx`, `pages/Kirjautuminen.tsx` |
-| `VITE_FRONTEND_PATH_ALLEVENTS` | `pages/AddAdmin.tsx`, `pages/Koti.tsx`, `pages/UserManagement.tsx` |
-| `VITE_FRONTEND_PATH_EVENT_SIGNUP` | `components/eventcreation/ButtonView.tsx`, `components/overlay/EventView.tsx`, `components/overlay/FormView.tsx` and 1 more |
-| `VITE_FRONTEND_PATH_LOGIN` | `auth/handlers/logout.ts`, `auth/supertokens.ts`, `components/smallUI/UserInfo.tsx` |
-| `VITE_FRONTEND_PATH_USERMANAGEMENT` | `pages/AddAdmin.tsx`, `pages/AllEvents.tsx`, `pages/Koti.tsx` |
-| `VITE_FRONTEND_URL` | `auth/supertokens.ts` |
-| `VITE_SUPERTOKENS_BASE` | `auth/supertokens.ts` |
+| `VITE_BACKEND_URL` | `auth/handlers/handleDeleteAdmin.ts`, `auth/handlers/handleFetchAdmins.ts`, `auth/handlers/handleFetchUser.ts` and 22 more |
+| `VITE_ENVIRONMENT` | `auth/RequireSession.tsx`, `components/eventcreation/ButtonView.tsx`, `envconfig.ts` and 4 more |
+| `VITE_FRONTEND_PATH_ADDUSER` | `envconfig.ts`, `pages/AllEvents.tsx`, `pages/Koti.tsx` and 1 more |
+| `VITE_FRONTEND_PATH_ADMIN` | `auth/handlers/handleLogin.ts`, `components/smallUI/SmallNavbar.tsx`, `envconfig.ts` and 1 more |
+| `VITE_FRONTEND_PATH_ALLEVENTS` | `envconfig.ts`, `pages/AddAdmin.tsx`, `pages/Koti.tsx` and 1 more |
+| `VITE_FRONTEND_PATH_EVENT_SIGNUP` | `components/eventcreation/ButtonView.tsx`, `components/overlay/EventView.tsx`, `components/overlay/FormView.tsx` and 2 more |
+| `VITE_FRONTEND_PATH_LOGIN` | `auth/handlers/logout.ts`, `auth/supertokens.ts`, `components/smallUI/UserInfo.tsx` and 1 more |
+| `VITE_FRONTEND_PATH_USERMANAGEMENT` | `envconfig.ts`, `pages/AddAdmin.tsx`, `pages/AllEvents.tsx` and 1 more |
+| `VITE_FRONTEND_URL` | `auth/supertokens.ts`, `envconfig.ts` |
+| `VITE_SUPERTOKENS_BASE` | `auth/supertokens.ts`, `envconfig.ts` |

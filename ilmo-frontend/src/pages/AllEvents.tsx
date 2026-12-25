@@ -8,11 +8,12 @@ import { TapahtumaLista } from "src/components/smallUI/Tapahtumalista";
 import SmallNavbar from "src/components/smallUI/SmallNavbar";
 import { MainLayout } from "src/components/pageLayout/MainLayout";
 import { TestiKaikkiTapahtumat } from "src/tests&data/testData/eventListsTestData";
+import { config } from "src/envconfig";
 
 
 //komponentti joka renderoi näkymän kaikista käyttäjän tapahtumista
 const AllEvents = () => {
-    const isLocalDev = import.meta.env.VITE_ENVIRONMENT === "localdev";
+    const isLocalDev = config.VITE_ENVIRONMENT === "localdev";
     const [currentUser, setCurrentUser] = useState("");
     // Array of groups on parempi renderöintiin sillä se on helpommin laajennettavissa ja luettavampi
     // Päätän jääräpäisesti tosin toteuttaa tämän array of arrays koska se tuntuu oikealta
@@ -70,8 +71,8 @@ const AllEvents = () => {
             <MainLayout header={<BaseHeader type="base" additionalStyles="baseheader-fading"/>}>
                 <SmallNavbar 
                     links={[
-                        import.meta.env.VITE_FRONTEND_PATH_ADDUSER,
-                        import.meta.env.VITE_FRONTEND_PATH_USERMANAGEMENT
+                        config.VITE_FRONTEND_PATH_ADDUSER,
+                        config.VITE_FRONTEND_PATH_USERMANAGEMENT
                     ]}
                     linktexts={["Lisää käyttäjiä", "Käyttäjienhallinta"]}
                 />

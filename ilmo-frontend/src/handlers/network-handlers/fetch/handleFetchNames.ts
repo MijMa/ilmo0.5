@@ -1,8 +1,9 @@
 import axios from "axios";
+import { config } from "src/envconfig";
 
 type fPResult = Promise<string[] | null>;
 
-const backendURI = import.meta.env.VITE_BACKEND_URL;
+const backendURI = config.VITE_BACKEND_URL;
 
 //Returns the users who have signed up into an event, the names are ordered in order of fastest signup
 const handleFetchNames = async (formId: string, signal?: AbortSignal): fPResult => {

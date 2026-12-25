@@ -6,6 +6,7 @@ import { handleEditForm } from "src/handlers/network-handlers/handleEditForm";
 import { Ilmoittautumislomake } from "src/types/form-types";
 import { OverlayActionsHeader } from "./OverlayActionsHeader";
 import { Osallistuja } from "src/types/participant-types";
+import { config } from "src/envconfig";
 
 interface formpageprops {
     closeOverlay: () => void;
@@ -37,7 +38,7 @@ const FormView: React.FC<formpageprops> = ({
         setEditToggle(!editToggle);
         setDisableToggle(!disableToggle);
     }
-    const link = import.meta.env.VITE_FRONTEND_PATH_EVENT_SIGNUP + "/" + currentFormState.id;
+    const link = config.VITE_FRONTEND_PATH_EVENT_SIGNUP + "/" + currentFormState.id;
     
     return (
         <>

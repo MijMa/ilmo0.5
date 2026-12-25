@@ -1,5 +1,6 @@
 import axios from "axios";
 import { Osallistuja } from "src/types/participant-types";
+import { config } from "src/envconfig";
 
 type DeleteParticipant = (
     participantID: string,
@@ -12,7 +13,7 @@ type DeleteParticipantResult = Promise<{
     participants?: Osallistuja[]
 }>;
 
-const backendURI = import.meta.env.VITE_BACKEND_URL;
+const backendURI = config.VITE_BACKEND_URL;
 
 const handleDeleteParticipant: DeleteParticipant = async (participantID) => {
     try {
