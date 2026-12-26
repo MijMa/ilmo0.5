@@ -1,7 +1,7 @@
 {
   "_comment": "Default local values for the top-level docker-compose.yml. Each block is named after an env file in the project root. These values can be outdated: check ilmo-frontend/src/envconfig.ts and riski-ilmo-backend/src/envconfig/config.ts. This file is public, so never put real secrets here.",
   ".env.frontend": {
-    "VITE_ENVIRONMENT": "production",
+    "VITE_ENVIRONMENT": "development",
     "VITE_FRONTEND_URL": "http://localhost:5173",
     "VITE_BACKEND_URL": "http://localhost:3000",
     "VITE_SUPERTOKENS_BASE": "/auth",
@@ -27,13 +27,44 @@
     "SUPERTOKENS_CORE_URI": "http://supertokens:3567",
     "MAIL_ENABLED": "false",
     "MAILSENDER": "",
-    "MAILSENDERADDRESS": "",
-    "LOGIN_URL": "",
-    "GOOGLE_EMAIL_SENDER": "",
-    "GOOGLE_CLIENT_ID": "",
-    "GOOGLE_CLIENT_SECRET": "",
-    "GOOGLE_REFRESH_TOKEN": "",
+    "MAILSENDERADDRESS": "xxxx-xxxx@example.fi",
+    "LOGIN_URL": "http://localhost:5173/admin/kirjaudu",
+    "GOOGLE_EMAIL_SENDER": "xxxx-xxxx@example.fi",
+    "GOOGLE_CLIENT_ID": "000000000000-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com",
+    "GOOGLE_CLIENT_SECRET": "xxxxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "GOOGLE_REFRESH_TOKEN": "1//0x-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
     "SMTP_USER": "",
-    "SMTP_PASS": ""
+    "SMTP_PASS": "",
+    "MAILSENDERNAME": "Riski-ilmo <xxxx-xxxx@example.fi>",
+    "SMTPURL": "smtp.example.fi",
+    "SMTPPORT": "25",
+    "SMTPSECURE": "0",
+    "SMTPUSER": "xxxx-xxxx@example.fi",
+    "SMTPPASSWORD": "xxxx-xxxx-xxxx-xxxx"
+  },
+  ".env.postgres": {
+    "POSTGRES_DB": "postgres",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "1234"
+  },
+  ".env.supertokens": {
+    "POSTGRESQL_USER": "postgres",
+    "POSTGRESQL_PASSWORD": "1234",
+    "POSTGRESQL_HOST": "miionpostgres",
+    "POSTGRESQL_PORT": "5432",
+    "POSTGRESQL_DATABASE_NAME": "supertokens",
+    "ACCESS_TOKEN_VALIDITY": "900",
+    "REFRESH_TOKEN_VALIDITY": "20160",
+    "PASSWORD_HASHING_ALG": "ARGON2",
+    "ARGON2_ITERATIONS": "2",
+    "ARGON2_MEMORY_KB": "87795",
+    "ARGON2_PARALLELISM": "2",
+    "ARGON2_HASHING_POOL_SIZE": "1"
+  },
+  ".env.test": {
+    "TEST_API_URL": "http://riski_ilmo_backend:3000",
+    "PORT": "3000",
+    "ADMIN_EMAIL": "admin@admin.fi",
+    "ADMIN_PASSWORD": "StrongPassword123!"
   }
 }
