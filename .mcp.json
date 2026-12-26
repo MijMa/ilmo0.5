@@ -28,6 +28,11 @@
         "X-MCP-Toolsets": "actions,issues,repos",
         "X-MCP-Readonly": "false"
       }
+    },
+    "azure": {
+      "_comment": "Runs locally: uses the Azure CLI installed on this machine and the npm package @azure/mcp, which npx downloads. No key is saved or configured: the user signs in from the console with 'az login' each time a login is needed. Template, not final: the cloud provider may change from Azure. Setup and removal: agents/docs/mcp-dependencies.md. On native Windows npx may need command 'cmd' with args ['/c', 'npx', ...].",
+      "command": "npx",
+      "args": ["-y", "@azure/mcp@latest", "server", "start"]
     }
   }
 }
