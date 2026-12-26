@@ -49,7 +49,8 @@ HTTP tests against an **already running** backend; they don't import the server.
 - `TEST_API_URL`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` have local defaults in
   `riski-ilmo-backend/src/envconfig/testConfig.ts`. The admin values must match the server's.
 - Files run one at a time, because they share a database.
-- `ALLOW_WIPE_DB=true` turns on a test that deletes all events. Leave it unset outside CI.
+- `ALLOW_WIPE_DB=true` turns on a test that deletes all events. Leave it unset outside CI. It logs
+  in as `ADMIN_EMAIL`, because only the superadmin can call `/meta/wipe-db`.
 - Use the helpers in `riski-ilmo-backend/src/util/vitest/testHelpers.ts` (`api`,
   `createTestEvent`, `deleteTestEvent`) and the payloads in
   `riski-ilmo-backend/src/util/vitest/testPayloads.ts`.

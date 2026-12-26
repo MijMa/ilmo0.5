@@ -24,7 +24,7 @@ routes under `/auth`. Public URLs start with `/api` in production; nginx removes
 | PUT | `/form/update` | session | `routes/form/formRoutes.ts` | `handlers/network-handlers/handleEditForm.ts` |
 | GET | `/ilmoittautuminen/form/:id` | **public** | `routes/ilmoittautuminen/ilmoittautuminenRoutes.ts` | `handlers/network-handlers/fetch/handleFetchForm.ts` |
 | GET | `/meta/health` | **public** | `routes/test&dataRoutes.ts` | none |
-| POST | `/meta/wipe-db` | **public** | `routes/test&dataRoutes.ts` | `handlers/handleResetDatabase.ts` |
+| POST | `/meta/wipe-db` | superadmin | `routes/test&dataRoutes.ts` | `handlers/handleResetDatabase.ts` |
 | GET | `/participantcountstream/:id` | **public** | `routes/participant/streams.ts` | `handlers/network-handlers/stream/setStreamParticipants.ts` |
 | PUT | `/participants/attend/:id` | session | `routes/participant/participantRoutes.ts` | `handlers/network-handlers/handleSetAttended.tsx` |
 | DELETE | `/participants/delete/:id` | session | `routes/participant/participantRoutes.ts` | `handlers/network-handlers/handleDeleteParticipant.ts` |
