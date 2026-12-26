@@ -22,8 +22,9 @@
       "_comment": "A fine-grained GitHub token can limit GITHUB_MCP_TOKEN's access to just this repository and possibly a personal issue repository.",
       "type": "http",
       "url": "https://api.githubcopilot.com/mcp/",
+      "headersHelper": "node agents/scripts/mcp-headers.mjs",
       "headers": {
-        "Authorization": "Bearer ${GITHUB_MCP_TOKEN}",
+        "Authorization": "Bearer ${GITHUB_MCP_TOKEN:-}",
         "X-MCP-Toolsets": "actions,issues,repos",
         "X-MCP-Readonly": "false"
       }
