@@ -6,10 +6,16 @@ import { api } from "./testHelpers.js";
 // so it only runs when ALLOW_WIPE_DB=true
 describe("POST /meta/wipe-db", () => {
   it.skipIf(process.env.ALLOW_WIPE_DB !== "true")("wipes participants, forms and events", async () => {
-    const res = await api("POST", "/meta/wipe-db", { body: {} });
+    const res = await api("POST", "/meta/wipe-db", { body: {}, auth: true });
 
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ message: "Database wiped successfully" });
+  });
+
+  it("rejects a request without a login", async () => {
+    const res = await api("POST", "/meta/wipe-db", { body: {} });
+
+    expect(res.status).toBe(401);
   });
 
   it("does not accept GET", async () => {
