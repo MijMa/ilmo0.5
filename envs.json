@@ -1,0 +1,39 @@
+{
+  "_comment": "Default local values for the top-level docker-compose.yml. Each block is named after an env file in the project root. These values can be outdated: check ilmo-frontend/src/envconfig.ts and riski-ilmo-backend/src/envconfig/config.ts. This file is public, so never put real secrets here.",
+  ".env.frontend": {
+    "VITE_ENVIRONMENT": "production",
+    "VITE_FRONTEND_URL": "http://localhost:5173",
+    "VITE_BACKEND_URL": "http://localhost:3000",
+    "VITE_SUPERTOKENS_BASE": "/auth",
+    "VITE_FRONTEND_PATH_ADMIN": "/admin",
+    "VITE_FRONTEND_PATH_LOGIN": "/admin/kirjaudu",
+    "VITE_FRONTEND_PATH_EVENT_SIGNUP": "/ilmoittautuminen",
+    "VITE_FRONTEND_PATH_ALLEVENTS": "/admin/allevents",
+    "VITE_FRONTEND_PATH_USERMANAGEMENT": "/admin/kayttajienhallinta",
+    "VITE_FRONTEND_PATH_ADDUSER": "/admin/lisaa-kayttaja"
+  },
+  ".env.backend": {
+    "APP_NAME": "riski-ilmo-backend",
+    "DATABASE_URL": "postgresql://postgres:1234@miionpostgres:5432/postgres",
+    "ENVIRONMENT": "development",
+    "SEED_MODE": "reset",
+    "PORT": "3000",
+    "MAX_STREAM_CONNECTIONS": "200",
+    "ADMIN_EMAIL": "admin@admin.fi",
+    "ADMIN_PASSWORD": "StrongPassword123!",
+    "API_DOMAIN": "http://localhost:3000",
+    "WEBSITE_DOMAIN": "http://localhost:5173",
+    "NODE_ENV": "development",
+    "SUPERTOKENS_CORE_URI": "http://supertokens:3567",
+    "MAIL_ENABLED": "false",
+    "MAILSENDER": "",
+    "MAILSENDERADDRESS": "",
+    "LOGIN_URL": "",
+    "GOOGLE_EMAIL_SENDER": "",
+    "GOOGLE_CLIENT_ID": "",
+    "GOOGLE_CLIENT_SECRET": "",
+    "GOOGLE_REFRESH_TOKEN": "",
+    "SMTP_USER": "",
+    "SMTP_PASS": ""
+  }
+}
