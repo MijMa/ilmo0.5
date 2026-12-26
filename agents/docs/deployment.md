@@ -61,9 +61,10 @@ The deploy doesn't update them: the GitHub secrets are only for the tests in CI.
 
 ## Before the first real production use
 
-- [ ] Remove `POST /meta/wipe-db` in `riski-ilmo-backend/src/routes/test&dataRoutes.ts`, or require
-  a login and block it in production. Anyone can call it now, and it deletes every event. The
-  "Bobby Tables" link in `ilmo-frontend/src/components/smallUI/UserInfo.tsx` uses it.
+- [ ] Remove `POST /meta/wipe-db` in `riski-ilmo-backend/src/routes/test&dataRoutes.ts`, or block
+  it in production. Only the superadmin can call it now, but it still works in production and
+  deletes every event. The "Bobby Tables" link in
+  `ilmo-frontend/src/components/smallUI/UserInfo.tsx` uses it.
 - [ ] Attach the `postgres_data` volume to `miionpostgres` in `docker-compose.yml`. It's declared
   but not used, so `docker compose down` followed by `up` starts with an empty database.
 - [ ] Check the three dangerous entries in "Production envs" on the server. The comment in
