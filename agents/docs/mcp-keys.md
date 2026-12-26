@@ -8,7 +8,8 @@ covers:
 
 Keys for MCP servers belong in `.env.claude` or `.env.agents` in the repo root. Git and Docker ignore
 both (`.env.*`). Don't put keys in personal agent folders, such as `~/.claude/` (including
-`settings.json`), or in `.mcp.json`, docs or any other committed file.
+`settings.json`), or in `.mcp.json`, docs or any other committed file. What each server needs
+installed is in `agents/docs/mcp-dependencies.md`.
 
 | Variable | Used by |
 |---|---|
