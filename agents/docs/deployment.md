@@ -67,6 +67,12 @@ The deploy doesn't update them: the GitHub secrets are only for the tests in CI.
   `ilmo-frontend/src/components/smallUI/UserInfo.tsx` uses it.
 - [ ] Attach the `postgres_data` volume to `miionpostgres` in `docker-compose.yml`. It's declared
   but not used, so `docker compose down` followed by `up` starts with an empty database.
+- [ ] Check whether the Postgres credentials on the server should be changed from the public
+  defaults. They're in `.env.postgres`, `.env.supertokens` and `DATABASE_URL` in `.env.backend`, and
+  all three must match. An existing database keeps its old password until it's also changed in
+  Postgres.
+- [ ] Check whether the SuperTokens password hashing values (`PASSWORD_HASHING_ALG` and `ARGON2_*`
+  in `.env.supertokens`) should be changed from the defaults in `envs.json`.
 - [ ] Check the three dangerous entries in "Production envs" on the server. The comment in
   `riski-ilmo-backend/src/seed/seedDatabase.ts` says production refuses `reset`, but no code does.
 - [ ] Remove the admin email and password prefilled in `ilmo-frontend/src/pages/Kirjautuminen.tsx`,
