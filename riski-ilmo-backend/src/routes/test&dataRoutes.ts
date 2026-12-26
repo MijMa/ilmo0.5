@@ -1,8 +1,19 @@
 import { FastifyInstance } from "fastify";
 import { prisma } from "../lib/initprisma.js"
+import { verifySession } from "supertokens-node/recipe/session/framework/fastify";
+import UserRoles from "supertokens-node/recipe/userroles";
+import { ROLES } from "../auth/roles.js";
 
 export const metaRoutes = async (fastify: FastifyInstance) => {
-    fastify.post("/wipe-db", async (request, reply) => {
+    //Deletes ALL events, forms and participants
+    fastify.post("/wipe-db", {
+        preHandler: verifySession({ //only the superadmin can wipe the database
+            overrideGlobalClaimValidators: async (globalValidators) => [
+                ...globalValidators,
+                UserRoles.UserRoleClaim.validators.includes(ROLES.superadmin),
+            ],
+        })
+    }, async (request, reply) => {
         
         try {
             await prisma.participant.deleteMany();
