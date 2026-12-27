@@ -35,6 +35,8 @@ and backend folders are left over from the old separate repositories; GitHub ign
   `docker-compose.yml`, and its config isn't in git.
 - Planned: an nginx container in this project's own setup. The `nginx` service in
   `docker-compose.yml` is an unfinished draft of it, under the `fixthislater` profile.
+- To do: add an nginx server block template, the same as the server's real one but with template
+  values. Ask the user to paste the real one, and replace every real value: the repo is public.
 - nginx serves `ilmo-frontend/dist` and forwards `/api/` to the backend on :3000 without the `/api`
   prefix. Backend routes therefore never include `/api`.
 - Certificates and first-time server setup: `README.md`.
