@@ -11,7 +11,13 @@ There are 3 ways to run the system:
 
 # LOCAL setup, run these in project folder, easiest restarts for casual dev
 
-Prereq: install node, pnpm, run pnpm install in the project root
+Prereq: install node and pnpm 12 (npm install -g pnpm@12)
+
+Run once per computer, before the first install:
+pnpm config set strictDepBuilds false --global
+(without it, pnpm 12 ends every install with ERR_PNPM_IGNORED_BUILDS, because some packages have install scripts we skip)
+
+Then run pnpm install in the project root
 
 Create .env.postgres and .env.supertokens in this folder, copy the values from postgres.env and supertokens.env in src/envconfig
 

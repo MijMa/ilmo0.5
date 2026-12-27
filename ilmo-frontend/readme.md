@@ -1,7 +1,9 @@
 # This is a prototyping project folder for the upcoming registration and seat placement planning tool used by Asteriski ry
 
 ## Dev environment requirements and development:
-    Make sure Node, pnpm and vite are installed
+    Make sure Node (22.22 or newer) and pnpm 12 are installed (npm install -g pnpm@12)
+    Run once per computer: pnpm config set strictDepBuilds false --global
+    (without it, pnpm 12 ends every install with ERR_PNPM_IGNORED_BUILDS, because some packages have install scripts we skip)
     Run pnpm install on bash to install dependencies
     Run pnpm vite to start the development server. Then open the displayed URL within your browser of choise
 
