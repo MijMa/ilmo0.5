@@ -1,24 +1,36 @@
 services:
 
   # Can't have my own nginx on the current server so nginx has to be managed seperately, I think outside network
-  # nginx:
-  #   image: nginx:latest
-  #   container_name: miion_nginx
-  #   ports:
-  #     - "80:80"
-  #     # - "443:443"
-  #   volumes:
-  #     - ./ilmo-frontend/dist:/usr/share/nginx/html:ro
-  #     - ./nginx.conf:/etc/nginx/conf.d/nginx.conf:ro
-  #     - ./logs/nginx:/var/log/nginx
-  #   depends_on:
-  #     - riski_ilmo_backend
+  # Unfinished: a plain "docker compose up" skips it, "--profile fixthislater" starts it
+  nginx:
+    image: 'nginx:1-alpine'
+    profiles: ["fixthislater"]
+    container_name: miion_nginx
+    # Reloads daily, so that nginx starts using a certificate that certbot has renewed
+    command: ["sh", "-c", "(while sleep 1d; do nginx -s reload; done) & exec nginx -g 'daemon off;'"]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./ilmo-frontend/dist:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/nginx.conf:ro
+      - ./logs/nginx:/var/log/nginx
+      # Made by certbot on the host, see proxy/setup-certbot.sh
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www/certbot:/var/www/certbot:ro
+    depends_on:
+      - riski_ilmo_backend
+    networks:
+      - miion-asteriski-net
 
   miionpostgres:
     image: 'postgres:18.4'
     env_file:
       - .env.postgres
-    volumes: # Runs the sql scripts at this address (create supertokens DB table)
+    volumes:
+      # Keeps the database files. Postgres 18 stores them under this folder
+      - ilmo_postgres_data:/var/lib/postgresql
+      # Runs the sql scripts at this address (create supertokens DB table)
       - ./riski-ilmo-backend/scripts/create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql
     expose:
       - "5432"
@@ -32,7 +44,7 @@ services:
     restart: no
 
   supertokens:
-    image: registry.supertokens.io/supertokens/supertokens-postgresql:latest
+    image: registry.supertokens.io/supertokens/supertokens-postgresql:12
     env_file:
       - .env.supertokens
     depends_on:
@@ -138,7 +150,8 @@ services:
       - .env.frontend
 
 volumes:
-  postgres_data:
+  ilmo_postgres_data:
+    name: ilmo_postgres_data # Without this, Compose adds the project name in front
 
 networks:
   miion-asteriski-net:

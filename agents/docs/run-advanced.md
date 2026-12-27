@@ -48,7 +48,8 @@ Each part in its own container, on the Docker network `miion-asteriski-net`.
   `.env.supertokens`. "Production envs" in `agents/docs/deployment.md` lists their entries.
 - A value set in the shell never reaches the containers. Ask the user to change the file.
 - Its Postgres and SuperTokens can't be reached from this machine, only from the other containers.
-- `docker compose down` followed by `up` starts with an empty database.
+- The database is kept in the `ilmo_postgres_data` volume, also over `down` and `up`.
+  `docker compose down -v` deletes it.
 
 ## Test containers
 
@@ -75,5 +76,4 @@ entries of `riski-ilmo-backend/src/envconfig/testConfig.ts`.
 
 - An nginx container in compose, so that it also serves the frontend: "Server" in
   `agents/docs/deployment.md`.
-- A lasting Postgres volume in compose: "Before the first real production use" in the same file.
 - A watch mode for the local backend, in place of the `pnpm dev` placeholder.
