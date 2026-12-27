@@ -13,11 +13,15 @@ There are 3 ways to run the system:
 
 Prereq: install node and pnpm 12 (npm install -g pnpm@12)
 
-Run once per computer, before the first install:
+Run once per computer:
 pnpm config set strictDepBuilds false --global
-(without it, pnpm 12 ends every install with ERR_PNPM_IGNORED_BUILDS, because some packages have install scripts we skip)
 
-Then run pnpm install in the project root
+Then run in the project root:
+pnpm install --ignore-scripts
+
+pnpm 12 and install scripts (we skip them all):
+- strictDepBuilds false: skipped scripts give a warning, not an error. pnpm build and Docker need this
+- --ignore-scripts: stops pnpm from generating pnpm-workspace.yaml. If one appears, delete it (prisma)
 
 Create .env.postgres and .env.supertokens in this folder, copy the values from postgres.env and supertokens.env in src/envconfig
 

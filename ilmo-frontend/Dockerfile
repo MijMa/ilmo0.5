@@ -9,7 +9,7 @@ RUN corepack prepare pnpm@latest --activate
 
 # Copy everything needed for dependency resolution
 COPY package.json pnpm-lock.yaml ./
-# pnpm 12 stops the install if a package has an install script that isn't approved. Only warn and skip it
+# Warn about skipped install scripts instead of failing the install
 RUN pnpm config set strictDepBuilds false --global
 
 RUN pnpm install --prod --ignore-scripts=false
