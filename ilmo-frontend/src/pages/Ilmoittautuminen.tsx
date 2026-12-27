@@ -7,7 +7,7 @@ import "@fontsource/inter/700.css";
 import { useState } from "react";
 import FormButton from "src/components/smallUI/FormButton";
 import { CreateParticipantFields } from "src/components/ilmoittautuminen/CreateParticipantFields";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import NotFound from "./404";
 import InfoPage from "./InfoPage";
 import ParticipantsList from "src/components/ilmoittautuminen/ParticipantsList";

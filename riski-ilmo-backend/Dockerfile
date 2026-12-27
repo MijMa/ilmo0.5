@@ -9,6 +9,8 @@ ENV PATH="$PNPM_HOME:$PATH"
 RUN corepack enable
 COPY . /app
 WORKDIR /app
+# pnpm 12 stops the install if a package has an install script that isn't approved. Only warn and skip it
+RUN pnpm config set strictDepBuilds false --global
 
 # ---------- BUILDER STAGE ----------
 # 2 stage enables smaller runtime image(smaller node_modules) and less runtime package dependencies

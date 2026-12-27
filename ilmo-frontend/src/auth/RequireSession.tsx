@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router';
 import { SessionAuth } from 'supertokens-auth-react/recipe/session/index';
 import { config } from "src/envconfig";
 

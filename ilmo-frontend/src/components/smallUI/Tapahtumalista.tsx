@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Tapahtuma } from "src/types/event-types";
 import { PublicTapahtuma } from "src/types/amalgamations";
 import { ParticipantCounts } from "src/types/participant-types";

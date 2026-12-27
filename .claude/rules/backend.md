@@ -7,8 +7,8 @@ paths:
 
 - **Resources:** `riski-ilmo-backend/src/routes/<resource>/` holds `<resource>Routes.ts` (validation,
   auth, status codes) and `<resource>.service.ts` (Prisma calls).
-- **Auth:** protect routes with `{ preHandler: verifySession() }`. Leave public only what the public
-  pages need.
+- **Auth:** protect routes with `{ preHandler: verifySession<FastifyRequest>() }`. Leave public only
+  what the public pages need.
 - **Validation:** parse input with the Zod schemas in `riski-ilmo-backend/src/validation/`.
 - **Errors:** throw `new AppError(status, message)` instead of building error replies. The central
   handler also turns a `ZodError` into a 400.
