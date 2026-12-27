@@ -24,7 +24,7 @@ Tested 2026-12-25.
 
 | Part | Port | Start |
 |---|---|---|
-| Postgres, container `miionpostgres` | 5432 | `docker start miionpostgres supertokens` |
+| Postgres, container `ilmopostgres` | 5432 | `docker start ilmopostgres supertokens` |
 | SuperTokens, container `supertokens` | 3567 | Same command |
 | Backend, on this machine | 3000 | `pnpm build`, then `pnpm start` in `riski-ilmo-backend/` |
 | Frontend, on this machine | 5173 | `pnpm vite` in `ilmo-frontend/` |

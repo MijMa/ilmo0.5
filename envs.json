@@ -14,7 +14,7 @@
   },
   ".env.backend": {
     "APP_NAME": "riski-ilmo-backend",
-    "DATABASE_URL": "postgresql://postgres:1234@miionpostgres:5432/postgres",
+    "DATABASE_URL": "postgresql://postgres:1234@ilmopostgres:5432/postgres",
     "ENVIRONMENT": "development",
     "SEED_MODE": "reset",
     "PORT": "3000",
@@ -48,9 +48,10 @@
     "POSTGRES_PASSWORD": "1234"
   },
   ".env.supertokens": {
+    "POSTGRESQL_CONNECTION_URI": "postgresql://postgres:1234@ilmopostgres:5432/supertokens",
     "POSTGRESQL_USER": "postgres",
     "POSTGRESQL_PASSWORD": "1234",
-    "POSTGRESQL_HOST": "miionpostgres",
+    "POSTGRESQL_HOST": "ilmopostgres",
     "POSTGRESQL_PORT": "5432",
     "POSTGRESQL_DATABASE_NAME": "supertokens",
     "ACCESS_TOKEN_VALIDITY": "900",

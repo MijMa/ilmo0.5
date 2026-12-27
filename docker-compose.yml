@@ -5,7 +5,7 @@ services:
   nginx:
     image: 'nginx:1-alpine'
     profiles: ["fixthislater"]
-    container_name: miion_nginx
+    container_name: ilmo_nginx
     # Reloads daily, so that nginx starts using a certificate that certbot has renewed
     command: ["sh", "-c", "(while sleep 1d; do nginx -s reload; done) & exec nginx -g 'daemon off;'"]
     ports:
@@ -21,9 +21,9 @@ services:
     depends_on:
       - riski_ilmo_backend
     networks:
-      - miion-asteriski-net
+      - ilmo-asteriski-net
 
-  miionpostgres:
+  ilmopostgres:
     image: 'postgres:18.4'
     env_file:
       - .env.postgres
@@ -35,7 +35,7 @@ services:
     expose:
       - "5432"
     networks:
-      - miion-asteriski-net
+      - ilmo-asteriski-net
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER"]
       interval: 5s
@@ -48,12 +48,12 @@ services:
     env_file:
       - .env.supertokens
     depends_on:
-      miionpostgres:
+      ilmopostgres:
         condition: service_healthy
     expose:
       - "3567"
     networks:
-      - miion-asteriski-net
+      - ilmo-asteriski-net
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3567/hello"]
       interval: 5s
@@ -72,7 +72,7 @@ services:
     depends_on:
       - riski_ilmo_backend
     networks:
-      - miion-asteriski-net
+      - ilmo-asteriski-net
     restart: no
 
   riski_ilmo_backend:
@@ -85,14 +85,14 @@ services:
     env_file:
       - .env.backend
     depends_on:
-      miionpostgres:
+      ilmopostgres:
         condition: service_healthy 
       supertokens:
         condition: service_healthy
     ports:
       - "3000:3000"
     networks:
-      - miion-asteriski-net
+      - ilmo-asteriski-net
     healthcheck:
       test: ["CMD", "node", "-e",
         "fetch('http://localhost:3000/meta/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
@@ -127,7 +127,7 @@ services:
     env_file:
       - .env.test
     networks:
-      - miion-asteriski-net
+      - ilmo-asteriski-net
 
   # End-to-end tests (Playwright), owned by the frontend repo
   riski_ilmo_e2e:
@@ -154,5 +154,5 @@ volumes:
     name: ilmo_postgres_data # Without this, Compose adds the project name in front
 
 networks:
-  miion-asteriski-net:
+  ilmo-asteriski-net:
     driver: bridge
