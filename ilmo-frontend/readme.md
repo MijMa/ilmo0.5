@@ -3,10 +3,18 @@
 ## Dev environment requirements and development:
     Make sure Node (22.22 or newer) and pnpm 12 are installed (npm install -g pnpm@12)
     Run once per computer: pnpm config set strictDepBuilds false --global
-    (without it, pnpm 12 ends every install with ERR_PNPM_IGNORED_BUILDS, because some packages have install scripts we skip)
     Run pnpm install --ignore-scripts to install dependencies
-    (plain pnpm install also works, but generates a pnpm-workspace.yaml that we don't use. Git ignores it, delete it freely)
     Run pnpm vite to start the development server. Then open the displayed URL within your browser of choise
+
+### Why both strictDepBuilds and --ignore-scripts?
+Some packages have install scripts that we don't need (here browser-tabs-lock, which only prints a message).
+pnpm 12 wants each one approved or refused. We skip them all, and that takes two things:
+- strictDepBuilds false: a plain pnpm install only warns about skipped scripts, instead of failing with ERR_PNPM_IGNORED_BUILDS.
+  Needed because pnpm build runs a plain install by itself when dependencies have changed. The Dockerfiles set it too.
+- --ignore-scripts: doesn't even look for the scripts, so pnpm doesn't generate a pnpm-workspace.yaml asking about them.
+  Only for installs you type yourself. The Dockerfiles don't need it, pnpm writes that file only in a terminal.
+
+If a pnpm-workspace.yaml still appears, delete it. Git ignores it.
 
 .env tiedostoa ei tarvita lokaalisti: src/envconfig.ts sisältää jokaiselle arvolle lokaalin oletuksen.
 .env tiedoston arvot menevät oletusten edelle.

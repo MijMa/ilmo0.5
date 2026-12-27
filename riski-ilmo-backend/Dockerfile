@@ -9,7 +9,8 @@ ENV PATH="$PNPM_HOME:$PATH"
 RUN corepack enable
 COPY . /app
 WORKDIR /app
-# pnpm 12 stops the install if a package has an install script that isn't approved. Only warn and skip it
+# Some packages have install scripts that we don't need. pnpm 12 skips them, but then fails the install.
+# This setting turns that error into a warning. Locally we also use --ignore-scripts, see the readme
 RUN pnpm config set strictDepBuilds false --global
 
 # ---------- BUILDER STAGE ----------
