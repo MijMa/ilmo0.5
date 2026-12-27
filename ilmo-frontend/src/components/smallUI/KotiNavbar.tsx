@@ -7,7 +7,7 @@ import plusIconURL from "assets/images/plusicon.png";
 import "src/styles/components/smallUI/navbar.css";
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import FormButton from "./FormButton";
 
 type KotiNavbarProps = {

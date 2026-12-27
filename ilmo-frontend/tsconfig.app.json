@@ -8,6 +8,7 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "skipLibCheck": true,
+    "types": ["node"], // Needed by the end-to-end tests in src, not loaded by default since TypeScript 6
 
     /* Bundler mode */
     "moduleResolution": "bundler",

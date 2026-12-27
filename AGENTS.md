@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Ilmo: event sign-up tool for the student union Asteriski ry.
-- `ilmo-frontend/`: React 18 + Vite SPA (public sign-up page, admin under `/admin`)
+- `ilmo-frontend/`: React 19 + Vite SPA (public sign-up page, admin under `/admin`)
 - `riski-ilmo-backend/`: Fastify 5 + Prisma 7 (Postgres) + SuperTokens API
 - Root: Docker Compose and CI. nginx is a Compose service; until the next deploy is set up for it,
   production still runs a separate nginx.

@@ -5,6 +5,8 @@ WORKDIR /app
 RUN corepack enable
 
 COPY package.json pnpm-lock.yaml ./
+# pnpm 12 stops the install if a package has an install script that isn't approved. Only warn and skip it
+RUN pnpm config set strictDepBuilds false --global
 RUN pnpm install --frozen-lockfile
 
 #Install playwright browser(firefox) binaries as well as Linux system dependencies for Firefox 
