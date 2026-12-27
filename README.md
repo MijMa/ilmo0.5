@@ -64,6 +64,7 @@ On the first deployment, run in the project root on the server:
 3. sudo sh proxy/setup-certbot.sh example.com you@example.com
    (sets up renewal through the running nginx)
 
+- The script also turns on apt's automatic security updates for the whole server
 - Certificates are stored in /etc/letsencrypt/live/example.com/
 - The nginx container mounts /etc/letsencrypt and /var/www/certbot read-only
 - Certbot's systemd timer renews the certificate, and nginx reloads once a day to pick it up
