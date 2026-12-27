@@ -1,9 +1,9 @@
-import { FastifyInstance } from "fastify";
+import { FastifyInstance, FastifyRequest } from "fastify";
 import { EventBase, EventBaseTypes, EventCreate,
    EventUpdate, EventPublicTypes } from "../../validation/event.schema.js";
 import { FormCreate } from "../../validation/form.schema.js";
 import { Prisma } from '../../generated/prisma/client.js';
-import { verifySession } from "../../auth/verifySession.js";
+import { verifySession } from "supertokens-node/recipe/session/framework/fastify";
 import { SessionRequest } from "supertokens-node/framework/fastify";
 import { createEventWithForm, listEventsForUser, getEventByFormId, updateEvent, deleteEvent,
   getEventsByUserId, listPublicEvents } from "./event.service.js";
@@ -19,7 +19,7 @@ interface createTypes {
 export const eventCrudRoutes = async (fastify: FastifyInstance) => {
 
   //Creates an event with its associated form
-  fastify.post<createTypes>("/create", { preHandler: verifySession() }, async (request, reply) => {
+  fastify.post<createTypes>("/create", { preHandler: verifySession<FastifyRequest>() }, async (request, reply) => {
     const event = EventCreate.safeParse(request.body.event);
     const form = FormCreate.safeParse(request.body.form);
     if (!event.success || !form.success) {
@@ -33,14 +33,14 @@ export const eventCrudRoutes = async (fastify: FastifyInstance) => {
   });
 
   //Update an existing event
-  fastify.put<{ Body: EventBaseTypes }>("/update", { preHandler: verifySession() }, async (request, reply) => {
+  fastify.put<{ Body: EventBaseTypes }>("/update", { preHandler: verifySession<FastifyRequest>() }, async (request, reply) => {
     const parseResult = EventUpdate.parse(request.body);
     const updatedEvent = await updateEvent(parseResult);
     return reply.status(200).send(updatedEvent);
   });
 
   //Delete a event, note that associated form and participants are deleted
-  fastify.delete("/delete/:id", { preHandler: verifySession() }, async (request, reply) => {
+  fastify.delete("/delete/:id", { preHandler: verifySession<FastifyRequest>() }, async (request, reply) => {
     const { id } = request.params as { id: string };
 
     try {
@@ -77,7 +77,7 @@ export const eventCrudRoutes = async (fastify: FastifyInstance) => {
   });
 
   //Get user's event lists - to be impl fully, does not currently pick by user
-  fastify.get("/events", { preHandler: verifySession() }, async (req, reply) => {
+  fastify.get("/events", { preHandler: verifySession<FastifyRequest>() }, async (req, reply) => {
     const session = (req as SessionRequest).session;
     if (session) { //Fastify should send an error if no session(supertokensfastify)
       const userId = session.getUserId();
@@ -87,7 +87,7 @@ export const eventCrudRoutes = async (fastify: FastifyInstance) => {
   });
 
   //Get all events by user - to be impl fully
-  fastify.get('/users-events', { preHandler: verifySession() }, async (request, reply) => {
+  fastify.get('/users-events', { preHandler: verifySession<FastifyRequest>() }, async (request, reply) => {
     const session = (request as SessionRequest).session;
     if (session) {
       const userId = session.getUserId();

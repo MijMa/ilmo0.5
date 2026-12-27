@@ -1,9 +1,9 @@
-import { verifySession } from "../auth/verifySession.js";
+import { verifySession } from "supertokens-node/recipe/session/framework/fastify";
 import { deleteUser, getUsersNewestFirst, getUsersOldestFirst } from "supertokens-node";
 import supertokens from "supertokens-node";
 import UserRoles from "supertokens-node/recipe/userroles";
 
-import { FastifyInstance } from "fastify";
+import { FastifyInstance, FastifyRequest } from "fastify";
 import { SessionRequest } from "supertokens-node/framework/fastify";
 import EmailPassword from "supertokens-node/recipe/emailpassword";
 import { transporter } from "../email/transporters.js";
@@ -20,7 +20,7 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
     // the user that has been created.
     //Note that there's also an override written into supertokens recipe api.signupPOST
     fastify.post("/admin/signup", {
-        preHandler: verifySession({ //only the superadmin can create new users
+        preHandler: verifySession<FastifyRequest>({ //only the superadmin can create new users
             overrideGlobalClaimValidators: async (globalValidators) => [
                 ...globalValidators,
                 UserRoles.UserRoleClaim.validators.includes(ROLES.superadmin),
@@ -58,7 +58,7 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
     })
   
     // Returns the whole email to user
-    fastify.get("/user-info", { preHandler: verifySession() }, async (request, reply) => {
+    fastify.get("/user-info", { preHandler: verifySession<FastifyRequest>() }, async (request, reply) => {
         const session = (request as SessionRequest).session;
         if (!session) {
             reply.status(404).send({ error: "Session not found" });
@@ -74,7 +74,7 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
     });
 
     //Get the users with the ilmo-admin role, or at least the parts of the data we wish to show
-    fastify.get("/admins", { preHandler: verifySession() }, async (req, res) => {
+    fastify.get("/admins", { preHandler: verifySession<FastifyRequest>() }, async (req, res) => {
         try {
             const roleResponse = await UserRoles.getUsersThatHaveRole("public", ROLES.admin);
             if (roleResponse.status !== "OK") return [];
@@ -90,7 +90,7 @@ export const adminRoutes = async (fastify: FastifyInstance) => {
         }
     });
     //Delete a admin
-    fastify.delete("/delete-admin/:id", { preHandler: verifySession() }, async (request, reply) => {
+    fastify.delete("/delete-admin/:id", { preHandler: verifySession<FastifyRequest>() }, async (request, reply) => {
         const { id } = request.params as { id: string };
         const user = await supertokens.getUser(id);
 
