@@ -21,7 +21,7 @@ pnpm install --ignore-scripts
 
 pnpm 12 and install scripts (we skip them all):
 - strictDepBuilds false: skipped scripts give a warning, not an error. pnpm build and Docker need this
-- --ignore-scripts: stops pnpm from generating pnpm-workspace.yaml. If one appears, delete it
+- --ignore-scripts: stops pnpm from generating pnpm-workspace.yaml. If one appears, delete it (prisma)
 
 Create .env.postgres and .env.supertokens in this folder, copy the values from postgres.env and supertokens.env in src/envconfig
 

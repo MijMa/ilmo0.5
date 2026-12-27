@@ -8,7 +8,7 @@
 
 pnpm 12 and install scripts (we skip them all):
 - strictDepBuilds false: skipped scripts give a warning, not an error. pnpm build and Docker need this
-- --ignore-scripts: stops pnpm from generating pnpm-workspace.yaml. If one appears, delete it
+- --ignore-scripts: stops pnpm from generating pnpm-workspace.yaml. If one appears, delete it (supertokens)
 
 .env tiedostoa ei tarvita lokaalisti: src/envconfig.ts sisältää jokaiselle arvolle lokaalin oletuksen.
 .env tiedoston arvot menevät oletusten edelle.
