@@ -1,6 +1,6 @@
 import { FastifyInstance } from "fastify";
 import { prisma } from "../lib/initprisma.js"
-import { verifySession } from "supertokens-node/recipe/session/framework/fastify";
+import { verifySession } from "../auth/verifySession.js";
 import UserRoles from "supertokens-node/recipe/userroles";
 import { ROLES } from "../auth/roles.js";
 

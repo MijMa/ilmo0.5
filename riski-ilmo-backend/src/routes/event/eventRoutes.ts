@@ -3,7 +3,7 @@ import { EventBase, EventBaseTypes, EventCreate,
    EventUpdate, EventPublicTypes } from "../../validation/event.schema.js";
 import { FormCreate } from "../../validation/form.schema.js";
 import { Prisma } from '../../generated/prisma/client.js';
-import { verifySession } from "supertokens-node/recipe/session/framework/fastify";
+import { verifySession } from "../../auth/verifySession.js";
 import { SessionRequest } from "supertokens-node/framework/fastify";
 import { createEventWithForm, listEventsForUser, getEventByFormId, updateEvent, deleteEvent,
   getEventsByUserId, listPublicEvents } from "./event.service.js";

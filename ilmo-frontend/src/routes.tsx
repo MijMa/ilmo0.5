@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { createBrowserRouter, RouteObject } from "react-router-dom";
+import { createBrowserRouter, RouteObject } from "react-router";
 import Ilmoittautuminen from './pages/Ilmoittautuminen.tsx';
 import NotFound from './pages/404.tsx';
 import PublicEvents from './pages/PublicEvents.tsx';

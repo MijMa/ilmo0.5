@@ -1,6 +1,6 @@
 import { FastifyInstance } from "fastify";
 import { FormUpdate } from "../../validation/form.schema.js";
-import { verifySession } from "supertokens-node/recipe/session/framework/fastify";
+import { verifySession } from "../../auth/verifySession.js";
 import { updateForm } from "./form.service.js";
 import { getParticipantsByFormId } from "../participant/participant.service.js";
 

@@ -19,7 +19,7 @@ Type-checking needs no permission. Ask before running tests, and before editing 
 | Side | Command | Expected result |
 |---|---|---|
 | Backend | `pnpm exec tsc --noEmit` in `riski-ilmo-backend/` | No errors |
-| Frontend | `pnpm typecheck` in `ilmo-frontend/` | Only `TS6133` (unused variable) errors, 14 on 2026-12-22 |
+| Frontend | `pnpm typecheck` in `ilmo-frontend/` | Only `TS6133` and `TS6198` (unused variable) errors, 12 on 2026-12-27 |
 
 - Don't add new errors. Don't remove the unused variables either without asking: some are kept on
   purpose as reminders.
