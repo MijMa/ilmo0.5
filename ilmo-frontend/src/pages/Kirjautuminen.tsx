@@ -2,7 +2,7 @@ import FormButton from 'src/components/smallUI/FormButton';
 import { useEffect, useState } from 'react';
 import { handleLogin } from 'src/auth/handlers/handleLogin';
 import { doesSessionExist } from "supertokens-auth-react/recipe/session";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import InfoMessage from 'src/components/smallUI/InfoMessage';
 import { validateEmail, validatePassword } from 'src/validation/userValidation';
 import BaseHeader from 'src/components/smallUI/Headers';

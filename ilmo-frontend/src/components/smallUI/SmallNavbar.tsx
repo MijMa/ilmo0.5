@@ -3,7 +3,7 @@ import headerTippaURL from "assets/images/headertippa.svg";
 import downwardArrowURL from "assets/images/navbtn-downward.png";
 import upwardArrowURL from "assets/images/navbtn-upward-arrow.png";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import "src/styles/components/smallUI/navbar.css";
 import FormButton from "./FormButton";
 import { config } from "src/envconfig";

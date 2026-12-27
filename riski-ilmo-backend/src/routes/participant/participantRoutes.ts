@@ -1,6 +1,6 @@
 import { FastifyInstance } from "fastify";
 import { ParticipantUpdateMany, ParticipantEnroll } from "../../validation/participant.schema.js";
-import { verifySession } from "supertokens-node/recipe/session/framework/fastify";
+import { verifySession } from "../../auth/verifySession.js";
 import { deleteParticipant, setParticipantAttendance, updateManyParticipants } from "./participant.service.js";
 
 

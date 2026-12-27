@@ -1,4 +1,4 @@
-import { verifySession } from "supertokens-node/recipe/session/framework/fastify";
+import { verifySession } from "../auth/verifySession.js";
 import { deleteUser, getUsersNewestFirst, getUsersOldestFirst } from "supertokens-node";
 import supertokens from "supertokens-node";
 import UserRoles from "supertokens-node/recipe/userroles";
