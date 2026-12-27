@@ -41,6 +41,23 @@ and backend folders are left over from the old separate repositories; GitHub ign
   prefix. Backend routes therefore never include `/api`.
 - Certificates and first-time server setup: `README.md`.
 
+## First-time HTTPS setup
+
+For the project's own nginx, once on a new server, from the project root. Run the script **twice**:
+
+```bash
+sudo sh proxy/setup-certbot.sh <domain> <email>    # installs certbot, gets the certificate
+docker compose --profile fixthislater up -d --build
+sudo sh proxy/setup-certbot.sh <domain> <email>    # moves renewal to the running nginx
+```
+
+- Before this, the server needs Docker, the repo and the `.env.*` files. Port 80 must be free, so it
+  can't run next to the current separate nginx.
+- The script also turns on automatic security updates for the whole server.
+- Later deploys don't need it.
+- Not run on a server yet, and `nginx.conf` still needs fixing: its folder path, backend address,
+  the missing `/api/` forwarding for HTTPS, and the domain.
+
 ## Production envs
 
 Production runs the compose setup in `agents/docs/run-advanced.md`, which reads these files from the

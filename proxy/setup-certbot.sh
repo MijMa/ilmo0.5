@@ -23,7 +23,13 @@ if grep -qs "authenticator = webroot" "/etc/letsencrypt/renewal/$DOMAIN.conf"; t
 fi
 
 apt-get update
-apt-get install -y certbot
+apt-get install -y certbot unattended-upgrades
+
+# Turns on apt's automatic security updates, for certbot and the rest of the server
+cat > /etc/apt/apt.conf.d/20auto-upgrades <<'EOF'
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+EOF
 
 # The folder that certbot and nginx share
 mkdir -p /var/www/certbot
