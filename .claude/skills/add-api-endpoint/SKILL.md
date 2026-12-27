@@ -14,8 +14,8 @@ First look at `agents/docs/code-map/routes.md`: does the endpoint exist already,
    calls and throws `AppError`.
 3. **Route:** `riski-ilmo-backend/src/routes/<resource>/<resource>Routes.ts` parses the input and
    calls the service with `await`. Without `await`, an error stops the whole server.
-4. **Login:** add `{ preHandler: verifySession() }`. If the endpoint must be public, say so to the
-   user, return only public fields, and add sign-up page routes to `PUBLIC_ROUTES` in
+4. **Login:** add `{ preHandler: verifySession<FastifyRequest>() }`. If the endpoint must be public,
+   say so to the user, return only public fields, and add sign-up page routes to `PUBLIC_ROUTES` in
    `riski-ilmo-backend/src/util/errorHandler/ilmoittautuminenErrors.ts`.
 5. **New resource only:** export it in `riski-ilmo-backend/src/routes/routeBarrel.ts` and register
    it in `riski-ilmo-backend/src/routes/registerRoutes.ts`.

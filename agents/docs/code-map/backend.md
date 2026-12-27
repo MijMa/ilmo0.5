@@ -14,7 +14,6 @@ File → exported names: purpose, from the comment above each. Search this, don'
 - `ensureAdminUserExists.ts` → `ensureAdminUserExists`: Creates the roles and the superadmin user from ADMIN_EMAIL/ADMIN_PASSWORD if they are missing
 - `recipes.ts` → `recipes`
 - `roles.ts` → `ROLES`: SuperTokens role names used by the backend
-- `verifySession.ts` → `verifySession`: SuperTokens' session check, with the request typed as a normal Fastify request
 
 ## src/email
 
