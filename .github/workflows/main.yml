@@ -105,7 +105,8 @@ jobs:
           ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST_ASTERISKI_MEMBERS }} '
             cd ${{ secrets.PROJECTPATH }} &&
             docker compose run --rm --build riski_ilmo_frontend_build &&
-            docker compose up -d --build riski_ilmo_backend &&
+            docker compose pull nginx &&
+            docker compose up -d --build riski_ilmo_backend nginx &&
             docker image prune -f &&
             docker builder prune -f
           '

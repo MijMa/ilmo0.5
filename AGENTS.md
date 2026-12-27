@@ -3,8 +3,8 @@
 Ilmo: event sign-up tool for the student union Asteriski ry.
 - `ilmo-frontend/`: React 18 + Vite SPA (public sign-up page, admin under `/admin`)
 - `riski-ilmo-backend/`: Fastify 5 + Prisma 7 (Postgres) + SuperTokens API
-- Root: Docker Compose and CI. nginx isn't part of this setup yet: it runs separately on the
-  production server, in its own container.
+- Root: Docker Compose and CI. nginx is a Compose service; until the next deploy is set up for it,
+  production still runs a separate nginx.
 
 ## Ask first
 - Changing a Dockerfile or `docker-compose.yml`
@@ -21,6 +21,7 @@ Ilmo: event sign-up tool for the student union Asteriski ry.
 | Add or change an API endpoint | `.claude/skills/add-api-endpoint/SKILL.md` |
 | Change form fields, answers or validators | `.claude/skills/change-form-fields/SKILL.md` |
 | Change the database schema | `.claude/skills/change-database-schema/SKILL.md` |
+| Add, change or place an env entry | `agents/docs/envs.md` |
 | Run, restart or test something | `.claude/skills/run-and-verify/SKILL.md` |
 | Implement several issues at once | `.claude/skills/implement-multiple-issues/SKILL.md` |
 | CI, server or release | `agents/docs/deployment.md` |

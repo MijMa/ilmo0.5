@@ -3,7 +3,7 @@
 #
 # On the first deployment, in the project root:
 #   1. sudo sh proxy/setup-certbot.sh <domain> <email>
-#   2. docker compose --profile fixthislater up -d nginx
+#   2. docker compose up -d nginx
 #   3. sudo sh proxy/setup-certbot.sh <domain> <email>
 
 # Stop at the first error

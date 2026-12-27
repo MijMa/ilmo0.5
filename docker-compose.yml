@@ -1,19 +1,24 @@
 services:
 
   # Can't have my own nginx on the current server so nginx has to be managed seperately, I think outside network
-  # Unfinished: a plain "docker compose up" skips it, "--profile fixthislater" starts it
   nginx:
     image: 'nginx:1-alpine'
-    profiles: ["fixthislater"]
     container_name: ilmo_nginx
-    # Reloads daily, so that nginx starts using a certificate that certbot has renewed
-    command: ["sh", "-c", "(while sleep 1d; do nginx -s reload; done) & exec nginx -g 'daemon off;'"]
+    # Fills in nginx.conf, then reloads daily so that a certificate renewed by certbot is used.
+    # The image only fills in templates by itself when the command is nginx, so it's called here
+    command: ["sh", "-c", "/docker-entrypoint.d/20-envsubst-on-templates.sh &&
+      { (while sleep 1d; do nginx -s reload; done) & exec nginx -g 'daemon off;'; }"]
+    # NGINX_DOMAIN and NGINX_CERT_DIR. Optional, so that CI and deploys run without the file
+    env_file:
+      - path: .env.nginx
+        required: false
     ports:
       - "80:80"
       - "443:443"
     volumes:
       - ./ilmo-frontend/dist:/usr/share/nginx/html:ro
-      - ./nginx.conf:/etc/nginx/conf.d/nginx.conf:ro
+      # Replaces the image's default server
+      - ./nginx.conf:/etc/nginx/templates/default.conf.template:ro
       - ./logs/nginx:/var/log/nginx
       # Made by certbot on the host, see proxy/setup-certbot.sh
       - /etc/letsencrypt:/etc/letsencrypt:ro
@@ -22,6 +27,7 @@ services:
       - riski_ilmo_backend
     networks:
       - ilmo-asteriski-net
+    restart: unless-stopped
 
   ilmopostgres:
     image: 'postgres:18.4'
@@ -41,7 +47,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-    restart: no
+    restart: unless-stopped
 
   supertokens:
     image: registry.supertokens.io/supertokens/supertokens-postgresql:12
@@ -59,7 +65,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-    restart: no
+    restart: unless-stopped
     
   riski_ilmo_frontend_build:
     build:
@@ -89,8 +95,6 @@ services:
         condition: service_healthy 
       supertokens:
         condition: service_healthy
-    ports:
-      - "3000:3000"
     networks:
       - ilmo-asteriski-net
     healthcheck:
@@ -100,7 +104,7 @@ services:
       timeout: 3s
       retries: 10
       start_period: 10s
-    restart: no
+    restart: unless-stopped
 
   # playwright:
   #   build: ./playwright
