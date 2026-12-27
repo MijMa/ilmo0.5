@@ -9,8 +9,7 @@ ENV PATH="$PNPM_HOME:$PATH"
 RUN corepack enable
 COPY . /app
 WORKDIR /app
-# Some packages have install scripts that we don't need. pnpm 12 skips them, but then fails the install.
-# This setting turns that error into a warning. Locally we also use --ignore-scripts, see the readme
+# Warn about skipped install scripts instead of failing the install
 RUN pnpm config set strictDepBuilds false --global
 
 # ---------- BUILDER STAGE ----------
