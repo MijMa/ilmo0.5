@@ -1,4 +1,0 @@
-# Packages whose install scripts are skipped. pnpm stops with an error when one is not listed here
-allowBuilds:
-  browser-tabs-lock: false
-  esbuild: false
