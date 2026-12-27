@@ -34,7 +34,7 @@ one successfully, update its status here.
 
 **Status:** not tested since the config files were added (2026-12-25).
 
-Each part in its own container, on the Docker network `miion-asteriski-net`.
+Each part in its own container, on the Docker network `ilmo-asteriski-net`.
 - Postgres, SuperTokens and backend: "LOCAL CONTAINERIZED setup" in `riski-ilmo-backend/README.md`.
   This backend container doesn't apply migrations; run them from this machine first.
 - Frontend build: the docker builder section in `ilmo-frontend/readme.md`.
