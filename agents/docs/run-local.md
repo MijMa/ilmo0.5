@@ -55,7 +55,7 @@ Tested 2026-12-25.
 | `riski-ilmo-backend/prisma/schema.prisma` | `pnpm exec prisma migrate dev --name <name>`, `pnpm exec prisma generate`, then build and restart |
 | `riski-ilmo-backend/src/seed/testData/` | Build, then restart the backend with `SEED_MODE=reset` |
 | Backend code or tests, before running tests | Rebuild and restart the backend: the tests call the running server |
-| A `package.json` | Ask first, then `pnpm install` in that folder and restart |
+| A `package.json` | Ask first, then `pnpm install --ignore-scripts` in that folder and restart |
 
 ## Environment variables
 

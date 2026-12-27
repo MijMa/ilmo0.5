@@ -4,7 +4,8 @@
     Make sure Node (22.22 or newer) and pnpm 12 are installed (npm install -g pnpm@12)
     Run once per computer: pnpm config set strictDepBuilds false --global
     (without it, pnpm 12 ends every install with ERR_PNPM_IGNORED_BUILDS, because some packages have install scripts we skip)
-    Run pnpm install on bash to install dependencies
+    Run pnpm install --ignore-scripts to install dependencies
+    (plain pnpm install also works, but generates a pnpm-workspace.yaml that we don't use. Git ignores it, delete it freely)
     Run pnpm vite to start the development server. Then open the displayed URL within your browser of choise
 
 .env tiedostoa ei tarvita lokaalisti: src/envconfig.ts sisältää jokaiselle arvolle lokaalin oletuksen.
@@ -22,7 +23,7 @@ docker run --name riski_ilmo_frontend --env-file .env -v "./dist:/app/dist" -p 5
 # Testing run and install instructions:
 To run e2e tests trough the frontend without using a testing container:
 - Install playwright as part of the frontend dependencies
-pnpm install
+pnpm install --ignore-scripts
 - Than run:
 PLAYWRIGHT_BROWSERS_PATH="$PWD/.playwright-browsers" pnpm exec playwright install firefox
 
