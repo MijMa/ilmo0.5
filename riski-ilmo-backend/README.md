@@ -25,7 +25,7 @@ docker run -d --name miionpostgres --network miion-asteriski-net --env-file .env
 
 3. Supertokens initial run: Run the following command in the project root
 
-docker run -d --name supertokens --network miion-asteriski-net -p 3567:3567 -e ENABLE_HEALTHCHECK="true" --env-file .\.env.supertokens registry.supertokens.io/supertokens/supertokens-postgresql:latest
+docker run -d --name supertokens --network miion-asteriski-net -p 3567:3567 -e ENABLE_HEALTHCHECK="true" --env-file .\.env.supertokens registry.supertokens.io/supertokens/supertokens-postgresql:12
 
 4. To create and update existing prisma migrations - needs to be connected to db
 
@@ -61,7 +61,7 @@ npx prisma migrate deploy
 
 3. Supertokens initial run: Run the following command in the project root
 
-docker run -d --name supertokens --network miion-asteriski-net -p 3567:3567 -e ENABLE_HEALTHCHECK="true" --env-file .env.supertokens registry.supertokens.io/supertokens/supertokens-postgresql:latest
+docker run -d --name supertokens --network miion-asteriski-net -p 3567:3567 -e ENABLE_HEALTHCHECK="true" --env-file .env.supertokens registry.supertokens.io/supertokens/supertokens-postgresql:12
 
 4. Running the backend container
 

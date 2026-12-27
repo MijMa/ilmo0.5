@@ -33,8 +33,8 @@ and backend folders are left over from the old separate repositories; GitHub ign
 
 - nginx runs separately on the production server, in its own container. It isn't in this project's
   `docker-compose.yml`, and its config isn't in git.
-- Planned: an nginx container in this project's own setup. The commented-out `nginx` service in
-  `docker-compose.yml` is a draft of it.
+- Planned: an nginx container in this project's own setup. The `nginx` service in
+  `docker-compose.yml` is an unfinished draft of it, under the `fixthislater` profile.
 - nginx serves `ilmo-frontend/dist` and forwards `/api/` to the backend on :3000 without the `/api`
   prefix. Backend routes therefore never include `/api`.
 - Certificates and first-time server setup: `README.md`.
@@ -65,8 +65,6 @@ The deploy doesn't update them: the GitHub secrets are only for the tests in CI.
   it in production. Only the superadmin can call it now, but it still works in production and
   deletes every event. The "Bobby Tables" link in
   `ilmo-frontend/src/components/smallUI/UserInfo.tsx` uses it.
-- [ ] Attach the `postgres_data` volume to `miionpostgres` in `docker-compose.yml`. It's declared
-  but not used, so `docker compose down` followed by `up` starts with an empty database.
 - [ ] Check whether the Postgres credentials on the server should be changed from the public
   defaults. They're in `.env.postgres`, `.env.supertokens` and `DATABASE_URL` in `.env.backend`, and
   all three must match. An existing database keeps its old password until it's also changed in
