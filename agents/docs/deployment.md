@@ -23,9 +23,11 @@ covers:
    deployed. Run the docs check before merging to `master`, with everything committed: the code map
    also lists uncommitted files, and CI doesn't have those.
 3. Connects to the server over SSH, resets the checkout to the tested commit, rebuilds
-   `ilmo-frontend/dist` and the backend container, and removes old images. It also pulls the
-   newest `nginx:1-alpine` and starts the project's nginx.
+   `ilmo-frontend/dist` and the backend container, and removes old images.
 4. The backend container applies the Prisma migrations every time it starts.
+
+Each deploy also picks up newer Postgres 18, SuperTokens 12 and Node 22 images: `docker-compose.yml`
+pulls them before starting or building. A new Postgres image restarts the database.
 
 To check runs and logs, use the `github-workflows` skill. The `main.yml` files inside the frontend
 and backend folders are left over from the old separate repositories; GitHub ignores them.
@@ -34,15 +36,26 @@ and backend folders are left over from the old separate repositories; GitHub ign
 
 - nginx runs separately on the production server, in its own container. It isn't in this project's
   `docker-compose.yml`, and its config isn't in git.
-- The `nginx` service in `docker-compose.yml` replaces it: every `docker compose up` and deploy
-  starts it. Before that reaches `master`, stop the separate nginx and set up the certificate and
-  `nginx.conf` on the server.
+- The `nginx` service in `docker-compose.yml` is meant to replace it later. It's under the
+  `fixthislater` profile, so deploys don't pull or start it.
 - To do: add an nginx server block template, the same as the server's real one but with template
   values. Ask the user to paste the real one, and replace every real value: the repo is public.
 - nginx serves `ilmo-frontend/dist` and forwards `/api/` to the backend on :3000 without the `/api`
   prefix. Backend routes therefore never include `/api`.
-- Compose publishes no port for the backend. Only containers on `ilmo-asteriski-net` reach it.
+- Compose publishes the backend on port 3000, for the separate nginx.
 - Certificates and first-time server setup: `README.md`.
+
+## The first deploy with the new names
+
+- The database starts empty, in the `ilmo_postgres_data` volume. The server's data is expendable,
+  so nothing is moved or backed up.
+- Before pushing, change `miionpostgres` to `ilmopostgres` in `.env.backend` and `.env.supertokens`
+  on the server, and in the `ENV_BACKEND` and `ENV_SUPERTOKENS` GitHub secrets.
+- The old Postgres container keeps running, unused, until it's removed by hand.
+- The network is now `ilmo-asteriski-net`, with the Compose project name in front. A separate nginx
+  that's attached to the old network, instead of using port 3000 of the host, must be connected to
+  the new one.
+- The server needs Docker Compose 2.24 or newer.
 
 ## First-time HTTPS setup
 
@@ -50,7 +63,7 @@ For the project's own nginx, once on a new server, from the project root. Run th
 
 ```bash
 sudo sh proxy/setup-certbot.sh <domain> <email>    # installs certbot, gets the certificate
-docker compose up -d --build
+docker compose --profile fixthislater up -d --build
 sudo sh proxy/setup-certbot.sh <domain> <email>    # moves renewal to the running nginx
 ```
 
@@ -66,7 +79,7 @@ sudo sh proxy/setup-certbot.sh <domain> <email>    # moves renewal to the runnin
 ## Automatic updates
 
 `ansible/maintenance.yml` is a template playbook, run once per server: security updates for the
-system, and a pull of the nginx and SuperTokens images on Sundays at 04:00. Not run yet.
+system, and a pull of the SuperTokens image on Sundays at 04:00. Not run yet.
 
 ## Production envs
 

@@ -1,8 +1,11 @@
 services:
 
   # Can't have my own nginx on the current server so nginx has to be managed seperately, I think outside network
+  # The server runs its own nginx for now, so this one is left out: a plain "docker compose up" or
+  # "pull" skips it, "--profile fixthislater" includes it
   nginx:
     image: 'nginx:1-alpine'
+    profiles: ["fixthislater"]
     container_name: ilmo_nginx
     # Fills in nginx.conf, then reloads daily so that a certificate renewed by certbot is used.
     # The image only fills in templates by itself when the command is nginx, so it's called here
@@ -30,7 +33,9 @@ services:
     restart: unless-stopped
 
   ilmopostgres:
-    image: 'postgres:18.4'
+    # The tag names only the major version, and every "up" checks for a newer image of it
+    image: 'postgres:18'
+    pull_policy: always
     env_file:
       - .env.postgres
     volumes:
@@ -51,6 +56,7 @@ services:
 
   supertokens:
     image: registry.supertokens.io/supertokens/supertokens-postgresql:12
+    pull_policy: always
     env_file:
       - .env.supertokens
     depends_on:
@@ -71,6 +77,7 @@ services:
     build:
       context: ./ilmo-frontend
       dockerfile: Dockerfile
+      pull: true # every build checks for a newer node image
     volumes:
       - ./ilmo-frontend/dist:/app/dist
     env_file:
@@ -88,6 +95,7 @@ services:
     build: 
       context: ./riski-ilmo-backend
       dockerfile: Dockerfile
+      pull: true # every build checks for a newer node image
     env_file:
       - .env.backend
     depends_on:
@@ -95,6 +103,9 @@ services:
         condition: service_healthy 
       supertokens:
         condition: service_healthy
+    # For the server's own nginx, which isn't part of this setup
+    ports:
+      - "3000:3000"
     networks:
       - ilmo-asteriski-net
     healthcheck:
