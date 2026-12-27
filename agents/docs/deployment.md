@@ -23,7 +23,8 @@ covers:
    deployed. Run the docs check before merging to `master`, with everything committed: the code map
    also lists uncommitted files, and CI doesn't have those.
 3. Connects to the server over SSH, resets the checkout to the tested commit, rebuilds
-   `ilmo-frontend/dist` and the backend container, and removes old images.
+   `ilmo-frontend/dist` and the backend container, and removes old images. It also pulls the
+   newest `nginx:1-alpine` and starts the project's nginx.
 4. The backend container applies the Prisma migrations every time it starts.
 
 To check runs and logs, use the `github-workflows` skill. The `main.yml` files inside the frontend
@@ -33,12 +34,14 @@ and backend folders are left over from the old separate repositories; GitHub ign
 
 - nginx runs separately on the production server, in its own container. It isn't in this project's
   `docker-compose.yml`, and its config isn't in git.
-- Planned: an nginx container in this project's own setup. The `nginx` service in
-  `docker-compose.yml` is an unfinished draft of it, under the `fixthislater` profile.
+- The `nginx` service in `docker-compose.yml` replaces it: every `docker compose up` and deploy
+  starts it. Before that reaches `master`, stop the separate nginx and set up the certificate and
+  `nginx.conf` on the server.
 - To do: add an nginx server block template, the same as the server's real one but with template
   values. Ask the user to paste the real one, and replace every real value: the repo is public.
 - nginx serves `ilmo-frontend/dist` and forwards `/api/` to the backend on :3000 without the `/api`
   prefix. Backend routes therefore never include `/api`.
+- Compose publishes no port for the backend. Only containers on `ilmo-asteriski-net` reach it.
 - Certificates and first-time server setup: `README.md`.
 
 ## First-time HTTPS setup
@@ -47,7 +50,7 @@ For the project's own nginx, once on a new server, from the project root. Run th
 
 ```bash
 sudo sh proxy/setup-certbot.sh <domain> <email>    # installs certbot, gets the certificate
-docker compose --profile fixthislater up -d --build
+docker compose up -d --build
 sudo sh proxy/setup-certbot.sh <domain> <email>    # moves renewal to the running nginx
 ```
 
@@ -55,8 +58,15 @@ sudo sh proxy/setup-certbot.sh <domain> <email>    # moves renewal to the runnin
   can't run next to the current separate nginx.
 - The script also turns on automatic security updates for the whole server.
 - Later deploys don't need it.
-- Not run on a server yet, and `nginx.conf` still needs fixing: its folder path, backend address,
-  the missing `/api/` forwarding for HTTPS, and the domain.
+- `.env.nginx` on the server: `NGINX_DOMAIN=<domain>` and
+  `NGINX_CERT_DIR=/etc/letsencrypt/live/<domain>`.
+- Not run on a server yet. `nginx.conf` is written for the compose nginx container and hasn't been
+  tested. It's gitignored, so copy it to the server by hand.
+
+## Automatic updates
+
+`ansible/maintenance.yml` is a template playbook, run once per server: security updates for the
+system, and a pull of the nginx and SuperTokens images on Sundays at 04:00. Not run yet.
 
 ## Production envs
 
@@ -64,19 +74,12 @@ Production runs the compose setup in `agents/docs/run-advanced.md`, which reads 
 project root on the server.
 The deploy doesn't update them: the GitHub secrets are only for the tests in CI.
 
-| File | Must have the same entries as |
-|---|---|
-| `.env.frontend` | `ilmo-frontend/src/envconfig.ts` |
-| `.env.backend` | `riski-ilmo-backend/src/envconfig/config.ts` |
-| `.env.postgres` | `riski-ilmo-backend/src/envconfig/postgres.env` |
-| `.env.supertokens` | `riski-ilmo-backend/src/envconfig/supertokens.env` |
+Which files, their templates and how to change an entry: `agents/docs/envs.md`.
 
 - In the two apps, a missing entry silently gets its local default. The dangerous ones are
   `SEED_MODE` (must be `off`, or every start deletes all events), `ENVIRONMENT` (must be
   `production`) and `ADMIN_PASSWORD` (the default is public).
 - `DATABASE_URL` and `SUPERTOKENS_CORE_URI` use the container names, not `localhost`.
-- When you add, rename or remove an entry, tell the user which files to change. Agents can't read or
-  edit `.env` files.
 
 ## Before the first real production use
 

@@ -1,0 +1,40 @@
+# Sets up automatic updates on the server. Run once, from Linux, macOS or WSL with Ansible:
+#   ansible-playbook -i <server>, -u <user> --ask-become-pass ansible/maintenance.yml \
+#     -e project_dir=<project folder on the server>
+# The server needs apt, Docker Compose and the project with the compose nginx already running.
+
+- name: Keep the server and its containers updated
+  hosts: all
+  become: true
+  vars:
+    project_dir: /path/to/ilmo0.5 # Template value, give the real one with -e
+    compose: docker compose --profile fixthislater
+    # Postgres is left out, so that the database is never restarted unattended
+    updated_services: nginx supertokens
+
+  tasks:
+    - name: Install unattended-upgrades for the system's security updates
+      ansible.builtin.apt:
+        name: unattended-upgrades
+        update_cache: true
+
+    - name: Turn on the security updates
+      ansible.builtin.copy:
+        dest: /etc/apt/apt.conf.d/20auto-upgrades
+        mode: "0644"
+        content: |
+          APT::Periodic::Update-Package-Lists "1";
+          APT::Periodic::Unattended-Upgrade "1";
+
+    - name: Pull newer container images weekly and restart the ones that changed
+      ansible.builtin.cron:
+        name: ilmo container updates
+        # Sundays at 04:00, server time
+        weekday: "0"
+        hour: "4"
+        minute: "0"
+        job: >-
+          cd "{{ project_dir }}" &&
+          {{ compose }} pull -q {{ updated_services }} &&
+          {{ compose }} up -d --no-deps {{ updated_services }}
+          >> /var/log/ilmo-updates.log 2>&1

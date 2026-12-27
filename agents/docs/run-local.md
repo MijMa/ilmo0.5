@@ -59,12 +59,8 @@ Tested 2026-12-25.
 
 ## Environment variables
 
-Each app reads its variables in one place, `ilmo-frontend/src/envconfig.ts` and
-`riski-ilmo-backend/src/envconfig/config.ts`, as `env ?? local default`. Add a new variable there,
-and read it as `config.NAME` elsewhere. Secrets get no default: the repo is public. The backend
-tests have their own, `riski-ilmo-backend/src/envconfig/testConfig.ts`.
-
-Agents can't read or edit `.env` files.
+The apps need no env file locally: each variable has a local default. To add or change one, see
+`agents/docs/envs.md`.
 
 | Variable | Values |
 |---|---|
