@@ -15,11 +15,18 @@ Prereq: install node and pnpm 12 (npm install -g pnpm@12)
 
 Run once per computer, before the first install:
 pnpm config set strictDepBuilds false --global
-(without it, pnpm 12 ends every install with ERR_PNPM_IGNORED_BUILDS, because some packages have install scripts we skip)
 
 Then run in the project root:
 pnpm install --ignore-scripts
-(plain pnpm install also works, but generates a pnpm-workspace.yaml that we don't use. Git ignores it, delete it freely)
+
+Why both: some packages have install scripts that we don't need (here prisma and @prisma/engines).
+pnpm 12 wants each one approved or refused. We skip them all, and that takes two things:
+- strictDepBuilds false: a plain pnpm install only warns about skipped scripts, instead of failing with ERR_PNPM_IGNORED_BUILDS.
+  Needed because pnpm build runs a plain install by itself when dependencies have changed. The Dockerfile sets it too.
+- --ignore-scripts: doesn't even look for the scripts, so pnpm doesn't generate a pnpm-workspace.yaml asking about them.
+  Only for installs you type yourself. The Dockerfile doesn't need it, pnpm writes that file only in a terminal.
+
+If a pnpm-workspace.yaml still appears, delete it. Git ignores it.
 
 Create .env.postgres and .env.supertokens in this folder, copy the values from postgres.env and supertokens.env in src/envconfig
 

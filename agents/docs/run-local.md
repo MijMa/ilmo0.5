@@ -32,6 +32,11 @@ Tested 2026-12-25.
 - First time: follow "LOCAL setup" in `riski-ilmo-backend/README.md`. The user creates the two env
   files for the containers. The apps need none.
 - Every backend start deletes the local events and adds the test events, unless `SEED_MODE=off`.
+- Install packages with `pnpm install --ignore-scripts`. A plain install in a terminal generates a
+  `pnpm-workspace.yaml`, which we don't use and git ignores.
+- Each computer also needs the one-time `strictDepBuilds` setting from the readmes. `pnpm build` runs
+  a plain install by itself when dependencies have changed, and that fails without the setting. The
+  Dockerfiles use only the setting, because they have no terminal.
 - `prisma generate` must have run once before the backend builds or type-checks.
 - **Start Docker from PowerShell, never Git Bash.** Git Bash rewrites the mount path of the
   Postgres init script. The `supertokens` database is then never created, and SuperTokens crashes
