@@ -17,7 +17,9 @@ Run once per computer, before the first install:
 pnpm config set strictDepBuilds false --global
 (without it, pnpm 12 ends every install with ERR_PNPM_IGNORED_BUILDS, because some packages have install scripts we skip)
 
-Then run pnpm install in the project root
+Then run in the project root:
+pnpm install --ignore-scripts
+(plain pnpm install also works, but generates a pnpm-workspace.yaml that we don't use. Git ignores it, delete it freely)
 
 Create .env.postgres and .env.supertokens in this folder, copy the values from postgres.env and supertokens.env in src/envconfig
 
