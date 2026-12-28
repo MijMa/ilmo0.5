@@ -2,9 +2,9 @@
 # Gets the HTTPS certificate on the server. Only certbot: Docker Compose runs nginx.
 #
 # On the first deployment, in the project root:
-#   1. sudo sh proxy/setup-certbot.sh <domain> <email>
+#   1. sudo sh nginx/setup-certbot.sh <domain> <email>
 #   2. docker compose up -d nginx
-#   3. sudo sh proxy/setup-certbot.sh <domain> <email>
+#   3. sudo sh nginx/setup-certbot.sh <domain> <email>
 
 # Stop at the first error
 set -e
@@ -13,7 +13,7 @@ DOMAIN="$1"
 EMAIL="$2"
 
 if [ -z "$DOMAIN" ] || [ -z "$EMAIL" ]; then
-    echo "Usage: sudo sh proxy/setup-certbot.sh <domain> <email>"
+    echo "Usage: sudo sh nginx/setup-certbot.sh <domain> <email>"
     exit 1
 fi
 

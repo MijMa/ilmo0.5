@@ -61,10 +61,10 @@ First create .env.nginx there, with NGINX_DOMAIN=example.com and
 NGINX_CERT_DIR=/etc/letsencrypt/live/example.com
 
 On the first deployment, run in the project root on the server:
-1. sudo sh proxy/setup-certbot.sh example.com you@example.com
+1. sudo sh nginx/setup-certbot.sh example.com you@example.com
    (installs Certbot and gets the first certificate, port 80 must be free)
 2. docker compose up -d nginx
-3. sudo sh proxy/setup-certbot.sh example.com you@example.com
+3. sudo sh nginx/setup-certbot.sh example.com you@example.com
    (sets up renewal through the running nginx)
 
 - The script also turns on apt's automatic security updates for the whole server

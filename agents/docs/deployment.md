@@ -62,9 +62,9 @@ and backend folders are left over from the old separate repositories; GitHub ign
 For the project's own nginx, once on a new server, from the project root. Run the script **twice**:
 
 ```bash
-sudo sh proxy/setup-certbot.sh <domain> <email>    # installs certbot, gets the certificate
+sudo sh nginx/setup-certbot.sh <domain> <email>    # installs certbot, gets the certificate
 docker compose --profile fixthislater up -d --build
-sudo sh proxy/setup-certbot.sh <domain> <email>    # moves renewal to the running nginx
+sudo sh nginx/setup-certbot.sh <domain> <email>    # moves renewal to the running nginx
 ```
 
 - Before this, the server needs Docker, the repo and the `.env.*` files. Port 80 must be free, so it
@@ -73,7 +73,7 @@ sudo sh proxy/setup-certbot.sh <domain> <email>    # moves renewal to the runnin
 - Later deploys don't need it.
 - `.env.nginx` on the server: `NGINX_DOMAIN=<domain>` and
   `NGINX_CERT_DIR=/etc/letsencrypt/live/<domain>`.
-- Not run on a server yet. `nginx.conf` is written for the compose nginx container and hasn't been
+- Not run on a server yet. `nginx/nginx.conf` is written for the compose nginx container and hasn't been
   tested. It's gitignored, so copy it to the server by hand.
 
 ## Automatic updates

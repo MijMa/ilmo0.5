@@ -21,9 +21,9 @@ services:
     volumes:
       - ./ilmo-frontend/dist:/usr/share/nginx/html:ro
       # Replaces the image's default server
-      - ./nginx.conf:/etc/nginx/templates/default.conf.template:ro
+      - ./nginx/nginx.conf:/etc/nginx/templates/default.conf.template:ro
       - ./logs/nginx:/var/log/nginx
-      # Made by certbot on the host, see proxy/setup-certbot.sh
+      # Made by certbot on the host, see nginx/setup-certbot.sh
       - /etc/letsencrypt:/etc/letsencrypt:ro
       - /var/www/certbot:/var/www/certbot:ro
     depends_on:

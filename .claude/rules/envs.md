@@ -2,7 +2,7 @@
 paths:
   - "envs.json"
   - "docker-compose.yml"
-  - "nginx.conf"
+  - "nginx/nginx.conf"
   - "ilmo-frontend/src/envconfig.ts"
   - "riski-ilmo-backend/src/envconfig/**"
 ---
