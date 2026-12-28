@@ -31,7 +31,7 @@ docker network create -d bridge ilmo-asteriski-net
 2. DB: initial run on project root (Includes supertokens DB creation, run in anything but NOT GIT BASH)
 If ran with git bash, a new folder is created within backend folder and supertokens table isn't created
 
-docker run -d --name ilmopostgres --network ilmo-asteriski-net --env-file .env.postgres -p 5432:5432 -v ./scripts/create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql postgres:latest
+docker run -d --name ilmopostgres --network ilmo-asteriski-net --env-file .env.postgres -p 5432:5432 -v ilmo_postgres_data:/var/lib/postgresql -v ./scripts/create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql postgres:18
 
 3. Supertokens initial run: Run the following command in the project root
 
@@ -64,7 +64,7 @@ docker network create -d bridge ilmo-asteriski-net
 
 2. DB: initial run on project root (Includes supertokens DB creation, run in anything but not git bash)
 
-docker run -d --name ilmopostgres --network ilmo-asteriski-net --env-file .env.postgres -p 5432:5432 -v .\scripts\create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql postgres:latest
+docker run -d --name ilmopostgres --network ilmo-asteriski-net --env-file .env.postgres -p 5432:5432 -v ilmo_postgres_data:/var/lib/postgresql -v .\scripts\create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql postgres:18
 
 To apply migrations to database(create tables apply table changes) run:
 npx prisma migrate deploy
