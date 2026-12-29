@@ -1,6 +1,6 @@
 #!/bin/bash
 # First-boot setup for the Ilmo test VM on Azure. Paste it into the VM wizard:
-# Advanced → Custom data. Azure runs it once, as root, on the first start.
+# Advanced -> Custom data. Azure runs it once, as root, on the first start.
 # Never put passwords or keys here: custom data can be read from the VM's settings.
 
 # The admin username chosen on the wizard's Basics tab
