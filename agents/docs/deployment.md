@@ -115,3 +115,4 @@ Which files, their templates and how to change an entry: `agents/docs/envs.md`.
     (the `ENV_FRONTEND` secret).
   - If the admin email changes, update `ilmo-frontend/src/pages/UserManagement.tsx` as well: it
     hides the delete button only for `admin@admin.fi`.
+- [ ] Check that the pulled containers match the server's processor type (e.g. `amd64` or `arm64`).
