@@ -24,7 +24,7 @@ Tested 2026-12-25.
 
 | Part | Port | Start |
 |---|---|---|
-| Postgres, container `miionpostgres` | 5432 | `docker start miionpostgres supertokens` |
+| Postgres, container `ilmopostgres` | 5432 | `docker start ilmopostgres supertokens` |
 | SuperTokens, container `supertokens` | 3567 | Same command |
 | Backend, on this machine | 3000 | `pnpm build`, then `pnpm start` in `riski-ilmo-backend/` |
 | Frontend, on this machine | 5173 | `pnpm vite` in `ilmo-frontend/` |
@@ -32,6 +32,8 @@ Tested 2026-12-25.
 - First time: follow "LOCAL setup" in `riski-ilmo-backend/README.md`. The user creates the two env
   files for the containers. The apps need none.
 - Every backend start deletes the local events and adds the test events, unless `SEED_MODE=off`.
+- Install with `pnpm install --ignore-scripts`, or pnpm generates a `pnpm-workspace.yaml`.
+- `strictDepBuilds` must be off (see the readmes), or the install that `pnpm build` starts can fail.
 - `prisma generate` must have run once before the backend builds or type-checks.
 - **Start Docker from PowerShell, never Git Bash.** Git Bash rewrites the mount path of the
   Postgres init script. The `supertokens` database is then never created, and SuperTokens crashes
@@ -55,16 +57,12 @@ Tested 2026-12-25.
 | `riski-ilmo-backend/prisma/schema.prisma` | `pnpm exec prisma migrate dev --name <name>`, `pnpm exec prisma generate`, then build and restart |
 | `riski-ilmo-backend/src/seed/testData/` | Build, then restart the backend with `SEED_MODE=reset` |
 | Backend code or tests, before running tests | Rebuild and restart the backend: the tests call the running server |
-| A `package.json` | Ask first, then `pnpm install` in that folder and restart |
+| A `package.json` | Ask first, then `pnpm install --ignore-scripts` in that folder and restart |
 
 ## Environment variables
 
-Each app reads its variables in one place, `ilmo-frontend/src/envconfig.ts` and
-`riski-ilmo-backend/src/envconfig/config.ts`, as `env ?? local default`. Add a new variable there,
-and read it as `config.NAME` elsewhere. Secrets get no default: the repo is public. The backend
-tests have their own, `riski-ilmo-backend/src/envconfig/testConfig.ts`.
-
-Agents can't read or edit `.env` files.
+The apps need no env file locally: each variable has a local default. To add or change one, see
+`agents/docs/envs.md`.
 
 | Variable | Values |
 |---|---|

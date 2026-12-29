@@ -57,22 +57,20 @@ docker compose --profile test up --build
 
 We use Certbot on the host machine to manage TLS certificates.
 
-1. Install Certbot:
-   sudo apt install certbot
+First create .env.nginx there, with NGINX_DOMAIN=example.com and
+NGINX_CERT_DIR=/etc/letsencrypt/live/example.com
 
-2. Issue certificate:
-   sudo certbot certonly --standalone -d example.com
+On the first deployment, run in the project root on the server:
+1. sudo sh nginx/setup-certbot.sh example.com you@example.com
+   (installs Certbot and gets the first certificate, port 80 must be free)
+2. docker compose up -d nginx
+3. sudo sh nginx/setup-certbot.sh example.com you@example.com
+   (sets up renewal through the running nginx)
 
-3. Certificates are stored in:
-   /etc/letsencrypt/live/example.com/
-
-4. Nginx container mounts this directory read-only:
-   volumes:
-     - /etc/letsencrypt:/etc/letsencrypt:ro
-
-5. Renewal:
-   Certbot auto-renews via systemd timer.
-   Nginx reloads automatically after renewal.
+- The script also turns on apt's automatic security updates for the whole server
+- Certificates are stored in /etc/letsencrypt/live/example.com/
+- The nginx container mounts /etc/letsencrypt and /var/www/certbot read-only
+- Certbot's systemd timer renews the certificate, and nginx reloads once a day to pick it up
 
 # Manua certificate process:
 

@@ -11,21 +11,31 @@ There are 3 ways to run the system:
 
 # LOCAL setup, run these in project folder, easiest restarts for casual dev
 
-Prereq: install node, pnpm, run pnpm install in the project root
+Prereq: install node and pnpm 12 (npm install -g pnpm@12)
+
+Run once per computer:
+pnpm config set strictDepBuilds false --global
+
+Then run in the project root:
+pnpm install --ignore-scripts
+
+pnpm 12 and install scripts (we skip them all):
+- strictDepBuilds false: skipped scripts give a warning, not an error. pnpm build and Docker need this
+- --ignore-scripts: stops pnpm from generating pnpm-workspace.yaml. If one appears, delete it (prisma)
 
 Create .env.postgres and .env.supertokens in this folder, copy the values from postgres.env and supertokens.env in src/envconfig
 
 1. Creating a network, run:
-docker network create -d bridge miion-asteriski-net
+docker network create -d bridge ilmo-asteriski-net
 
 2. DB: initial run on project root (Includes supertokens DB creation, run in anything but NOT GIT BASH)
 If ran with git bash, a new folder is created within backend folder and supertokens table isn't created
 
-docker run -d --name miionpostgres --network miion-asteriski-net --env-file .env.postgres -p 5432:5432 -v ./scripts/create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql postgres:latest
+docker run -d --name ilmopostgres --network ilmo-asteriski-net --env-file .env.postgres -p 5432:5432 -v ilmo_postgres_data:/var/lib/postgresql -v ./scripts/create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql postgres:18
 
 3. Supertokens initial run: Run the following command in the project root
 
-docker run -d --name supertokens --network miion-asteriski-net -p 3567:3567 -e ENABLE_HEALTHCHECK="true" --env-file .\.env.supertokens registry.supertokens.io/supertokens/supertokens-postgresql:latest
+docker run -d --name supertokens --network ilmo-asteriski-net -p 3567:3567 -e ENABLE_HEALTHCHECK="true" --env-file .\.env.supertokens registry.supertokens.io/supertokens/supertokens-postgresql:12
 
 4. To create and update existing prisma migrations - needs to be connected to db
 
@@ -50,23 +60,23 @@ Note that the prisma client must always run prisma generate after the database s
 
 1.
 Creating a network, run:
-docker network create -d bridge miion-asteriski-net
+docker network create -d bridge ilmo-asteriski-net
 
 2. DB: initial run on project root (Includes supertokens DB creation, run in anything but not git bash)
 
-docker run -d --name miionpostgres --network miion-asteriski-net --env-file .env.postgres -p 5432:5432 -v .\scripts\create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql postgres:latest
+docker run -d --name ilmopostgres --network ilmo-asteriski-net --env-file .env.postgres -p 5432:5432 -v ilmo_postgres_data:/var/lib/postgresql -v .\scripts\create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql postgres:18
 
 To apply migrations to database(create tables apply table changes) run:
 npx prisma migrate deploy
 
 3. Supertokens initial run: Run the following command in the project root
 
-docker run -d --name supertokens --network miion-asteriski-net -p 3567:3567 -e ENABLE_HEALTHCHECK="true" --env-file .env.supertokens registry.supertokens.io/supertokens/supertokens-postgresql:latest
+docker run -d --name supertokens --network ilmo-asteriski-net -p 3567:3567 -e ENABLE_HEALTHCHECK="true" --env-file .env.supertokens registry.supertokens.io/supertokens/supertokens-postgresql:12
 
 4. Running the backend container
 
 docker build -t riski-ilmo-backend .
-docker run -d --name riski_ilmo_backend --network miion-asteriski-net -e SUPERTOKENS_CORE_URI="http://supertokens:3567" --env-file .env -p 3000:3000 riski-ilmo-backend
+docker run -d --name riski_ilmo_backend --network ilmo-asteriski-net -e SUPERTOKENS_CORE_URI="http://supertokens:3567" --env-file .env -p 3000:3000 riski-ilmo-backend
 
 # CONTAINERIZED setup on the SERVER:
 

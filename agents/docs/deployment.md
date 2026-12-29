@@ -26,6 +26,9 @@ covers:
    `ilmo-frontend/dist` and the backend container, and removes old images.
 4. The backend container applies the Prisma migrations every time it starts.
 
+Each deploy also picks up newer Postgres 18, SuperTokens 12 and Node 22 images: `docker-compose.yml`
+pulls them before starting or building. A new Postgres image restarts the database.
+
 To check runs and logs, use the `github-workflows` skill. The `main.yml` files inside the frontend
 and backend folders are left over from the old separate repositories; GitHub ignores them.
 
@@ -33,11 +36,50 @@ and backend folders are left over from the old separate repositories; GitHub ign
 
 - nginx runs separately on the production server, in its own container. It isn't in this project's
   `docker-compose.yml`, and its config isn't in git.
-- Planned: an nginx container in this project's own setup. The commented-out `nginx` service in
-  `docker-compose.yml` is a draft of it.
+- The `nginx` service in `docker-compose.yml` is meant to replace it later. It's under the
+  `fixthislater` profile, so deploys don't pull or start it.
+- To do: add an nginx server block template, the same as the server's real one but with template
+  values. Ask the user to paste the real one, and replace every real value: the repo is public.
 - nginx serves `ilmo-frontend/dist` and forwards `/api/` to the backend on :3000 without the `/api`
   prefix. Backend routes therefore never include `/api`.
+- Compose publishes the backend on port 3000, for the separate nginx.
 - Certificates and first-time server setup: `README.md`.
+
+## The first deploy with the new names
+
+- The database starts empty, in the `ilmo_postgres_data` volume. The server's data is expendable,
+  so nothing is moved or backed up.
+- Before pushing, change `miionpostgres` to `ilmopostgres` in `.env.backend` and `.env.supertokens`
+  on the server, and in the `ENV_BACKEND` and `ENV_SUPERTOKENS` GitHub secrets.
+- The old Postgres container keeps running, unused, until it's removed by hand.
+- The network is now `ilmo-asteriski-net`, with the Compose project name in front. A separate nginx
+  that's attached to the old network, instead of using port 3000 of the host, must be connected to
+  the new one.
+- The server needs Docker Compose 2.24 or newer.
+
+## First-time HTTPS setup
+
+For the project's own nginx, once on a new server, from the project root. Run the script **twice**:
+
+```bash
+sudo sh nginx/setup-certbot.sh <domain> <email>    # installs certbot, gets the certificate
+docker compose --profile fixthislater up -d --build
+sudo sh nginx/setup-certbot.sh <domain> <email>    # moves renewal to the running nginx
+```
+
+- Before this, the server needs Docker, the repo and the `.env.*` files. Port 80 must be free, so it
+  can't run next to the current separate nginx.
+- The script also turns on automatic security updates for the whole server.
+- Later deploys don't need it.
+- `.env.nginx` on the server: `NGINX_DOMAIN=<domain>` and
+  `NGINX_CERT_DIR=/etc/letsencrypt/live/<domain>`.
+- Not run on a server yet. `nginx/nginx.conf` is written for the compose nginx container and hasn't been
+  tested. It's gitignored, so copy it to the server by hand.
+
+## Automatic updates
+
+`ansible/maintenance.yml` is a template playbook, run once per server: security updates for the
+system, and a pull of the SuperTokens image on Sundays at 04:00. Not run yet.
 
 ## Production envs
 
@@ -45,19 +87,12 @@ Production runs the compose setup in `agents/docs/run-advanced.md`, which reads 
 project root on the server.
 The deploy doesn't update them: the GitHub secrets are only for the tests in CI.
 
-| File | Must have the same entries as |
-|---|---|
-| `.env.frontend` | `ilmo-frontend/src/envconfig.ts` |
-| `.env.backend` | `riski-ilmo-backend/src/envconfig/config.ts` |
-| `.env.postgres` | `riski-ilmo-backend/src/envconfig/postgres.env` |
-| `.env.supertokens` | `riski-ilmo-backend/src/envconfig/supertokens.env` |
+Which files, their templates and how to change an entry: `agents/docs/envs.md`.
 
 - In the two apps, a missing entry silently gets its local default. The dangerous ones are
   `SEED_MODE` (must be `off`, or every start deletes all events), `ENVIRONMENT` (must be
   `production`) and `ADMIN_PASSWORD` (the default is public).
 - `DATABASE_URL` and `SUPERTOKENS_CORE_URI` use the container names, not `localhost`.
-- When you add, rename or remove an entry, tell the user which files to change. Agents can't read or
-  edit `.env` files.
 
 ## Before the first real production use
 
@@ -65,8 +100,6 @@ The deploy doesn't update them: the GitHub secrets are only for the tests in CI.
   it in production. Only the superadmin can call it now, but it still works in production and
   deletes every event. The "Bobby Tables" link in
   `ilmo-frontend/src/components/smallUI/UserInfo.tsx` uses it.
-- [ ] Attach the `postgres_data` volume to `miionpostgres` in `docker-compose.yml`. It's declared
-  but not used, so `docker compose down` followed by `up` starts with an empty database.
 - [ ] Check whether the Postgres credentials on the server should be changed from the public
   defaults. They're in `.env.postgres`, `.env.supertokens` and `DATABASE_URL` in `.env.backend`, and
   all three must match. An existing database keeps its old password until it's also changed in

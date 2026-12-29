@@ -9,6 +9,8 @@ ENV PATH="$PNPM_HOME:$PATH"
 RUN corepack enable
 COPY . /app
 WORKDIR /app
+# Warn about skipped install scripts instead of failing the install
+RUN pnpm config set strictDepBuilds false --global
 
 # ---------- BUILDER STAGE ----------
 # 2 stage enables smaller runtime image(smaller node_modules) and less runtime package dependencies
@@ -43,8 +45,8 @@ COPY --from=build /app/dist /app/dist
 # Expose port
 EXPOSE 3000
 
-# Start server (node dist/server.js)
-CMD ["pnpm", "start"]
+# Start server (node dist/server.js), note no pnpm as pnpm start starts a separate process
+CMD ["node", "dist/server.js"]
 
 
 
