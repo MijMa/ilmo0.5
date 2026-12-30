@@ -2,10 +2,10 @@ services:
 
   # Can't have my own nginx on the current server so nginx has to be managed seperately, I think outside network
   # The server runs its own nginx for now, so this one is left out: a plain "docker compose up" or
-  # "pull" skips it, "--profile fixthislater" includes it
+  # "pull" skips it, "--profile prodnginx" includes it
   nginx:
     image: 'nginx:1-alpine'
-    profiles: ["fixthislater"]
+    profiles: ["prodnginx"]
     container_name: ilmo_nginx
     # Fills in nginx.conf, then reloads daily so that a certificate renewed by certbot is used.
     # The image only fills in templates by itself when the command is nginx, so it's called here

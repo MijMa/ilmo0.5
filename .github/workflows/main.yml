@@ -3,7 +3,8 @@ run-name: ${{ github.actor }} is updating production code
 
 on:
   push:
-    branches: [ master ] # REQUIRED — chooses the trigger
+    # disabled for the upcoming azure test setup
+    # branches: [ master ] # REQUIRED — chooses the trigger
 
 jobs:
 

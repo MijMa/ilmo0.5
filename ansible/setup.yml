@@ -1,0 +1,63 @@
+# First-time setup of a server that uses the project's own nginx: HTTPS certificate, the project and
+# automatic updates. Run from Linux, macOS or WSL with Ansible:
+#   ansible-playbook -i <server>, -u <user> --ask-become-pass ansible/setup.yml \
+#     -e project_dir=<project folder on the server> -e domain=<domain> -e email=<email>
+# Before this, the server needs Docker Compose, the repo and the .env.* files, and the DNS records
+# of <domain> and www.<domain> must point at it.
+
+# You can do these by hand first: Docker, the repo, the .env.* files and the DNS records. 
+
+- name: Set up HTTPS and start the project
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Look for the env files
+      ansible.builtin.stat:
+        path: "{{ project_dir }}/{{ item }}"
+      register: env_files
+      loop:
+        - .env.frontend
+        - .env.backend
+        - .env.postgres
+        - .env.supertokens
+        - .env.nginx
+
+    - name: Stop if an env file is missing
+      ansible.builtin.assert:
+        that: item.stat.exists
+        fail_msg: "{{ item.item }} is missing from {{ project_dir }}"
+      loop: "{{ env_files.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+
+    - name: Get the certificate, before nginx is running
+      ansible.builtin.command:
+        cmd: sh nginx/setup-certbot.sh "{{ domain }}" "{{ email }}"
+        chdir: "{{ project_dir }}"
+
+    - name: Start the project with its nginx
+      ansible.builtin.command:
+        cmd: docker compose --profile prodnginx up -d --build
+        chdir: "{{ project_dir }}"
+
+    # nginx redirects to HTTPS once it's ready. Also fails if .env.nginx has another domain
+    - name: Wait for nginx to answer
+      ansible.builtin.uri:
+        url: http://127.0.0.1/
+        headers:
+          Host: "{{ domain }}"
+        follow_redirects: none
+        status_code: 301
+      register: nginx_answer
+      until: nginx_answer.status == 301
+      retries: 30
+      delay: 2
+
+    - name: Move certificate renewal to the running nginx
+      ansible.builtin.command:
+        cmd: sh nginx/setup-certbot.sh "{{ domain }}" "{{ email }}"
+        chdir: "{{ project_dir }}"
+
+- name: Set up automatic updates
+  ansible.builtin.import_playbook: maintenance.yml

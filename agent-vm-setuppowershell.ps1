@@ -1,3 +1,7 @@
+# This script is designed to make an agent user directory, swap all certs from main user to the agent user,
+#  and make the agent's default user redirect folder the user's host folder. 
+#  (Note, delete your user key that gets copied from your main user .ssh from the agent's .ssh folder
+#   if you want to keep its traffic traceable)
 # Start with my own credentials to run this script, than this script adds claude
 $VM = "myvm"
 $Key = "$HOME/.ssh/claude-my-vmservice.pub"

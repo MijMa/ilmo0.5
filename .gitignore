@@ -13,3 +13,4 @@ pnpm-workspace.yaml
 .env
 .env.*
 dist
+nginx.conf

@@ -44,7 +44,7 @@ Each part in its own container, on the Docker network `ilmo-asteriski-net`.
 **Status:** not tested since the config files were added (2026-12-25).
 
 `docker compose up -d --build` in the root starts everything except nginx, as in production.
-`--profile fixthislater` adds nginx.
+`--profile prodnginx` adds nginx.
 - It reads only the root files `.env.frontend`, `.env.backend`, `.env.postgres` and
   `.env.supertokens`, and `.env.nginx` for nginx. See `agents/docs/envs.md`.
 - A value set in the shell never reaches the containers. Ask the user to change the file.

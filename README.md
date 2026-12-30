@@ -63,11 +63,11 @@ NGINX_CERT_DIR=/etc/letsencrypt/live/example.com
 On the first deployment, run in the project root on the server:
 1. sudo sh nginx/setup-certbot.sh example.com you@example.com
    (installs Certbot and gets the first certificate, port 80 must be free)
-2. docker compose up -d nginx
+2. docker compose --profile prodnginx up -d --build
 3. sudo sh nginx/setup-certbot.sh example.com you@example.com
    (sets up renewal through the running nginx)
 
-- The script also turns on apt's automatic security updates for the whole server
+- For automatic updates, run `ansible/maintenance.yml`, or use `ansible/setup.yml` for the whole setup
 - Certificates are stored in /etc/letsencrypt/live/example.com/
 - The nginx container mounts /etc/letsencrypt and /var/www/certbot read-only
 - Certbot's systemd timer renews the certificate, and nginx reloads once a day to pick it up

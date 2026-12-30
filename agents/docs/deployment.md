@@ -37,7 +37,7 @@ and backend folders are left over from the old separate repositories; GitHub ign
 - nginx runs separately on the production server, in its own container. It isn't in this project's
   `docker-compose.yml`, and its config isn't in git.
 - The `nginx` service in `docker-compose.yml` is meant to replace it later. It's under the
-  `fixthislater` profile, so deploys don't pull or start it.
+  `prodnginx` profile, so deploys don't pull or start it.
 - To do: add an nginx server block template, the same as the server's real one but with template
   values. Ask the user to paste the real one, and replace every real value: the repo is public.
 - nginx serves `ilmo-frontend/dist` and forwards `/api/` to the backend on :3000 without the `/api`
@@ -59,27 +59,30 @@ and backend folders are left over from the old separate repositories; GitHub ign
 
 ## First-time HTTPS setup
 
-For the project's own nginx, once on a new server, from the project root. Run the script **twice**:
+For the project's own nginx, once on a new server. `ansible/setup.yml` does all of it, including the
+automatic updates below; the command is at the top of the file. By hand, from the project root, run
+the script **twice**:
 
 ```bash
 sudo sh nginx/setup-certbot.sh <domain> <email>    # installs certbot, gets the certificate
-docker compose --profile fixthislater up -d --build
+docker compose --profile prodnginx up -d --build
 sudo sh nginx/setup-certbot.sh <domain> <email>    # moves renewal to the running nginx
 ```
 
 - Before this, the server needs Docker, the repo and the `.env.*` files. Port 80 must be free, so it
   can't run next to the current separate nginx.
-- The script also turns on automatic security updates for the whole server.
+- The script only sets up HTTPS. After running it by hand, run `ansible/maintenance.yml` as well.
 - Later deploys don't need it.
 - `.env.nginx` on the server: `NGINX_DOMAIN=<domain>` and
   `NGINX_CERT_DIR=/etc/letsencrypt/live/<domain>`.
 - Not run on a server yet. `nginx/nginx.conf` is written for the compose nginx container and hasn't been
-  tested. It's gitignored, so copy it to the server by hand.
+  tested. It's listed in `.gitignore` but still committed, so it comes with the repo.
 
 ## Automatic updates
 
 `ansible/maintenance.yml` is a template playbook, run once per server: security updates for the
-system, and a pull of the SuperTokens image on Sundays at 04:00. Not run yet.
+system, and on Sundays at 04:00 a pull of the Postgres, SuperTokens and nginx images. A new Postgres
+image restarts the database. Only for servers that use the project's nginx. Not run yet.
 
 ## Production envs
 
@@ -96,6 +99,9 @@ Which files, their templates and how to change an entry: `agents/docs/envs.md`.
 
 ## Before the first real production use
 
+- [ ] Before running `nginx/setup-certbot.sh` on the VM, add DNS records by hand in Cloudflare for both
+  `<domain>` and `www.<domain>`, pointing at the VM. The script doesn't touch DNS. If either name
+  doesn't reach the VM, no certificate is issued.
 - [ ] Remove `POST /meta/wipe-db` in `riski-ilmo-backend/src/routes/test&dataRoutes.ts`, or block
   it in production. Only the superadmin can call it now, but it still works in production and
   deletes every event. The "Bobby Tables" link in
