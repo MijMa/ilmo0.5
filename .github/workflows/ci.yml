@@ -9,7 +9,7 @@ name: PR CI
 
 on:
   pull_request:
-    branches: [mintenance?]
+    branches: [maintenance]
 
 permissions:
   contents: read

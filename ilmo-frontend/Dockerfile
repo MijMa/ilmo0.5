@@ -1,3 +1,4 @@
+# Vite needs alpine to build dist so no bookworm
 FROM node:26-alpine
 
 WORKDIR /app
