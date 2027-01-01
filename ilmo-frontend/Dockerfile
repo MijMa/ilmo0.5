@@ -1,9 +1,9 @@
-FROM node:22-alpine
+FROM node:26-alpine
 
 WORKDIR /app
 
-# Enable Corepack (comes with Node)
-RUN corepack enable
+# Install Corepack (Node 25 and newer no longer include it)
+RUN npm install -g corepack && corepack enable
 # Downloads the pnpm binary. Activate a specific pnpm version globally
 RUN corepack prepare pnpm@latest --activate
 
