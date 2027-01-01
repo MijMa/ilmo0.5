@@ -1,12 +1,12 @@
 #NOTES
 
-#Using 22-slim for both so that prisma generate can run and be used (Slim (glibc) ≠ Alpine (musl))
-FROM node:22-slim AS base
+#Using 26-slim for both so that prisma generate can run and be used (Slim (glibc) ≠ Alpine (musl))
+FROM node:26-slim AS base
 ENV PNPM_HOME="/pnpm"
 #Prepending /pnpm to the existing PATH, weird linuxstuff
 ENV PATH="$PNPM_HOME:$PATH"
-# Enable Corepack (comes with Node)
-RUN corepack enable
+# Install Corepack (Node 25 and newer no longer include it)
+RUN npm install -g corepack && corepack enable
 COPY . /app
 WORKDIR /app
 # Warn about skipped install scripts instead of failing the install

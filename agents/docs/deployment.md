@@ -26,7 +26,7 @@ covers:
    `ilmo-frontend/dist` and the backend container, and removes old images.
 4. The backend container applies the Prisma migrations every time it starts.
 
-Each deploy also picks up newer Postgres 18, SuperTokens 12 and Node 22 images: `docker-compose.yml`
+Each deploy also picks up newer Postgres 19, SuperTokens 12 and Node 26 images: `docker-compose.yml`
 pulls them before starting or building. A new Postgres image restarts the database.
 
 To check runs and logs, use the `github-workflows` skill. The `main.yml` files inside the frontend
@@ -56,6 +56,12 @@ and backend folders are left over from the old separate repositories; GitHub ign
   that's attached to the old network, instead of using port 3000 of the host, must be connected to
   the new one.
 - The server needs Docker Compose 2.24 or newer.
+
+## Postgres major upgrades
+
+A new major version refuses to start on a volume that an older one created, even an empty database.
+With no data to keep, run `docker compose down` and `docker volume rm ilmo_postgres_data` once before
+starting the new version.
 
 ## First-time HTTPS setup
 

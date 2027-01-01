@@ -34,12 +34,13 @@ services:
 
   ilmopostgres:
     # The tag names only the major version, and every "up" checks for a newer image of it
-    image: 'postgres:18'
+    image: 'postgres:19'
     pull_policy: always
     env_file:
       - .env.postgres
     volumes:
-      # Keeps the database files. Postgres 18 stores them under this folder
+      # Keeps the database files. Postgres 18 and newer store them under this folder, in a
+      # subfolder for each major version
       - ilmo_postgres_data:/var/lib/postgresql
       # Runs the sql scripts at this address (create supertokens DB table)
       - ./riski-ilmo-backend/scripts/create-supertokens-db.sql:/docker-entrypoint-initdb.d/create-supertokens-db.sql
