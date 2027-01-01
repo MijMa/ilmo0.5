@@ -1,0 +1,39 @@
+# Merges master back into dev after every push to master.
+# A merge conflict fails the run and leaves dev untouched.
+name: sync-master-to-dev
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-master-to-dev
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: dev
+          fetch-depth: 0
+          # GITHUB_TOKEN can't push changes to workflow files.
+          # AUTOMATION_TOKEN must be saved in both Actions and Dependabot secrets.
+          token: ${{ secrets.AUTOMATION_TOKEN }}
+
+      - name: Merge master into dev
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if ! git merge --no-edit origin/master; then
+            echo "::error::Conflict between master and dev, merge by hand. Files:"
+            git diff --name-only --diff-filter=U
+            exit 1
+          fi
+
+          git push origin dev

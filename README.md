@@ -86,3 +86,9 @@ than place acquired certificates in nginx https server config
 Develop directly in ilmo-frontend/ and riski-ilmo-backend/, the project no longer uses subtrees or separate base repositories
 
 If the dns server provider blocks traffic outside finland, certbot can't renew ssl keys
+
+# Development
+
+## Pushing to master
+
+When pushing from test to master do git push dev:master

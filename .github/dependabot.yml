@@ -1,45 +1,107 @@
-# Opens monthly npm update PRs for the frontend and backend: majors in one group,
-# minor and patch in another.
-# Version updates wait out a 3-day cooldown after a release (GitHub's default).
-# Security updates skip it and are opened right away, no matter if its a minor or major.
+# Monthly dependency updates:
+# - Minor and patch, plus Actions majors: ONE pull request to master for frontend, backend,
+#   Docker, Compose and Actions.
+#   pr-test-and-merge.yml tests it and merges it if the tests pass.
+#   A merge to master deploys to production.
+# - Other majors: pull requests to dev, merged by hand. One for frontend and backend, one for Docker
+#   and Compose.
+# sync-dev.yml then brings master back into dev.
+# Version updates wait out a cooldown after a release.
 
 # Security updates:
 # - Enable Dependabot alerts in GitHub settings.
 # - Enable Dependabot security updates in GitHub settings.
 # - Leave grouped security updates disabled.
-# - Security updates bypass schedules and cooldowns.
-# - Each vulnerable dependency receives an individual PR.
+# - Security updates bypass schedules and cooldowns, and always target master.
+#   A minor or patch one is auto-merged too. A major one is not.
 
 version: 2
 
+multi-ecosystem-groups:
+  routine:
+    schedule:
+      interval: "monthly"
+      day: "sunday"
+      time: "14:00"
+      timezone: "Europe/Helsinki"
+
+  # Majors of the Docker and Compose images. In a group, target-branch is set here.
+  images-major:
+    target-branch: "dev"
+    schedule:
+      interval: "monthly"
+
 updates:
-  # Frontend
+  # ==========================================
+  # MINOR, PATCH AND ACTIONS MAJORS -> one pull request to master
+  # ==========================================
   - package-ecosystem: "npm"
     directory: "/ilmo-frontend"
-    schedule:
-      interval: "monthly"
-      day: "sunday"
-      time: "14:00"
-      timezone: "Europe/Helsinki"
-
+    multi-ecosystem-group: "routine"
+    patterns: ["*"]
     cooldown:
       semver-patch-days: 3
       semver-minor-days: 7
       semver-major-days: 14
+    ignore: #Ignores majors
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
-    groups:
-      frontend-major:
-        update-types:
-          - "major"
-
-      frontend-routine:
-        update-types:
-          - "minor"
-          - "patch"
-
-  # Backend
   - package-ecosystem: "npm"
     directory: "/riski-ilmo-backend"
+    multi-ecosystem-group: "routine"
+    patterns: ["*"]
+    cooldown:
+      semver-patch-days: 3
+      semver-minor-days: 7
+      semver-major-days: 14
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  #workflow dependencies
+  # Majors are auto-merged too: checkout and fetch-metadata are maintained by GitHub,
+  # and their majors are usually runtime updates, not behaviour changes.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    multi-ecosystem-group: "routine"
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+
+  #docker dependencies, OS images and container images
+  - package-ecosystem: "docker"
+    directories: ["/ilmo-frontend", "/riski-ilmo-backend"]
+    multi-ecosystem-group: "routine"
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  #docker-compose dependencies, OS images and container images
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    multi-ecosystem-group: "routine"
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  # ==========================================
+  # MAJOR -> pull requests to dev
+  # ==========================================
+  # Majors can break the app, so nothing here is auto-merged.
+  # Check each pull request, merge it into dev, and release with the next push to master.
+
+  # Frontend and backend packages, in one pull request
+  - package-ecosystem: "npm"
+    directories: ["/ilmo-frontend", "/riski-ilmo-backend"]
+    target-branch: "dev"
+
     schedule:
       interval: "monthly"
 
@@ -48,70 +110,38 @@ updates:
       semver-minor-days: 7
       semver-major-days: 14
 
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+
     groups:
-      backend-major:
-        update-types:
-          - "major"
+      npm-major:
+        update-types: ["major"]
 
-      backend-routine:
-        update-types:
-          - "minor"
-          - "patch"
 
-  # GitHub Actions
-  - package-ecosystem: "github-actions"
-    directory: "/"
-
-    schedule:
-      interval: "monthly"
-      day: "sunday"
-      time: "14:00"
-      timezone: "Europe/Helsinki"
-
-    cooldown:
-      default-days: 7
-
-  # ==========================================
-  # INFRASTRUCTURE DEPENDENCIES
-  # ==========================================
-
-  # Dockerfiles
+  # Base images in the Dockerfiles, in one pull request with the Compose images
   - package-ecosystem: "docker"
-    directories:
-      - "/ilmo-frontend"
-      - "/riski-ilmo-backend"
-
-    schedule:
-      interval: "monthly"
+    directories: ["/ilmo-frontend", "/riski-ilmo-backend"]
+    multi-ecosystem-group: "images-major"
+    patterns: ["*"]
 
     cooldown:
       default-days: 7
 
-    groups:
-      docker-major:
-        update-types:
-          - "major"
-      docker-routine:
-        update-types:
-          - "minor"
-          - "patch"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
 
-  # Docker Compose
+
+  # Images in docker-compose.yml
   - package-ecosystem: "docker-compose"
     directory: "/"
-
-    schedule:
-      interval: "monthly"
+    multi-ecosystem-group: "images-major"
+    patterns: ["*"]
 
     cooldown:
       default-days: 7
 
-    groups:
-      compose-major:
-        update-types:
-          - "major"
-
-      compose-routine:
-        update-types:
-          - "minor"
-          - "patch"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]

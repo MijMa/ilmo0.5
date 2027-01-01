@@ -14,6 +14,8 @@ covers:
 
 **A push to `master` deploys to production.** Daily work happens on `dev`.
 
+Dependency updates, PR tests and the `dev` sync: `agents/docs/workflows.md`.
+
 ## What the workflow does (`.github/workflows/main.yml`)
 
 1. Writes the `.env.*` files from GitHub secrets (`ENV_FRONTEND`, `ENV_BACKEND`, `ENV_POSTGRES`,
@@ -128,3 +130,5 @@ Which files, their templates and how to change an entry: `agents/docs/envs.md`.
   - If the admin email changes, update `ilmo-frontend/src/pages/UserManagement.tsx` as well: it
     hides the delete button only for `admin@admin.fi`.
 - [ ] Check that the pulled containers match the server's processor type (e.g. `amd64` or `arm64`).
+- [ ] Turn on Dependabot alerts and Dependabot security updates in the repo's settings. Leave
+  grouped security updates off.

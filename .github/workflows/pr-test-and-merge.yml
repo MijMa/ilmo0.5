@@ -1,0 +1,85 @@
+# Tests pull requests into master and dev.
+# A Dependabot pull request into master is merged when the tests pass, unless it has a major
+# update from outside the routine group (see dependabot.yml).
+
+name: PR test and merge
+
+on:
+  pull_request:
+    branches: [master, dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-test-and-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Ilmo PR tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      COMPOSE_PROFILES: test
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Create disposable test configuration
+        run: |
+          for file in .env.frontend .env.backend .env.postgres .env.supertokens .env.test; do
+            jq -er --arg file "$file" '
+              .[$file] | to_entries[] | "\(.key)=\(.value)"
+            ' envs.json > "$file"
+          done
+
+      - name: Build and start the test stack
+        run: docker compose up --build -d riski_ilmo_e2e
+
+      - name: Verify frontend build, Vitest and Playwright
+        run: |
+          for service in riski_ilmo_frontend_build riski_ilmo_backend_test riski_ilmo_e2e; do
+            id=$(docker compose ps -a -q "$service")
+            code=$(docker wait "$id")
+            echo "$service exited with $code"
+            [ "$code" = "0" ] || exit 1
+          done
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs --no-color --tail 150
+
+      - name: Remove test containers and volumes
+        if: always()
+        run: docker compose down -v --remove-orphans
+
+  automerge:
+    name: Merge Dependabot updates
+    needs: test
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.base_ref == 'master'
+    runs-on: ubuntu-24.04
+    steps:
+      - id: metadata
+        uses: dependabot/fetch-metadata@v2
+
+      # Majors are merged only in the routine group, where just Actions can have them.
+      # Anything else, including an unknown update type, is left for a manual merge.
+      # A token of our own, because a merge made with GITHUB_TOKEN would not start
+      # the deploy or sync-dev.yml.
+      # AUTOMATION_TOKEN must be saved in both Actions and Dependabot secrets.
+      - name: Merge the pull request
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-minor' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+          (steps.metadata.outputs.update-type == 'version-update:semver-major' &&
+          steps.metadata.outputs.dependency-group == 'routine')
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: gh pr merge "$PR_URL" --merge --match-head-commit "$HEAD_SHA"
