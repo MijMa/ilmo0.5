@@ -27,7 +27,8 @@ covers:
 4. The backend container applies the Prisma migrations every time it starts.
 
 Each deploy also picks up newer Postgres 19, SuperTokens 12 and Node 26 images: `docker-compose.yml`
-pulls them before starting or building. A new Postgres image restarts the database.
+pulls them before starting or building. A new Postgres image restarts the database. Postgres 19 doesn't
+start on a volume made by 18, even an empty one: remove the `ilmo_postgres_data` volume first.
 
 To check runs and logs, use the `github-workflows` skill. The `main.yml` files inside the frontend
 and backend folders are left over from the old separate repositories; GitHub ignores them.
@@ -56,23 +57,6 @@ and backend folders are left over from the old separate repositories; GitHub ign
   that's attached to the old network, instead of using port 3000 of the host, must be connected to
   the new one.
 - The server needs Docker Compose 2.24 or newer.
-
-## Moving an existing database to Postgres 19
-
-Postgres 19 refuses to start on a volume that holds Postgres 18 data. The old files stay untouched,
-but the site is down until the data is moved. An empty volume needs none of this.
-
-1. While 18 is still running, in the project root on the server:
-   `docker compose exec -T ilmopostgres sh -c 'pg_dumpall -U "$POSTGRES_USER"' > backup.sql`.
-   Check that the file isn't empty.
-2. `docker compose down`, then copy the `ilmo_postgres_data` volume somewhere safe and remove it.
-3. Get the new code and run `docker compose up -d --wait ilmopostgres`, only that service.
-4. `docker compose exec -T ilmopostgres sh -c 'psql -U "$POSTGRES_USER" -d postgres' < backup.sql`.
-   Two "already exists" errors are expected, for the role and the `supertokens` database.
-5. Start the rest: `docker compose up -d`.
-
-The dump and restore between 18 and 19 was tested with small test tables (2027-01-01), not with
-production data or through compose.
 
 ## First-time HTTPS setup
 
